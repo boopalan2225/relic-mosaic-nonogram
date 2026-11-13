@@ -1,3 +1,59 @@
 <resources>
     <string name="app_name">Relic: Mosaic Nonograms</string>
+
+    <!-- Categories. Content titles live in the manifest; these are chrome. -->
+    <string name="category_roman_mosaics">Roman Mosaics</string>
+    <string name="category_egyptian_murals">Egyptian Murals</string>
+    <string name="category_ancient_vessels">Ancient Vessels</string>
+    <string name="category_ships_and_harbors">Ships &amp; Harbors</string>
+
+    <!-- Home -->
+    <string name="home_tagline">A beautiful ancient world, hiding underneath a puzzle.</string>
+    <string name="home_continue">Continue Expedition</string>
+    <string name="home_start">Begin Your First Expedition</string>
+    <string name="home_collection">Collection</string>
+    <string name="home_museum">Museum</string>
+    <string name="home_settings">Settings</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_title">Collection</string>
+    <string name="collection_overall">%1$d of %2$d patches restored</string>
+    <string name="museum_title">Museum</string>
+    <string name="museum_empty">Nothing recovered yet. Finish an expedition and it will be exhibited here.</string>
+    <string name="museum_provenance">Provenance</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_restored">Restored</string>
+    <string name="map_count">%1$d of %2$d</string>
+    <string name="map_start_digging">Start Digging</string>
+    <string name="map_continue_digging">Continue Digging</string>
+    <string name="puzzle_plot">Plot %1$d, %2$d</string>
+    <string name="puzzle_fill">Fill</string>
+    <string name="puzzle_cross">Cross</string>
+    <string name="puzzle_undo">Undo</string>
+    <string name="puzzle_restored">Patch restored</string>
+    <string name="puzzle_back_to_map">Back to Map</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Expedition complete</string>
+    <string name="complete_body">%1$s is whole again, and now rests in the museum.</string>
+    <string name="complete_to_museum">View in Museum</string>
+    <string name="complete_next">Next Expedition</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_system">Follow system</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_body">Relic presents modern illustrations in an ancient style. They are inspired by historical work rather than reproductions of it.</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d of %2$d plots restored</string>
+    <string name="cd_locked_plot">Locked plot</string>
+    <string name="cd_available_plot">Plot ready to dig</string>
+    <string name="cd_started_plot">Plot in progress</string>
+    <string name="cd_restored_plot">Plot restored</string>
+    <string name="cd_back">Back</string>
 </resources>

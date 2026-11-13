@@ -3,7 +3,33 @@
 Short, sequenced plan derived from `RELIC-MASTER-IMPLEMENTATION.md` v1.2.
 The master guide stays the source of truth for *what*; this file is *in what order*.
 
-Status date: 2026-11-13 · Repo state: stock Compose template, no game code yet.
+Status date: 2026-11-13 · Repo state: M0 landed, M1 in progress.
+
+## Progress
+
+- [x] **M0** Art relocated + WebP pipeline, deps declared, domain/data/ui split, theme tokens
+- [x] **M1.1** Tile math — `domain/art/TileGeometry.kt`, `ui/art/ArtPlacement.kt`
+- [x] **M1.2** Puzzle generator + 60 verified puzzles + content loader
+- [x] **M1.3** Map screen — runs on device, artwork + covers + plot states
+- [x] **M1.4** Puzzle board — clues, fill/cross painting, undo, per-cell reveal
+- [x] **M1.5** Reveal + persist — validate, save atomically, then uncover the full patch
+- [x] **M1.6** Resume — marks and progress survive force-stop
+
+**M1 vertical slice complete.** Verified end to end on a Pixel emulator
+(1344x2992, 480dpi) by solving two adjacent plots:
+
+| Check | Result |
+|---|---|
+| Board geometry | 966x966 px, exactly square |
+| Seam between adjacent restored plots | No visible discontinuity at 4x zoom |
+| Crop sharpness | 209 source px -> 966 px board, 4.6x magnification, tesserae legible |
+| Full-patch reveal | Uncovers X and blank cells too, no holes |
+| Save atomicity | `restoredPlots:[14,8]`, working board discarded in the same write |
+| Resume after force-stop | Marks and progress intact |
+
+Still to judge by eye before M2: the buried map is a flat colour slab. It is
+correct but not yet "premium illustrated discovery" — ground texture and frame
+assets are M2 work.
 
 ---
 
@@ -103,18 +129,18 @@ not after 181 puzzles are generated.
 ### M2 — Core product
 Only after M1's exit gate is signed off.
 
-- Onboarding: short playable tutorial, and it must explicitly teach that the puzzle
-  silhouette ≠ the artwork patch (§4) — this is the #1 confusion risk.
-- Hints that explain the *next deduction*, not "here's a cell". No life loss.
-- Mistake assistance ON by default; incorrect fills reveal nothing.
-- Precision input: zoom/pan with clues staying visible, 48dp touch targets.
-- Home, Collection, Museum, Field Notes, Settings.
-- Accessibility pass: WCAG 2.2 AA contrast on both themes, 200% font scale,
-  screen-reader cell/clue labels, reduced motion, solid-fill mode for deduction
-  when image windows get busy. Never colour alone.
+- [x] Home, Collection, Museum, Exhibit detail, Expedition Complete, Settings
+- [ ] Onboarding / tutorial (deferred to the end, per owner instruction)
+- [ ] Hints that explain the next deduction
+- [ ] Precision input (zoom/pan on small cells)
+- [ ] Accessibility pass (WCAG 2.2 AA contrast, 200% font scale, screen-reader labels, reduced motion, solid-fill mode)
 
-**Exit:** the puzzle experience is approved as *readable and calm* before we pour
-content in. Fixing ergonomics after 181 puzzles exist is strictly more expensive.
+Screens verified on device: Home (continue CTA, progress, shortcuts), Collection
+(adaptive grid, real counts), Museum (correct empty state pre-completion), Settings
+(theme radios persist via DataStore and apply live, no restart), back navigation.
+Expedition Complete is wired (`isExpeditionComplete` derived from progress, not
+stored) but not yet exercised end to end — that needs all 36 plots of an
+expedition solved, which is impractical to drive by hand in this session.
 
 ---
 

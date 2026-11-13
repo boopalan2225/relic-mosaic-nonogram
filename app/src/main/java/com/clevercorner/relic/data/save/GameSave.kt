@@ -1,0 +1,79 @@
+package com.clevercorner.relic.data.save
+
+import androidx.datastore.core.Serializer
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
+import java.io.InputStream
+import java.io.OutputStream
+
+/**
+ * On-disk save shape.
+ *
+ * Every field has a default. That is what lets `ignoreUnknownKeys` plus
+ * defaults act as a cheap forward/backward migration: an older build reading a
+ * newer save ignores what it does not know, and a newer build reading an older
+ * save fills the gaps. Section 8 asks for safe migration, and the cheapest safe
+ * migration is a schema that never needs one.
+ */
+@Serializable
+data class GameSaveDto(
+    val version: Int = CURRENT_SAVE_VERSION,
+    val themeMode: String = "SYSTEM",
+    val activeExpeditionId: String? = null,
+    val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
+)
+
+@Serializable
+data class ExpeditionSaveDto(
+    /** Plot indices, via `MapGrid.indexOf`. */
+    val restoredPlots: List<Int> = emptyList(),
+    val selectedPlot: Int? = null,
+    /**
+     * In-progress boards, keyed by **puzzle id** rather than plot index.
+     *
+     * Puzzle ids are content-stable: if a map is ever re-authored so plot 7
+     * holds a different puzzle, index-keyed marks would silently reattach to
+     * the wrong board. Id-keyed marks simply go unused, which is recoverable.
+     */
+    val boards: Map<String, BoardSaveDto> = emptyMap(),
+)
+
+@Serializable
+data class BoardSaveDto(
+    /** `PuzzleMarks.encode()`: one character per cell, row-major. */
+    val marks: String,
+    val hintsUsed: Int = 0,
+)
+
+const val CURRENT_SAVE_VERSION = 1
+
+/**
+ * DataStore serializer for the save.
+ *
+ * DataStore writes to a temporary file and renames it, so a save is either
+ * fully present or not present at all. That is the guarantee the "validate,
+ * save, *then* animate the reveal" rule in section 5 rests on: killing the app
+ * mid-animation can lose the animation, never the progress.
+ *
+ * A corrupt or unreadable save yields defaults rather than throwing. Losing
+ * progress is bad; a launch crash loop with no way back is worse.
+ */
+object GameSaveSerializer : Serializer<GameSaveDto> {
+
+    private val json = Json {
+        ignoreUnknownKeys = true
+        encodeDefaults = true
+    }
+
+    override val defaultValue: GameSaveDto = GameSaveDto()
+
+    override suspend fun readFrom(input: InputStream): GameSaveDto = try {
+        json.decodeFromString<GameSaveDto>(input.readBytes().decodeToString())
+    } catch (_: Exception) {
+        defaultValue
+    }
+
+    override suspend fun writeTo(t: GameSaveDto, output: OutputStream) {
+        output.write(json.encodeToString(t).encodeToByteArray())
+    }
+}

@@ -12,4 +12,9 @@
 /captures
 .externalNativeBuild
 .cxx
+
+# Art masters (~25 MiB of PNG). The delivery WebP in app/src/main/assets/art/
+# is generated from these by tools/export-art.sh and IS tracked.
+# See art-masters/README.md.
+/art-masters/level-arts/
 local.properties

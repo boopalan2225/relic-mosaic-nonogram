@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "boardSize": 10,
+  "categories": [
+    {
+      "id": "roman_mosaics",
+      "expeditionIds": [
+        "muse_laurel"
+      ]
+    },
+    {
+      "id": "ancient_vessels",
+      "expeditionIds": [
+        "amphora_olive"
+      ]
+    }
+  ],
+  "expeditions": [
+    {
+      "id": "muse_laurel",
+      "version": 1,
+      "title": "Laurel-Crowned Muse",
+      "category": "roman_mosaics",
+      "art": {
+        "id": "muse_laurel",
+        "path": "art/muse_laurel.webp",
+        "thumbnailPath": "art/muse_laurel_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 6,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "muse_laurel-p00",
+        "muse_laurel-p01",
+        "muse_laurel-p02",
+        "muse_laurel-p03",
+        "muse_laurel-p04",
+        "muse_laurel-p05",
+        "muse_laurel-p06",
+        "muse_laurel-p07",
+        "muse_laurel-p08",
+        "muse_laurel-p09",
+        "muse_laurel-p10",
+        "muse_laurel-p11",
+        "muse_laurel-p12",
+        "muse_laurel-p13",
+        "muse_laurel-p14",
+        "muse_laurel-p15",
+        "muse_laurel-p16",
+        "muse_laurel-p17",
+        "muse_laurel-p18",
+        "muse_laurel-p19",
+        "muse_laurel-p20",
+        "muse_laurel-p21",
+        "muse_laurel-p22",
+        "muse_laurel-p23",
+        "muse_laurel-p24",
+        "muse_laurel-p25",
+        "muse_laurel-p26",
+        "muse_laurel-p27",
+        "muse_laurel-p28",
+        "muse_laurel-p29",
+        "muse_laurel-p30",
+        "muse_laurel-p31",
+        "muse_laurel-p32",
+        "muse_laurel-p33",
+        "muse_laurel-p34",
+        "muse_laurel-p35"
+      ],
+      "note": "A portrait in tesserae, her laurel wreath picked out in pale stone.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "amphora_olive",
+      "version": 1,
+      "title": "Black-Figure Amphora of the Olive Harvest",
+      "category": "ancient_vessels",
+      "art": {
+        "id": "amphora_olive",
+        "path": "art/amphora_olive.webp",
+        "thumbnailPath": "art/amphora_olive_thumb.webp",
+        "width": 1024,
+        "height": 1536
+      },
+      "mapColumns": 4,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 1,
+        "row": 3
+      },
+      "puzzleIds": [
+        "amphora_olive-p00",
+        "amphora_olive-p01",
+        "amphora_olive-p02",
+        "amphora_olive-p03",
+        "amphora_olive-p04",
+        "amphora_olive-p05",
+        "amphora_olive-p06",
+        "amphora_olive-p07",
+        "amphora_olive-p08",
+        "amphora_olive-p09",
+        "amphora_olive-p10",
+        "amphora_olive-p11",
+        "amphora_olive-p12",
+        "amphora_olive-p13",
+        "amphora_olive-p14",
+        "amphora_olive-p15",
+        "amphora_olive-p16",
+        "amphora_olive-p17",
+        "amphora_olive-p18",
+        "amphora_olive-p19",
+        "amphora_olive-p20",
+        "amphora_olive-p21",
+        "amphora_olive-p22",
+        "amphora_olive-p23"
+      ],
+      "note": "Figures beat the olive branches across the belly of the vessel.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    }
+  ]
+}
