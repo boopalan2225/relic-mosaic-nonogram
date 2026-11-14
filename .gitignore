@@ -13,8 +13,11 @@
 .externalNativeBuild
 .cxx
 
-# Art masters (~25 MiB of PNG). The delivery WebP in app/src/main/assets/art/
-# is generated from these by tools/export-art.sh and IS tracked.
+# Art masters (~75 MiB of PNG). The delivery WebP under app/src/main/ is
+# generated from these and IS tracked:
+#   level-arts/ -> assets/art/            by tools/export-art.sh
+#   chrome/     -> res/drawable-nodpi/    by tools/export-chrome.sh
 # See art-masters/README.md.
 /art-masters/level-arts/
+/art-masters/chrome/
 local.properties

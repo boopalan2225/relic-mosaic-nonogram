@@ -42,23 +42,48 @@ data class ExpeditionProgress(
 }
 
 /**
- * Baseline progression from section 3: the curated starter plot is open from
- * the beginning, and restoring a plot opens its orthogonal neighbours.
+ * Linear progression: the curated starter plot is open from the beginning,
+ * restoring a plot can open its orthogonal neighbours, but only ever **one**
+ * plot is open to dig at a time -- the earliest in reading order among
+ * everything currently reachable. Everything else reachable-but-not-yet-its-
+ * turn stays locked until it is.
  *
- * Derived, never stored. Storing unlock state would mean a content update that
- * moves a starter plot leaves old saves stranded in an impossible position;
- * recomputing from the restored set cannot do that. It also means the last row
- * and column need no special handling — [MapGrid.neighboursOf] already clamps.
+ * This replaced an earlier "every reachable neighbour opens at once" rule,
+ * which could leave three or four plots simultaneously diggable. The concept
+ * art always shows exactly one open dig, so the rule changed to match it
+ * rather than faking a single highlight over what was really a wider choice.
+ *
+ * Still derived, never stored, for the same reason as before: a content
+ * update that moves a starter plot cannot strand an old save in an
+ * impossible position if nothing about unlocking is persisted. The last row
+ * and column need no special handling here either — [MapGrid.neighboursOf]
+ * already clamps.
  */
 fun Expedition.plotState(progress: ExpeditionProgress, plot: PlotCoord): PlotState {
     val index = grid.indexOf(plot)
     return when {
         index in progress.restoredPlotIndices -> PlotState.RESTORED
-        !isReachable(progress, plot) -> PlotState.LOCKED
+        plot != nextPlot(progress) -> PlotState.LOCKED
         index in progress.startedPlotIndices -> PlotState.IN_PROGRESS
         else -> PlotState.AVAILABLE
     }
 }
+
+/**
+ * The single plot open for digging right now, or `null` once every plot is
+ * restored.
+ *
+ * Reachable means what it always meant -- the starter plot, or any orthogonal
+ * neighbour of a restored plot. Among everything currently reachable and not
+ * yet restored, this picks the one earliest in [MapGrid.indexOf] order (top
+ * row first, then left to right), so the same saved progress always names
+ * the same plot.
+ */
+private fun Expedition.nextPlot(progress: ExpeditionProgress): PlotCoord? =
+    grid.allPlots()
+        .filter { grid.indexOf(it) !in progress.restoredPlotIndices }
+        .filter { isReachable(progress, it) }
+        .minByOrNull { grid.indexOf(it) }
 
 private fun Expedition.isReachable(progress: ExpeditionProgress, plot: PlotCoord): Boolean {
     if (plot == starterPlot) return true

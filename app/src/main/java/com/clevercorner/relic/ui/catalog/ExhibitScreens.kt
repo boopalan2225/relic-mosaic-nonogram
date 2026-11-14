@@ -42,7 +42,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 fun ExhibitScreen(
     viewModel: CatalogViewModel,
     expeditionId: String,
-    onBack: () -> Unit,
+    onHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -57,7 +57,7 @@ fun ExhibitScreen(
         ScreenHeader(
             title = summary?.expedition?.title ?: stringResource(R.string.museum_title),
             subtitle = summary?.let { stringResource(it.category.labelRes()) },
-            onBack = onBack,
+            onHome = onHome,
         )
 
         if (summary == null) {
@@ -126,13 +126,20 @@ fun ExpeditionCompleteScreen(
     expeditionId: String,
     onMuseum: () -> Unit,
     onNextExpedition: (String) -> Unit,
-    onBack: () -> Unit,
+    onHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
     val summary = state.summaries.firstOrNull { it.expedition.id == expeditionId }
-    val next = state.summaries.firstOrNull { !it.isComplete && it.expedition.id != expeditionId }
+    // Never suggest an expedition whose puzzles are not installed yet (§3:
+    // the catalogue can announce all six before M3 finishes generating the
+    // other four). The card that would normally open it is already disabled
+    // for the same reason; this is the second gate, for the path that skips
+    // the card entirely.
+    val next = state.summaries.firstOrNull {
+        it.expedition.isPlayable && !it.isComplete && it.expedition.id != expeditionId
+    }
 
     Column(
         modifier = modifier
@@ -192,14 +199,18 @@ fun ExpeditionCompleteScreen(
                 Text(stringResource(R.string.complete_next), color = colors.textPrimary)
             }
         } else {
+            // Deliberately Home, not "back". Back from here is the Map, and
+            // the Map re-navigates to this very screen the moment it sees a
+            // completed expedition -- popping would have bounced the player
+            // straight into a loop with no way out but the gesture.
             Button(
-                onClick = onBack,
+                onClick = onHome,
                 modifier = Modifier
                     .fillMaxWidth()
                     .heightIn(min = 48.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = colors.surface),
             ) {
-                Text(stringResource(R.string.puzzle_back_to_map), color = colors.textPrimary)
+                Text(stringResource(R.string.complete_to_home), color = colors.textPrimary)
             }
         }
     }

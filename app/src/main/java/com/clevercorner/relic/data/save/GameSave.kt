@@ -19,6 +19,8 @@ import java.io.OutputStream
 data class GameSaveDto(
     val version: Int = CURRENT_SAVE_VERSION,
     val themeMode: String = "SYSTEM",
+    /** Accessibility (§7): flat colour instead of image windows while solving. */
+    val solidFillMode: Boolean = false,
     val activeExpeditionId: String? = null,
     val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
 )

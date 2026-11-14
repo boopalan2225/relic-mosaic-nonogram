@@ -5,13 +5,27 @@
     {
       "id": "roman_mosaics",
       "expeditionIds": [
-        "muse_laurel"
+        "muse_laurel",
+        "dolphins_courtyard"
+      ]
+    },
+    {
+      "id": "egyptian_murals",
+      "expeditionIds": [
+        "lotus_nile"
       ]
     },
     {
       "id": "ancient_vessels",
       "expeditionIds": [
-        "amphora_olive"
+        "amphora_olive",
+        "bowl_stags"
+      ]
+    },
+    {
+      "id": "ships_and_harbors",
+      "expeditionIds": [
+        "galley_harbor"
       ]
     }
   ],
@@ -120,6 +134,90 @@
         "amphora_olive-p23"
       ],
       "note": "Figures beat the olive branches across the belly of the vessel.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "dolphins_courtyard",
+      "version": 1,
+      "title": "Dolphins of the Azure Courtyard",
+      "category": "roman_mosaics",
+      "art": {
+        "id": "dolphins_courtyard",
+        "path": "art/dolphins_courtyard.webp",
+        "thumbnailPath": "art/dolphins_courtyard_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 6,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "note": "Dolphins circle a medallion at the heart of the courtyard floor.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "lotus_nile",
+      "version": 1,
+      "title": "Lotus Offering on the Nile",
+      "category": "egyptian_murals",
+      "art": {
+        "id": "lotus_nile",
+        "path": "art/lotus_nile.webp",
+        "thumbnailPath": "art/lotus_nile_thumb.webp",
+        "width": 1145,
+        "height": 1374
+      },
+      "mapColumns": 5,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 3
+      },
+      "note": "A queen lifts a lotus to the river that fed the kingdom.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "bowl_stags",
+      "version": 1,
+      "title": "Painted Bowl of the Running Stags",
+      "category": "ancient_vessels",
+      "art": {
+        "id": "bowl_stags",
+        "path": "art/bowl_stags.webp",
+        "thumbnailPath": "art/bowl_stags_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 5,
+      "mapRows": 5,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "note": "Stags leap around the rim, caught mid-stride in slip and glaze.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "galley_harbor",
+      "version": 1,
+      "title": "Merchant Galley at the Marble Harbor",
+      "category": "ships_and_harbors",
+      "art": {
+        "id": "galley_harbor",
+        "path": "art/galley_harbor.webp",
+        "thumbnailPath": "art/galley_harbor_thumb.webp",
+        "width": 1374,
+        "height": 1145
+      },
+      "mapColumns": 6,
+      "mapRows": 5,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "note": "A trading galley rides at anchor below the marble quay.",
       "provenance": "Modern illustration in an ancient style. Rights record pending."
     }
   ]

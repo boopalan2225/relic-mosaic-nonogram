@@ -108,18 +108,20 @@ data class PuzzleSession(
     }
 
     /**
-     * Applies a hint: fills one cell the player has not found yet.
+     * Applies a hint: marks the cells of one deduction, as a single undo step.
      *
-     * The *explanation* of why that cell follows is the job of the deduction
-     * engine in M2 — this only guarantees a hint never lies and never undoes
-     * player work. Returns the session unchanged when nothing is left to hint.
+     * Takes a list and a mark rather than one cell, because a real deduction
+     * is often "these three cells are all empty" -- splitting that into three
+     * hints would charge the player three times for one idea. Returns the
+     * session unchanged when the cells are already marked that way.
      */
-    fun hinted(cell: CellCoord): PuzzleSession {
-        val change = changeFor(cell, CellMark.FILLED) ?: return this
+    fun hinted(cells: List<CellCoord>, mark: CellMark): PuzzleSession {
+        val changes = cells.mapNotNull { changeFor(it, mark) }
+        if (changes.isEmpty()) return this
         return copy(
-            marks = marks.with(listOf(change)),
+            marks = marks.with(changes),
             hintsUsed = hintsUsed + 1,
-            undoStack = undoStack + listOf(listOf(change)),
+            undoStack = undoStack + listOf(changes),
         )
     }
 

@@ -51,8 +51,39 @@ data class RelicColors(
     val plotCover: Color,
     /** Covering over a plot that is not reachable yet. Duller than [plotCover]. */
     val plotCoverLocked: Color,
-    /** Outline marking the plot the player is about to dig. */
-    val plotHighlight: Color,
+
+    /** The brand wordmark. A logo colour, not a text colour. */
+    val wordmark: Color,
+    /** Top of the header backdrop gradient, standing in for painted scenery. */
+    val sky: Color,
+
+    /** The single rule drawn around the whole puzzle board. */
+    val boardFrame: Color,
+    /** Wash over the row and column of the cell under the finger. */
+    val crosshair: Color,
+    /** Chip behind the clue numbers those crosshair cells answer to. */
+    val crosshairClue: Color,
+    /** Fill of the selected half of the fill/cross toggle. */
+    /** Fill of the banner badge on the current-expedition card. */
+    val ribbon: Color,
+    /** Lettering on [ribbon]. */
+    val onRibbon: Color,
+    val paintSelected: Color,
+    /** Glyph drawn on [paintSelected]. */
+    val paintOnSelected: Color,
+
+    /**
+     * The Home hero card's fixed "jewel box" palette -- the same values in
+     * both [LightRelicColors] and [DarkRelicColors]. It is meant to read as a
+     * lit display case for the current expedition, not as chrome that should
+     * recolour with the rest of the screen.
+     */
+    val heroSurface: Color,
+    val heroOnSurface: Color,
+    val heroOnSurfaceMuted: Color,
+    val heroGold: Color,
+    val heroCta: Color,
+    val heroCtaOnColor: Color,
 ) {
     /**
      * Fill for a correct cell when solid-fill mode is on.
@@ -73,13 +104,31 @@ private val LightRelicColors = RelicColors(
     gold = LightGold,
     accent = Terracotta,
     cellUnknown = LightCellUnknown,
-    cellCrossed = LightTextSecondary.copy(alpha = 0.55f),
+    // 0.85, not the 0.55 this started at. The cross is a graphical mark
+    // carrying real meaning ("I have ruled this cell out"), so WCAG 2.2
+    // wants 3:1 against the cell behind it; 0.55 measured 2.6:1 on cream.
+    // 0.85 reaches 4.5:1 and matches the design's firmly-inked X.
+    cellCrossed = LightTextSecondary.copy(alpha = 0.85f),
     cellMistake = MistakeLight,
     gridLine = LightTextSecondary.copy(alpha = 0.25f),
     gridLineMajor = LightTextSecondary.copy(alpha = 0.55f),
     plotCover = LightGroundAvailable,
     plotCoverLocked = LightGroundLocked,
-    plotHighlight = LightGold,
+    wordmark = LightWordmark,
+    sky = LightSky,
+    boardFrame = LightBoardFrame,
+    crosshair = LightCrosshair,
+    crosshairClue = LightCrosshairClue,
+    ribbon = LightRibbon,
+    onRibbon = LightOnRibbon,
+    paintSelected = PaintSelected,
+    paintOnSelected = PaintOnSelected,
+    heroSurface = HeroSurface,
+    heroOnSurface = HeroOnSurface,
+    heroOnSurfaceMuted = HeroOnSurfaceMuted,
+    heroGold = HeroGold,
+    heroCta = HeroCta,
+    heroCtaOnColor = HeroCtaOnColor,
 )
 
 private val DarkRelicColors = RelicColors(
@@ -91,17 +140,45 @@ private val DarkRelicColors = RelicColors(
     gold = DarkGold,
     accent = Terracotta,
     cellUnknown = DarkCellUnknown,
-    cellCrossed = DarkTextSecondary.copy(alpha = 0.60f),
+    // Matched to light's 0.85 for the same reason. Measures 6.4:1 here.
+    cellCrossed = DarkTextSecondary.copy(alpha = 0.85f),
     cellMistake = MistakeDark,
     gridLine = DarkTextSecondary.copy(alpha = 0.28f),
     gridLineMajor = DarkTextSecondary.copy(alpha = 0.58f),
     plotCover = DarkGroundAvailable,
     plotCoverLocked = DarkGroundLocked,
-    plotHighlight = DarkGold,
+    wordmark = DarkWordmark,
+    sky = DarkSky,
+    boardFrame = DarkBoardFrame,
+    crosshair = DarkCrosshair,
+    crosshairClue = DarkCrosshairClue,
+    ribbon = DarkRibbon,
+    onRibbon = DarkOnRibbon,
+    paintSelected = PaintSelected,
+    paintOnSelected = PaintOnSelected,
+    heroSurface = HeroSurface,
+    heroOnSurface = HeroOnSurface,
+    heroOnSurfaceMuted = HeroOnSurfaceMuted,
+    heroGold = HeroGold,
+    heroCta = HeroCta,
+    heroCtaOnColor = HeroCtaOnColor,
 )
 
 private val LocalRelicColors = staticCompositionLocalOf<RelicColors> {
     error("RelicColors requested outside RelicTheme")
+}
+
+/**
+ * Whether the *resolved* theme is dark.
+ *
+ * Not the same question as `isSystemInDarkTheme()`, which ignores the user's
+ * explicit Light/Dark choice in settings. Chrome artwork ships as a
+ * light/dark pair and has to pick from the theme Relic actually settled on,
+ * so the decision is published here rather than recomputed -- and possibly
+ * disagreed with -- at each call site.
+ */
+private val LocalRelicIsDark = staticCompositionLocalOf<Boolean> {
+    error("RelicTheme.isDark requested outside RelicTheme")
 }
 
 private fun RelicColors.toMaterialScheme(dark: Boolean) = if (dark) {
@@ -146,7 +223,10 @@ fun RelicTheme(
     }
     val relicColors = if (dark) DarkRelicColors else LightRelicColors
 
-    CompositionLocalProvider(LocalRelicColors provides relicColors) {
+    CompositionLocalProvider(
+        LocalRelicColors provides relicColors,
+        LocalRelicIsDark provides dark,
+    ) {
         MaterialTheme(
             colorScheme = relicColors.toMaterialScheme(dark),
             typography = Typography,
@@ -159,4 +239,8 @@ fun RelicTheme(
 object RelicTheme {
     val colors: RelicColors
         @Composable @ReadOnlyComposable get() = LocalRelicColors.current
+
+    /** True when the resolved theme is dark. See [LocalRelicIsDark]. */
+    val isDark: Boolean
+        @Composable @ReadOnlyComposable get() = LocalRelicIsDark.current
 }

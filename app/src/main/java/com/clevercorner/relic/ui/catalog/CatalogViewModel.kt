@@ -29,6 +29,18 @@ data class ExpeditionSummary(
     val isStarted: Boolean get() = progress.isStarted
     val fraction: Float get() = progress.completionFraction(total)
     val category: ArtCategory get() = expedition.category
+
+    /**
+     * Whether the player has ever looked at this artwork -- started or
+     * finished, as opposed to purely announced in the catalogue.
+     *
+     * Backs the Home screen's "other expeditions" rule: a discovered
+     * expedition shows its real thumbnail, because the player has already
+     * seen real pixels of it inside the puzzle itself. An undiscovered one
+     * shows a common placeholder instead, so there is still something left
+     * to find.
+     */
+    val isDiscovered: Boolean get() = isStarted || isComplete
 }
 
 data class CatalogUiState(
@@ -47,8 +59,31 @@ data class CatalogUiState(
     /** What Continue should open: whatever was last played, else the first. */
     val current: ExpeditionSummary?
         get() = summaries.firstOrNull { it.expedition.id == activeExpeditionId }
-            ?: summaries.firstOrNull { !it.isComplete }
+            ?: summaries.firstOrNull { it.expedition.isPlayable && !it.isComplete }
             ?: summaries.firstOrNull()
+
+    /**
+     * Every installed expedition except [current], in catalogue order.
+     *
+     * Backs the Home screen's showcase row. Deliberately not filtered by
+     * playability -- an unplayable expedition still belongs in the showcase,
+     * just with its own "coming soon" treatment, same as everywhere else in
+     * the catalogue.
+     */
+    val others: List<ExpeditionSummary>
+        get() = summaries.filterNot { it.expedition.id == current?.expedition?.id }
+
+    /**
+     * Installed expeditions grouped by category, in category declaration
+     * order. Backs the category-list screen -- a category with nothing
+     * installed in it simply does not appear, rather than showing an empty
+     * shell for content that was never shipped.
+     */
+    val byCategory: List<Pair<ArtCategory, List<ExpeditionSummary>>>
+        get() = ArtCategory.entries.mapNotNull { category ->
+            val items = summaries.filter { it.category == category }
+            if (items.isEmpty()) null else category to items
+        }
 }
 
 /**

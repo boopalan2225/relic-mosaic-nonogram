@@ -1,0 +1,161 @@
+package com.clevercorner.relic.ui.catalog
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.clevercorner.relic.R
+import com.clevercorner.relic.data.art.ArtImageCache
+import com.clevercorner.relic.domain.model.ArtAsset
+import com.clevercorner.relic.domain.model.ArtCategory
+import com.clevercorner.relic.ui.common.ArtworkFitted
+import com.clevercorner.relic.ui.common.ChevronRightGlyph
+import com.clevercorner.relic.ui.common.descriptionRes
+import com.clevercorner.relic.ui.common.labelRes
+import com.clevercorner.relic.ui.common.rememberThumbnail
+import com.clevercorner.relic.ui.common.ScreenHeader
+import com.clevercorner.relic.ui.theme.RelicTheme
+
+/**
+ * "Browse by Category": the expedition catalogue grouped the traditional way,
+ * reached from Home's "Expeditions" shortcut rather than being the landing
+ * screen itself. Home is expedition-first (current + a showcase row); this is
+ * the category-first alternative for someone who wants to pick deliberately.
+ */
+@Composable
+fun CategoriesScreen(
+    viewModel: CatalogViewModel,
+    onOpenCategory: (ArtCategory) -> Unit,
+    onHome: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val colors = RelicTheme.colors
+    val activeCategory = state.current?.category
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .background(colors.background),
+    ) {
+        ScreenHeader(
+            title = stringResource(R.string.categories_title),
+            subtitle = stringResource(R.string.categories_subtitle),
+            onHome = onHome,
+        )
+
+        if (state.isLoading) {
+            Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.Center) {
+                CircularProgressIndicator()
+            }
+        } else {
+            LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 16.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                items(state.byCategory, key = { it.first.id }) { (category, items) ->
+                    CategoryRow(
+                        category = category,
+                        count = items.size,
+                        thumbnail = items.first().expedition.art,
+                        cache = viewModel.artwork,
+                        isActive = category == activeCategory,
+                        onClick = { onOpenCategory(category) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+/**
+ * One category: thumbnail, name, description and how many expeditions are in
+ * it. [isActive] marks the category holding the player's current expedition,
+ * which is the gold-bordered card in the concept art.
+ */
+@Composable
+private fun CategoryRow(
+    category: ArtCategory,
+    count: Int,
+    thumbnail: ArtAsset,
+    cache: ArtImageCache,
+    isActive: Boolean,
+    onClick: () -> Unit,
+) {
+    val colors = RelicTheme.colors
+    val density = LocalDensity.current
+    val targetPx = with(density) { 96.dp.roundToPx() }
+    val image by rememberThumbnail(cache, thumbnail, targetPx)
+    val shape = RoundedCornerShape(18.dp)
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(shape)
+            .background(colors.surface)
+            .border(
+                width = if (isActive) 2.dp else 1.dp,
+                color = if (isActive) colors.gold else colors.gridLine,
+                shape = shape,
+            )
+            .clickable(onClick = onClick)
+            .padding(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        ArtworkFitted(
+            image = image,
+            asset = thumbnail,
+            placeholder = colors.plotCover,
+            shape = RoundedCornerShape(12.dp),
+            modifier = Modifier.size(96.dp),
+        )
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                text = stringResource(category.labelRes()),
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold,
+                color = colors.textPrimary,
+            )
+            Text(
+                text = stringResource(category.descriptionRes()),
+                style = MaterialTheme.typography.bodyMedium,
+                color = colors.textSecondary,
+            )
+            Text(
+                text = pluralStringResource(R.plurals.category_expedition_count, count, count),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.textSecondary,
+            )
+        }
+        ChevronRightGlyph(colors.textSecondary, Modifier.size(26.dp))
+    }
+}

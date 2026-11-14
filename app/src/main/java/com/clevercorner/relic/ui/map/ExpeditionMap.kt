@@ -8,13 +8,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
@@ -28,6 +28,8 @@ import com.clevercorner.relic.domain.model.plotState
 import com.clevercorner.relic.ui.art.ArtPlacement
 import com.clevercorner.relic.ui.art.drawArtwork
 import com.clevercorner.relic.ui.art.fitArtwork
+import com.clevercorner.relic.ui.common.drawCheckGlyph
+import com.clevercorner.relic.ui.common.drawLockGlyph
 import com.clevercorner.relic.ui.theme.RelicColors
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -48,7 +50,6 @@ fun ExpeditionMap(
     expedition: Expedition,
     progress: ExpeditionProgress,
     artwork: ImageBitmap?,
-    selectedPlot: PlotCoord?,
     onPlotTap: (PlotCoord) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -65,33 +66,86 @@ fun ExpeditionMap(
                     }
                 }
         ) {
-            val placement = fitArtwork(expedition.art.size, size)
-
-            if (artwork == null) {
-                // Still decoding. Draw the ground, not a spinner on top of a
-                // blank rectangle -- the map should feel like it is already
-                // there and merely dusty.
-                drawRect(
-                    color = colors.plotCover,
-                    topLeft = placement.origin,
-                    size = Size(placement.width, placement.height),
-                )
-            } else {
-                clipRect(
-                    left = placement.bounds.left,
-                    top = placement.bounds.top,
-                    right = placement.bounds.right,
-                    bottom = placement.bounds.bottom,
-                ) {
-                    drawArtwork(artwork, placement)
-                }
-            }
-
-            drawPlotCovers(expedition, progress, placement, colors)
-            drawPlotEdges(expedition.grid, placement, colors)
-            selectedPlot?.let { drawSelection(expedition.grid, it, placement, colors) }
+            drawExcavation(expedition, progress, artwork, colors, drawNodes = true)
         }
     }
+}
+
+/**
+ * A non-interactive, nodeless rendering of the same excavation -- the exact
+ * artwork-plus-covers picture [ExpeditionMap] draws, without the tap target,
+ * the connecting-line overlay or the selection ring.
+ *
+ * Built for Home's hero card, which wants to show the player's *real*
+ * progress rather than a decorative stand-in. Deliberately reuses
+ * [drawPlotCovers] rather than a second implementation of "which plots are
+ * covered" -- and it works correctly against a cheap thumbnail bitmap, not
+ * just the full-resolution artwork, because every measurement here is in
+ * normalised UV space. A 200px thumbnail and a 1254px original produce the
+ * same picture, just at different output sizes.
+ */
+@Composable
+fun ExpeditionMapPreview(
+    expedition: Expedition,
+    progress: ExpeditionProgress,
+    artwork: ImageBitmap?,
+    modifier: Modifier = Modifier,
+) {
+    val colors = RelicTheme.colors
+
+    Canvas(modifier = modifier) {
+        drawExcavation(expedition, progress, artwork, colors, drawNodes = false)
+    }
+}
+
+/** Corner rounding of the excavation panel, matching the concept's matted slab. */
+private val PanelCorner = 14.dp
+
+/**
+ * The whole excavation picture, in the one order it is allowed to happen:
+ * artwork, then covers, then edges, then (optionally) nodes -- all inside a
+ * single rounded clip, with the panel rim stroked on top.
+ *
+ * Both [ExpeditionMap] and [ExpeditionMapPreview] call this. They used to
+ * carry their own copies of the artwork-and-covers block, which is precisely
+ * the kind of duplication that lets a map and its own thumbnail drift into
+ * disagreeing about what the player has dug.
+ *
+ * The clip is a rounded *path*, not a rect, because rounding only the border
+ * stroke would leave the corner plots' square covers poking out past it.
+ */
+private fun DrawScope.drawExcavation(
+    expedition: Expedition,
+    progress: ExpeditionProgress,
+    artwork: ImageBitmap?,
+    colors: RelicColors,
+    drawNodes: Boolean,
+) {
+    val placement = fitArtwork(expedition.art.size, size)
+    val panel = Path().apply {
+        addRoundRect(RoundRect(placement.bounds, CornerRadius(PanelCorner.toPx())))
+    }
+
+    clipPath(panel) {
+        if (artwork == null) {
+            // Still decoding. Draw the ground, not a spinner on top of a
+            // blank rectangle -- the map should feel like it is already
+            // there and merely dusty.
+            drawRect(
+                color = colors.plotCover,
+                topLeft = placement.origin,
+                size = Size(placement.width, placement.height),
+            )
+        } else {
+            drawArtwork(artwork, placement)
+        }
+
+        drawPlotCovers(expedition, progress, placement, colors)
+        drawPlotEdges(expedition.grid, placement, colors)
+        if (drawNodes) drawPlotNodes(expedition, progress, placement, colors)
+    }
+
+    drawPath(panel, colors.gridLineMajor, style = Stroke(width = 1.5.dp.toPx()))
 }
 
 /**
@@ -120,39 +174,84 @@ private fun DrawScope.drawPlotCovers(
             else -> colors.plotCover
         }
         drawRect(color = cover, topLeft = rect.topLeft, size = rect.size)
+    }
+}
 
-        // Distinct shapes, not just shades. Section 7 forbids relying on
-        // colour alone, and "which of these squares can I actually dig" is the
-        // one question the map has to answer at a glance.
-        when (state) {
-            PlotState.IN_PROGRESS -> drawStartedMark(rect, colors)
-            PlotState.AVAILABLE -> drawAvailableMark(rect, colors)
-            else -> Unit
+/**
+ * The node-and-path overlay: a small state glyph at every plot's center, with
+ * thin connecting lines between orthogonal neighbours.
+ *
+ * This is the concept's level-select look -- checkmarks, locks, and a path
+ * threading between them -- layered on top of the cover/reveal mechanic
+ * rather than replacing it. The covers still decide what the player can see
+ * of the artwork; the nodes only decide what they see of their *progress*.
+ */
+private fun DrawScope.drawPlotNodes(
+    expedition: Expedition,
+    progress: ExpeditionProgress,
+    placement: ArtPlacement,
+    colors: RelicColors,
+) {
+    val grid = expedition.grid
+    val centerOf = { plot: PlotCoord -> placement.uvToRect(grid.plotUv(plot)).center }
+    val sampleRect = placement.uvToRect(grid.plotUv(PlotCoord(0, 0)))
+    val nodeRadius = sampleRect.minDimension * 0.22f
+    val lineStroke = 3.dp.toPx()
+
+    // Pale rails, not dark hairlines. In the concept the path between plots
+    // reads as a cord laid *over* the dig, so it has to be lighter than both
+    // the buried ground and the mosaic it crosses -- a dark line simply
+    // disappeared into the artwork wherever a plot had been restored.
+    val rail = colors.surface.copy(alpha = 0.75f)
+
+    for (row in 0 until grid.rows) {
+        for (column in 0 until grid.columns) {
+            val plot = PlotCoord(column, row)
+            val center = centerOf(plot)
+            val right = PlotCoord(column + 1, row)
+            val down = PlotCoord(column, row + 1)
+            if (column + 1 < grid.columns) {
+                drawLine(rail, center, centerOf(right), lineStroke)
+            }
+            if (row + 1 < grid.rows) {
+                drawLine(rail, center, centerOf(down), lineStroke)
+            }
+        }
+    }
+
+    for (plot in grid.allPlots()) {
+        val center = centerOf(plot)
+        when (expedition.plotState(progress, plot)) {
+            PlotState.RESTORED -> {
+                // Teal rather than gold: the app's one "done, positive" hue
+                // everywhere else (the dig button, every progress bar), so a
+                // finished plot reads the same way a finished expedition does.
+                drawCircle(colors.surface, nodeRadius, center)
+                drawCircle(colors.action, nodeRadius, center, style = Stroke(width = nodeRadius * 0.22f))
+                drawCheckGlyph(center, nodeRadius, colors.action)
+            }
+            PlotState.LOCKED -> {
+                // A pale disc with a dark lock, per the concept -- the same
+                // cream as the rails, so the locked board reads as one
+                // connected run of stations rather than as dark holes.
+                drawCircle(colors.surface, nodeRadius, center)
+                drawLockGlyph(center, nodeRadius, colors.textSecondary)
+            }
+            PlotState.AVAILABLE, PlotState.IN_PROGRESS -> {
+                // The one open dig. A soft halo first so it carries at a
+                // glance across a board of near-identical pale discs, then
+                // the gold disc, then a pale pip to echo the lock bodies it
+                // is sitting among.
+                drawCircle(colors.gold.copy(alpha = 0.28f), nodeRadius * 1.6f, center)
+                drawCircle(colors.gold, nodeRadius, center)
+                drawCircle(colors.surface, nodeRadius * 0.34f, center)
+            }
         }
     }
 }
 
-/** A ring: this plot is started but unfinished. */
-private fun DrawScope.drawStartedMark(rect: Rect, colors: RelicColors) {
-    val radius = rect.minDimension * 0.15f
-    drawCircle(
-        color = colors.gold,
-        radius = radius,
-        center = rect.center,
-        style = Stroke(width = radius * 0.40f),
-    )
-}
-
-/** A solid dot: this plot is ready to dig. */
-private fun DrawScope.drawAvailableMark(rect: Rect, colors: RelicColors) {
-    drawCircle(
-        color = colors.gold,
-        radius = rect.minDimension * 0.09f,
-        center = rect.center,
-    )
-}
-
-/** Hairlines between plots, so the map reads as a grid of digs. */
+/** Hairlines between plots, so the map reads as a grid of digs. The panel's
+ *  own rim is drawn by [drawExcavation], which owns the rounded outline. */
 private fun DrawScope.drawPlotEdges(
     grid: MapGrid,
     placement: ArtPlacement,
@@ -179,36 +278,4 @@ private fun DrawScope.drawPlotEdges(
             strokeWidth = stroke,
         )
     }
-
-    drawRect(
-        color = colors.gridLineMajor,
-        topLeft = bounds.topLeft,
-        size = bounds.size,
-        style = Stroke(width = stroke * 1.5f),
-    )
-}
-
-/** Outlines the plot the player is about to dig. */
-private fun DrawScope.drawSelection(
-    grid: MapGrid,
-    plot: PlotCoord,
-    placement: ArtPlacement,
-    colors: RelicColors,
-) {
-    val rect = placement.uvToRect(grid.plotUv(plot))
-    val stroke = 3.dp.toPx()
-    drawRoundRect(
-        color = colors.plotHighlight,
-        topLeft = rect.topLeft,
-        size = rect.size,
-        cornerRadius = CornerRadius(stroke),
-        style = Stroke(width = stroke),
-    )
-    drawRoundRect(
-        color = Color.Black.copy(alpha = 0.18f),
-        topLeft = rect.topLeft,
-        size = rect.size,
-        cornerRadius = CornerRadius(stroke),
-        style = Stroke(width = stroke * 0.4f),
-    )
 }

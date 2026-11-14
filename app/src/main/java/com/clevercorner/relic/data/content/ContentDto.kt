@@ -41,7 +41,8 @@ data class ExpeditionDto(
     @SerialName("mapColumns") val mapColumns: Int,
     @SerialName("mapRows") val mapRows: Int,
     val starterPlot: PlotDto,
-    val puzzleIds: List<String>,
+    /** Empty for an expedition announced in the catalogue but not yet generated. */
+    val puzzleIds: List<String> = emptyList(),
     val note: String,
     val provenance: String,
 )

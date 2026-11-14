@@ -59,7 +59,7 @@ data class Expedition(
     val provenance: String,
 ) {
     init {
-        require(puzzleIds.size == grid.plotCount) {
+        require(puzzleIds.isEmpty() || puzzleIds.size == grid.plotCount) {
             "Expedition '$id' has ${puzzleIds.size} puzzles for ${grid.plotCount} plots"
         }
         require(puzzleIds.toSet().size == puzzleIds.size) {
@@ -78,7 +78,21 @@ data class Expedition(
 
     val plotCount: Int get() = grid.plotCount
 
-    fun puzzleIdAt(plot: PlotCoord): String = puzzleIds[grid.indexOf(plot)]
+    /**
+     * Whether this expedition's puzzles are actually installed.
+     *
+     * An expedition may be *announced* in the manifest with its artwork and
+     * map shape but no puzzle bank yet — that is how the catalogue shows the
+     * full six while M3 is still generating the other four. The empty case is
+     * allowed deliberately; a *partial* bank is still rejected above, because
+     * that is a broken manifest rather than an unfinished one.
+     */
+    val isPlayable: Boolean get() = puzzleIds.isNotEmpty()
+
+    fun puzzleIdAt(plot: PlotCoord): String {
+        check(isPlayable) { "Expedition '$id' has no puzzles installed yet" }
+        return puzzleIds[grid.indexOf(plot)]
+    }
 }
 
 /** A category and the expeditions inside it, in presentation order. */

@@ -27,6 +27,9 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     val activeExpeditionId: Flow<String?> = store.data.map { it.activeExpeditionId }
 
+    /** Accessibility: draw solved cells as flat colour instead of artwork. */
+    val solidFillMode: Flow<Boolean> = store.data.map { it.solidFillMode }
+
     /**
      * Progress for one expedition.
      *
@@ -59,6 +62,10 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     suspend fun setThemeMode(mode: ThemeMode) {
         store.updateData { it.copy(themeMode = mode.name) }
+    }
+
+    suspend fun setSolidFillMode(enabled: Boolean) {
+        store.updateData { it.copy(solidFillMode = enabled) }
     }
 
     suspend fun setActiveExpedition(expeditionId: String) {

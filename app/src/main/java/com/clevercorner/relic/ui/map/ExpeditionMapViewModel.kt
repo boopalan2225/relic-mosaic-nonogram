@@ -29,6 +29,8 @@ data class MapUiState(
     /** Null while decoding. The map draws buried ground in the meantime. */
     val artwork: ImageBitmap? = null,
     val selectedPlot: PlotCoord? = null,
+    /** "Expedition N of M" within its category, for the header subtitle. */
+    val positionInCategory: Pair<Int, Int>? = null,
     val error: String? = null,
 ) {
     val isLoading: Boolean get() = expedition == null && error == null
@@ -52,6 +54,7 @@ data class MapUiState(
             val expedition = expedition ?: return false
             val progress = progress ?: return false
             val plot = selectedPlot ?: return false
+            if (!expedition.isPlayable) return false
             return expedition.plotState(progress, plot) != PlotState.RESTORED &&
                 expedition.plotState(progress, plot) != PlotState.LOCKED
         }
@@ -77,12 +80,14 @@ class ExpeditionMapViewModel(
                 _state.value = MapUiState(error = failure.message ?: "Could not load expedition")
                 return
             }
+        val position = runCatching { content.catalog().positionInCategory(expeditionId) }.getOrNull()
 
         val progress = saves.progress(expedition).first()
         _state.value = MapUiState(
             expedition = expedition,
             progress = progress,
             selectedPlot = expedition.suggestedNextPlot(progress),
+            positionInCategory = position,
         )
 
         // Artwork last and separately. The map is interactive the moment the

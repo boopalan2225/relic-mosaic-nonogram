@@ -14,9 +14,11 @@ import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.HintResult
 import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
 import com.clevercorner.relic.domain.puzzle.PuzzleSession
+import com.clevercorner.relic.domain.puzzle.nextHint
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -48,11 +50,45 @@ data class PuzzleUiState(
     val session: PuzzleSession? = null,
     val artwork: ImageBitmap? = null,
     val paintMode: PaintMode = PaintMode.FILL,
+    /**
+     * The cell the player last touched, for the board's crosshair.
+     *
+     * "Where you are", not "what you just painted" -- it follows the finger
+     * across cells a stroke leaves unchanged, and it outlives the stroke so
+     * the row stays sighted while you look up at the clue.
+     */
+    val focusedCell: CellCoord? = null,
+    /** The last hint asked for, kept on screen until dismissed or superseded. */
+    val hint: HintResult? = null,
+    /** Accessibility setting, mirrored from the save so drawing can read it. */
+    val solidFillMode: Boolean = false,
     val error: String? = null,
 ) {
     val canUndo: Boolean get() = phase == PuzzlePhase.SOLVING && session?.canUndo == true
     val isComplete: Boolean get() = phase == PuzzlePhase.RESTORED
+
+    /** Cells the current hint is pointing at, for the board to highlight. */
+    val hintCells: List<CellCoord>
+        get() = when (val hint = hint) {
+            is HintResult.Explained -> hint.deduction.cells
+            is HintResult.Contradiction -> listOf(hint.cell)
+            else -> emptyList()
+        }
+
+    /**
+     * Hints left on this puzzle.
+     *
+     * [HINT_BUDGET] is a fixed stock, not a designed economy -- section 9
+     * leaves hint allowance explicitly open as a product decision. This is
+     * enough to make the control in the UI mean something until that
+     * decision is made.
+     */
+    val hintsRemaining: Int
+        get() = (HINT_BUDGET - (session?.hintsUsed ?: 0)).coerceAtLeast(0)
 }
+
+/** See [PuzzleUiState.hintsRemaining]. */
+private const val HINT_BUDGET = 3
 
 /**
  * Drives one puzzle.
@@ -79,6 +115,13 @@ class PuzzleViewModel(
 
     init {
         viewModelScope.launch { load() }
+        // Collected rather than read once: toggling solid-fill in settings
+        // must change the board the player is looking at, not the next one.
+        viewModelScope.launch {
+            saves.solidFillMode.collect { enabled ->
+                _state.value = _state.value.copy(solidFillMode = enabled)
+            }
+        }
     }
 
     private suspend fun load() {
@@ -87,6 +130,14 @@ class PuzzleViewModel(
 
         if (plotIndex !in 0 until expedition.plotCount) {
             return fail("Plot $plotIndex is not on this map")
+        }
+        // An expedition can be announced in the catalogue before its puzzles
+        // are generated (section 3). The Map screen only lets a player reach
+        // here for an installed one, but this guards the route directly too
+        // -- a failed load is recoverable; an uncaught exception from a
+        // coroutine is a crash.
+        if (!expedition.isPlayable) {
+            return fail("${expedition.title} has no puzzles installed yet")
         }
         val plot = expedition.grid.plotAt(plotIndex)
         val puzzleId = expedition.puzzleIdAt(plot)
@@ -158,6 +209,13 @@ class PuzzleViewModel(
     fun extendStroke(cell: CellCoord) {
         val session = committed ?: return
         val target = strokeTarget ?: return
+
+        // Before the no-op guards below, deliberately: dragging across a cell
+        // that already holds the target mark still moves the crosshair.
+        if (_state.value.focusedCell != cell) {
+            _state.value = _state.value.copy(focusedCell = cell)
+        }
+
         if (strokeChanges.any { it.cell == cell }) return
 
         val from = session.marks.with(strokeChanges)[cell]
@@ -181,7 +239,9 @@ class PuzzleViewModel(
 
         val next = base.applying(changes)
         committed = next
-        _state.value = _state.value.copy(session = next)
+        // The player moved, so the previous hint is about a board that no
+        // longer exists.
+        _state.value = _state.value.copy(session = next, hint = null)
 
         if (next.isSolved) completePlot(next) else persist(next)
     }
@@ -191,8 +251,49 @@ class PuzzleViewModel(
         if (_state.value.phase != PuzzlePhase.SOLVING) return
         val next = base.undone()
         committed = next
-        _state.value = _state.value.copy(session = next)
+        _state.value = _state.value.copy(session = next, hint = null)
         persist(next)
+    }
+
+    /**
+     * Spends one hint: finds the next deduction the player could have made,
+     * applies it, and keeps the reasoning on screen so they can follow it.
+     *
+     * A hint that merely reveals a cell teaches nothing. This runs the
+     * single-line solver in the domain, which only ever finds steps a human
+     * could find, so the explanation is honest rather than a rationalisation
+     * of an answer looked up in the solution.
+     *
+     * A contradiction costs nothing: if the board already disagrees with the
+     * answer, no further deduction is trustworthy, so the hint points at the
+     * bad mark instead and the budget is left alone.
+     */
+    fun useHint() {
+        val session = committed ?: return
+        if (_state.value.phase != PuzzlePhase.SOLVING) return
+        if (_state.value.hintsRemaining <= 0) return
+
+        when (val hint = session.nextHint()) {
+            is HintResult.Contradiction -> {
+                _state.value = _state.value.copy(hint = hint)
+            }
+
+            is HintResult.Explained -> {
+                val next = session.hinted(hint.deduction.cells, hint.deduction.mark)
+                committed = next
+                _state.value = _state.value.copy(session = next, hint = hint)
+                if (next.isSolved) completePlot(next) else persist(next)
+            }
+
+            HintResult.Nothing -> {
+                _state.value = _state.value.copy(hint = hint)
+            }
+        }
+    }
+
+    /** Clears the hint card without spending or refunding anything. */
+    fun dismissHint() {
+        _state.value = _state.value.copy(hint = null)
     }
 
     private fun persist(session: PuzzleSession) {

@@ -27,6 +27,19 @@ data class Catalog(
         ?: throw IllegalArgumentException("No installed expedition '$id'")
 
     val totalPuzzles: Int get() = expeditions.sumOf(Expedition::plotCount)
+
+    /**
+     * This expedition's 1-based position within its own category, and the
+     * category's size -- "Expedition 2 of 3". Returns `null` for an id the
+     * catalog does not know, rather than guessing.
+     */
+    fun positionInCategory(expeditionId: String): Pair<Int, Int>? {
+        for (group in groups) {
+            val index = group.expeditions.indexOfFirst { it.id == expeditionId }
+            if (index >= 0) return (index + 1) to group.expeditions.size
+        }
+        return null
+    }
 }
 
 /**

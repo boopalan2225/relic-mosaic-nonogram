@@ -3,42 +3,93 @@
 
     <!-- Categories. Content titles live in the manifest; these are chrome. -->
     <string name="category_roman_mosaics">Roman Mosaics</string>
+    <string name="category_roman_mosaics_desc">Roman floors, villa art and grand patterns.</string>
     <string name="category_egyptian_murals">Egyptian Murals</string>
+    <string name="category_egyptian_murals_desc">Tomb walls and ancient stories.</string>
     <string name="category_ancient_vessels">Ancient Vessels</string>
+    <string name="category_ancient_vessels_desc">Jars, bowls and daily life objects.</string>
     <string name="category_ships_and_harbors">Ships &amp; Harbors</string>
+    <string name="category_ships_and_harbors_desc">Galleys, harbors and trade across the sea.</string>
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d expedition</item>
+        <item quantity="other">%1$d expeditions</item>
+    </plurals>
+
+    <!-- Bottom navigation -->
+    <string name="nav_expeditions">Expeditions</string>
+    <string name="nav_museum">Museum</string>
+    <string name="nav_daily_dig">Daily Dig</string>
+    <string name="nav_archive">Field Notes</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Choose an Expedition</string>
+    <string name="categories_subtitle">Each expedition reveals a large artwork in linked puzzles.</string>
+    <string name="expedition_locked">Locked</string>
 
     <!-- Home -->
-    <string name="home_tagline">A beautiful ancient world, hiding underneath a puzzle.</string>
-    <string name="home_continue">Continue Expedition</string>
-    <string name="home_start">Begin Your First Expedition</string>
-    <string name="home_collection">Collection</string>
-    <string name="home_museum">Museum</string>
-    <string name="home_settings">Settings</string>
+    <string name="home_current_expedition">Current Expedition</string>
+    <!-- Restored-of-total on the home card. Deliberately not puzzle_plot
+         ("Plot 11 of 36"), which is a position, not a count. -->
+    <string name="home_plots_progress">%1$d / %2$d plots</string>
+    <string name="home_start_expedition">Start Expedition</string>
+    <string name="home_continue_expedition">Continue Expedition</string>
+    <string name="home_view_in_museum">View in Museum</string>
+    <string name="home_museum_artifacts">%1$d of %2$d Artifacts</string>
+    <string name="home_expeditions_summary">%1$d Sites \u00b7 %2$d Puzzles</string>
+    <string name="home_field_notes_tagline">Artifacts &amp; Stories</string>
+    <string name="home_recovered_shelf">Recovered Relics</string>
+    <string name="home_about_title">About Relic</string>
+    <string name="home_empty">No expeditions installed yet.</string>
 
     <!-- Collection and museum -->
-    <string name="collection_title">Collection</string>
     <string name="collection_overall">%1$d of %2$d patches restored</string>
     <string name="museum_title">Museum</string>
-    <string name="museum_empty">Nothing recovered yet. Finish an expedition and it will be exhibited here.</string>
+    <string name="museum_empty">No expeditions installed yet.</string>
     <string name="museum_provenance">Provenance</string>
 
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Daily Dig</string>
+    <string name="daily_dig_body">A fresh daily puzzle is still being prepared. Check back soon.</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Field Notes</string>
+    <string name="archive_empty">No field notes yet. Start an expedition to begin your records.</string>
+
     <!-- Map and puzzle -->
-    <string name="map_restored">Restored</string>
-    <string name="map_count">%1$d of %2$d</string>
-    <string name="map_start_digging">Start Digging</string>
-    <string name="map_continue_digging">Continue Digging</string>
-    <string name="puzzle_plot">Plot %1$d, %2$d</string>
+    <string name="map_restored">Plots cleared</string>
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d plots</string>
+    <string name="map_expedition_position">Expedition %1$d of %2$d</string>
+    <string name="map_reward_title">Expedition Reward</string>
+    <string name="map_reward_locked">A piece for the museum, once all %1$d plots are restored.</string>
+    <string name="puzzle_plot">Plot %1$d of %2$d</string>
     <string name="puzzle_fill">Fill</string>
     <string name="puzzle_cross">Cross</string>
     <string name="puzzle_undo">Undo</string>
+    <string name="puzzle_hint">Hint</string>
+    <string name="puzzle_field_note">Field Note</string>
     <string name="puzzle_restored">Patch restored</string>
     <string name="puzzle_back_to_map">Back to Map</string>
+
+    <!-- Hints. The deduction engine supplies the facts; these phrase them. -->
+    <string name="hint_line_row">Row %1$d</string>
+    <string name="hint_line_column">Column %1$d</string>
+    <string name="hint_overlap">%1$s is clued %2$s. However those runs slide, they always cover the highlighted cells — so those must be filled.</string>
+    <string name="hint_forced">In %1$s, clued %2$s, what you have already marked leaves only one place the runs can sit. The highlighted cells follow.</string>
+    <string name="hint_line_complete">%1$s already shows every filled cell its clue %2$s calls for, so the highlighted cells must be empty.</string>
+    <string name="hint_contradiction">One of your marks disagrees with the answer — look again at row %1$d, column %2$d. Nothing further can be deduced until it changes.</string>
+    <string name="hint_nothing">No single-line deduction is available right now.</string>
+    <string name="hint_dismiss">Got it</string>
+
+    <!-- Ad slot (space reserved only; no SDK integrated) -->
+    <string name="ad_placeholder">Ad \u00b7 320 \u00d7 50</string>
 
     <!-- Expedition complete -->
     <string name="complete_title">Expedition complete</string>
     <string name="complete_body">%1$s is whole again, and now rests in the museum.</string>
     <string name="complete_to_museum">View in Museum</string>
     <string name="complete_next">Next Expedition</string>
+    <string name="complete_to_home">Back to Expeditions</string>
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
@@ -46,6 +97,9 @@
     <string name="settings_theme_system">Follow system</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
+    <string name="settings_accessibility">Accessibility</string>
+    <string name="settings_solid_fill">Solid-fill mode</string>
+    <string name="settings_solid_fill_body">Show solved cells as flat colour while you work. The artwork is still revealed in full when the patch is finished.</string>
     <string name="settings_about">About</string>
     <string name="settings_about_body">Relic presents modern illustrations in an ancient style. They are inspired by historical work rather than reproductions of it.</string>
 
@@ -55,5 +109,12 @@
     <string name="cd_available_plot">Plot ready to dig</string>
     <string name="cd_started_plot">Plot in progress</string>
     <string name="cd_restored_plot">Plot restored</string>
-    <string name="cd_back">Back</string>
+    <string name="cd_home">Home</string>
+    <string name="cd_settings">Settings</string>
+    <string name="cd_info">Expedition details</string>
+    <string name="cd_cell">Row %1$d, column %2$d. Row clue %3$s, column clue %4$s</string>
+    <string name="cd_cell_filled">Filled</string>
+    <string name="cd_cell_crossed">Crossed out</string>
+    <string name="cd_cell_unknown">Undecided</string>
+    <string name="cd_board">Puzzle board, %1$d by %1$d cells</string>
 </resources>

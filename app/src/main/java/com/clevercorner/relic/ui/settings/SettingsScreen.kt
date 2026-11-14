@@ -3,14 +3,17 @@ package com.clevercorner.relic.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -38,7 +41,9 @@ import com.clevercorner.relic.ui.theme.ThemeMode
 fun SettingsScreen(
     themeMode: ThemeMode,
     onThemeModeChange: (ThemeMode) -> Unit,
-    onBack: () -> Unit,
+    solidFillMode: Boolean,
+    onSolidFillModeChange: (Boolean) -> Unit,
+    onHome: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
@@ -48,7 +53,7 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(colors.background),
     ) {
-        ScreenHeader(title = stringResource(R.string.settings_title), onBack = onBack)
+        ScreenHeader(title = stringResource(R.string.settings_title), onHome = onHome)
 
         Column(
             modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
@@ -68,6 +73,43 @@ fun SettingsScreen(
                         onSelect = { onThemeModeChange(mode) },
                     )
                 }
+            }
+
+            Text(
+                text = stringResource(R.string.settings_accessibility).uppercase(),
+                style = MaterialTheme.typography.labelSmall,
+                color = colors.textSecondary,
+                modifier = Modifier.padding(top = 12.dp),
+            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .toggleable(
+                        value = solidFillMode,
+                        onValueChange = onSolidFillModeChange,
+                        role = Role.Switch,
+                    ),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 12.dp)
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_solid_fill),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.textPrimary,
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_solid_fill_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                    )
+                }
+                Switch(checked = solidFillMode, onCheckedChange = null)
             }
 
             Text(

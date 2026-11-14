@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,77 +22,34 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.ExpeditionCard
+import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * Collection: every installed artwork, with real restored counts.
+ * Museum: every installed artwork, each showing its real progress or a plain
+ * "Locked" state for what is not installed yet.
  *
- * An adaptive grid rather than the reference mockup's fixed three columns.
- * Section 3 is explicit that the desktop layout must not squeeze phone cards
- * into thumbnails, so columns are driven by available width.
- */
-@Composable
-fun CollectionScreen(
-    viewModel: CatalogViewModel,
-    onOpenExpedition: (String) -> Unit,
-    onBack: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val colors = RelicTheme.colors
-
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .background(colors.background),
-    ) {
-        ScreenHeader(
-            title = stringResource(R.string.collection_title),
-            subtitle = stringResource(
-                R.string.collection_overall,
-                state.totalRestored,
-                state.totalPuzzles,
-            ),
-            onBack = onBack,
-        )
-
-        LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 180.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
-            modifier = Modifier.fillMaxSize(),
-        ) {
-            items(state.summaries, key = { it.expedition.id }) { summary ->
-                ExpeditionCard(
-                    summary = summary,
-                    cache = viewModel.artwork,
-                    onClick = { onOpenExpedition(summary.expedition.id) },
-                )
-            }
-        }
-    }
-}
-
-/**
- * Museum: only what has actually been recovered.
- *
- * Deliberately empty until an expedition is finished. The empty state is the
- * promise — it says what will go here rather than apologising for nothing
- * being here.
+ * Previously this screen showed only finished artworks and stayed empty
+ * until the first one was done. The brief now wants the full collection
+ * visible from day one -- matching [ExpeditionCard]'s ribbon-and-progress
+ * style everywhere it appears, including here -- so a player can see the
+ * whole scope of the game, not just what they have already earned.
+ * "Museum" is a top-level tab with no back action, so settings is reached
+ * from here via the trailing gear instead.
  */
 @Composable
 fun MuseumScreen(
     viewModel: CatalogViewModel,
     onOpenExhibit: (String) -> Unit,
-    onBack: () -> Unit,
+    onOpenMap: (String) -> Unit,
+    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
-    val recovered = state.recovered
 
     Column(
         modifier = modifier
@@ -105,10 +63,14 @@ fun MuseumScreen(
                 state.totalRestored,
                 state.totalPuzzles,
             ),
-            onBack = onBack,
+            trailing = {
+                CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
+                    GearGlyph(colors.textPrimary)
+                }
+            },
         )
 
-        if (recovered.isEmpty()) {
+        if (state.summaries.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     text = stringResource(R.string.museum_empty),
@@ -122,18 +84,19 @@ fun MuseumScreen(
         }
 
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(minSize = 180.dp),
-            contentPadding = androidx.compose.foundation.layout.PaddingValues(20.dp),
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            columns = GridCells.Fixed(2),
+            contentPadding = PaddingValues(16.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier.fillMaxWidth(),
         ) {
-            items(recovered, key = { it.expedition.id }) { summary ->
+            items(state.summaries, key = { it.expedition.id }) { summary ->
                 ExpeditionCard(
                     summary = summary,
                     cache = viewModel.artwork,
-                    onClick = { onOpenExhibit(summary.expedition.id) },
-                    showProgress = false,
+                    onClick = {
+                        if (summary.isComplete) onOpenExhibit(summary.expedition.id) else onOpenMap(summary.expedition.id)
+                    },
                 )
             }
         }
