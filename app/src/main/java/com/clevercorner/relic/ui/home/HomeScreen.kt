@@ -1,8 +1,10 @@
 package com.clevercorner.relic.ui.home
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -11,7 +13,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
@@ -21,6 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -73,14 +78,36 @@ fun HomeScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val summary = state.current
 
-    Box(modifier.fillMaxSize().background(homeGround())) {
-        HomePathway()
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        val scenery = if (RelicTheme.isDark) DarkScenery else LightScenery
+        val pathway = if (RelicTheme.isDark) DarkPathway else LightPathway
 
-        BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Both pieces of art are drawn at the screen's full width, so their
+        // heights follow from their own ratios. Nothing is cropped.
+        val sceneryHeight = maxWidth / scenery.aspect
+        val pathwayHeight = maxWidth / pathway.aspect
+        val scroll = rememberScrollState()
+
+        Box(
+            Modifier
+                .fillMaxSize()
+                .background(
+                    homeGround(
+                        sceneryBottom = sceneryHeight / maxHeight,
+                        pathwayTop = 1f - pathwayHeight / maxHeight,
+                    )
+                )
+        ) {
+            HomeScenery(scenery, scroll)
+            HomePathway(pathway, pathwayHeight)
+
             // Worked out once, here, because only this scope knows how wide
             // the content column is. Handing the number down beats letting
-            // each card interrogate the screen for itself.
-            val shortcutSide = (maxWidth - OuterMargin * 2 - ShortcutGap) / 2
+            // each card interrogate the screen for itself. Qualified
+            // receiver: the plain `maxWidth` in here belongs to the Box
+            // above, which has no constraints to offer.
+            val shortcutSide =
+                (this@BoxWithConstraints.maxWidth - OuterMargin * 2 - ShortcutGap) / 2
 
             Column(
                 Modifier
@@ -90,9 +117,16 @@ fun HomeScreen(
                     // the page becomes scrollable and stays legible. The
                     // one-screen composition is worth a great deal, but not
                     // more than being able to read the screen.
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(scroll),
             ) {
-                HomeHeader(onSettings = onSettings)
+                // Only the *painted* part of the scenery is reserved. In
+                // dark mode the file carries on for another 190-odd dp of
+                // flat colour behind the hero card, which is exactly what
+                // it was painted to do.
+                HomeHeader(
+                    height = sceneryHeight * scenery.sceneFraction,
+                    onSettings = onSettings,
+                )
 
                 when {
                     state.isLoading -> HomeMessage { CircularProgressIndicator() }
@@ -181,6 +215,99 @@ private fun HomeSections(
 }
 
 /**
+ * One of the two home backdrops, and the facts about it the layout needs
+ * but cannot see.
+ *
+ * The two masters are not the same kind of picture, which is the thing
+ * three previous attempts kept trying to paper over:
+ *
+ * - Light is a conventional landscape, 1.54:1, painted edge to edge.
+ * - Dark is a **portrait**, 0.91:1, whose top 57.5% is the painting and
+ *   whose bottom 42.5% is flat colour. It was authored as a whole-screen
+ *   backdrop: the scene at the top, then ground for content to sit on.
+ *
+ * Forcing that second image into a landscape band could only ever be done
+ * by throwing most of it away. So neither is cropped; each is drawn at its
+ * own full height, and [sceneFraction] tells the layout how much of it the
+ * eye reads as a header.
+ *
+ * @param aspect width:height of the file.
+ * @param sceneFraction the share of the file that is painted scene rather
+ *   than flat ground. Measured by scanning each row for colour variation,
+ *   not estimated.
+ */
+private data class HomeSceneryArt(
+    @param:DrawableRes val res: Int,
+    val aspect: Float,
+    val sceneFraction: Float,
+)
+
+private val LightScenery = HomeSceneryArt(R.drawable.header_home_light, 1419f / 921f, 1f)
+private val DarkScenery = HomeSceneryArt(R.drawable.header_home_dark, 1199f / 1312f, 0.575f)
+
+/**
+ * The painted scene at the top, uncropped.
+ *
+ * Full width, top-aligned, natural height -- 267dp in light and 451dp in
+ * dark on a 412dp phone. It is a layer rather than a row in the column
+ * precisely so those two numbers are allowed to differ while the content
+ * below them starts in the same place.
+ *
+ * It travels with the scroll, so the wordmark never slides off its own
+ * backdrop. Note that this is a `graphicsLayer` on an `Image` -- the exact
+ * combination that broke the previous three attempts. It is safe *here*
+ * only because nothing is cropped: the layer is the painting's full size,
+ * so `Image`'s internal `clipToBounds()` has nothing to cut, and moving
+ * the node moves the whole picture. It was never safe when the node was a
+ * window onto a larger painting.
+ *
+ * Nothing is drawn over it. The old fade overlay is gone: the page
+ * continues underneath in the exact colour the file ends on, so there is
+ * nothing left to dissolve.
+ */
+@Composable
+private fun BoxScope.HomeScenery(art: HomeSceneryArt, scroll: ScrollState) {
+    Image(
+        painter = painterResource(art.res),
+        // Decorative. It sits behind the wordmark, and "painting of some
+        // ruins" helps nobody.
+        contentDescription = null,
+        contentScale = ContentScale.FillWidth,
+        modifier = Modifier
+            .fillMaxWidth()
+            .align(Alignment.TopCenter)
+            .graphicsLayer { translationY = -scroll.value.toFloat() },
+    )
+}
+
+/**
+ * One of the two pathway masters and the two facts about it that the layout
+ * needs but cannot see.
+ *
+ * @param aspect width:height of the file, so its rendered height can be
+ *   known before it is measured.
+ * @param transparentTail the share of the file's height that is **empty**
+ *   below the last painted pixel. Both masters have one: the light art
+ *   stops 7 rows short of its own bottom edge and the dark one 8. Bottom-
+ *   aligning the image therefore bottom-aligns the transparency, and the
+ *   page shows through as a thin strip under the stones -- obvious in dark
+ *   mode, where the stones are bright against a near-black body, and easy
+ *   to miss in light mode, where they are not.
+ *
+ *   Measured off the alpha channel, not eyeballed. Re-measure if the art is
+ *   repainted; trimming the files would work equally well and this exists
+ *   because the masters are staying intact.
+ */
+private data class PathwayArt(
+    @param:DrawableRes val res: Int,
+    val aspect: Float,
+    val transparentTail: Float,
+)
+
+private val LightPathway = PathwayArt(R.drawable.pathway_light, 737f / 283f, 0.0247f)
+private val DarkPathway = PathwayArt(R.drawable.pathway_dark, 760f / 288f, 0.0278f)
+
+/**
  * The stone path at the foot of the scene.
  *
  * Behind the content, anchored to the bottom, drawn at its own aspect
@@ -189,19 +316,22 @@ private fun HomeSections(
  * upper edge is transparent, so it blends into the footer ground rather
  * than requiring the whole page to be painted its colour.
  *
+ * Pushed down by its own empty tail so the painted stones reach the
+ * physical bottom of the screen. See [PathwayArt.transparentTail].
+ *
  * It does **not** scroll with the content. It is the ground the scene
  * stands on, not an item in it.
  */
 @Composable
-private fun HomePathway() {
+private fun HomePathway(art: PathwayArt, renderedHeight: Dp) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Image(
-            painter = painterResource(
-                if (RelicTheme.isDark) R.drawable.pathway_dark else R.drawable.pathway_light
-            ),
+            painter = painterResource(art.res),
             contentDescription = null,
             contentScale = ContentScale.FillWidth,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .offset(y = renderedHeight * art.transparentTail),
         )
     }
 }
@@ -227,25 +357,50 @@ private fun HomeMessage(content: @Composable () -> Unit) {
 }
 
 /**
- * Home's background: the header's fade colour at the top, the body through
- * the middle, the footer ground at the foot.
+ * Home's background: the colour the scenery ends on, carried down the page
+ * and handed over to the pathway.
  *
- * One colour used to do all three jobs, and filling an entire screen with a
- * value sampled from a sunset-lit horizon is what made light mode read as
- * peach rather than parchment. The stops are deliberately unhurried: the
- * transition's whole purpose is that no band ever announces where it
- * begins.
+ * ### The stops are geometry, not taste
+ *
+ * Both ends of this gradient have a *job*: meet the painting above and the
+ * painting below on exactly their own colour, so neither has a visible
+ * edge. That only works if the colour changes where the paintings actually
+ * end -- which depends on the screen, because both are sized from its
+ * width. So the two fractions are passed in rather than guessed, and the
+ * hand-tuned constants are only the blend distances.
+ *
+ * In dark mode the first two stops are the *same colour*, because the dark
+ * master already ends in a flat navy wash and the page simply continues
+ * it. There is no transition to hide; the page and the painting are one
+ * surface from the status bar down to the pathway's blend. That is the
+ * whole point of an asset authored as a full-screen backdrop, and it is
+ * why the dark body is no longer a separate teal.
+ *
+ * @param sceneryBottom where the scenery's lower edge falls, 0..1.
+ * @param pathwayTop where the pathway art's upper edge falls, 0..1.
  */
 @Composable
-private fun homeGround(): Brush {
+private fun homeGround(sceneryBottom: Float, pathwayTop: Float): Brush {
     val colors = RelicTheme.colors
+
+    val sceneryEnd = sceneryBottom.coerceIn(0f, 1f)
+    val bodyStart = (sceneryEnd + SceneryBlend).coerceAtMost(1f)
+    val bodyEnd = (pathwayTop - FooterBlend).coerceIn(bodyStart, 1f)
+
     return Brush.verticalGradient(
-        0f to colors.homeHeaderFade,
-        0.30f to colors.homeBodySurface,
-        0.80f to colors.homeBodySurface,
+        0f to colors.homeSceneryEdge,
+        sceneryEnd to colors.homeSceneryEdge,
+        bodyStart to colors.homeBodySurface,
+        bodyEnd to colors.homeBodySurface,
         1f to colors.homeFooterGround,
     )
 }
+
+/** How far below the scenery its closing colour takes to become the body. */
+private const val SceneryBlend = 0.10f
+
+/** How far above the pathway the body starts becoming the footer ground. */
+private const val FooterBlend = 0.08f
 
 /**
  * Outer margin either side of the content column.

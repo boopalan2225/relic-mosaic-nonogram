@@ -106,7 +106,7 @@ internal fun HomeShortcutsRow(
             placement = DailyDigArt,
             artHeight = artHeight,
             onClick = onDailyDig,
-            modifier = Modifier.weight(1f).heightIn(min = minSide).fillMaxHeight(),
+            modifier = Modifier.weight(1f).heightIn(min = minSide)//.fillMaxHeight(),
         )
 
         HomeShortcutCard(
@@ -116,7 +116,7 @@ internal fun HomeShortcutsRow(
             placement = MuseumArt,
             artHeight = artHeight,
             onClick = onMuseum,
-            modifier = Modifier.weight(1f).heightIn(min = minSide).fillMaxHeight(),
+            modifier = Modifier.weight(1f).heightIn(min = minSide)//.fillMaxHeight(),
         )
     }
 }
@@ -144,15 +144,18 @@ private fun HomeShortcutCard(
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(ShortcutCorner)
+    val shape = RoundedCornerShape(SquareCorner)
 
     Column(
         modifier = modifier
             .clip(shape)
             .background(colors.heroSurface)
-            .border(ShortcutFrameWidth, colors.heroFrame, shape)
+            // The same lit gold rule the hero card wears, from the same
+            // source, so all three framed squares are lit from one
+            // direction. See [goldFrame].
+            .border(FrameWidth, goldFrame(), shape)
             .clickable(onClick = onClick, role = Role.Button)
-            .padding(ShortcutFrameWidth),
+            .padding(FrameWidth),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         ShortcutArt(
@@ -166,13 +169,14 @@ private fun HomeShortcutCard(
             style = RelicTheme.type.cardTitle,
             color = colors.heroOnSurface,
             textAlign = TextAlign.Center,
+            modifier = Modifier.padding(top = 6.dp)
         )
         Text(
             text = tagline,
             style = RelicTheme.type.body,
             color = colors.heroOnSurfaceMuted,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 4.dp),
+            modifier = Modifier.padding(horizontal = 6.dp),
         )
     }
 }
@@ -209,6 +213,7 @@ private fun ShortcutArt(
             contentDescription = null,
             contentScale = ContentScale.Fit,
             modifier = Modifier
+                .padding(top = 10.dp)
                 .fillMaxWidth(placement.maxWidthFraction)
                 .fillMaxHeight(placement.maxHeightFraction)
                 .graphicsLayer { translationY = placement.offsetY.toPx() },
@@ -256,10 +261,7 @@ private val MuseumArt = ShortcutArtPlacement(
  * of the picture getting smaller. Any slack left over lands below the
  * description, which is the breathing room the concept draws there.
  */
-private const val ShortcutArtShare = 0.56f
+private const val ShortcutArtShare = 0.50f
 
 /** Gap between the two doors. About 3% of the reference width. */
 internal val ShortcutGap = 14.dp
-
-private val ShortcutCorner = 18.dp
-private val ShortcutFrameWidth = 2.dp

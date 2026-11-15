@@ -92,5 +92,5 @@ const val WordmarkWidthFraction = 0.54f
  * ceiling stops a tablet from rendering a 400dp logo, where the band would
  * become a billboard and the rest of Home an afterthought.
  */
-val WordmarkMinWidth = 150.dp
-val WordmarkMaxWidth = 320.dp
+val WordmarkMinWidth = 120.dp
+val WordmarkMaxWidth = 190.dp

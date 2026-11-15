@@ -58,10 +58,12 @@ data class RelicColors(
     val sky: Color,
 
     /**
-     * Home's three grounds, top to bottom. One value used to do all three
-     * jobs; see [LightHomeHeaderFade] for why that was wrong.
+     * Home's three grounds, top to bottom: the colour the backdrop ends
+     * on, the body the cards sit on, and the ground the pathway blends
+     * into. In dark the first two are the same value on purpose -- see
+     * [DarkHomeSceneryEdge].
      */
-    val homeHeaderFade: Color,
+    val homeSceneryEdge: Color,
     val homeBodySurface: Color,
     val homeFooterGround: Color,
 
@@ -92,6 +94,13 @@ data class RelicColors(
     val heroOnSurface: Color,
     val heroOnSurfaceMuted: Color,
     val heroFrame: Color,
+    /**
+     * The two ends of the frame's gold gradient -- lit edge and shadowed
+     * edge. [heroFrame] remains the flat value for hairlines too thin for a
+     * gradient to be visible in. See [LightHeroFrameHighlight].
+     */
+    val heroFrameHighlight: Color,
+    val heroFrameDeep: Color,
     val heroCta: Color,
     val heroCtaOnColor: Color,
     /** Ground behind a shortcut card's transparent artwork. Never a tint over it. */
@@ -128,7 +137,7 @@ private val LightRelicColors = RelicColors(
     plotCoverLocked = LightGroundLocked,
     wordmark = LightWordmark,
     sky = LightSky,
-    homeHeaderFade = LightHomeHeaderFade,
+    homeSceneryEdge = LightHomeSceneryEdge,
     homeBodySurface = LightHomeBody,
     homeFooterGround = LightHomeFooterGround,
     onScenery = OnScenery,
@@ -143,6 +152,8 @@ private val LightRelicColors = RelicColors(
     heroOnSurface = LightHeroOnSurface,
     heroOnSurfaceMuted = LightHeroOnSurfaceMuted,
     heroFrame = LightHeroFrame,
+    heroFrameHighlight = LightHeroFrameHighlight,
+    heroFrameDeep = LightHeroFrameDeep,
     heroCta = LightHeroCta,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = LightShortcutArtWash,
@@ -166,7 +177,7 @@ private val DarkRelicColors = RelicColors(
     plotCoverLocked = DarkGroundLocked,
     wordmark = DarkWordmark,
     sky = DarkSky,
-    homeHeaderFade = DarkHomeHeaderFade,
+    homeSceneryEdge = DarkHomeSceneryEdge,
     homeBodySurface = DarkHomeBody,
     homeFooterGround = DarkHomeFooterGround,
     onScenery = OnScenery,
@@ -181,6 +192,8 @@ private val DarkRelicColors = RelicColors(
     heroOnSurface = DarkHeroOnSurface,
     heroOnSurfaceMuted = DarkHeroOnSurfaceMuted,
     heroFrame = DarkHeroFrame,
+    heroFrameHighlight = DarkHeroFrameHighlight,
+    heroFrameDeep = DarkHeroFrameDeep,
     heroCta = DarkHeroCta,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = DarkShortcutArtWash,

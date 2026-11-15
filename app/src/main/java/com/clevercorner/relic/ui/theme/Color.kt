@@ -73,24 +73,38 @@ val DarkSky = Color(0xFF17253F)
 // screen with a colour sampled from a sunset-lit horizon is what made light
 // mode read as peach rather than parchment.
 //
-// Three jobs, three values, one restrained gradient between them.
+// Three jobs, three values, blended into one gradient by `homeGround()`.
 //
-// 1. Fade: sampled from the *bottom edge* of each home banner master, so the
-//    painting still dissolves into its own colour and there is no seam.
-//    Measured, not chosen -- re-sample if either banner is repainted.
-// 2. Body: what the cards actually sit on. Pale warm parchment by day, deep
-//    teal by night, matching the concept.
-// 3. Footer: the ground the pathway's transparent upper edge blends into.
-//    A touch deeper than the body so the scene settles rather than floats.
+// 1. Scenery edge: the **measured** last row of each backdrop, averaged
+//    across its full width. Neither picture is cropped any more -- each is
+//    drawn at its own full height -- so the file's last row genuinely is
+//    the colour the page has to pick up.
+//
+// 2. Body: what the cards actually sit on.
+//
+//    In dark these first two are **the same value, deliberately**. That
+//    master ends in a flat navy wash because it was painted as a
+//    whole-screen backdrop, so the page simply carries on in it: there is
+//    no transition to disguise, and painting and page are one surface from
+//    the status bar down to the pathway's blend. It also gives the hero
+//    card slightly *more* separation than the teal it replaces (1.29:1
+//    against #0D4248, versus 1.23:1), so seamlessness cost nothing.
+//
+//    In light they differ, because that master ends in painted ground
+//    rather than a flat fill. #EAB794 is a sunlit horizon, and carrying it
+//    down the whole page is exactly what made light mode read as peach
+//    instead of parchment; it blends into parchment instead.
+//
+// 3. Footer: what the pathway's transparent upper edge blends into.
 //
 // Nothing prints text directly on any of them; every card carries its own
-// surface.
-val LightHomeHeaderFade = Color(0xFFEDB996)
-val DarkHomeHeaderFade = Color(0xFF0A2A48)
+// surface. Re-measure if either backdrop is repainted.
+val LightHomeSceneryEdge = Color(0xFFEAB794)
+val DarkHomeSceneryEdge = Color(0xFF0F2C46)
 val LightHomeBody = Color(0xFFF6E8CF)
-val DarkHomeBody = Color(0xFF0C2E3A)
-val LightHomeFooterGround = Color(0xFFE8D3AE)
-val DarkHomeFooterGround = Color(0xFF09222C)
+val DarkHomeBody = Color(0xFF0F2C46)
+val LightHomeFooterGround = Color(0xFFE3C49C)
+val DarkHomeFooterGround = Color(0xFF0A2E38)
 
 // Board frame. The design draws a single warm rule around the whole grid, and
 // "warm" resolves differently per ground: dark ink on cream paper, gold on
@@ -129,18 +143,43 @@ val LightHeroCta = Color(0xFF0E7C7B) // cream label 4.9:1
 
 // Dark: deep teal panel -- explicitly *not* the generic navy `surface`,
 // which is the note the concept review opened with.
-val DarkHeroSurface = Color(0xFF0F3A3C)
-val DarkHeroOnSurface = Color(0xFFF4E8CF) // 10.2:1
-val DarkHeroOnSurfaceMuted = Color(0xFFA8C3C0) // 6.6:1, cooler than the title
-val DarkHeroFrame = Color(0xFFEFC263) // 7.4:1 on the card, 8.6:1 on the body
+//
+// Lifted from #0F3A3C when the page body became #05333A: the two sat at
+// 1.1:1, which is a card you can only find by looking for its frame. 1.23:1
+// is still subtle, as the concept intends, but the panel now has an edge of
+// its own rather than relying entirely on the gold.
+val DarkHeroSurface = Color(0xFF0D4248)
+val DarkHeroOnSurface = Color(0xFFF4E8CF) // 9.2:1
+val DarkHeroOnSurfaceMuted = Color(0xFFA8C3C0) // 5.9:1, cooler than the title
+val DarkHeroFrame = Color(0xFFEFC263) // 6.7:1 on the card, 8.2:1 on the body
+
+// The frame is a *gradient*, as the concept paints it: light catching the
+// top-left of a gold rule and falling away to bronze at the bottom-right.
+// A flat gold rule is the one thing that most makes these cards look like
+// software rather than an object.
+//
+// The light pair is cramped and that is not an accident. A parchment card on
+// a parchment page measures 1.07:1, so the frame is the *only* thing
+// carrying the card's boundary and every part of it owes 3:1. The obvious
+// bright highlight (#D4A03A) manages 2.09:1 and is therefore unavailable;
+// #B5821E is 3.01:1 and is as bright as this theme can legally go. The
+// gradient is real, it just runs mid-gold to bronze rather than
+// highlight-to-gold.
+//
+// Dark has no such problem -- a gold rule on a teal panel has room to
+// spare -- so its highlight is allowed to actually look like a highlight.
+val LightHeroFrameHighlight = Color(0xFFB5821E) // 3.0:1 on the card
+val LightHeroFrameDeep = Color(0xFF7E5410) // 5.9:1
+val DarkHeroFrameHighlight = Color(0xFFF7DD9A) // 8.3:1
+val DarkHeroFrameDeep = Color(0xFFC08F2C) // 3.8:1
 
 // Darker than the obvious #11776E, which left cream at 4.45:1 -- a rounding
 // error short of AA, and "nearly passes" is a fail. 5.2:1 here.
 //
 // It is deliberately *lower* contrast against the card than its own label is
-// against it (1.95:1, under the 3:1 a meaningful boundary needs). The
-// button's double gold outline carries that boundary instead at 7.4:1, which
-// is what the outline is for; the fill only has to carry its label.
+// against it (1.75:1, under the 3:1 a meaningful boundary needs). The
+// button's double gold outline carries that boundary instead, which is what
+// the outline is for; the fill only has to carry its label.
 val DarkHeroCta = Color(0xFF0E6B63)
 val HeroCtaOnColor = Color(0xFFF4E8CF)
 
@@ -158,7 +197,7 @@ val DarkOnRibbon = Color(0xFFEFC263)
 // a trowel and a temple painted at different scales read as a matched pair.
 // The wash is a *ground*, never a tint over the art: §7 keeps artwork true.
 val LightShortcutArtWash = Color(0xFFF2E0BF)
-val DarkShortcutArtWash = Color(0xFF0A2C2E)
+val DarkShortcutArtWash = Color(0xFF082239)
 
 // Cream text over the painted scenery headers, both themes. Previously this
 // borrowed `heroOnSurface`, which worked only while the hero palette was

@@ -36,7 +36,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
@@ -77,7 +79,8 @@ fun CurrentExpeditionCard(
     val expedition = summary.expedition
     val targetPx = with(LocalDensity.current) { ArtworkTargetWidth.roundToPx() }
     val image by rememberThumbnail(cache, expedition.art, targetPx)
-    val shape = RoundedCornerShape(CardCorner)
+    val shape = RoundedCornerShape(HeroCardCorner)
+    val frame = goldFrame()
 
     // The ribbon overhangs the card, so the card is pushed down by half the
     // ribbon's height and the Box is free to draw outside those bounds.
@@ -88,13 +91,11 @@ fun CurrentExpeditionCard(
                 .padding(top = RibbonHeight / 2)
                 .clip(shape)
                 .background(colors.heroSurface)
-                // A layered frame, not a thick one: an outer gold rule, a
-                // small inset, then an inner low-alpha highlight. That inner
-                // hairline is the whole difference between a frame that
-                // reads as tooled and one that reads as merely outlined.
-                .border(FrameWidth, colors.heroFrame, shape)
+                // A layered frame, not a thick one: a lit gold rule, a small
+                // inset, then an inner highlight. See [goldFrame].
+                .border(FrameWidth, frame, shape)
                 .padding(FrameInset)
-                .border(InnerRuleWidth, colors.heroFrame.copy(alpha = InnerRuleAlpha), shape)
+                .border(InnerRuleWidth, innerHighlight(), shape)
                 .padding(horizontal = 14.dp, vertical = 14.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -132,7 +133,7 @@ private fun ExpeditionArtwork(
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(ArtworkCorner)
+    val shape = RoundedCornerShape(SquareCorner)
 
     ArtworkFitted(
         image = image,
@@ -144,9 +145,9 @@ private fun ExpeditionArtwork(
         shape = shape,
         modifier = modifier
             .aspectRatio(1f)
-            .border(FrameWidth, colors.heroFrame, shape)
+            .border(FrameWidth, goldFrame(), shape)
             .padding(2.dp)
-            .border(InnerRuleWidth, colors.heroFrame.copy(alpha = InnerRuleAlpha), shape),
+            .border(InnerRuleWidth, innerHighlight(), shape),
     )
 }
 
@@ -160,7 +161,18 @@ private fun ExpeditionDetails(summary: ExpeditionSummary, modifier: Modifier = M
             text = summary.expedition.title,
             style = RelicTheme.type.displayTitle,
             color = colors.heroOnSurface,
-            maxLines = 2,
+            // Three, not the two the direction asked for. The catalogue
+            // overruled it: "Black-Figure Amphora of the Olive Harvest" and
+            // "Merchant Galley at the Marble Harbor" both need a third line
+            // in this column at any size that keeps the type legible, and
+            // two lines meant silently chopping half the expeditions.
+            //
+            // Three lines still fit beside the square artwork, so the card
+            // does not grow. The ellipsis is the backstop for a title
+            // longer than anything currently shipped -- losing the tail of
+            // a name is survivable, a clipped glyph looks broken.
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
         )
 
         Box(
@@ -278,11 +290,12 @@ private fun ContinueButton(
                 .heightIn(min = CtaMinHeight)
                 // Double gold outline: the outer rule carries the button's
                 // boundary, which matters most in dark mode, where the teal
-                // fill sits only 2:1 against the card. The fill is tuned for
-                // its label; the outline is what makes the shape visible.
-                .border(outerRule, colors.heroFrame, shape)
+                // fill sits under 2:1 against the card. The fill is tuned
+                // for its label; the outline is what makes the shape
+                // visible.
+                .border(outerRule, goldFrame(), shape)
                 .padding(2.dp)
-                .border(InnerRuleWidth, colors.heroFrame.copy(alpha = InnerRuleAlpha), shape),
+                .border(InnerRuleWidth, innerHighlight(), shape),
             colors = ButtonDefaults.buttonColors(
                 containerColor = colors.heroCta,
                 contentColor = colors.heroCtaOnColor,
@@ -326,10 +339,11 @@ private fun ContinueButton(
 /**
  * One of the two painted sprigs flanking the CTA.
  *
- * The painted asset rather than `LaurelSprigGlyph`: at this size there is
- * room for the highlights and shading the vector cannot carry, and these are
- * pure decoration, so the fixed gold of the painting is free to ignore the
- * theme. The glyph is still the right answer at the 16dp the map draws it.
+ * The painted asset rather than `LaurelSprigGlyph`: at [LaurelSize] there
+ * is room for the highlights and shading the vector cannot carry, and these
+ * are pure decoration, so the fixed gold of the painting is free to ignore
+ * the theme. The glyph is still the right answer at the 16dp the map draws
+ * it.
  */
 @Composable
 private fun LaurelSprig(@DrawableRes art: Int) {
@@ -361,6 +375,7 @@ private fun ExpeditionRibbon(label: String) {
         Text(
             text = label.uppercase(),
             style = RelicTheme.type.eyebrow,
+            fontWeight = FontWeight.Bold,
             color = colors.onRibbon,
         )
     }
@@ -381,18 +396,20 @@ private const val ArtworkShare = 0.43f
 /** How far the rule under the title runs. Most of the column, not all of it. */
 private const val DividerShare = 0.92f
 
-private val CardCorner = 22.dp
-private val ArtworkCorner = 14.dp
-private val FrameWidth = 2.dp
-private val FrameInset = 5.dp
-private val InnerRuleWidth = 1.dp
-private const val InnerRuleAlpha = 0.45f
 private const val TrackFillAlpha = 0.22f
 private const val DisabledFillAlpha = 0.35f
 private val ProgressHeight = 13.dp
 private val CtaMinHeight = 56.dp
 private val ChevronSize = 18.dp
-private val LaurelSize = 38.dp
+/**
+ * The painted sprigs flanking the CTA.
+ *
+ * Grown from 38dp, where they read as a pair of commas. The concept draws
+ * them as a real flourish either side of the button -- close to the pill's
+ * own height -- and at the smaller size the detail the painting carries was
+ * simply thrown away.
+ */
+private val LaurelSize = 75.dp
 private val RibbonHeight = 32.dp
 private val RibbonTextInset = 24.dp
 
