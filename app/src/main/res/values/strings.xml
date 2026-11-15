@@ -15,11 +15,10 @@
         <item quantity="other">%1$d expeditions</item>
     </plurals>
 
-    <!-- Bottom navigation -->
-    <string name="nav_expeditions">Expeditions</string>
+    <!-- Destination names. Once a bottom-nav label set; now the two doors
+         on Home, which is the only place either name is printed. -->
     <string name="nav_museum">Museum</string>
     <string name="nav_daily_dig">Daily Dig</string>
-    <string name="nav_archive">Field Notes</string>
 
     <!-- Expeditions tab (category list) -->
     <string name="categories_title">Choose an Expedition</string>
@@ -34,11 +33,10 @@
     <string name="home_start_expedition">Start Expedition</string>
     <string name="home_continue_expedition">Continue Expedition</string>
     <string name="home_view_in_museum">View in Museum</string>
-    <string name="home_museum_artifacts">%1$d of %2$d Artifacts</string>
-    <string name="home_expeditions_summary">%1$d Sites \u00b7 %2$d Puzzles</string>
-    <string name="home_field_notes_tagline">Artifacts &amp; Stories</string>
-    <string name="home_recovered_shelf">Recovered Relics</string>
-    <string name="home_about_title">About Relic</string>
+    <!-- The two doors off Home. A promise about what is behind each, not a
+         counter: the counts are stated on the screens themselves. -->
+    <string name="home_daily_dig_tagline">A new puzzle every day</string>
+    <string name="home_museum_tagline">Explore all expeditions</string>
     <string name="home_empty">No expeditions installed yet.</string>
 
     <!-- Collection and museum -->

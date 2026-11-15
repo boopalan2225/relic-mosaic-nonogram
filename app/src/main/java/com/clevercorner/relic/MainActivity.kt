@@ -5,10 +5,11 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.ui.RelicNavHost
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -17,6 +18,9 @@ import com.clevercorner.relic.ui.theme.ThemeMode
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Transparent system bars. Home paints a sky behind the status bar
+        // and a stone pathway behind the gesture bar; a scrim at either end
+        // would cut the scene off with a grey stripe.
         enableEdgeToEdge()
 
         val container = (application as RelicApplication).container
@@ -26,14 +30,37 @@ class MainActivity : ComponentActivity() {
                 .collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
 
             RelicTheme(themeMode = themeMode) {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    RelicNavHost(
-                        container = container,
-                        themeMode = themeMode,
-                        modifier = Modifier.padding(innerPadding),
-                    )
-                }
+                SystemBarIcons(dark = RelicTheme.isDark)
+
+                // No Scaffold. Every screen below either insets itself or
+                // deliberately bleeds past the bars -- see RelicNavHost.
+                RelicNavHost(
+                    container = container,
+                    themeMode = themeMode,
+                    modifier = Modifier.fillMaxSize(),
+                )
             }
+        }
+    }
+}
+
+/**
+ * Tints the status and gesture bar glyphs to suit the resolved theme.
+ *
+ * Driven by Relic's own theme rather than the system's, because the user can
+ * force Light while the phone is in Dark. Both bars sit on the app's own
+ * painting, so the clock follows the paint, not the OS.
+ */
+@androidx.compose.runtime.Composable
+private fun SystemBarIcons(dark: Boolean) {
+    val view = LocalView.current
+    if (view.isInEditMode) return
+
+    SideEffect {
+        val window = (view.context as android.app.Activity).window
+        WindowCompat.getInsetsController(window, view).apply {
+            isAppearanceLightStatusBars = !dark
+            isAppearanceLightNavigationBars = !dark
         }
     }
 }

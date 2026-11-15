@@ -253,7 +253,7 @@ private fun MapHeader(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = colors.heroOnSurface,
+                    color = colors.onScenery,
                     maxLines = 2,
                 )
                 if (position != null) {
@@ -262,7 +262,7 @@ private fun MapHeader(
                             R.string.map_expedition_position, position.first, position.second
                         ),
                         style = MaterialTheme.typography.labelMedium,
-                        color = colors.heroOnSurface,
+                        color = colors.onScenery,
                         maxLines = 1,
                     )
                 }

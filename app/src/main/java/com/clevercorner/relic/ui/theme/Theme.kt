@@ -57,6 +57,17 @@ data class RelicColors(
     /** Top of the header backdrop gradient, standing in for painted scenery. */
     val sky: Color,
 
+    /**
+     * Home's three grounds, top to bottom. One value used to do all three
+     * jobs; see [LightHomeHeaderFade] for why that was wrong.
+     */
+    val homeHeaderFade: Color,
+    val homeBodySurface: Color,
+    val homeFooterGround: Color,
+
+    /** Cream lettering laid over a painted scenery header. See [OnScenery]. */
+    val onScenery: Color,
+
     /** The single rule drawn around the whole puzzle board. */
     val boardFrame: Color,
     /** Wash over the row and column of the cell under the finger. */
@@ -73,17 +84,18 @@ data class RelicColors(
     val paintOnSelected: Color,
 
     /**
-     * The Home hero card's fixed "jewel box" palette -- the same values in
-     * both [LightRelicColors] and [DarkRelicColors]. It is meant to read as a
-     * lit display case for the current expedition, not as chrome that should
-     * recolour with the rest of the screen.
+     * Home's hero card and its two shortcut doors: one material, used at two
+     * sizes. Theme-dependent -- parchment by day, deep teal by night. See
+     * [LightHeroSurface] for why this stopped being a fixed palette.
      */
     val heroSurface: Color,
     val heroOnSurface: Color,
     val heroOnSurfaceMuted: Color,
-    val heroGold: Color,
+    val heroFrame: Color,
     val heroCta: Color,
     val heroCtaOnColor: Color,
+    /** Ground behind a shortcut card's transparent artwork. Never a tint over it. */
+    val shortcutArtWash: Color,
 ) {
     /**
      * Fill for a correct cell when solid-fill mode is on.
@@ -116,6 +128,10 @@ private val LightRelicColors = RelicColors(
     plotCoverLocked = LightGroundLocked,
     wordmark = LightWordmark,
     sky = LightSky,
+    homeHeaderFade = LightHomeHeaderFade,
+    homeBodySurface = LightHomeBody,
+    homeFooterGround = LightHomeFooterGround,
+    onScenery = OnScenery,
     boardFrame = LightBoardFrame,
     crosshair = LightCrosshair,
     crosshairClue = LightCrosshairClue,
@@ -123,12 +139,13 @@ private val LightRelicColors = RelicColors(
     onRibbon = LightOnRibbon,
     paintSelected = PaintSelected,
     paintOnSelected = PaintOnSelected,
-    heroSurface = HeroSurface,
-    heroOnSurface = HeroOnSurface,
-    heroOnSurfaceMuted = HeroOnSurfaceMuted,
-    heroGold = HeroGold,
-    heroCta = HeroCta,
+    heroSurface = LightHeroSurface,
+    heroOnSurface = LightHeroOnSurface,
+    heroOnSurfaceMuted = LightHeroOnSurfaceMuted,
+    heroFrame = LightHeroFrame,
+    heroCta = LightHeroCta,
     heroCtaOnColor = HeroCtaOnColor,
+    shortcutArtWash = LightShortcutArtWash,
 )
 
 private val DarkRelicColors = RelicColors(
@@ -149,6 +166,10 @@ private val DarkRelicColors = RelicColors(
     plotCoverLocked = DarkGroundLocked,
     wordmark = DarkWordmark,
     sky = DarkSky,
+    homeHeaderFade = DarkHomeHeaderFade,
+    homeBodySurface = DarkHomeBody,
+    homeFooterGround = DarkHomeFooterGround,
+    onScenery = OnScenery,
     boardFrame = DarkBoardFrame,
     crosshair = DarkCrosshair,
     crosshairClue = DarkCrosshairClue,
@@ -156,12 +177,13 @@ private val DarkRelicColors = RelicColors(
     onRibbon = DarkOnRibbon,
     paintSelected = PaintSelected,
     paintOnSelected = PaintOnSelected,
-    heroSurface = HeroSurface,
-    heroOnSurface = HeroOnSurface,
-    heroOnSurfaceMuted = HeroOnSurfaceMuted,
-    heroGold = HeroGold,
-    heroCta = HeroCta,
+    heroSurface = DarkHeroSurface,
+    heroOnSurface = DarkHeroOnSurface,
+    heroOnSurfaceMuted = DarkHeroOnSurfaceMuted,
+    heroFrame = DarkHeroFrame,
+    heroCta = DarkHeroCta,
     heroCtaOnColor = HeroCtaOnColor,
+    shortcutArtWash = DarkShortcutArtWash,
 )
 
 private val LocalRelicColors = staticCompositionLocalOf<RelicColors> {
@@ -239,6 +261,16 @@ fun RelicTheme(
 object RelicTheme {
     val colors: RelicColors
         @Composable @ReadOnlyComposable get() = LocalRelicColors.current
+
+    /**
+     * Named type roles for the illustrated screens.
+     *
+     * A plain constant rather than a `CompositionLocal` like [colors]: type
+     * does not vary by theme, and there is no second set to switch between.
+     * It is reached through [RelicTheme] purely so call sites have one
+     * doorway into the design system instead of two.
+     */
+    val type: RelicTypography get() = RelicType
 
     /** True when the resolved theme is dark. See [LocalRelicIsDark]. */
     val isDark: Boolean

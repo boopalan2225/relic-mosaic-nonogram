@@ -27,6 +27,7 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.GearGlyph
+import com.clevercorner.relic.ui.common.HomeButton
 import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -43,6 +44,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 @Composable
 fun ArchiveScreen(
     viewModel: CatalogViewModel,
+    onHome: () -> Unit,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -57,6 +59,7 @@ fun ArchiveScreen(
     ) {
         TabHeader(
             title = stringResource(R.string.archive_title),
+            onHome = onHome,
             onSettings = onSettings,
         )
 
@@ -117,11 +120,15 @@ private fun ArchiveEntry(summary: ExpeditionSummary, viewModel: CatalogViewModel
 
 /** A daily puzzle is a real feature, not a label. This says so honestly. */
 @Composable
-fun DailyDigScreen(onSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun DailyDigScreen(onHome: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier) {
     val colors = RelicTheme.colors
 
     Column(modifier.fillMaxSize().background(colors.background)) {
-        TabHeader(title = stringResource(R.string.daily_dig_title), onSettings = onSettings)
+        TabHeader(
+            title = stringResource(R.string.daily_dig_title),
+            onHome = onHome,
+            onSettings = onSettings,
+        )
         Box(Modifier.weight(1f).fillMaxSize(), contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(R.string.daily_dig_body),
@@ -134,18 +141,31 @@ fun DailyDigScreen(onSettings: () -> Unit, modifier: Modifier = Modifier) {
     }
 }
 
-/** Shared header shape for the top-level tabs that are not the Expeditions landing. */
+/**
+ * Shared header for the screens behind Home's two doors.
+ *
+ * They used to be tab roots with nowhere to go but sideways. With the tab bar
+ * gone they are drill-downs, so each one gets the same Home control every
+ * other drill-down has -- the back gesture still works, but it only ever
+ * undoes one step.
+ */
 @Composable
-private fun TabHeader(title: String, onSettings: () -> Unit) {
+private fun TabHeader(title: String, onHome: () -> Unit, onSettings: () -> Unit) {
     val colors = RelicTheme.colors
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, color = colors.textPrimary)
+        HomeButton(onHome)
+        Text(
+            text = title,
+            style = MaterialTheme.typography.headlineSmall,
+            color = colors.textPrimary,
+            modifier = Modifier.weight(1f),
+        )
         CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
             GearGlyph(colors.textPrimary)
         }

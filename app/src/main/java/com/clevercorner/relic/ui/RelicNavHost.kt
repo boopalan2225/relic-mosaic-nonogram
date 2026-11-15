@@ -1,21 +1,17 @@
 package com.clevercorner.relic.ui
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -28,7 +24,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.clevercorner.relic.AppContainer
-import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.ui.catalog.ArchiveScreen
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
@@ -39,10 +34,6 @@ import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
 import com.clevercorner.relic.ui.common.AdBannerPlaceholder
-import com.clevercorner.relic.ui.common.BookGlyph
-import com.clevercorner.relic.ui.common.CalendarGlyph
-import com.clevercorner.relic.ui.common.CompassGlyph
-import com.clevercorner.relic.ui.common.TempleGlyph
 import com.clevercorner.relic.ui.home.HomeScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapViewModel
@@ -73,14 +64,6 @@ private object Routes {
     fun complete(id: String) = "complete/$id"
 }
 
-/** The four tabs, in display order, each tied to its destination route. */
-private enum class RelicTab(val route: String, val labelRes: Int) {
-    EXPEDITIONS(Routes.HOME, R.string.nav_expeditions),
-    MUSEUM(Routes.MUSEUM, R.string.nav_museum),
-    DAILY_DIG(Routes.DAILY_DIG, R.string.nav_daily_dig),
-    ARCHIVE(Routes.ARCHIVE, R.string.nav_archive),
-}
-
 private const val RESTORED_KEY = "relic.plotRestored"
 private const val ARG_EXPEDITION = "expeditionId"
 private const val ARG_PLOT = "plotIndex"
@@ -90,21 +73,19 @@ private const val ARG_CATEGORY = "categoryId"
  * The whole flow.
  *
  * ```
- * [Expeditions tab] Home (current expedition + showcase) -> Map -> Puzzle -> Map -> Complete -> Museum
- *                   Home -> "Expeditions" shortcut -> Categories -> Category's expeditions -> Map
- * [Museum tab]      Museum -> Exhibit
- * [Daily Dig tab]   Daily Dig (placeholder)
- * [Archive tab]     Archive
- * Settings is reached from a gear icon on every tab and from Map/Puzzle, not from the tab bar.
+ * Home (current expedition) -> Map -> Puzzle -> Map -> Complete -> Museum
+ * Home -> "Daily Dig" door
+ * Home -> "Museum" door -> Exhibit
+ * Settings is reached from a gear icon on Home, Museum, Map and Puzzle.
  * ```
  *
- * Home replaced the earlier category-first landing screen: the concept is now
- * expedition-first, with the category browser one tap away rather than being
- * the front door. The bottom bar only appears on the four tab roots; drilling
- * into a category, a map, a puzzle, an exhibit or settings hides it.
+ * **There is no bottom tab bar.** It was four tabs deep for an app with one
+ * real loop; the two destinations worth promoting are now the two painted
+ * doors on Home, and everything else is a drill-down that the system back
+ * gesture and a single Home control can get out of.
  *
  * **Back is the system gesture's job, everywhere.** No screen draws its own
- * back chevron. Screens below a tab root instead get a single Home control
+ * back chevron. Screens below Home instead get a single Home control
  * (see [com.clevercorner.relic.ui.common.HomeButton]) wired to [goHome] --
  * one tap out of an arbitrarily deep drill, which is the thing the gesture
  * genuinely cannot do.
@@ -119,7 +100,11 @@ fun RelicNavHost(
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
-    val showBottomBar = RelicTab.entries.any { it.route == currentRoute }
+
+    // Home is the one screen that paints past the system bars -- sky behind
+    // the clock, pathway behind the gesture bar -- so it insets its own
+    // controls and everything else gets the insets applied for it here.
+    val bleedsPastSystemBars = currentRoute == Routes.HOME
 
     // Pop everything back to the start destination rather than pushing a
     // second Home on top of the stack -- otherwise "Home" would grow the back
@@ -132,45 +117,26 @@ fun RelicNavHost(
         }
     }
 
-    Scaffold(
-        modifier = modifier,
-        bottomBar = {
-            // One ad slot for the whole app, pinned below the tab bar exactly
-            // as the concept shows it. Previously each screen carried its own
-            // copy; five placements meant five chances to drift apart, and
-            // §9's "never block a saved reveal" is easier to honour when the
-            // slot lives outside the screens entirely.
-            Column {
-                if (showBottomBar) {
-                    RelicBottomBar(currentRoute = currentRoute, onSelect = { tab ->
-                        navController.navigate(tab.route) {
-                            popUpTo(navController.graph.findStartDestination().id) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    })
-                }
-                AdBannerPlaceholder(
-                    modifier = Modifier
-                        .align(Alignment.CenterHorizontally)
-                        .padding(horizontal = 16.dp, vertical = 6.dp)
-                )
-            }
-        },
-    ) { padding ->
+    // Painted *before* the insets are applied, so the strip behind the
+    // status bar is the app's own paper rather than the bare window. Going
+    // edge to edge means nothing fills that strip for you.
+    Column(
+        modifier
+            .background(RelicTheme.colors.background)
+            .then(if (bleedsPastSystemBars) Modifier else Modifier.safeDrawingPadding())
+    ) {
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
-            modifier = Modifier.padding(padding),
+            modifier = Modifier.weight(1f),
         ) {
             composable(Routes.HOME) {
                 HomeScreen(
                     viewModel = catalogViewModel(container),
                     onOpenExpedition = { navController.navigate(Routes.map(it)) },
                     onViewInMuseum = { navController.navigate(Routes.exhibit(it)) },
-                    onBrowseCategories = { navController.navigate(Routes.CATEGORIES) },
+                    onDailyDig = { navController.navigate(Routes.DAILY_DIG) },
                     onMuseum = { navController.navigate(Routes.MUSEUM) },
-                    onArchive = { navController.navigate(Routes.ARCHIVE) },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -201,17 +167,22 @@ fun RelicNavHost(
                     viewModel = catalogViewModel(container),
                     onOpenExhibit = { navController.navigate(Routes.exhibit(it)) },
                     onOpenMap = { navController.navigate(Routes.map(it)) },
+                    onHome = goHome,
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
 
             composable(Routes.DAILY_DIG) {
-                DailyDigScreen(onSettings = { navController.navigate(Routes.SETTINGS) })
+                DailyDigScreen(
+                    onHome = goHome,
+                    onSettings = { navController.navigate(Routes.SETTINGS) },
+                )
             }
 
             composable(Routes.ARCHIVE) {
                 ArchiveScreen(
                     viewModel = catalogViewModel(container),
+                    onHome = goHome,
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -325,46 +296,19 @@ fun RelicNavHost(
                 )
             }
         }
-    }
-}
 
-@Composable
-private fun RelicBottomBar(currentRoute: String?, onSelect: (RelicTab) -> Unit) {
-    val colors = RelicTheme.colors
-    NavigationBar(containerColor = colors.surface) {
-        RelicTab.entries.forEach { tab ->
-            val selected = currentRoute == tab.route
-            NavigationBarItem(
-                selected = selected,
-                onClick = { onSelect(tab) },
-                alwaysShowLabel = true,
-                icon = {
-                    val tint = if (selected) colors.wordmark else colors.textSecondary
-                    // A little larger than the 18dp default used everywhere
-                    // else (headers, badges): the tab bar is the one place in
-                    // the app an icon has to read correctly at arm's length
-                    // with no neighbouring label-as-fallback, per the concept.
-                    val navIconSize = 26.dp
-                    when (tab) {
-                        RelicTab.EXPEDITIONS -> CompassGlyph(tint, size = navIconSize)
-                        RelicTab.MUSEUM -> TempleGlyph(tint, size = navIconSize)
-                        RelicTab.DAILY_DIG -> CalendarGlyph(tint, size = navIconSize)
-                        RelicTab.ARCHIVE -> BookGlyph(tint, size = navIconSize)
-                    }
-                },
-                label = {
-                    Text(
-                        text = stringResource(tab.labelRes),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-                    )
-                },
-                colors = NavigationBarItemDefaults.colors(
-                    selectedTextColor = colors.wordmark,
-                    unselectedTextColor = colors.textSecondary,
-                    indicatorColor = colors.gold.copy(alpha = 0.28f),
-                ),
-            )
+        // One ad slot for the whole app, pinned to the bottom. Previously
+        // each screen carried its own copy; five placements meant five
+        // chances to drift apart, and §9's "never block a saved reveal" is
+        // easier to honour when the slot lives outside the screens entirely.
+        //
+        // Home is the one exception: it is the shop window, it is a painting
+        // edge to edge, and a dashed grey rectangle across the bottom of it
+        // is not a trade worth making.
+        if (!bleedsPastSystemBars) {
+            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+                AdBannerPlaceholder(Modifier.align(Alignment.Center))
+            }
         }
     }
 }

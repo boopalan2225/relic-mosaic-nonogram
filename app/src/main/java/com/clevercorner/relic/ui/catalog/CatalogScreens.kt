@@ -37,14 +37,15 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * visible from day one -- matching [ExpeditionCard]'s ribbon-and-progress
  * style everywhere it appears, including here -- so a player can see the
  * whole scope of the game, not just what they have already earned.
- * "Museum" is a top-level tab with no back action, so settings is reached
- * from here via the trailing gear instead.
+ * "Museum" is reached through one of Home's two doors, so it gets the same
+ * Home control every other drill-down has, plus the trailing gear.
  */
 @Composable
 fun MuseumScreen(
     viewModel: CatalogViewModel,
     onOpenExhibit: (String) -> Unit,
     onOpenMap: (String) -> Unit,
+    onHome: () -> Unit,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -63,6 +64,7 @@ fun MuseumScreen(
                 state.totalRestored,
                 state.totalPuzzles,
             ),
+            onHome = onHome,
             trailing = {
                 CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
                     GearGlyph(colors.textPrimary)
