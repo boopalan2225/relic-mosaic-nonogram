@@ -3,10 +3,14 @@ package com.clevercorner.relic.ui.home
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -15,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -24,11 +29,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -36,6 +43,7 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
 import com.clevercorner.relic.ui.catalog.ExpeditionSummary
+import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -125,7 +133,6 @@ fun HomeScreen(
                 // it was painted to do.
                 HomeHeader(
                     height = sceneryHeight * scenery.sceneFraction,
-                    onSettings = onSettings,
                 )
 
                 when {
@@ -150,6 +157,7 @@ fun HomeScreen(
                         onViewInMuseum = onViewInMuseum,
                         onDailyDig = onDailyDig,
                         onMuseum = onMuseum,
+                        onSettings = onSettings,
                     )
                 }
             }
@@ -184,7 +192,10 @@ private fun HomeSections(
     onViewInMuseum: (String) -> Unit,
     onDailyDig: () -> Unit,
     onMuseum: () -> Unit,
+    onSettings: () -> Unit,
 ) {
+    val colors = RelicTheme.colors
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
@@ -206,11 +217,55 @@ private fun HomeSections(
             onMuseum = onMuseum,
         )
 
-        // Room for the pathway's stones beneath the doors, and the gesture
+        Spacer(Modifier.height(16.dp))
+
+        // Settings option styled as a gold-framed pill button matching the expedition CTA aesthetic
+        HomeSettingsButton(
+            onClick = onSettings,
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+        )
+
+        // Room for the pathway's stones beneath the doors and settings, and the gesture
         // bar beneath those. Padding **outside** the height, so the two add
         // up -- the other order would have the inset eat into the clearance
         // and quietly leave the doors sitting on the stones.
         Spacer(Modifier.navigationBarsPadding().height(PathwayClearance))
+    }
+}
+
+/**
+ * A gold-framed pill button for Settings, styled like the expedition cards
+ * and CTA to seamlessly fit Home's ancient/relic aesthetic.
+ */
+@Composable
+private fun HomeSettingsButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val colors = RelicTheme.colors
+    val shape = RoundedCornerShape(50)
+
+    Row(
+        modifier = modifier
+            .clip(shape)
+            .background(colors.heroSurface)
+            .border(FrameWidth, goldFrame(), shape)
+            .padding(FrameInset)
+            .border(InnerRuleWidth, innerHighlight(), shape)
+            .clickable(onClick = onClick, role = Role.Button)
+            .padding(horizontal = 18.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        GearGlyph(
+            tint = colors.heroOnSurfaceMuted,
+            size = 16.dp,
+        )
+        Text(
+            text = stringResource(R.string.settings_title),
+            style = RelicTheme.type.body,
+            color = colors.heroOnSurface,
+        )
     }
 }
 

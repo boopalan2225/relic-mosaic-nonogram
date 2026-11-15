@@ -96,12 +96,12 @@ fun CurrentExpeditionCard(
                 .border(FrameWidth, frame, shape)
                 .padding(FrameInset)
                 .border(InnerRuleWidth, innerHighlight(), shape)
-                .padding(horizontal = 14.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+                .padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Spacer(Modifier.height(RibbonHeight / 2))
 
-            Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 ExpeditionArtwork(
                     summary = summary,
                     image = image,
@@ -384,23 +384,23 @@ private fun ExpeditionRibbon(label: String) {
 /**
  * Width the artwork is decoded at.
  *
- * Generous relative to the ~150dp it renders at, because this is the one
+ * Generous relative to the ~120dp it renders at, because this is the one
  * image on Home a player actually looks at, and the cache hands out one
  * bitmap per size.
  */
-private val ArtworkTargetWidth = 220.dp
+private val ArtworkTargetWidth = 180.dp
 
 /** Share of the card's content width given to the painting. */
-private const val ArtworkShare = 0.43f
+private const val ArtworkShare = 0.35f
 
 /** How far the rule under the title runs. Most of the column, not all of it. */
 private const val DividerShare = 0.92f
 
 private const val TrackFillAlpha = 0.22f
 private const val DisabledFillAlpha = 0.35f
-private val ProgressHeight = 13.dp
-private val CtaMinHeight = 56.dp
-private val ChevronSize = 18.dp
+private val ProgressHeight = 11.dp
+private val CtaMinHeight = 50.dp
+private val ChevronSize = 16.dp
 /**
  * The painted sprigs flanking the CTA.
  *
@@ -409,9 +409,9 @@ private val ChevronSize = 18.dp
  * own height -- and at the smaller size the detail the painting carries was
  * simply thrown away.
  */
-private val LaurelSize = 75.dp
-private val RibbonHeight = 32.dp
-private val RibbonTextInset = 24.dp
+private val LaurelSize = 62.dp
+private val RibbonHeight = 28.dp
+private val RibbonTextInset = 20.dp
 
 /**
  * A banner with slightly pointed ends.

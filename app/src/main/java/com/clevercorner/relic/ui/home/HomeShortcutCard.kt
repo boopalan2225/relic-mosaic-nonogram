@@ -96,7 +96,7 @@ internal fun HomeShortcutsRow(
     val artHeight = minSide * ShortcutArtShare
 
     Row(
-        modifier = modifier.fillMaxWidth().height(IntrinsicSize.Max),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(ShortcutGap),
     ) {
         HomeShortcutCard(
@@ -106,7 +106,7 @@ internal fun HomeShortcutsRow(
             placement = DailyDigArt,
             artHeight = artHeight,
             onClick = onDailyDig,
-            modifier = Modifier.weight(1f).heightIn(min = minSide)//.fillMaxHeight(),
+            modifier = Modifier.weight(1f),
         )
 
         HomeShortcutCard(
@@ -116,7 +116,7 @@ internal fun HomeShortcutsRow(
             placement = MuseumArt,
             artHeight = artHeight,
             onClick = onMuseum,
-            modifier = Modifier.weight(1f).heightIn(min = minSide)//.fillMaxHeight(),
+            modifier = Modifier.weight(1f),
         )
     }
 }
@@ -176,7 +176,7 @@ private fun HomeShortcutCard(
             style = RelicTheme.type.body,
             color = colors.heroOnSurfaceMuted,
             textAlign = TextAlign.Center,
-            modifier = Modifier.padding(horizontal = 6.dp),
+            modifier = Modifier.padding(horizontal = 6.dp).padding(bottom = 12.dp),
         )
     }
 }

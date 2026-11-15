@@ -39,9 +39,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * @param height how much of the scene this header stands in front of.
  */
 @Composable
-internal fun HomeHeader(height: Dp, onSettings: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = RelicTheme.colors
-
+internal fun HomeHeader(height: Dp, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(height)) {
         RelicWordmark(
             Modifier
@@ -49,23 +47,6 @@ internal fun HomeHeader(height: Dp, onSettings: () -> Unit, modifier: Modifier =
                 .statusBarsPadding()
                 .padding(top = WordmarkTopInset),
         )
-
-        // The drawn circle is 44dp, which the concept matches at roughly 7%
-        // of panel width -- and which is under the 48dp a finger needs. No
-        // explicit sizing here to fix that: Material 3's `IconButton`
-        // already expands its touch target to the platform minimum via
-        // `LocalMinimumInteractiveComponentSize`, so forcing a 48dp box
-        // around it would only inflate the visible disc.
-        CircleIconButton(
-            onClick = onSettings,
-            contentDescription = stringResource(R.string.cd_settings),
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .statusBarsPadding()
-                .padding(SettingsInset),
-        ) {
-            GearGlyph(colors.textPrimary)
-        }
     }
 }
 
