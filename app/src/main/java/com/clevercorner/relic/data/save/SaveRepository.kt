@@ -30,6 +30,12 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
     /** Accessibility: draw solved cells as flat colour instead of artwork. */
     val solidFillMode: Flow<Boolean> = store.data.map { it.solidFillMode }
 
+    /** A short system click when a cell is marked. */
+    val soundEnabled: Flow<Boolean> = store.data.map { it.soundEnabled }
+
+    /** A short haptic tick when a cell is marked. */
+    val hapticsEnabled: Flow<Boolean> = store.data.map { it.hapticsEnabled }
+
     /**
      * Progress for one expedition.
      *
@@ -66,6 +72,14 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     suspend fun setSolidFillMode(enabled: Boolean) {
         store.updateData { it.copy(solidFillMode = enabled) }
+    }
+
+    suspend fun setSoundEnabled(enabled: Boolean) {
+        store.updateData { it.copy(soundEnabled = enabled) }
+    }
+
+    suspend fun setHapticsEnabled(enabled: Boolean) {
+        store.updateData { it.copy(hapticsEnabled = enabled) }
     }
 
     suspend fun setActiveExpedition(expeditionId: String) {
@@ -117,6 +131,16 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
                 }
             }
         }
+    }
+
+    /**
+     * Developer Tools only (`SettingsScreen.kt`, gated behind
+     * `BuildConfig.DEBUG`). Wipes every expedition's progress and the active
+     * selection while leaving preferences -- theme, sound, haptics,
+     * solid-fill -- untouched. A player's settings are not "progress".
+     */
+    suspend fun resetProgress() {
+        store.updateData { it.copy(activeExpeditionId = null, expeditions = emptyMap()) }
     }
 }
 

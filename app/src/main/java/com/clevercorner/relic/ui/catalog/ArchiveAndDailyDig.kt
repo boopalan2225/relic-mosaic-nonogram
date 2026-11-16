@@ -27,6 +27,7 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.GearGlyph
+import com.clevercorner.relic.ui.common.BackButton
 import com.clevercorner.relic.ui.common.HomeButton
 import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.common.rememberThumbnail
@@ -44,7 +45,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 @Composable
 fun ArchiveScreen(
     viewModel: CatalogViewModel,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -59,6 +61,7 @@ fun ArchiveScreen(
     ) {
         TabHeader(
             title = stringResource(R.string.archive_title),
+            onBack = onBack,
             onHome = onHome,
             onSettings = onSettings,
         )
@@ -120,12 +123,18 @@ private fun ArchiveEntry(summary: ExpeditionSummary, viewModel: CatalogViewModel
 
 /** A daily puzzle is a real feature, not a label. This says so honestly. */
 @Composable
-fun DailyDigScreen(onHome: () -> Unit, onSettings: () -> Unit, modifier: Modifier = Modifier) {
+fun DailyDigScreen(
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
+    onSettings: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val colors = RelicTheme.colors
 
     Column(modifier.fillMaxSize().background(colors.background)) {
         TabHeader(
             title = stringResource(R.string.daily_dig_title),
+            onBack = onBack,
             onHome = onHome,
             onSettings = onSettings,
         )
@@ -150,7 +159,12 @@ fun DailyDigScreen(onHome: () -> Unit, onSettings: () -> Unit, modifier: Modifie
  * undoes one step.
  */
 @Composable
-private fun TabHeader(title: String, onHome: () -> Unit, onSettings: () -> Unit) {
+private fun TabHeader(
+    title: String,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
+    onSettings: () -> Unit,
+) {
     val colors = RelicTheme.colors
     Row(
         modifier = Modifier
@@ -159,7 +173,8 @@ private fun TabHeader(title: String, onHome: () -> Unit, onSettings: () -> Unit)
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        HomeButton(onHome)
+        BackButton(onBack)
+        if (onHome != null) HomeButton(onHome)
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall,

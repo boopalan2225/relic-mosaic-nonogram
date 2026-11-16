@@ -51,6 +51,7 @@ import com.clevercorner.relic.domain.art.MapGrid
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.art.SourceSize
 import com.clevercorner.relic.ui.art.plotArtwork
+import com.clevercorner.relic.ui.common.BackButton
 import com.clevercorner.relic.ui.common.HomeButton
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.CrossGlyph
@@ -73,7 +74,7 @@ import kotlin.math.roundToInt
 fun PuzzleScreen(
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
-    onHome: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -107,7 +108,7 @@ private fun PuzzleContent(
     state: PuzzleUiState,
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
-    onHome: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
 ) {
     val expedition = state.expedition ?: return
@@ -132,7 +133,7 @@ private fun PuzzleContent(
             .padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        PuzzleHeader(state, onHome, onSettings)
+        PuzzleHeader(state, onBackToMap, onHome, onSettings)
 
         Box(
             modifier = Modifier
@@ -293,7 +294,12 @@ private const val MAX_BOARD_ZOOM = 3.5f
  * thumbnail layout an earlier pass invented.
  */
 @Composable
-private fun PuzzleHeader(state: PuzzleUiState, onHome: () -> Unit, onSettings: () -> Unit) {
+private fun PuzzleHeader(
+    state: PuzzleUiState,
+    onBackToMap: () -> Unit,
+    onHome: (() -> Unit)?,
+    onSettings: () -> Unit,
+) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
     val colors = RelicTheme.colors
@@ -306,7 +312,11 @@ private fun PuzzleHeader(state: PuzzleUiState, onHome: () -> Unit, onSettings: (
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        HomeButton(onHome)
+        // Back leaves the plot for the map it came from, which is exactly
+        // what `onBackToMap` already did for the button on the finished
+        // state -- same action, now reachable before you solve it too.
+        BackButton(onBackToMap)
+        if (onHome != null) HomeButton(onHome)
 
         Column(
             modifier = Modifier.weight(1f),

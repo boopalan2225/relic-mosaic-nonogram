@@ -53,7 +53,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 fun CategoriesScreen(
     viewModel: CatalogViewModel,
     onOpenCategory: (ArtCategory) -> Unit,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -68,7 +69,7 @@ fun CategoriesScreen(
         ScreenHeader(
             title = stringResource(R.string.categories_title),
             subtitle = stringResource(R.string.categories_subtitle),
-            onHome = onHome,
+            onBack = onBack, onHome = onHome,
         )
 
         if (state.isLoading) {

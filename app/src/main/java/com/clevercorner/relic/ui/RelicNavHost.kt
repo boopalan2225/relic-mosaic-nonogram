@@ -39,6 +39,8 @@ import com.clevercorner.relic.ui.map.ExpeditionMapScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapViewModel
 import com.clevercorner.relic.ui.puzzle.PuzzleScreen
 import com.clevercorner.relic.ui.puzzle.PuzzleViewModel
+import com.clevercorner.relic.ui.settings.AboutScreen
+import com.clevercorner.relic.ui.settings.SettingsProgress
 import com.clevercorner.relic.ui.settings.SettingsScreen
 import com.clevercorner.relic.ui.theme.RelicTheme
 import com.clevercorner.relic.ui.theme.ThemeMode
@@ -52,6 +54,7 @@ private object Routes {
     const val DAILY_DIG = "daily_dig"
     const val ARCHIVE = "archive"
     const val SETTINGS = "settings"
+    const val ABOUT = "about"
     const val MAP = "map/{expeditionId}"
     const val PUZZLE = "puzzle/{expeditionId}/{plotIndex}"
     const val EXHIBIT = "exhibit/{expeditionId}"
@@ -84,11 +87,19 @@ private const val ARG_CATEGORY = "categoryId"
  * doors on Home, and everything else is a drill-down that the system back
  * gesture and a single Home control can get out of.
  *
- * **Back is the system gesture's job, everywhere.** No screen draws its own
- * back chevron. Screens below Home instead get a single Home control
- * (see [com.clevercorner.relic.ui.common.HomeButton]) wired to [goHome] --
- * one tap out of an arbitrarily deep drill, which is the thing the gesture
- * genuinely cannot do.
+ * **Every screen below Home draws a back control**, and the system back
+ * gesture does the same thing. That is not a duplicate: under gesture
+ * navigation the system's version is invisible, and an edge swipe is not a
+ * gesture everyone can make. See
+ * [com.clevercorner.relic.ui.common.BackButton], which also records why the
+ * earlier "back is the gesture's job, no screen draws its own" rule was
+ * wrong.
+ *
+ * **Home is only drawn where Back would not already go there.** It exists
+ * to escape a deep drill in one tap, so on a screen opened directly from
+ * Home it would be a second button doing the first one's job. [homeAction]
+ * decides this per screen from the actual back stack rather than from a
+ * hand-maintained list of which screens are "deep".
  */
 @Composable
 fun RelicNavHost(
@@ -114,6 +125,18 @@ fun RelicNavHost(
         navController.navigate(Routes.HOME) {
             popUpTo(navController.graph.findStartDestination().id) { saveState = false }
             launchSingleTop = true
+        }
+    }
+
+    val goBack: () -> Unit = { navController.popBackStack() }
+
+    // Home earns its 44dp only when it would do something Back does not.
+    // Read from the live back stack, so Settings shows it when reached from
+    // a puzzle three levels down and hides it when reached from Home --
+    // the same screen, honestly labelled either way.
+    val homeAction: () -> (() -> Unit)? = {
+        goHome.takeIf {
+            navController.previousBackStackEntry?.destination?.route != Routes.HOME
         }
     }
 
@@ -145,7 +168,8 @@ fun RelicNavHost(
                 CategoriesScreen(
                     viewModel = catalogViewModel(container),
                     onOpenCategory = { navController.navigate(Routes.category(it.id)) },
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                 )
             }
 
@@ -158,7 +182,8 @@ fun RelicNavHost(
                     viewModel = catalogViewModel(container),
                     category = ArtCategory.fromId(categoryId),
                     onOpenExpedition = { navController.navigate(Routes.map(it)) },
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                 )
             }
 
@@ -167,14 +192,16 @@ fun RelicNavHost(
                     viewModel = catalogViewModel(container),
                     onOpenExhibit = { navController.navigate(Routes.exhibit(it)) },
                     onOpenMap = { navController.navigate(Routes.map(it)) },
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
 
             composable(Routes.DAILY_DIG) {
                 DailyDigScreen(
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -182,7 +209,8 @@ fun RelicNavHost(
             composable(Routes.ARCHIVE) {
                 ArchiveScreen(
                     viewModel = catalogViewModel(container),
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -190,6 +218,11 @@ fun RelicNavHost(
             composable(Routes.SETTINGS) {
                 val solidFill by container.saves.solidFillMode
                     .collectAsStateWithLifecycle(initialValue = false)
+                val soundEnabled by container.saves.soundEnabled
+                    .collectAsStateWithLifecycle(initialValue = true)
+                val hapticsEnabled by container.saves.hapticsEnabled
+                    .collectAsStateWithLifecycle(initialValue = true)
+                val catalogState by catalogViewModel(container).state.collectAsStateWithLifecycle()
                 SettingsScreen(
                     themeMode = themeMode,
                     onThemeModeChange = { mode ->
@@ -199,8 +232,34 @@ fun RelicNavHost(
                     onSolidFillModeChange = { enabled ->
                         scope.launch { container.saves.setSolidFillMode(enabled) }
                     },
-                    onHome = goHome,
+                    soundEnabled = soundEnabled,
+                    onSoundEnabledChange = { enabled ->
+                        scope.launch { container.saves.setSoundEnabled(enabled) }
+                    },
+                    hapticsEnabled = hapticsEnabled,
+                    onHapticsEnabledChange = { enabled ->
+                        scope.launch { container.saves.setHapticsEnabled(enabled) }
+                    },
+                    progress = SettingsProgress(
+                        expeditionsCompleted = catalogState.recovered.size,
+                        totalExpeditions = catalogState.summaries.size,
+                        plotsRestored = catalogState.totalRestored,
+                        totalPlots = catalogState.totalPuzzles,
+                        currentExpeditionTitle = catalogState.current
+                            ?.takeUnless { it.isComplete }
+                            ?.expedition?.title,
+                    ),
+                    onAbout = { navController.navigate(Routes.ABOUT) },
+                    onResetProgress = {
+                        scope.launch { container.saves.resetProgress() }
+                    },
+                    onBack = goBack,
+                    onHome = homeAction(),
                 )
+            }
+
+            composable(Routes.ABOUT) {
+                AboutScreen(onBack = goBack, onHome = homeAction())
             }
 
             composable(
@@ -210,7 +269,8 @@ fun RelicNavHost(
                 ExhibitScreen(
                     viewModel = catalogViewModel(container),
                     expeditionId = entry.expeditionId(),
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                 )
             }
 
@@ -245,7 +305,8 @@ fun RelicNavHost(
                         val grid = state.expedition?.grid ?: return@ExpeditionMapScreen
                         navController.navigate(Routes.puzzle(expeditionId, grid.indexOf(plot)))
                     },
-                    onHome = goHome,
+                    onBack = goBack,
+                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -270,7 +331,7 @@ fun RelicNavHost(
                             ?.set(RESTORED_KEY, true)
                         navController.popBackStack()
                     },
-                    onHome = goHome,
+                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -292,6 +353,10 @@ fun RelicNavHost(
                             popUpTo(Routes.HOME)
                         }
                     },
+                    // No back here, and no conditional Home either: see
+                    // [ExpeditionCompleteScreen]. Back would pop to the Map,
+                    // which immediately navigates straight back to this
+                    // screen, so the arrow would do nothing but flicker.
                     onHome = goHome,
                 )
             }

@@ -89,8 +89,14 @@ data class RelicColors(
      * Home's hero card and its two shortcut doors: one material, used at two
      * sizes. Theme-dependent -- parchment by day, deep teal by night. See
      * [LightHeroSurface] for why this stopped being a fixed palette.
+     *
+     * [heroSurface] is the flat middle of the ramp, for anything too small
+     * for a gradient to be visible in; the three together are the card
+     * itself. See [DarkHeroSurfaceHighlight] for why dark opens in blue.
      */
+    val heroSurfaceHighlight: Color,
     val heroSurface: Color,
+    val heroSurfaceDeep: Color,
     val heroOnSurface: Color,
     val heroOnSurfaceMuted: Color,
     val heroFrame: Color,
@@ -101,7 +107,13 @@ data class RelicColors(
      */
     val heroFrameHighlight: Color,
     val heroFrameDeep: Color,
+    /**
+     * The CTA pill's ramp. [heroCta] is the middle stop and the one the
+     * label is measured against; see [LightHeroCtaHighlight].
+     */
+    val heroCtaHighlight: Color,
     val heroCta: Color,
+    val heroCtaDeep: Color,
     val heroCtaOnColor: Color,
     /** Ground behind a shortcut card's transparent artwork. Never a tint over it. */
     val shortcutArtWash: Color,
@@ -148,13 +160,17 @@ private val LightRelicColors = RelicColors(
     onRibbon = LightOnRibbon,
     paintSelected = PaintSelected,
     paintOnSelected = PaintOnSelected,
+    heroSurfaceHighlight = LightHeroSurfaceHighlight,
     heroSurface = LightHeroSurface,
+    heroSurfaceDeep = LightHeroSurfaceDeep,
     heroOnSurface = LightHeroOnSurface,
     heroOnSurfaceMuted = LightHeroOnSurfaceMuted,
     heroFrame = LightHeroFrame,
     heroFrameHighlight = LightHeroFrameHighlight,
     heroFrameDeep = LightHeroFrameDeep,
+    heroCtaHighlight = LightHeroCtaHighlight,
     heroCta = LightHeroCta,
+    heroCtaDeep = LightHeroCtaDeep,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = LightShortcutArtWash,
 )
@@ -188,13 +204,17 @@ private val DarkRelicColors = RelicColors(
     onRibbon = DarkOnRibbon,
     paintSelected = PaintSelected,
     paintOnSelected = PaintOnSelected,
+    heroSurfaceHighlight = DarkHeroSurfaceHighlight,
     heroSurface = DarkHeroSurface,
+    heroSurfaceDeep = DarkHeroSurfaceDeep,
     heroOnSurface = DarkHeroOnSurface,
     heroOnSurfaceMuted = DarkHeroOnSurfaceMuted,
     heroFrame = DarkHeroFrame,
     heroFrameHighlight = DarkHeroFrameHighlight,
     heroFrameDeep = DarkHeroFrameDeep,
+    heroCtaHighlight = DarkHeroCtaHighlight,
     heroCta = DarkHeroCta,
+    heroCtaDeep = DarkHeroCtaDeep,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = DarkShortcutArtWash,
 )

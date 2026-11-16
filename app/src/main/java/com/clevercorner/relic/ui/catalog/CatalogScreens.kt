@@ -45,7 +45,8 @@ fun MuseumScreen(
     viewModel: CatalogViewModel,
     onOpenExhibit: (String) -> Unit,
     onOpenMap: (String) -> Unit,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -64,7 +65,7 @@ fun MuseumScreen(
                 state.totalRestored,
                 state.totalPuzzles,
             ),
-            onHome = onHome,
+            onBack = onBack, onHome = onHome,
             trailing = {
                 CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
                     GearGlyph(colors.textPrimary)

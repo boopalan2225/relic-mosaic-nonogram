@@ -135,23 +135,37 @@ val DarkCrosshairClue = Color(0x6625A89E)
 // numbers assume the card sits on `homeBodySurface`.
 
 // Light: parchment, brown ink, warm gold rule, copper ribbon, teal action.
+//
+// The surface is a three-stop ramp for the same reason the frame is: a flat
+// fill makes a card look printed on, and these are meant to be objects. It
+// stays *warm* end to end -- the dark theme's blue crown below would be a
+// bruise on parchment.
+val LightHeroSurfaceHighlight = Color(0xFFFEF3DE)
 val LightHeroSurface = Color(0xFFFBF0DA)
+val LightHeroSurfaceDeep = Color(0xFFF7E9CE)
 val LightHeroOnSurface = Color(0xFF3B2A16) // 12.2:1
 val LightHeroOnSurfaceMuted = Color(0xFF7A5C38) // 5.4:1
 val LightHeroFrame = Color(0xFFAD7B18) // 3.3:1 on the card, 3.1:1 on the body
-val LightHeroCta = Color(0xFF0E7C7B) // cream label 4.9:1
 
-// Dark: deep teal panel -- explicitly *not* the generic navy `surface`,
-// which is the note the concept review opened with.
+// Dark: the card picks the page up and puts it down again.
 //
-// Lifted from #0F3A3C when the page body became #05333A: the two sat at
-// 1.1:1, which is a card you can only find by looking for its frame. 1.23:1
-// is still subtle, as the concept intends, but the panel now has an edge of
-// its own rather than relying entirely on the gold.
-val DarkHeroSurface = Color(0xFF0D4248)
-val DarkHeroOnSurface = Color(0xFFF4E8CF) // 9.2:1
-val DarkHeroOnSurfaceMuted = Color(0xFFA8C3C0) // 5.9:1, cooler than the title
-val DarkHeroFrame = Color(0xFFEFC263) // 6.7:1 on the card, 8.2:1 on the body
+// It was a flat deep teal, and against the repainted navy backdrop that
+// read as a green panel pasted onto a blue screen -- the cards and the CTA
+// were the only things on Home not in the scenery's colour family.
+//
+// So the ramp now *starts* in the header's blue and resolves into the teal
+// the brand runs on, which is the same move the shortcut doors already
+// make behind their artwork and the reason those were the one part of the
+// screen that already sat right.
+//
+// Monotonically darkening, which is not decoration: a mid-stop brighter
+// than its neighbours paints a visible band across the middle of the card.
+val DarkHeroSurfaceHighlight = Color(0xFF15405A) // blue crown, cream 9.0:1
+val DarkHeroSurface = Color(0xFF10404A) // cream 9.3:1, gold 6.8:1
+val DarkHeroSurfaceDeep = Color(0xFF07323A) // teal foot, cream 11.3:1
+val DarkHeroOnSurface = Color(0xFFF4E8CF) // 9.3:1
+val DarkHeroOnSurfaceMuted = Color(0xFFA8C3C0) // 6.0:1, cooler than the title
+val DarkHeroFrame = Color(0xFFEFC263) // 6.8:1 on the card, 8.2:1 on the body
 
 // The frame is a *gradient*, as the concept paints it: light catching the
 // top-left of a gold rule and falling away to bronze at the bottom-right.
@@ -173,14 +187,27 @@ val LightHeroFrameDeep = Color(0xFF7E5410) // 5.9:1
 val DarkHeroFrameHighlight = Color(0xFFF7DD9A) // 8.3:1
 val DarkHeroFrameDeep = Color(0xFFC08F2C) // 3.8:1
 
-// Darker than the obvious #11776E, which left cream at 4.45:1 -- a rounding
-// error short of AA, and "nearly passes" is a fail. 5.2:1 here.
+// The CTA pill, as a three-stop ramp: a lit rim along the top edge falling
+// into deep water at the base, which is how the concept paints it.
 //
-// It is deliberately *lower* contrast against the card than its own label is
-// against it (1.75:1, under the 3:1 a meaningful boundary needs). The
-// button's double gold outline carries that boundary instead, which is what
-// the outline is for; the fill only has to carry its label.
-val DarkHeroCta = Color(0xFF0E6B63)
+// **The label only ever sits on the middle stop or below**, so that is the
+// one that owes 4.5:1; the bright rim occupies the top ~18% and carries no
+// text. Checked against `HeroCtaOnColor`, the cream the button actually
+// prints -- the previous flat light value was annotated "4.9:1", which was
+// measured against pure *white* and flattered it by most of a point. Its
+// real figure was 4.13:1, under AA, so the light ramp is darker than a
+// straight port of it would have been.
+//
+// Dark is pulled toward blue to match the card it sits on. It is
+// deliberately *lower* contrast against that card than its own label is
+// against it: the button's double gold outline carries the boundary, which
+// is what the outline is for, and the fill only has to carry its label.
+val LightHeroCtaHighlight = Color(0xFF12807A)
+val LightHeroCta = Color(0xFF096661) // cream label 5.6:1
+val LightHeroCtaDeep = Color(0xFF02514A) // 7.6:1
+val DarkHeroCtaHighlight = Color(0xFF1C8690)
+val DarkHeroCta = Color(0xFF0E626D) // cream label 5.8:1
+val DarkHeroCtaDeep = Color(0xFF054653) // 8.6:1
 val HeroCtaOnColor = Color(0xFFF4E8CF)
 
 // The banner badge straddling the top of the hero card. Deep brown reads as

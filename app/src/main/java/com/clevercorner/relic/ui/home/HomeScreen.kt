@@ -234,8 +234,9 @@ private fun HomeSections(
 }
 
 /**
- * A gold-framed pill button for Settings, styled like the expedition cards
- * and CTA to seamlessly fit Home's ancient/relic aesthetic.
+ * A gold-framed pill for Settings, cut from the same material as the cards
+ * above it -- [heroSurfaceGradient] rather than a flat fill, so it belongs
+ * to the same set of objects rather than merely borrowing their colour.
  */
 @Composable
 private fun HomeSettingsButton(
@@ -248,7 +249,7 @@ private fun HomeSettingsButton(
     Row(
         modifier = modifier
             .clip(shape)
-            .background(colors.heroSurface)
+            .background(heroSurfaceGradient())
             .border(FrameWidth, goldFrame(), shape)
             .padding(FrameInset)
             .border(InnerRuleWidth, innerHighlight(), shape)

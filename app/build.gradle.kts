@@ -35,6 +35,10 @@ android {
     }
     buildFeatures {
         compose = true
+        // Gates the Settings "Developer Tools" section (BuildConfig.DEBUG) --
+        // the only thing this flag is for here, so it is not left on for a
+        // feature nobody uses yet.
+        buildConfig = true
     }
 
     androidResources {

@@ -23,6 +23,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -149,7 +150,7 @@ private fun HomeShortcutCard(
     Column(
         modifier = modifier
             .clip(shape)
-            .background(colors.heroSurface)
+            .background(heroSurfaceGradient())
             // The same lit gold rule the hero card wears, from the same
             // source, so all three framed squares are lit from one
             // direction. See [goldFrame].
@@ -201,7 +202,12 @@ private fun ShortcutArt(
 
     Box(
         modifier = modifier.background(
-            Brush.verticalGradient(listOf(colors.shortcutArtWash, colors.heroSurface))
+            // Fades to transparent rather than to a colour of its own, so
+            // the card's gradient carries on underneath and the wash can
+            // never drift out of step with it. It used to end on a flat
+            // `heroSurface`, which meant two places had to agree about what
+            // colour the card was at this exact height.
+            Brush.verticalGradient(listOf(colors.shortcutArtWash, Color.Transparent))
         ),
         contentAlignment = Alignment.Center,
     ) {

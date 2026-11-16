@@ -9,18 +9,18 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 /**
  * The one "take me back to Home" action, as a [CircleIconButton].
  *
- * This replaces the former per-screen back chevron, and the reasoning is
- * worth recording because it is a navigation *rule*, not a style choice:
+ * **Home is not Back**, and that distinction is the whole reason this
+ * exists. From Puzzle, back means "to the map"; from a category, back means
+ * "to the browser". Neither gets you out of a four-deep drill in one tap.
+ * That is the gap this fills, and it is the only thing that earns its 44dp.
  *
- * - **Back is the system's job.** Android's back gesture already pops exactly
- *   one level off the stack on every screen, for free, and it works the same
- *   way in every app the player owns. An on-screen chevron that does
- *   `popBackStack()` is a second, worse copy of a control the platform
- *   already draws.
- * - **Home is *not* back.** From Puzzle, back means "to the map"; from a
- *   category, back means "to the browser". Neither gets you out of a
- *   four-deep drill in one tap. That is the gap this button fills, and it is
- *   the only reason it earns its 44dp.
+ * This used to be the *only* navigation control, on the argument that an
+ * on-screen back chevron merely duplicated the system gesture. That half of
+ * the reasoning turned out to be wrong -- see [BackButton] -- and screens
+ * now draw both. The correction matters here because the two are no longer
+ * interchangeable: `RelicNavHost` omits this button entirely on any screen
+ * where Back would already reach Home, so it is never a louder copy of the
+ * control beside it.
  *
  * The glyph is the compass, which is already the Expeditions tab's icon in
  * [com.clevercorner.relic.ui.RelicNavHost] -- Home *is* the Expeditions tab,

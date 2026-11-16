@@ -33,7 +33,8 @@ fun CategoryExpeditionsScreen(
     viewModel: CatalogViewModel,
     category: ArtCategory,
     onOpenExpedition: (String) -> Unit,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -47,7 +48,7 @@ fun CategoryExpeditionsScreen(
     ) {
         ScreenHeader(
             title = stringResource(category.labelRes()),
-            onHome = onHome,
+            onBack = onBack, onHome = onHome,
         )
 
         LazyVerticalGrid(

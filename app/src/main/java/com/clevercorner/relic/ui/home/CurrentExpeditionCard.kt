@@ -12,6 +12,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -29,6 +35,8 @@ import androidx.compose.material3.Text
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
@@ -45,6 +53,7 @@ import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.ui.catalog.ExpeditionSummary
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.PlayGlyph
+import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -90,7 +99,7 @@ fun CurrentExpeditionCard(
                 .fillMaxWidth()
                 .padding(top = RibbonHeight / 2)
                 .clip(shape)
-                .background(colors.heroSurface)
+                .background(heroSurfaceGradient())
                 // A layered frame, not a thick one: a lit gold rule, a small
                 // inset, then an inner highlight. See [goldFrame].
                 .border(FrameWidth, frame, shape)
@@ -234,7 +243,10 @@ private fun ProgressTrack(fraction: Float) {
                 .fillMaxWidth(fraction.coerceIn(0f, 1f))
                 .height(ProgressHeight)
                 .clip(shape)
-                .background(colors.heroCta),
+                // The accent teal, so the bar reporting progress keeps the
+                // one affirmative colour on the card now that the button
+                // beside it is cut from the card's own material.
+                .background(heroAccentGradient()),
         )
     }
 }
@@ -272,6 +284,11 @@ private fun ContinueButton(
         else -> stringResource(R.string.home_continue_expedition)
     }
 
+    // Only the *invitation* pulses. A completed expedition has nothing
+    // left to invite you into and a locked one cannot be entered, so in
+    // both cases a beckoning button would be telling a small lie.
+    val pulse = ctaPulse(active = expedition.isPlayable && !summary.isComplete)
+
     Row(
         modifier = Modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
@@ -288,28 +305,43 @@ private fun ContinueButton(
             modifier = Modifier
                 .weight(1f)
                 .heightIn(min = CtaMinHeight)
-                // Double gold outline: the outer rule carries the button's
-                // boundary, which matters most in dark mode, where the teal
-                // fill sits under 2:1 against the card. The fill is tuned
-                // for its label; the outline is what makes the shape
-                // visible.
-                .border(outerRule, goldFrame(), shape)
-                .padding(2.dp)
-                .border(InnerRuleWidth, innerHighlight(), shape),
+                // Before the clip, so the rule and the fill swell together
+                // and the whole pill scales as one object. The lambda form
+                // of `graphicsLayer`, so a frame of the pulse costs a layer
+                // update and nothing else -- no recomposition, and no
+                // re-measure to shove the laurels around.
+                //
+                // Scaling does not re-layout, which is the point and also
+                // the hazard: the pill grows into the 6dp gap beside it
+                // rather than pushing the sprigs aside. At
+                // [CtaPulseGrowth] each edge travels ~3dp, so the gap
+                // absorbs it on a 360dp screen as well as a 412dp one.
+                .graphicsLayer {
+                    val scale = 1f + pulse * CtaPulseGrowth
+                    scaleX = scale
+                    scaleY = scale
+                }
+                .clip(shape)
+                // The doors' material and the doors' rule, at pill size:
+                // one gold outline over [heroSurfaceGradient], not the
+                // card's double frame. The button is a sibling of the two
+                // shortcuts, so it is built the same way.
+                .background(heroSurfaceGradient(enabled = expedition.isPlayable))
+                .border(outerRule, goldFrame(), shape),
             colors = ButtonDefaults.buttonColors(
-                containerColor = colors.heroCta,
-                contentColor = colors.heroCtaOnColor,
-                // Spelled out rather than left to Material, whose disabled
-                // defaults are derived from the *scheme's* onSurface and
-                // land somewhere near invisible on a parchment or deep-teal
-                // card. A locked expedition should look unavailable, not
-                // undrawn: the label stays readable and the fill recedes.
-                disabledContainerColor = colors.heroCta.copy(alpha = DisabledFillAlpha),
+                containerColor = Color.Transparent,
+                // [heroOnSurface], not `heroCtaOnColor`. The button is cut
+                // from the card material now, and in light mode that is
+                // parchment -- the cream a teal pill used to carry would
+                // be ~1.05:1 on it, i.e. invisible. This is brown ink by
+                // day and cream by night, 11.5:1 at worst either way.
+                contentColor = colors.heroOnSurface,
+                disabledContainerColor = Color.Transparent,
                 disabledContentColor = colors.heroOnSurfaceMuted,
             ),
             shape = shape,
             // The default content padding is sized for a compact Material
-            // button; this one is a 56dp pill and needs its own.
+            // button; this one is a 50dp pill and needs its own.
             contentPadding = PaddingValues(horizontal = 18.dp, vertical = 8.dp),
         ) {
             // The label centres itself in the pill while the chevron keeps
@@ -322,10 +354,11 @@ private fun ContinueButton(
                     text = label,
                     style = RelicTheme.type.actionLabel,
                     textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.padding(horizontal = ChevronSize + 8.dp),
                 )
                 PlayGlyph(
-                    tint = colors.heroCtaOnColor,
+                    tint = colors.heroOnSurface,
                     size = ChevronSize,
                     modifier = Modifier.align(Alignment.CenterEnd),
                 )
@@ -334,6 +367,45 @@ private fun ContinueButton(
 
         LaurelSprig(R.drawable.laurel_sprig_right)
     }
+}
+
+/**
+ * The CTA's idle pulse, as a 0..1 phase to be scaled by [CtaPulseGrowth].
+ *
+ * Unit-free on purpose: the caller turns the phase into whatever transform
+ * it wants inside its own `graphicsLayer`, so nothing here has to know it
+ * is driving a zoom rather than a slide.
+ *
+ * Returns a flat `0f` -- and starts no transition at all -- when the motion
+ * is unwanted, so a device with animations switched off is not quietly
+ * driving an invisible animation at sixty frames a second.
+ *
+ * @param active whether the button is currently an invitation worth making.
+ */
+@Composable
+private fun ctaPulse(active: Boolean): Float {
+    // Read unconditionally, before any early exit: short-circuiting it
+    // behind `active` would make a plain settings read appear and vanish
+    // from the composition depending on the expedition's state, which is a
+    // lot of subtlety to buy nothing.
+    val motionEnabled = rememberMotionEnabled()
+    if (!active || !motionEnabled) return 0f
+
+    val transition = rememberInfiniteTransition(label = "ctaPulse")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            // Sine in *and* out: the pill eases away from both ends of the
+            // swell, which is what makes it read as breathing rather than
+            // as something being inflated and let go. An asymmetric curve,
+            // or a linear one, both look mechanical here.
+            animation = tween(CtaPulsePeriodMillis, easing = EaseInOutSine),
+            repeatMode = RepeatMode.Reverse,
+        ),
+        label = "ctaPulsePhase",
+    )
+    return phase
 }
 
 /**
@@ -397,9 +469,35 @@ private const val ArtworkShare = 0.35f
 private const val DividerShare = 0.92f
 
 private const val TrackFillAlpha = 0.22f
-private const val DisabledFillAlpha = 0.35f
 private val ProgressHeight = 11.dp
 private val CtaMinHeight = 50.dp
+
+/**
+ * How much bigger the CTA gets at the peak of its pulse, as a fraction.
+ *
+ * Bounded by its neighbours rather than by taste. The pill is ~204dp wide
+ * with a 6dp gap to each laurel sprig, and a scale transform grows into
+ * that gap instead of pushing the sprigs aside, so each edge may travel at
+ * most 6dp. 3% spends about half of that (~3dp, and ~2.3dp on a 360dp
+ * screen) -- clearly visible, with the collision still a long way off.
+ *
+ * It is also the ceiling on how soft the label is allowed to go: the
+ * layer is rasterised once and scaled, so the text blurs in proportion.
+ * At 3% that is imperceptible; by 6% it is not, quite apart from the
+ * sprigs being hit by then.
+ */
+private const val CtaPulseGrowth = 0.03f
+
+/**
+ * Time for one leg of the pulse -- swelling out, then the same again
+ * coming back.
+ *
+ * Near a resting breath, nudged slightly quicker than a lull because this
+ * one is meant to catch the eye. Appreciably faster and it starts to nag,
+ * which on the element the screen most wants you to press is exactly the
+ * wrong feeling.
+ */
+private const val CtaPulsePeriodMillis = 1200
 private val ChevronSize = 16.dp
 /**
  * The painted sprigs flanking the CTA.

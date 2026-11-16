@@ -21,6 +21,10 @@ data class GameSaveDto(
     val themeMode: String = "SYSTEM",
     /** Accessibility (§7): flat colour instead of image windows while solving. */
     val solidFillMode: Boolean = false,
+    /** A short system click when a cell is marked. No custom audio assets. */
+    val soundEnabled: Boolean = true,
+    /** A short haptic tick when a cell is marked. */
+    val hapticsEnabled: Boolean = true,
     val activeExpeditionId: String? = null,
     val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
 )

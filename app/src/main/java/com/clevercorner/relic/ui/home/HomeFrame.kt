@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
+import com.clevercorner.relic.ui.theme.RelicColors
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -47,6 +48,72 @@ internal fun innerHighlight(): Brush {
         1f to colors.heroFrameDeep.copy(alpha = InnerRuleAlpha * 0.6f),
     )
 }
+
+/**
+ * The material every framed object on Home is cut from: the hero card, the
+ * two doors and the settings pill.
+ *
+ * A flat fill is what made these read as panels rather than objects, and in
+ * dark mode it also made them read as the *wrong* object -- a green card on
+ * a blue screen, the only thing on Home outside the scenery's colour
+ * family. The dark ramp therefore opens in the header's blue and resolves
+ * into the brand's teal, which is the move the shortcut doors already made
+ * behind their artwork and the reason those were the one part of the screen
+ * that already sat right.
+ *
+ * Light stays warm end to end. The same gesture in parchment is a bruise.
+ *
+ * Vertical rather than diagonal, unlike [goldFrame]: this is the fall of
+ * light across a broad surface, not a highlight running along a rule.
+ *
+ * The CTA pill is cut from this too, so the button and the doors are
+ * visibly the same object at different sizes. It still finds its edge
+ * despite sitting *on* this gradient rather than on the page: the pill
+ * runs its own full ramp over its own height, so its crown lands 1.16:1
+ * against the card beneath it -- near enough the 1.3:1 the doors get
+ * against the page -- and the gold rule carries the rest at 7.6:1.
+ *
+ * @param enabled when false the whole ramp recedes toward the surface
+ *   behind it. A locked expedition should look unavailable, not undrawn,
+ *   so the gold rule and the label stay put while only the fill retreats.
+ */
+@Composable
+@ReadOnlyComposable
+internal fun heroSurfaceGradient(enabled: Boolean = true): Brush {
+    val colors = RelicTheme.colors
+    val alpha = if (enabled) 1f else DisabledFillAlpha
+    return Brush.verticalGradient(
+        0f to colors.heroSurfaceHighlight.copy(alpha = alpha),
+        0.45f to colors.heroSurface.copy(alpha = alpha),
+        1f to colors.heroSurfaceDeep.copy(alpha = alpha),
+    )
+}
+
+/**
+ * The action teal, as a lit rim falling into deep water.
+ *
+ * Named for the job rather than the component: the CTA *button* is cut
+ * from [heroSurfaceGradient] so that it matches the doors, which leaves
+ * this ramp carrying the progress bar's fill -- the one place on Home that
+ * still wants a colour shouting "this is the affirmative thing".
+ *
+ * The bright stop is held to the top 18%, which matters wherever this ends
+ * up under text: the label of anything using it must sit at or below
+ * [RelicColors.heroCta], the stop carrying the 4.5:1 guarantee.
+ */
+@Composable
+@ReadOnlyComposable
+internal fun heroAccentGradient(): Brush {
+    val colors = RelicTheme.colors
+    return Brush.verticalGradient(
+        0f to colors.heroCtaHighlight,
+        0.18f to colors.heroCta,
+        1f to colors.heroCtaDeep,
+    )
+}
+
+/** How far a fill recedes when its action is unavailable. */
+private const val DisabledFillAlpha = 0.35f
 
 /**
  * Corner radius shared by the three framed squares -- the expedition

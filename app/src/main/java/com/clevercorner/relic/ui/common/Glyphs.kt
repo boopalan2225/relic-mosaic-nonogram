@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
@@ -125,6 +126,20 @@ fun DrawScope.drawChevronRightGlyph(center: Offset, radius: Float, color: Color)
         strokeWidth = stroke,
         cap = StrokeCap.Round,
     )
+}
+
+/**
+ * The same chevron, pointing the other way.
+ *
+ * A mirror of [drawChevronRightGlyph] rather than a second set of
+ * coordinates: "back" and "forward" are one arrowhead seen from two sides,
+ * and two hand-written copies are two chances for the stroke weight or the
+ * tip angle to drift apart.
+ */
+fun DrawScope.drawChevronLeftGlyph(center: Offset, radius: Float, color: Color) {
+    scale(scaleX = -1f, scaleY = 1f, pivot = center) {
+        drawChevronRightGlyph(center, radius, color)
+    }
 }
 
 /** A classical pediment on columns. Doubles as the Museum tab's icon. */
@@ -426,6 +441,13 @@ fun LightbulbGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_S
 fun ChevronRightGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawChevronRightGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
+    }
+}
+
+@Composable
+fun ChevronLeftGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+    Canvas(modifier.size(size)) {
+        drawChevronLeftGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 

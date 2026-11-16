@@ -45,6 +45,7 @@ import com.clevercorner.relic.ui.common.ChevronRightGlyph
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.HeaderScene
+import com.clevercorner.relic.ui.common.BackButton
 import com.clevercorner.relic.ui.common.HomeButton
 import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LaurelSprigGlyph
@@ -74,7 +75,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 fun ExpeditionMapScreen(
     viewModel: ExpeditionMapViewModel,
     onDig: (PlotCoord) -> Unit,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -100,7 +102,7 @@ fun ExpeditionMapScreen(
         when {
             state.error != null -> MapMessage(state.error!!)
             state.isLoading -> CircularProgressIndicator(Modifier.align(Alignment.Center))
-            else -> MapContent(state, viewModel::selectPlot, onDig, onHome, onSettings)
+            else -> MapContent(state, viewModel::selectPlot, onDig, onBack, onHome, onSettings)
         }
     }
 }
@@ -110,7 +112,8 @@ private fun MapContent(
     state: MapUiState,
     onPlotTap: (PlotCoord) -> Unit,
     onDig: (PlotCoord) -> Unit,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
 ) {
     val expedition = state.expedition ?: return
@@ -127,6 +130,7 @@ private fun MapContent(
         MapHeader(
             title = expedition.title,
             position = state.positionInCategory,
+            onBack = onBack,
             onHome = onHome,
             onSettings = onSettings,
             onInfo = { showInfo = true },
@@ -210,7 +214,8 @@ private fun MapContent(
 private fun MapHeader(
     title: String,
     position: Pair<Int, Int>?,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     onInfo: () -> Unit,
 ) {
@@ -223,7 +228,10 @@ private fun MapHeader(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            HomeButton(onHome)
+            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                BackButton(onBack)
+                if (onHome != null) HomeButton(onHome)
+            }
 
             Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                 CircleIconButton(

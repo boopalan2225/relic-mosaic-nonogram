@@ -42,7 +42,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 fun ExhibitScreen(
     viewModel: CatalogViewModel,
     expeditionId: String,
-    onHome: () -> Unit,
+    onBack: () -> Unit,
+    onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -57,7 +58,7 @@ fun ExhibitScreen(
         ScreenHeader(
             title = summary?.expedition?.title ?: stringResource(R.string.museum_title),
             subtitle = summary?.let { stringResource(it.category.labelRes()) },
-            onHome = onHome,
+            onBack = onBack, onHome = onHome,
         )
 
         if (summary == null) {
@@ -119,6 +120,13 @@ fun ExhibitScreen(
 
 /**
  * Expedition complete: the artwork, unobscured, and where to go next.
+ *
+ * **The one screen with no back control, and it is not an oversight.**
+ * Back from here is the Map, and the Map navigates straight to this screen
+ * again the moment it sees a completed expedition -- so a back arrow would
+ * be a button whose only effect is to redraw the screen you are already
+ * on. The ways out are the three buttons in the body: Museum, the next
+ * expedition, or Home.
  */
 @Composable
 fun ExpeditionCompleteScreen(
