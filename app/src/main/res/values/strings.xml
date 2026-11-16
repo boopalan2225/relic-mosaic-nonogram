@@ -79,9 +79,6 @@
     <string name="hint_nothing">No single-line deduction is available right now.</string>
     <string name="hint_dismiss">Got it</string>
 
-    <!-- Ad slot (space reserved only; no SDK integrated) -->
-    <string name="ad_placeholder">Ad \u00b7 320 \u00d7 50</string>
-
     <!-- Expedition complete -->
     <string name="complete_title">Expedition complete</string>
     <string name="complete_body">%1$s is whole again, and now rests in the museum.</string>

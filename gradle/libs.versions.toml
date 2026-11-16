@@ -15,6 +15,9 @@ datastore = "1.1.7"
 # artifact this project actually has to download is the serialization plugin.
 kotlinxSerializationJson = "1.8.1"
 kotlinxCoroutines = "1.10.2"
+# AdMob. Bump on your next real Gradle sync if a newer stable exists --
+# this environment can't reach Maven Central to check.
+playServicesAds = "23.6.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -50,6 +53,8 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 # Used directly for off-main-thread image decoding (Dispatchers.IO, Mutex), so
 # it is declared rather than leant on transitively via lifecycle.
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
+# Section 9: banner ads only, reserved slot, never blocking a saved reveal.
+play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

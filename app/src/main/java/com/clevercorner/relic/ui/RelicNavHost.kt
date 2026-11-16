@@ -33,7 +33,7 @@ import com.clevercorner.relic.ui.catalog.DailyDigScreen
 import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
-import com.clevercorner.relic.ui.common.AdBannerPlaceholder
+import com.clevercorner.relic.ui.common.AdBanner
 import com.clevercorner.relic.ui.home.HomeScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapViewModel
@@ -368,11 +368,11 @@ fun RelicNavHost(
         // easier to honour when the slot lives outside the screens entirely.
         //
         // Home is the one exception: it is the shop window, it is a painting
-        // edge to edge, and a dashed grey rectangle across the bottom of it
-        // is not a trade worth making.
+        // edge to edge, and a banner across the bottom of it is not a trade
+        // worth making.
         if (!bleedsPastSystemBars) {
             Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
-                AdBannerPlaceholder(Modifier.align(Alignment.Center))
+                AdBanner(Modifier.align(Alignment.Center))
             }
         }
     }

@@ -2,6 +2,7 @@ package com.clevercorner.relic
 
 import android.app.Application
 import android.content.ComponentCallbacks2
+import com.google.android.gms.ads.MobileAds
 
 /**
  * Owns the object graph and responds to memory pressure.
@@ -17,6 +18,10 @@ class RelicApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Fire-and-forget: the callback only matters for diagnostics, and an
+        // ad slot that initialises a moment after first paint is normal --
+        // AdBanner's own loadAd call does not wait on this finishing.
+        MobileAds.initialize(this)
     }
 
     @Deprecated("Superseded by onTrimMemory levels, still called on older APIs")

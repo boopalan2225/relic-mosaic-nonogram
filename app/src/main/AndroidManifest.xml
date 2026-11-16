@@ -2,6 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
+    <!-- AdMob needs both: INTERNET to serve, ACCESS_NETWORK_STATE so the SDK
+         can tell a real outage from a failed request. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
     <application
         android:name=".RelicApplication"
         android:allowBackup="true"
@@ -12,6 +17,16 @@
         android:roundIcon="@mipmap/ic_relic_app_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.RelicMosaicNonograms">
+
+        <!-- Google's own published sample App ID, not Relic's. Every
+             official AdMob sample ships this exact value; it is what makes
+             test ad units load at all, and it must never be a real App ID
+             without the account behind it. Swap for Relic's real App ID
+             together with the real ad unit id in AdBanner.kt; neither works
+             without the other. -->
+        <meta-data
+            android:name="com.google.android.gms.ads.APPLICATION_ID"
+            android:value="ca-app-pub-3940256099942544~3347511713" />
         <activity
             android:name=".MainActivity"
             android:exported="true"
