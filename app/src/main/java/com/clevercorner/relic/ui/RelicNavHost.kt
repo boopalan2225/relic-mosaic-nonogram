@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
@@ -112,10 +113,10 @@ fun RelicNavHost(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
 
-    // Home is the one screen that paints past the system bars -- sky behind
-    // the clock, pathway behind the gesture bar -- so it insets its own
-    // controls and everything else gets the insets applied for it here.
-    val bleedsPastSystemBars = currentRoute == Routes.HOME
+    // Home and Map are the two painted screens: sky behind the clock, art
+    // behind the gesture bar. They inset their own controls and everything
+    // else gets the insets applied for it here.
+    val bleedsPastSystemBars = currentRoute == Routes.HOME || currentRoute == Routes.MAP
 
     // Pop everything back to the start destination rather than pushing a
     // second Home on top of the stack -- otherwise "Home" would grow the back
@@ -305,9 +306,17 @@ fun RelicNavHost(
                         val grid = state.expedition?.grid ?: return@ExpeditionMapScreen
                         navController.navigate(Routes.puzzle(expeditionId, grid.indexOf(plot)))
                     },
+                    // Sideways, never deeper. Without the pop, browsing five
+                    // siblings leaves five maps on the stack and Back walks
+                    // the player backwards through their own sightseeing.
+                    onOpenExpedition = { id ->
+                        navController.navigate(Routes.map(id)) {
+                            popUpTo(Routes.MAP) { inclusive = true }
+                            launchSingleTop = true
+                        }
+                    },
                     onBack = goBack,
                     onHome = homeAction(),
-                    onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
 
@@ -370,8 +379,20 @@ fun RelicNavHost(
         // Home is the one exception: it is the shop window, it is a painting
         // edge to edge, and a banner across the bottom of it is not a trade
         // worth making.
-        if (!bleedsPastSystemBars) {
-            Box(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp)) {
+        if (currentRoute != Routes.HOME) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    // Map paints past the system bars, so the column above
+                    // has had no inset applied and the banner would sit
+                    // under the gesture bar. Applied here rather than
+                    // widening the screen's own padding, because the banner
+                    // is this scope's object, not the screen's.
+                    .then(
+                        if (bleedsPastSystemBars) Modifier.navigationBarsPadding() else Modifier
+                    )
+                    .padding(horizontal = 16.dp, vertical = 6.dp)
+            ) {
                 AdBanner(Modifier.align(Alignment.Center))
             }
         }

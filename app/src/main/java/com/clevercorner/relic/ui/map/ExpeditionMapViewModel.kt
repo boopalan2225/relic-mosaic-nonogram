@@ -11,6 +11,7 @@ import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.domain.art.PlotCoord
+import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.model.ExpeditionProgress
 import com.clevercorner.relic.domain.model.PlotState
@@ -22,6 +23,17 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
+/** One entry in the map's category filmstrip. */
+data class SiblingExpedition(
+    val id: String,
+    val title: String,
+    val art: ArtAsset,
+    /** Whether its puzzle bank is installed. An announced-but-empty one wears a lock. */
+    val isPlayable: Boolean,
+    /** Whether this is the expedition the map is currently showing. */
+    val isCurrent: Boolean,
+)
+
 /** What the map screen needs in order to draw. */
 data class MapUiState(
     val expedition: Expedition? = null,
@@ -29,8 +41,8 @@ data class MapUiState(
     /** Null while decoding. The map draws buried ground in the meantime. */
     val artwork: ImageBitmap? = null,
     val selectedPlot: PlotCoord? = null,
-    /** "Expedition N of M" within its category, for the header subtitle. */
-    val positionInCategory: Pair<Int, Int>? = null,
+    /** The whole category, current dig included, for the filmstrip. */
+    val siblings: List<SiblingExpedition> = emptyList(),
     val error: String? = null,
 ) {
     val isLoading: Boolean get() = expedition == null && error == null
@@ -64,7 +76,14 @@ class ExpeditionMapViewModel(
     private val expeditionId: String,
     private val content: ContentRepository,
     private val saves: SaveRepository,
-    private val artwork: ArtImageCache,
+    /**
+     * Public, unlike the other three: the filmstrip decodes its own
+     * thumbnails straight from the cache, exactly as the catalogue screens
+     * do with [com.clevercorner.relic.ui.catalog.CatalogViewModel.artwork].
+     * Funnelling six small bitmaps through UI state would buy nothing but a
+     * second copy of the cache's job.
+     */
+    val artwork: ArtImageCache,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(MapUiState())
@@ -75,19 +94,31 @@ class ExpeditionMapViewModel(
     }
 
     private suspend fun load() {
-        val expedition = runCatching { content.catalog().expedition(expeditionId) }
+        val catalog = runCatching { content.catalog() }
             .getOrElse { failure ->
                 _state.value = MapUiState(error = failure.message ?: "Could not load expedition")
                 return
             }
-        val position = runCatching { content.catalog().positionInCategory(expeditionId) }.getOrNull()
+        val expedition = runCatching { catalog.expedition(expeditionId) }
+            .getOrElse { failure ->
+                _state.value = MapUiState(error = failure.message ?: "Could not load expedition")
+                return
+            }
 
         val progress = saves.progress(expedition).first()
         _state.value = MapUiState(
             expedition = expedition,
             progress = progress,
             selectedPlot = expedition.suggestedNextPlot(progress),
-            positionInCategory = position,
+            siblings = catalog.siblingsOf(expeditionId).map { sibling ->
+                SiblingExpedition(
+                    id = sibling.id,
+                    title = sibling.title,
+                    art = sibling.art,
+                    isPlayable = sibling.isPlayable,
+                    isCurrent = sibling.id == expeditionId,
+                )
+            },
         )
 
         // Artwork last and separately. The map is interactive the moment the

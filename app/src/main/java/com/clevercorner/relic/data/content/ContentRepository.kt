@@ -29,17 +29,20 @@ data class Catalog(
     val totalPuzzles: Int get() = expeditions.sumOf(Expedition::plotCount)
 
     /**
-     * This expedition's 1-based position within its own category, and the
-     * category's size -- "Expedition 2 of 3". Returns `null` for an id the
-     * catalog does not know, rather than guessing.
+     * Every expedition in the same category as [expeditionId], in catalogue
+     * order and **including** the expedition itself.
+     *
+     * Including it is deliberate: the map's filmstrip draws the whole
+     * category with the current dig highlighted in place, so "the others"
+     * would only force the caller to rebuild the row it actually wants.
+     * Unknown ids give an empty list rather than a guess.
      */
-    fun positionInCategory(expeditionId: String): Pair<Int, Int>? {
-        for (group in groups) {
-            val index = group.expeditions.indexOfFirst { it.id == expeditionId }
-            if (index >= 0) return (index + 1) to group.expeditions.size
-        }
-        return null
-    }
+    fun siblingsOf(expeditionId: String): List<Expedition> =
+        groupOf(expeditionId)?.expeditions.orEmpty()
+
+    /** The category group holding [expeditionId], or null if nothing does. */
+    private fun groupOf(expeditionId: String): CategoryGroup? =
+        groups.firstOrNull { group -> group.expeditions.any { it.id == expeditionId } }
 }
 
 /**

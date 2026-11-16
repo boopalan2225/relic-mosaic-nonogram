@@ -5,23 +5,21 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /** Which painted backdrop a header wears. */
 enum class HeaderScene {
-    /** The half-excavated muse, with room on the left for a title. */
+    /** The half-excavated muse: foliage left, flat ground centre, arch right. */
     EXPEDITION,
     ;
 
@@ -29,76 +27,97 @@ enum class HeaderScene {
         EXPEDITION ->
             if (dark) R.drawable.header_expedition_dark else R.drawable.header_expedition_light
     }
+
+    /**
+     * Where in the painting the band's window sits, as a `-1f..1f` bias.
+     *
+     * The expedition band is a 5:1 ribbon being shown through a ~3:1
+     * window, so most of it is off-screen and *which* part is a
+     * composition decision rather than a default. The subject -- the mosaic
+     * arch and the face -- lives from about 52% to 100% of the painting's
+     * width, so the window leans hard right. Leaning *all* the way right
+     * drags the pink blossoms at 97% into frame; stopping short of it left
+     * the face sliced in half by the edge of the glass, which is how this
+     * number ended up measured on a device rather than guessed.
+     *
+     * The dark file is 4.51:1 against the light file's 5.02:1, so at the
+     * same band height it already shows a wider slice and needs slightly
+     * less of a lean to frame the same subject.
+     */
+    internal fun focusFor(dark: Boolean): Float = when (this) {
+        EXPEDITION -> if (dark) 0.76f else 0.80f
+    }
 }
 
 /**
- * A painted header band with content laid over it.
+ * A painted band of fixed height with content laid over it.
  *
- * **The painting is never cropped.** It is drawn at the screen's full width
- * and whatever height its own ratio asks for, and the band is exactly that
- * tall. Anything else means deciding which part of someone's painting to
- * throw away, and this component is not in a position to decide that.
+ * The painting is **cropped and zoomed into**, not fitted: it is drawn at
+ * `ContentScale.Crop` with a per-scene horizontal bias, so the band shows a
+ * tall window onto part of a very wide painting. Overflow is the point.
  *
- * Home used to pass a fixed `bandAspect` here and let the picture overflow,
- * with a transform to choose the visible slice. That could never have
- * worked: `Image` applies `clipToBounds()` *before* its paint modifier, so
- * the painting is cropped to the band first and any `graphicsLayer` on the
- * outside then slides the already-cropped result around, leaving a gap
- * where it came from. Home now composes its scenery directly and this
- * component is the simpler thing it always should have been.
+ * > The crop and the bias both belong to the `Image`, inside its own paint
+ * > modifier. They may **not** be reimplemented as a `graphicsLayer` or
+ * > `offset` on the outside: `Image` applies `clipToBounds()` *before*
+ * > `paint()`, so an outside transform slides an already-cropped rectangle
+ * > around and leaves a hole where it came from. This cost four rounds on
+ * > the Home header; it is not a matter of taste.
  *
- * @param shape corner treatment.
+ * @param height the band's height. Computed by the caller, which is the only
+ *   scope that knows how wide the screen is and how much of it this band has
+ *   been given.
  * @param textScrim draw a left-to-right darkening wash under [content].
- *   Required wherever text sits on the painting. The banner is dark in its
- *   text region, which is reassuring until the foliage reaches in: a cream
- *   label measures about 5:1 against the flat ground but **1.13:1** against
- *   the bright yellow leaves at the left edge, far under WCAG's 4.5. The
- *   wash restores the worst case to ~5:1 and is all but invisible against
- *   the flat ground it mostly covers.
+ *   Required wherever text sits on the painting. The band is dark in its text
+ *   region, which is reassuring until the foliage reaches in: a cream label
+ *   measures about 5:1 against the flat ground but **1.13:1** against the
+ *   bright yellow leaves at the left edge, far under WCAG's 4.5. The wash
+ *   restores the worst case to ~5:1 and is all but invisible against the flat
+ *   ground it mostly covers.
  */
 @Composable
 fun SceneryHeader(
     scene: HeaderScene,
+    height: Dp,
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(SceneryCorner),
     textScrim: Boolean = false,
     content: @Composable BoxScope.() -> Unit,
 ) {
-    Box(modifier.fillMaxWidth()) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .align(Alignment.TopCenter)
-                .clip(shape),
-        ) {
-            Image(
-                painter = painterResource(scene.drawableFor(RelicTheme.isDark)),
-                // Decorative. Every one of these sits behind a real title or
-                // the wordmark, and "painting of some ruins" helps nobody.
-                contentDescription = null,
-                // Full width, natural height. The band takes its size from
-                // the painting rather than the other way round.
-                contentScale = ContentScale.FillWidth,
-                modifier = Modifier.fillMaxWidth(),
-            )
+    val dark = RelicTheme.isDark
 
-            if (textScrim) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .background(
-                            Brush.horizontalGradient(
-                                0f to Color.Black.copy(alpha = 0.55f),
-                                0.6f to Color.Transparent,
-                            )
+    Box(
+        modifier
+            .fillMaxWidth()
+            .height(height),
+    ) {
+        Image(
+            painter = painterResource(scene.drawableFor(dark)),
+            // Decorative. Every one of these sits behind a real title, and
+            // "painting of some ruins" helps nobody.
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            alignment = BiasAlignment(
+                horizontalBias = scene.focusFor(dark),
+                verticalBias = 0f,
+            ),
+            modifier = Modifier.matchParentSize(),
+        )
+
+        if (textScrim) {
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.horizontalGradient(
+                            0f to Color.Black.copy(alpha = ScrimAlpha),
+                            0.78f to Color.Transparent,
                         )
-                )
-            }
+                    )
+            )
         }
 
         content()
     }
 }
 
-/** Corner rounding shared by every painted band, so light and dark agree. */
-private val SceneryCorner = 16.dp
+/** How dark the text wash gets at its strongest, left-hand end. */
+private const val ScrimAlpha = 0.55f

@@ -43,7 +43,13 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
 import com.clevercorner.relic.ui.catalog.ExpeditionSummary
+import com.clevercorner.relic.ui.common.FrameInset
+import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.GearGlyph
+import com.clevercorner.relic.ui.common.InnerRuleWidth
+import com.clevercorner.relic.ui.common.goldFrame
+import com.clevercorner.relic.ui.common.heroSurfaceGradient
+import com.clevercorner.relic.ui.common.innerHighlight
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**

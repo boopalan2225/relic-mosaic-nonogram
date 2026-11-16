@@ -54,12 +54,13 @@
     <string name="archive_empty">No field notes yet. Start an expedition to begin your records.</string>
 
     <!-- Map and puzzle -->
-    <string name="map_restored">Plots cleared</string>
     <string name="map_count">%1$d / %2$d</string>
     <string name="map_count_plots">%1$d / %2$d plots</string>
-    <string name="map_expedition_position">Expedition %1$d of %2$d</string>
-    <string name="map_reward_title">Expedition Reward</string>
-    <string name="map_reward_locked">A piece for the museum, once all %1$d plots are restored.</string>
+    <string name="map_start_digging">Start Digging</string>
+    <string name="map_continue_digging">Continue Digging</string>
+    <string name="map_expedition_complete">Expedition complete</string>
+    <string name="cd_more_expeditions">More expeditions in this category</string>
+    <string name="cd_locked_expedition">%1$s, locked</string>
     <string name="puzzle_plot">Plot %1$d of %2$d</string>
     <string name="puzzle_fill">Fill</string>
     <string name="puzzle_cross">Cross</string>
@@ -167,7 +168,6 @@
          would be wrong about as often as it was right. -->
     <string name="cd_back">Back</string>
     <string name="cd_settings">Settings</string>
-    <string name="cd_info">Expedition details</string>
     <string name="cd_cell">Row %1$d, column %2$d. Row clue %3$s, column clue %4$s</string>
     <string name="cd_cell_filled">Filled</string>
     <string name="cd_cell_crossed">Crossed out</string>

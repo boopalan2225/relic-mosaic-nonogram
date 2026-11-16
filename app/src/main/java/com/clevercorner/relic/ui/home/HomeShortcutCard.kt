@@ -33,6 +33,10 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.common.FrameWidth
+import com.clevercorner.relic.ui.common.SquareCorner
+import com.clevercorner.relic.ui.common.goldFrame
+import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
