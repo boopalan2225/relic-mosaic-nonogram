@@ -30,10 +30,16 @@ enum class ThemeMode { SYSTEM, LIGHT, DARK }
 data class RelicColors(
     val background: Color,
     val surface: Color,
+    /** A plain card's icon containers and other chrome with no puzzle/hero meaning. */
+    val surfaceVariant: Color,
+    /** Hairline borders and dividers on plain settings-style cards. */
+    val outline: Color,
     val textPrimary: Color,
     val textSecondary: Color,
     val action: Color,
     val gold: Color,
+    /** The selected theme chip's fill. Fixed in both themes -- see [GoldSoft]. */
+    val goldSoft: Color,
     val accent: Color,
 
     /** Unexcavated ground on the map and unknown cells on the board. */
@@ -131,10 +137,13 @@ data class RelicColors(
 private val LightRelicColors = RelicColors(
     background = LightBackground,
     surface = LightSurface,
+    surfaceVariant = LightSurfaceVariant,
+    outline = LightOutline,
     textPrimary = LightTextPrimary,
     textSecondary = LightTextSecondary,
     action = LightAction,
     gold = LightGold,
+    goldSoft = GoldSoft,
     accent = Terracotta,
     cellUnknown = LightCellUnknown,
     // 0.85, not the 0.55 this started at. The cross is a graphical mark
@@ -178,10 +187,13 @@ private val LightRelicColors = RelicColors(
 private val DarkRelicColors = RelicColors(
     background = DarkBackground,
     surface = DarkSurface,
+    surfaceVariant = DarkSurfaceVariant,
+    outline = DarkOutline,
     textPrimary = DarkTextPrimary,
     textSecondary = DarkTextSecondary,
     action = DarkAction,
     gold = DarkGold,
+    goldSoft = GoldSoft,
     accent = Terracotta,
     cellUnknown = DarkCellUnknown,
     // Matched to light's 0.85 for the same reason. Measures 6.4:1 here.
@@ -247,7 +259,9 @@ private fun RelicColors.toMaterialScheme(dark: Boolean) = if (dark) {
         onBackground = textPrimary,
         surface = surface,
         onSurface = textPrimary,
+        surfaceVariant = surfaceVariant,
         onSurfaceVariant = textSecondary,
+        outline = outline,
         error = cellMistake,
     )
 } else {
@@ -261,7 +275,9 @@ private fun RelicColors.toMaterialScheme(dark: Boolean) = if (dark) {
         onBackground = textPrimary,
         surface = surface,
         onSurface = textPrimary,
+        surfaceVariant = surfaceVariant,
         onSurfaceVariant = textSecondary,
+        outline = outline,
         error = cellMistake,
     )
 }

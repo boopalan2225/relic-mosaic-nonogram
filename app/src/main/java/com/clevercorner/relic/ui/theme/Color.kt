@@ -48,6 +48,23 @@ val Terracotta = Color(0xFFBF5B3C)
 val MistakeLight = Color(0xFFB3402B)
 val MistakeDark = Color(0xFFE2765C)
 
+// Neutral chrome for plain settings-style cards, icon containers and
+// hairline dividers -- UI with no puzzle or hero-card meaning at all.
+// `gridLine` is the board's hairline and says so in its own doc comment;
+// borrowing it for a generic settings divider would be the same layering
+// mistake the hero card already learned from. Added for the Settings
+// redesign (see the Settings UI spec in ui-idea/).
+val LightSurfaceVariant = Color(0xFFF1E8D8)
+val LightOutline = Color(0xFFD9CCB8)
+val DarkSurfaceVariant = Color(0xFF1E2D4B)
+val DarkOutline = Color(0xFF344761)
+
+// The selected theme chip's fill. Fixed in both themes, like
+// [PaintSelected]: a selected segment is a pressed physical key, not themed
+// chrome, so ink text on it reuses [PaintOnSelected] rather than a new
+// "on-gold-soft" token -- same chip material, same rule, one less token.
+val GoldSoft = Color(0xFFE8BD70)
+
 // Buried ground. Deliberately **opaque**.
 //
 // These started life as translucent tints and the first build on a device

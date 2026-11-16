@@ -34,7 +34,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 @Composable
 fun AboutScreen(
     onBack: () -> Unit,
-    onHome: (() -> Unit)?,
+    onHome: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors

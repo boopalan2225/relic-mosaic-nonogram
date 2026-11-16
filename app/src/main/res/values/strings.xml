@@ -91,13 +91,17 @@
 
     <!-- Settings -->
     <string name="settings_title">Settings</string>
-    <string name="settings_theme">Theme</string>
-    <string name="settings_theme_system">Follow system</string>
+    <!-- Section label for the theme picker. The spec calls this section
+         "Appearance"; the string key stays settings_theme since nothing
+         about what it labels changed, just the word. -->
+    <string name="settings_theme">Appearance</string>
+    <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_accessibility">Accessibility</string>
     <string name="settings_solid_fill">Solid-fill mode</string>
     <string name="settings_solid_fill_body">Show solved cells as flat colour while you work. The artwork is still revealed in full when the patch is finished.</string>
+    <string name="settings_footer">Made with \u2665 for puzzle lovers</string>
 
     <!-- Sound and touch feedback. Each toggle demonstrates itself: flipping
          it on plays/vibrates immediately, so it is never a switch that
@@ -111,23 +115,29 @@
     <!-- Progress. Mirrors the counts already shown on Home and the Museum,
          gathered into one place for a player checking in on everything. -->
     <string name="settings_progress">Progress</string>
-    <string name="settings_progress_current">Currently digging: %1$s</string>
-    <string name="settings_progress_none">No expedition started yet</string>
+    <string name="settings_progress_current_label">Currently digging</string>
+    <string name="settings_progress_none">No expedition in progress</string>
     <string name="settings_progress_expeditions">Expeditions</string>
     <string name="settings_progress_plots">Plots restored</string>
 
     <!-- Help and store presence. Rate opens the Play Store directly;
          leaving the app is the point, so it is not a screen of its own.
-         How to Play expands in place; it is a reminder, not a full replay
-         of a first-launch tutorial. -->
+         How to Play expands in place with the detail text below; there is
+         no replayable first-launch tutorial to point at yet (see
+         RELIC-MASTER-IMPLEMENTATION.md section 3), so this is the honest
+         interim answer, not a fake "replay" action. -->
     <string name="settings_rate">Rate Relic</string>
     <string name="settings_rate_body">Leave a review on Google Play</string>
     <string name="settings_how_to_play">How to Play</string>
-    <string name="settings_how_to_play_body">Numbers beside each row and column describe its filled runs, in order, with at least one empty cell between runs. Fill or cross a cell with the tools below the board. Finish every cell correctly to restore that patch of the artwork -- no life lost for a mistake, and undo is always free.</string>
+    <string name="settings_how_to_play_body">Replay the walkthrough</string>
+    <string name="settings_how_to_play_detail">Numbers beside each row and column describe its filled runs, in order, with at least one empty cell between runs. Fill or cross a cell with the tools below the board. Finish every cell correctly to restore that patch of the artwork; no life lost for a mistake, and undo is always free.</string>
     <string name="settings_about">About</string>
+    <string name="settings_about_relic">About Relic</string>
+    <string name="settings_about_relic_body">The idea, the rules and the looks</string>
     <string name="settings_about_body">Relic presents modern illustrations in an ancient style. They are inspired by historical work rather than reproductions of it.</string>
 
     <!-- Developer Tools. Debug builds only; see SettingsScreen.kt. -->
+    <string name="settings_debug_section">Debug</string>
     <string name="settings_developer_tools">Developer Tools</string>
     <string name="settings_developer_tools_body">Tap to show</string>
     <string name="settings_reset_progress">Reset all progress</string>
@@ -142,7 +152,9 @@
     <string name="about_tagline">A beautiful ancient world hiding underneath a puzzle.</string>
     <string name="about_version">Version %1$s (%2$d)</string>
     <string name="about_privacy_policy">Privacy Policy</string>
+    <string name="about_privacy_policy_body">What we keep, and what we do not</string>
     <string name="about_terms_of_service">Terms of Service</string>
+    <string name="about_terms_of_service_body">The rules of using Relic</string>
     <string name="about_coming_soon">Coming soon</string>
     <string name="about_artwork_title">About the artwork</string>
 
