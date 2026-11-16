@@ -23,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -50,7 +51,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * itself is still unimplemented, so there is nothing to replay yet.
  */
 @Composable
-fun HowToPlayRow(icon: @Composable () -> Unit) {
+fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTheme.colors.action) {
     val colors = RelicTheme.colors
     var expanded by remember { mutableStateOf(false) }
 
@@ -65,7 +66,7 @@ fun HowToPlayRow(icon: @Composable () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            IconChip { icon() }
+            IconChip(tint = accentColor) { icon(accentColor) }
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.settings_how_to_play),
@@ -97,11 +98,14 @@ fun HowToPlayRow(icon: @Composable () -> Unit) {
 /**
  * Developer Tools, expanded in place. The only tool today is a destructive
  * reset behind a confirmation dialog -- see `SaveRepository.resetProgress()`.
- * Gated by [BuildConfig.DEBUG] at the call site in [SettingsScreen].
+ * Gated by [BuildConfig.DEBUG] at the call site in [SettingsScreen]. Tinted
+ * with the error colour throughout, not just on the reset label itself --
+ * this whole row only exists to get at something destructive.
  */
 @Composable
 fun DeveloperToolsRow(onResetProgress: () -> Unit) {
     val colors = RelicTheme.colors
+    val errorColor = MaterialTheme.colorScheme.error
     var expanded by remember { mutableStateOf(false) }
     var confirming by remember { mutableStateOf(false) }
 
@@ -116,7 +120,7 @@ fun DeveloperToolsRow(onResetProgress: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            IconChip { CodeGlyph(colors.textSecondary) }
+            IconChip(tint = errorColor) { CodeGlyph(errorColor) }
             Column(Modifier.weight(1f)) {
                 Text(
                     text = stringResource(R.string.settings_developer_tools),

@@ -51,7 +51,9 @@ data class SettingsProgress(
 )
 
 /**
- * Settings, redesigned against `ui-idea/Relic_Settings_UI_AI_Agent_Spec.md`.
+ * Settings, redesigned against `ui-idea/Relic_Settings_UI_AI_Agent_Spec.md`,
+ * then given a second colour pass once that first version shipped looking
+ * flatter than the rest of the app.
  *
  * The screen itself lives here; its row vocabulary, theme picker, progress
  * card and About/Debug widgets are split into sibling files in this same
@@ -60,16 +62,33 @@ data class SettingsProgress(
  * one file under a readable size -- there is no package boundary between
  * them, and none is meant to be reused outside Settings.
  *
- * ### "Modern museum app, not an ancient museum replica"
+ * ### Why this screen got more colour, and where it went
  *
- * That line from the spec is the whole brief. Cards are plain: `surface`
- * fill, a hairline `outline` border (new token -- see [RelicTheme]'s
- * `RelicColors`), 18dp corners. No gold frame, no double rule, no laurel
- * sprig. Icon containers are a neutral `surfaceVariant` tint, not a colour
- * borrowed from whatever the row happens to be about -- the spec says it
- * outright: "do not make every icon gold." Gold and teal are spent on
- * exactly three things: the selected theme chip, an active switch, and the
- * two Progress numbers.
+ * The first pass read the spec's "do not make every icon gold" as "every
+ * icon chip should be the same neutral grey," which left the whole screen
+ * one shade of plain. That line is better read as "do not wash the screen
+ * in one colour" -- so this pass gives each *section* one identity colour,
+ * drawn from the three accent tokens [RelicTheme] already defines
+ * (`action` teal, `gold`, and `accent` -- Terracotta, previously declared
+ * but never actually used anywhere in the app):
+ *
+ * - **Appearance** -- gold, matching the selected theme chip it already had.
+ * - **Accessibility** -- `accent` (Terracotta). Its first real use anywhere.
+ * - **Sound & Touch** -- `action` (teal), the same colour its switches
+ *   already turned on with.
+ * - **Progress** and **About** stay uncoloured at the section level: their
+ *   rows already carry their own colour individually (Progress's two stat
+ *   numbers; About's Rate/How to Play/About Relic rows), and giving the
+ *   *card* a fourth identity on top of that would be noise, not signal.
+ * - **Debug** -- the error colour throughout, because the whole section
+ *   exists to reach one destructive action.
+ *
+ * Each colour shows up in exactly three places: a small dot by the section
+ * label, a tint on the card's own hairline border, and a wash behind the
+ * row's icon (see [IconChip]). The card fill itself stays flat `surface` in
+ * every section -- a tinted background behind a page of body text is where
+ * "fancy" tips into "illegible," so that part of the original restraint
+ * stayed exactly where it was.
  *
  * ### Three theme options, not the spec's two
  *
@@ -80,30 +99,15 @@ data class SettingsProgress(
  * than silently dropping a real, already-persisted user choice to match a
  * design doc that predates it.
  *
- * ### Everything else maps onto what already existed
- *
- * Sound/Haptics/Solid-fill are the same preferences as before, now with a
- * neutral icon chip per spec section 3.3/3.4. Progress is the same
- * `CatalogUiState` aggregate, laid out as the spec's label-over-value plus
- * two stat columns, each with the icon the spec's own table suggests
- * (`CompassGlyph` for Expeditions, `PlotsGlyph` for Plots restored -- both
- * already existed, so this adds no new assets for the section the spec is
- * strictest about keeping plain). About is the same five rows as last
- * round -- the spec lists four (Rate / How to Play / Privacy Policy /
- * About); Terms of Service is kept alongside Privacy Policy because it is
- * already a real, shipped part of this screen and the spec's own rule is
- * "keep existing destinations."
- *
  * ### Two honest flags, not two fake actions
  *
  * `How to Play` has no tutorial to replay -- there isn't one in the
  * codebase (`RELIC-MASTER-IMPLEMENTATION.md` section 3 lists it as future
  * work). It expands in place with a rules reminder instead of a fake
  * "replay" button. `Privacy Policy` and `Terms of Service` have no hosted
- * URL yet, so they stay inactive rows with a "Coming soon" label rather
- * than a chevron that goes nowhere. Both are exactly the spec's own rule:
- * "If a destination is not implemented, flag it... do not silently create
- * a fake action."
+ * URL yet, so they stay inactive rows with a "Coming soon" label and no
+ * accent colour of their own -- muted is the cue that these two are not yet
+ * fully alive, same as it was before this colour pass.
  */
 @Composable
 fun SettingsScreen(
@@ -142,23 +146,24 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
-            SettingsSection(stringResource(R.string.settings_theme)) {
+            SettingsSection(stringResource(R.string.settings_theme), accent = colors.gold) {
                 ThemeChipRow(themeMode, onThemeModeChange)
             }
 
-            SettingsSection(stringResource(R.string.settings_accessibility)) {
+            SettingsSection(stringResource(R.string.settings_accessibility), accent = colors.accent) {
                 ToggleRow(
-                    icon = { OverlapSquaresGlyph(colors.textSecondary) },
+                    icon = { tint -> OverlapSquaresGlyph(tint) },
                     title = stringResource(R.string.settings_solid_fill),
                     body = stringResource(R.string.settings_solid_fill_body),
                     checked = solidFillMode,
                     onCheckedChange = onSolidFillModeChange,
+                    accentColor = colors.accent,
                 )
             }
 
-            SettingsSection(stringResource(R.string.settings_sound_touch)) {
+            SettingsSection(stringResource(R.string.settings_sound_touch), accent = colors.action) {
                 ToggleRow(
-                    icon = { SpeakerGlyph(colors.textSecondary) },
+                    icon = { tint -> SpeakerGlyph(tint) },
                     title = stringResource(R.string.settings_sound_effects),
                     body = stringResource(R.string.settings_sound_effects_body),
                     checked = soundEnabled,
@@ -169,7 +174,7 @@ fun SettingsScreen(
                 )
                 SettingsDivider()
                 ToggleRow(
-                    icon = { HapticGlyph(colors.textSecondary) },
+                    icon = { tint -> HapticGlyph(tint) },
                     title = stringResource(R.string.settings_haptics),
                     body = stringResource(R.string.settings_haptics_body),
                     checked = hapticsEnabled,
@@ -186,36 +191,41 @@ fun SettingsScreen(
 
             SettingsSection(stringResource(R.string.settings_about)) {
                 NavRow(
-                    icon = { StarGlyph(colors.textSecondary) },
+                    icon = { tint -> StarGlyph(tint) },
                     title = stringResource(R.string.settings_rate),
                     body = stringResource(R.string.settings_rate_body),
                     onClick = { openPlayStoreListing(context) },
+                    accentColor = colors.gold,
                 )
                 SettingsDivider()
-                HowToPlayRow(icon = { PlayGlyph(colors.textSecondary) })
+                HowToPlayRow(icon = { tint -> PlayGlyph(tint) })
                 SettingsDivider()
                 InactiveRow(
-                    icon = { LockGlyph(colors.textSecondary) },
+                    icon = { tint -> LockGlyph(tint) },
                     title = stringResource(R.string.about_privacy_policy),
                     body = stringResource(R.string.about_privacy_policy_body),
                 )
                 SettingsDivider()
                 InactiveRow(
-                    icon = { LockGlyph(colors.textSecondary) },
+                    icon = { tint -> LockGlyph(tint) },
                     title = stringResource(R.string.about_terms_of_service),
                     body = stringResource(R.string.about_terms_of_service_body),
                 )
                 SettingsDivider()
                 NavRow(
-                    icon = { InfoGlyph(colors.textSecondary) },
+                    icon = { tint -> InfoGlyph(tint) },
                     title = stringResource(R.string.settings_about_relic),
                     body = stringResource(R.string.settings_about_relic_body),
                     onClick = onAbout,
+                    accentColor = colors.accent,
                 )
             }
 
             if (BuildConfig.DEBUG) {
-                SettingsSection(stringResource(R.string.settings_debug_section)) {
+                SettingsSection(
+                    stringResource(R.string.settings_debug_section),
+                    accent = MaterialTheme.colorScheme.error,
+                ) {
                     DeveloperToolsRow(onResetProgress = onResetProgress)
                 }
             }

@@ -23,11 +23,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.common.CheckGlyph
 import com.clevercorner.relic.ui.common.ChevronRightGlyph
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -40,22 +42,44 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * row is to have exactly one implementation of each row shape.
  */
 
-/** A section label plus the plain, subtly-outlined card every settings group lives in. */
+/**
+ * A section label plus the plain, subtly-outlined card every settings group
+ * lives in -- now with an optional identity colour.
+ *
+ * [accent], when given, draws a small dot next to the label and tints the
+ * card's own hairline border with it. That is the entire colour budget
+ * spent on the card itself: the fill stays flat `surface`, because a tinted
+ * background behind a page of body text is what turns "fancy" into
+ * "illegible," and the spec's "modern, not gaudy" instinct was right about
+ * that much. The rows inside carry the rest of the colour via their own
+ * [IconChip] tint.
+ */
 @Composable
-fun SettingsSection(title: String, content: @Composable ColumnScope.() -> Unit) {
+fun SettingsSection(title: String, accent: Color? = null, content: @Composable ColumnScope.() -> Unit) {
     val colors = RelicTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = title.uppercase(),
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.textSecondary,
-        )
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (accent != null) {
+                Box(
+                    modifier = Modifier
+                        .size(7.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(accent),
+                )
+            }
+            Text(
+                text = title.uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.textSecondary,
+            )
+        }
         val shape = RoundedCornerShape(18.dp)
+        val borderColor = accent?.copy(alpha = if (RelicTheme.isDark) 0.45f else 0.4f) ?: colors.outline
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .background(colors.surface, shape)
-                .border(1.dp, colors.outline, shape)
+                .border(1.dp, borderColor, shape)
                 .padding(horizontal = 16.dp),
             content = content,
         )
@@ -67,14 +91,25 @@ fun SettingsDivider() {
     HorizontalDivider(color = RelicTheme.colors.outline)
 }
 
-/** One icon/title/body/switch row. The only place [Switch] colours are specified. */
+/**
+ * One icon/title/body/switch row. The only place [Switch] colours are
+ * specified.
+ *
+ * [accentColor] drives three things at once: the icon's own tint, the
+ * [IconChip] wash behind it, and the track colour once the switch is on --
+ * one value, so a row's colour never lands out of sync with its own toggle.
+ * A tiny check rides the thumb when on, in that same colour, which is the
+ * one bit of `thumbContent` M3's [Switch] already supports natively; it's
+ * free polish, not a custom-drawn switch.
+ */
 @Composable
 fun ToggleRow(
-    icon: @Composable () -> Unit,
+    icon: @Composable (Color) -> Unit,
     title: String,
     body: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    accentColor: Color = RelicTheme.colors.action,
 ) {
     val colors = RelicTheme.colors
     Row(
@@ -87,7 +122,7 @@ fun ToggleRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconChip { icon() }
+        IconChip(tint = accentColor) { icon(accentColor) }
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
             Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
@@ -95,10 +130,15 @@ fun ToggleRow(
         Switch(
             checked = checked,
             onCheckedChange = null,
+            thumbContent = if (checked) {
+                { CheckGlyph(tint = accentColor, size = 12.dp) }
+            } else {
+                null
+            },
             colors = SwitchDefaults.colors(
                 checkedThumbColor = colors.surface,
-                checkedTrackColor = colors.action,
-                checkedBorderColor = colors.action,
+                checkedTrackColor = accentColor,
+                checkedBorderColor = accentColor,
                 uncheckedThumbColor = colors.textSecondary,
                 uncheckedTrackColor = colors.surfaceVariant,
                 uncheckedBorderColor = colors.outline,
@@ -107,14 +147,23 @@ fun ToggleRow(
     }
 }
 
-/** A neutral tonal square behind a glyph -- never colour-coded per row, per the spec's icon rule. */
+/**
+ * A tonal square behind a glyph, tinted with [tint] at low alpha.
+ *
+ * The spec's rule was "do not make every icon gold" -- read as "do not wash
+ * the whole screen in one colour," not "every icon must be the same neutral
+ * grey." Each row now carries one of three already-existing accent tokens
+ * (`action`, `gold`, `accent`) rather than a colour invented for this
+ * screen, so Settings gets variety without a new palette to maintain.
+ */
 @Composable
-fun IconChip(content: @Composable () -> Unit) {
+fun IconChip(tint: Color = RelicTheme.colors.textSecondary, content: @Composable () -> Unit) {
+    val wash = tint.copy(alpha = if (RelicTheme.isDark) 0.22f else 0.15f)
     Box(
         modifier = Modifier
             .size(36.dp)
             .clip(RoundedCornerShape(10.dp))
-            .background(RelicTheme.colors.surfaceVariant),
+            .background(wash),
         contentAlignment = Alignment.Center,
         content = { content() },
     )
@@ -122,7 +171,13 @@ fun IconChip(content: @Composable () -> Unit) {
 
 /** One icon/title/body/chevron row that leaves Settings -- to another screen or another app. */
 @Composable
-fun NavRow(icon: @Composable () -> Unit, title: String, body: String, onClick: () -> Unit) {
+fun NavRow(
+    icon: @Composable (Color) -> Unit,
+    title: String,
+    body: String,
+    onClick: () -> Unit,
+    accentColor: Color = RelicTheme.colors.textSecondary,
+) {
     val colors = RelicTheme.colors
     Row(
         modifier = Modifier
@@ -134,7 +189,7 @@ fun NavRow(icon: @Composable () -> Unit, title: String, body: String, onClick: (
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconChip { icon() }
+        IconChip(tint = accentColor) { icon(accentColor) }
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
             Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
@@ -148,10 +203,12 @@ fun NavRow(icon: @Composable () -> Unit, title: String, body: String, onClick: (
  * nothing a disabled button would eventually re-enable to. "Coming soon" is
  * the only cue a sighted user gets, and there is deliberately no chevron:
  * per the spec, "do not show a control that looks interactive if it has no
- * action."
+ * action." Deliberately not given an [accentColor] like its siblings --
+ * staying neutral is itself the signal that these two rows are not yet
+ * fully alive.
  */
 @Composable
-fun InactiveRow(icon: @Composable () -> Unit, title: String, body: String) {
+fun InactiveRow(icon: @Composable (Color) -> Unit, title: String, body: String) {
     val colors = RelicTheme.colors
     Row(
         modifier = Modifier
@@ -162,7 +219,7 @@ fun InactiveRow(icon: @Composable () -> Unit, title: String, body: String) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        IconChip { icon() }
+        IconChip { icon(colors.textSecondary) }
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
             Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)

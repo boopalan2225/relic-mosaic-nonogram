@@ -20,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
@@ -65,8 +66,15 @@ fun ThemeChipRow(themeMode: ThemeMode, onSelect: (ThemeMode) -> Unit) {
 private fun ThemeChip(mode: ThemeMode, selected: Boolean, onSelect: () -> Unit, modifier: Modifier = Modifier) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(16.dp)
-    val background = if (selected) colors.goldSoft else colors.surfaceVariant
-    val border = if (selected) colors.goldSoft else colors.outline
+    // Selected gets a two-stop gold ramp rather than a flat fill -- the one
+    // place on this screen a gradient earns its keep, since it is the
+    // single control the player looks at to confirm "yes, this one is on."
+    val background = if (selected) {
+        Brush.verticalGradient(listOf(colors.goldSoft, colors.gold))
+    } else {
+        Brush.verticalGradient(listOf(colors.surfaceVariant, colors.surfaceVariant))
+    }
+    val border = if (selected) colors.gold else colors.outline
     val contentColor = if (selected) colors.paintOnSelected else colors.textPrimary
     val label = stringResource(
         when (mode) {
@@ -96,6 +104,19 @@ private fun ThemeChip(mode: ThemeMode, selected: Boolean, onSelect: () -> Unit, 
                 ThemeMode.DARK -> MoonGlyph(contentColor)
             }
             Text(label, style = MaterialTheme.typography.bodyMedium, color = contentColor, maxLines = 1)
+        }
+        if (selected) {
+            Box(
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(6.dp)
+                    .size(16.dp)
+                    .clip(CircleShape)
+                    .background(colors.paintOnSelected),
+                contentAlignment = Alignment.Center,
+            ) {
+                CheckGlyph(tint = colors.goldSoft, size = 10.dp)
+            }
         }
     }
 }
