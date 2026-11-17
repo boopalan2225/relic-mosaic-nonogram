@@ -14,7 +14,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.toSize
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.MapGrid
 import com.clevercorner.relic.domain.art.PlotCoord
@@ -27,7 +26,6 @@ import com.clevercorner.relic.ui.art.drawArtwork
 import com.clevercorner.relic.ui.common.CrossWeightNormal
 import com.clevercorner.relic.ui.common.CrossWeightStrong
 import com.clevercorner.relic.ui.common.drawCrossGlyph
-import com.clevercorner.relic.ui.theme.RelicColors
 
 /**
  * Geometry of the board and its clue gutters.
@@ -60,16 +58,39 @@ data class BoardLayout(
     }
 }
 
+/**
+ * Clue gutters, measured **in cells**, so the numbers scale with the board
+ * and stay legible instead of shrinking into the margin on small screens.
+ *
+ * Pulled out of [layoutBoard] because the panel that frames the board has
+ * to reserve exactly the same space -- see [boardAspectRatio]. Two copies
+ * of these constants is two chances for the frame to stop fitting what it
+ * frames.
+ */
+private fun rowGutterCells(maxRowClues: Int): Float =
+    (maxRowClues.coerceAtLeast(1) * 0.62f) + 0.55f
+
+private fun columnGutterCells(maxColumnClues: Int): Float =
+    (maxColumnClues.coerceAtLeast(1) * 0.78f) + 0.45f
+
+/**
+ * Width-to-height of the board *and its gutters*, for callers that want to
+ * give it exactly the room it needs and not a pixel more.
+ *
+ * A square board is not a square problem: five columns of row clues on a
+ * puzzle with one row of column clues is a distinctly wide rectangle.
+ */
+fun boardAspectRatio(boardSize: Int, maxRowClues: Int, maxColumnClues: Int): Float =
+    (boardSize + rowGutterCells(maxRowClues)) / (boardSize + columnGutterCells(maxColumnClues))
+
 fun layoutBoard(
     available: Size,
     boardSize: Int,
     maxRowClues: Int,
     maxColumnClues: Int,
 ): BoardLayout {
-    // Clue gutters are measured in cells, so numbers scale with the board and
-    // stay legible instead of shrinking into the margin on small screens.
-    val rowGutterCells = (maxRowClues.coerceAtLeast(1) * 0.62f) + 0.3f
-    val columnGutterCells = (maxColumnClues.coerceAtLeast(1) * 0.78f) + 0.2f
+    val rowGutterCells = rowGutterCells(maxRowClues)
+    val columnGutterCells = columnGutterCells(maxColumnClues)
 
     val cellSize = minOf(
         available.width / (boardSize + rowGutterCells),
@@ -109,12 +130,15 @@ fun DrawScope.drawPuzzleBoard(
     artwork: ImageBitmap?,
     artPlacement: ArtPlacement,
     layout: BoardLayout,
-    colors: RelicColors,
+    palette: BoardPalette,
     isComplete: Boolean,
     solidFill: Boolean = false,
     hintCells: List<CellCoord> = emptyList(),
     focus: CellCoord? = null,
 ) {
+    drawCluePanels(layout, palette)
+    drawSheet(layout, palette)
+
     if (artwork != null) {
         clipRect(
             left = layout.boardRect.left,
@@ -127,57 +151,109 @@ fun DrawScope.drawPuzzleBoard(
     }
 
     if (!isComplete) {
-        drawCellCovers(session, grid, plot, artPlacement, layout, colors, solidFill)
-        // Above the covers so it tints them, below the grid so the rules
-        // stay crisp through it.
-        drawCrosshair(focus, layout, colors)
+        drawCellCovers(session, grid, plot, artPlacement, layout, palette, solidFill)
     }
 
-    drawBoardGrid(layout, colors)
-    drawBoardFrame(layout, colors)
-    drawHintHighlight(hintCells, layout, colors)
-    if (!isComplete) drawFocusRing(focus, layout, colors)
+    drawBoardGrid(layout, palette)
+    drawBoardFrame(layout, palette)
+    drawHintHighlight(hintCells, layout, palette)
+    if (!isComplete) drawFocusRing(focus, layout, palette)
 }
 
 /**
- * Tints the row and column of the cell under the finger.
+ * The two clue panels, as cards tucked under the board.
  *
- * This is the one piece of the board design that is not decoration: a
- * nonogram is read by sighting along a line, and on a 15x15 grid the eye
- * loses the row between the clue and the cell it is checking. The wash is
- * what makes "which row am I on" answerable without counting.
+ * The design frames the gutters as their own objects -- a panel above for
+ * the column clues, one down the left for the rows -- stepped around the
+ * sheet rather than sharing one big tray with it. That is what makes the
+ * clues read as a *legend* beside the board instead of as marginalia
+ * floating in the same space the puzzle lives in.
+ *
+ * Each panel is extended past the board's edge by [PanelTuck] cells and
+ * then painted over by the sheet. Overlapping is far cheaper than mitring:
+ * it gives the stepped silhouette with two rounded rectangles and no path
+ * arithmetic, and the join can never show a seam because the sheet is
+ * opaque and drawn second.
  */
-private fun DrawScope.drawCrosshair(
-    focus: CellCoord?,
-    layout: BoardLayout,
-    colors: RelicColors,
-) {
-    if (focus == null) return
+private fun DrawScope.drawCluePanels(layout: BoardLayout, palette: BoardPalette) {
     val rect = layout.boardRect
+    val tuck = layout.cellSize * PanelTuck
+    val bleed = layout.cellSize * PanelBleed
+    val corner = CornerRadius(layout.cellSize * 0.3f)
+    val edge = layout.cellSize * 0.045f
 
-    drawRect(
-        color = colors.crosshair,
-        topLeft = Offset(rect.left, rect.top + focus.y * layout.cellSize),
-        size = Size(rect.width, layout.cellSize),
+    val columns = Rect(
+        left = rect.left - bleed,
+        top = rect.top - layout.columnGutter - bleed,
+        right = rect.right + bleed,
+        bottom = rect.top + tuck,
     )
-    drawRect(
-        color = colors.crosshair,
-        topLeft = Offset(rect.left + focus.x * layout.cellSize, rect.top),
-        size = Size(layout.cellSize, rect.height),
+    val rows = Rect(
+        left = rect.left - layout.rowGutter - bleed,
+        top = rect.top - bleed,
+        right = rect.left + tuck,
+        bottom = rect.bottom + bleed,
+    )
+
+    for (panel in listOf(columns, rows)) {
+        drawRoundRect(
+            color = palette.panel,
+            topLeft = panel.topLeft,
+            size = panel.size,
+            cornerRadius = corner,
+        )
+        drawRoundRect(
+            color = palette.frame,
+            topLeft = panel.topLeft,
+            size = panel.size,
+            cornerRadius = corner,
+            style = Stroke(width = edge),
+        )
+    }
+}
+
+/**
+ * The cream sheet the puzzle is drawn on.
+ *
+ * Laid before the artwork so the sheet's rounded corners stay cream where
+ * the square grid does not reach, and after the clue panels so it hides
+ * the edge they are tucked behind.
+ */
+private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
+    drawRoundRect(
+        color = palette.cell,
+        topLeft = layout.boardRect.topLeft,
+        size = layout.boardRect.size,
+        cornerRadius = CornerRadius(layout.cellSize * SheetCorner),
     )
 }
 
-/** The gold cursor on the cell itself. Outline, so it never hides a mark. */
+/** How far each clue panel runs under the sheet, in cells. */
+private const val PanelTuck = 0.45f
+
+/** How far each clue panel stands proud of the sheet, in cells. */
+private const val PanelBleed = 0.22f
+
+private const val SheetCorner = 0.22f
+
+/**
+ * The gold cursor on the cell last touched. Outline, so it never hides a mark.
+ *
+ * This is the *whole* of the "you are here" cue now. The row-and-column wash
+ * that used to accompany it is gone: it repainted a fifth of the board on
+ * every finger movement, fought the artwork it was tinting, and pulled the
+ * eye away from the only thing that actually needed pointing at.
+ */
 private fun DrawScope.drawFocusRing(
     focus: CellCoord?,
     layout: BoardLayout,
-    colors: RelicColors,
+    palette: BoardPalette,
 ) {
     if (focus == null) return
     val stroke = layout.cellSize * 0.1f
     val rect = layout.cellRect(focus).deflate(stroke / 2f)
     drawRoundRect(
-        color = colors.gold,
+        color = palette.frame,
         topLeft = rect.topLeft,
         size = rect.size,
         cornerRadius = CornerRadius(layout.cellSize * 0.18f),
@@ -186,13 +262,13 @@ private fun DrawScope.drawFocusRing(
 }
 
 /** One warm rule around the whole grid, as the design frames it. */
-private fun DrawScope.drawBoardFrame(layout: BoardLayout, colors: RelicColors) {
+private fun DrawScope.drawBoardFrame(layout: BoardLayout, palette: BoardPalette) {
     val stroke = layout.cellSize * 0.07f
     drawRoundRect(
-        color = colors.boardFrame,
+        color = palette.frame,
         topLeft = layout.boardRect.topLeft,
         size = layout.boardRect.size,
-        cornerRadius = CornerRadius(layout.cellSize * 0.22f),
+        cornerRadius = CornerRadius(layout.cellSize * SheetCorner),
         style = Stroke(width = stroke),
     )
 }
@@ -207,14 +283,14 @@ private fun DrawScope.drawBoardFrame(layout: BoardLayout, colors: RelicColors) {
 private fun DrawScope.drawHintHighlight(
     cells: List<CellCoord>,
     layout: BoardLayout,
-    colors: RelicColors,
+    palette: BoardPalette,
 ) {
     if (cells.isEmpty()) return
     val stroke = layout.cellSize * 0.12f
     for (cell in cells) {
         val rect = layout.cellRect(cell).deflate(stroke / 2f)
         drawRect(
-            color = colors.gold,
+            color = palette.frame,
             topLeft = rect.topLeft,
             size = rect.size,
             style = Stroke(width = stroke),
@@ -241,7 +317,7 @@ private fun DrawScope.drawCellCovers(
     plot: PlotCoord,
     placement: ArtPlacement,
     layout: BoardLayout,
-    colors: RelicColors,
+    palette: BoardPalette,
     solidFill: Boolean,
 ) {
     val bleed = 0.5f
@@ -257,7 +333,7 @@ private fun DrawScope.drawCellCovers(
                 // Solid-fill mode (§7): some players find the image windows
                 // interfere with reading the grid, so the reward is withheld
                 // until completion and a flat colour stands in meanwhile.
-                if (solidFill) drawRect(colors.cellFilledSolid, rect.topLeft, rect.size)
+                if (solidFill) drawRect(palette.solidFill, rect.topLeft, rect.size)
                 continue
             }
 
@@ -265,16 +341,16 @@ private fun DrawScope.drawCellCovers(
                 // A wrong fill shows as a mistake and reveals nothing. The
                 // picture must never be usable to shortcut the logic.
                 session.isMistake(cell) -> {
-                    drawRect(colors.cellMistake, rect.topLeft, rect.size)
-                    drawCellCross(layout.cellRect(cell), colors.cellUnknown, CrossWeightStrong)
+                    drawRect(palette.mistake, rect.topLeft, rect.size)
+                    drawCellCross(layout.cellRect(cell), palette.cell, CrossWeightStrong)
                 }
 
                 session.marks[cell] == CellMark.CROSSED -> {
-                    drawRect(colors.cellUnknown, rect.topLeft, rect.size)
-                    drawCellCross(layout.cellRect(cell), colors.cellCrossed, CrossWeightNormal)
+                    drawRect(palette.cell, rect.topLeft, rect.size)
+                    drawCellCross(layout.cellRect(cell), palette.cross, CrossWeightNormal)
                 }
 
-                else -> drawRect(colors.cellUnknown, rect.topLeft, rect.size)
+                else -> drawRect(palette.cell, rect.topLeft, rect.size)
             }
         }
     }
@@ -298,7 +374,7 @@ private fun DrawScope.drawCellCross(rect: Rect, color: Color, weight: Float) {
  * unbroken 10-cell grid is genuinely hard, and the guide lines are how players
  * check a count without recounting from the edge each time.
  */
-private fun DrawScope.drawBoardGrid(layout: BoardLayout, colors: RelicColors) {
+private fun DrawScope.drawBoardGrid(layout: BoardLayout, palette: BoardPalette) {
     val rect = layout.boardRect
     val thin = layout.cellSize * 0.035f
     val thick = layout.cellSize * 0.075f
@@ -306,7 +382,7 @@ private fun DrawScope.drawBoardGrid(layout: BoardLayout, colors: RelicColors) {
     for (i in 0..layout.boardSize) {
         val major = i % 5 == 0
         val width = if (major) thick else thin
-        val color = if (major) colors.gridLineMajor else colors.gridLine
+        val color = if (major) palette.rule else palette.gridLine
         val offset = i * layout.cellSize
 
         drawLine(
@@ -331,35 +407,37 @@ private fun DrawScope.drawBoardGrid(layout: BoardLayout, colors: RelicColors) {
  * "0": the model keeps "no runs" as an empty list, but a blank gutter looks
  * like missing information rather than useful information.
  *
- * The clues for [focus]'s row and column get a chip behind them, finishing
- * the crosshair the board draws across the cells. Without it the wash stops
- * at the board edge and the player still has to count to find which number
- * they are working against -- which is the whole problem the crosshair
- * exists to solve.
+ * A line whose filled marks already satisfy its clue is drawn in [doneStyle]
+ * instead -- the small, constant reward of a nonogram, and the thing that
+ * stops the player re-counting a row they finished ten moves ago. The
+ * satisfied sets are recomputed here rather than threaded through the call:
+ * it is two scans of a hundred cells, and a cached copy is one more thing
+ * that can disagree with the board it is describing.
+ *
+ * Nothing here reacts to the focused cell. Highlighting "the clue you are
+ * working against" sounds helpful and in practice flickered a chip on and
+ * off under the player's own hand while they were trying to read numbers.
  */
 fun DrawScope.drawClues(
     session: PuzzleSession,
     layout: BoardLayout,
     measurer: TextMeasurer,
     style: TextStyle,
-    colors: RelicColors,
-    focus: CellCoord? = null,
+    doneStyle: TextStyle,
 ) {
-    val cluePad = layout.cellSize * 0.22f
+    val cluePad = layout.cellSize * 0.3f
+    val satisfiedRows = session.satisfiedRows
+    val satisfiedColumns = session.satisfiedColumns
 
     session.clues.rows.forEachIndexed { y, clue ->
-        val measured = measurer.measure(text = clue.asRowText(), style = style)
+        val measured = measurer.measure(
+            text = clue.asRowText(),
+            style = if (y in satisfiedRows) doneStyle else style,
+        )
         val top = layout.boardRect.top + y * layout.cellSize +
             (layout.cellSize - measured.size.height) / 2f
         val left = layout.boardRect.left - cluePad - measured.size.width
 
-        if (focus?.y == y) {
-            drawClueChip(
-                Rect(Offset(left, top), measured.size.toSize()),
-                layout,
-                colors,
-            )
-        }
         // Positioned from the board edge back, not from the gutter edge
         // forward. TextAlign.End would align within the measured box, which
         // shrinks to fit the text, so short clues would drift away from the
@@ -368,46 +446,18 @@ fun DrawScope.drawClues(
     }
 
     session.clues.columns.forEachIndexed { x, clue ->
+        val lineStyle = if (x in satisfiedColumns) doneStyle else style
         val measured = measurer.measure(
             text = clue.asColumnText(),
-            style = style.copy(textAlign = TextAlign.Center),
+            style = lineStyle.copy(textAlign = TextAlign.Center),
             constraints = Constraints(maxWidth = layout.cellSize.toInt().coerceAtLeast(1)),
         )
         val left = layout.boardRect.left + x * layout.cellSize +
             (layout.cellSize - measured.size.width) / 2f
         val top = layout.boardRect.top - cluePad - measured.size.height
 
-        if (focus?.x == x) {
-            drawClueChip(
-                Rect(Offset(left, top), measured.size.toSize()),
-                layout,
-                colors,
-            )
-        }
         drawText(textLayoutResult = measured, topLeft = Offset(left, top))
     }
-}
-
-/** Rounded chip behind an active clue, padded off the text's tight box. */
-private fun DrawScope.drawClueChip(
-    textRect: Rect,
-    layout: BoardLayout,
-    colors: RelicColors,
-) {
-    val padX = layout.cellSize * 0.18f
-    val padY = layout.cellSize * 0.08f
-    val chip = Rect(
-        left = textRect.left - padX,
-        top = textRect.top - padY,
-        right = textRect.right + padX,
-        bottom = textRect.bottom + padY,
-    )
-    drawRoundRect(
-        color = colors.crosshairClue,
-        topLeft = chip.topLeft,
-        size = chip.size,
-        cornerRadius = CornerRadius(chip.height / 2f),
-    )
 }
 
 private fun LineClue.asRowText(): String =

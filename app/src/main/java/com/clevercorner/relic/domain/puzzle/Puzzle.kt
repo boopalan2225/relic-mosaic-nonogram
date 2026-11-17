@@ -121,6 +121,19 @@ fun PuzzleSolution.deriveClues(): PuzzleClues = PuzzleClues(
 )
 
 /**
+ * The runs the player's own [CellMark.FILLED] marks currently make in one
+ * line, phrased as a clue so it can be compared with one.
+ *
+ * The same [runsIn] the answer's clues come from, pointed at the marks
+ * instead. Re-deriving "is this line finished?" with a second, subtly
+ * different scan is how a line ends up congratulating the player for a row
+ * that is in fact wrong.
+ */
+fun PuzzleMarks.rowRuns(y: Int): LineClue = runsIn(size) { x -> this[x, y] == CellMark.FILLED }
+
+fun PuzzleMarks.columnRuns(x: Int): LineClue = runsIn(size) { y -> this[x, y] == CellMark.FILLED }
+
+/**
  * The player's marks on one board.
  *
  * Immutable, so a board state can be snapshotted into Compose state, pushed

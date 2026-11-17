@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** One entry in the map's category filmstrip. */
+/** One entry in the map's "where next" shelf. */
 data class SiblingExpedition(
     val id: String,
     val title: String,
@@ -41,8 +41,14 @@ data class MapUiState(
     /** Null while decoding. The map draws buried ground in the meantime. */
     val artwork: ImageBitmap? = null,
     val selectedPlot: PlotCoord? = null,
-    /** The whole category, current dig included, for the filmstrip. */
-    val siblings: List<SiblingExpedition> = emptyList(),
+    /** A capped shelf of other expeditions, current dig included, for the filmstrip. */
+    val shelf: List<SiblingExpedition> = emptyList(),
+    /**
+     * How many catalogue expeditions did **not** make the shelf. Drives the
+     * trailing "more in the Museum" card -- zero means the shelf already
+     * shows everything, so that card has nothing to offer and stays hidden.
+     */
+    val moreInMuseum: Int = 0,
     val error: String? = null,
 ) {
     val isLoading: Boolean get() = expedition == null && error == null
@@ -106,19 +112,21 @@ class ExpeditionMapViewModel(
             }
 
         val progress = saves.progress(expedition).first()
+        val shelf = catalog.shelfFor(expeditionId, ShelfLimit)
         _state.value = MapUiState(
             expedition = expedition,
             progress = progress,
             selectedPlot = expedition.suggestedNextPlot(progress),
-            siblings = catalog.siblingsOf(expeditionId).map { sibling ->
+            shelf = shelf.map { entry ->
                 SiblingExpedition(
-                    id = sibling.id,
-                    title = sibling.title,
-                    art = sibling.art,
-                    isPlayable = sibling.isPlayable,
-                    isCurrent = sibling.id == expeditionId,
+                    id = entry.id,
+                    title = entry.title,
+                    art = entry.art,
+                    isPlayable = entry.isPlayable,
+                    isCurrent = entry.id == expeditionId,
                 )
             },
+            moreInMuseum = (catalog.expeditions.size - shelf.size).coerceAtLeast(0),
         )
 
         // Artwork last and separately. The map is interactive the moment the
@@ -168,6 +176,16 @@ class ExpeditionMapViewModel(
     }
 
     companion object {
+        /**
+         * How many cards the map's shelf shows before handing off to the
+         * Museum -- "a few more", not the whole catalogue. Capped at the
+         * current dig plus 2 others (3 total) per product direction: this
+         * is a taste, not a browser, and the "More in Museum" card is
+         * always there to pick up the rest. See
+         * [com.clevercorner.relic.data.content.Catalog.shelfFor].
+         */
+        private const val ShelfLimit = 3
+
         fun factory(container: AppContainer, expeditionId: String): ViewModelProvider.Factory =
             viewModelFactory {
                 initializer {

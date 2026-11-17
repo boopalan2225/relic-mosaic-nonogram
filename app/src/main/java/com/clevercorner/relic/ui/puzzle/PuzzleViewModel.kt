@@ -23,9 +23,13 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlin.math.abs
 
 /** Which mark a touch lays down. */
 enum class PaintMode { FILL, CROSS }
+
+/** The line a drag is confined to once it commits to a direction. */
+private enum class StrokeAxis { ROW, COLUMN }
 
 /** Where the player is in the solve-then-reward sequence. */
 enum class PuzzlePhase {
@@ -51,21 +55,39 @@ data class PuzzleUiState(
     val artwork: ImageBitmap? = null,
     val paintMode: PaintMode = PaintMode.FILL,
     /**
-     * The cell the player last touched, for the board's crosshair.
+     * The cell the player last touched, for the board's cursor ring.
      *
      * "Where you are", not "what you just painted" -- it follows the finger
      * across cells a stroke leaves unchanged, and it outlives the stroke so
-     * the row stays sighted while you look up at the clue.
+     * the place stays marked while you look up at the clue.
      */
     val focusedCell: CellCoord? = null,
     /** The last hint asked for, kept on screen until dismissed or superseded. */
     val hint: HintResult? = null,
+    /**
+     * Marks laid, ever, this session. Only ever compared with its own
+     * previous value -- it is the "something happened" signal the touch
+     * and sound feedback keys off, not a statistic.
+     */
+    val markTicks: Int = 0,
     /** Accessibility setting, mirrored from the save so drawing can read it. */
     val solidFillMode: Boolean = false,
+    /** Feedback settings, mirrored the same way so the board can answer a touch. */
+    val soundEnabled: Boolean = true,
+    val hapticsEnabled: Boolean = true,
     val error: String? = null,
 ) {
     val canUndo: Boolean get() = phase == PuzzlePhase.SOLVING && session?.canUndo == true
     val isComplete: Boolean get() = phase == PuzzlePhase.RESTORED
+
+    /**
+     * How much of the picture is out of the ground, `0f..1f`.
+     *
+     * Read straight off the session rather than tracked alongside it: a
+     * second counter kept in step by hand is a second counter that will
+     * eventually disagree with the board.
+     */
+    val progress: Float get() = session?.progress ?: 0f
 
     /** Cells the current hint is pointing at, for the board to highlight. */
     val hintCells: List<CellCoord>
@@ -113,13 +135,28 @@ class PuzzleViewModel(
     private var strokeChanges = mutableListOf<MarkChange>()
     private var strokeTarget: CellMark? = null
 
+    /** Where the current stroke began, and the line it was locked to. */
+    private var strokeOrigin: CellCoord? = null
+    private var strokeAxis: StrokeAxis? = null
+
     init {
         viewModelScope.launch { load() }
         // Collected rather than read once: toggling solid-fill in settings
         // must change the board the player is looking at, not the next one.
+        // Same for the two feedback switches -- see [BoardFeedback].
         viewModelScope.launch {
             saves.solidFillMode.collect { enabled ->
                 _state.value = _state.value.copy(solidFillMode = enabled)
+            }
+        }
+        viewModelScope.launch {
+            saves.soundEnabled.collect { enabled ->
+                _state.value = _state.value.copy(soundEnabled = enabled)
+            }
+        }
+        viewModelScope.launch {
+            saves.hapticsEnabled.collect { enabled ->
+                _state.value = _state.value.copy(hapticsEnabled = enabled)
             }
         }
     }
@@ -202,27 +239,59 @@ class PuzzleViewModel(
         val target = if (session.marks[cell] == wanted) CellMark.UNKNOWN else wanted
 
         strokeTarget = target
+        strokeOrigin = cell
+        strokeAxis = null
         strokeChanges = mutableListOf()
         extendStroke(cell)
     }
 
+    /**
+     * Extends the stroke to [cell], **locked to one row or one column**.
+     *
+     * A nonogram is read and played in straight lines, and a finger dragged
+     * across glass is not straight. Free painting turned a quick swipe along
+     * a row into a staircase of crosses through three other rows -- marks
+     * the player never meant to make, on lines they were not even thinking
+     * about, all in a single undo step.
+     *
+     * So the first cell the drag leaves its origin for picks the axis, by
+     * whichever delta is larger, and every later cell is **projected** onto
+     * that line rather than dropped. Projecting, not ignoring: a swipe that
+     * drifts a row downward still paints the row it started on, with no gaps
+     * where the finger wandered.
+     */
     fun extendStroke(cell: CellCoord) {
         val session = committed ?: return
         val target = strokeTarget ?: return
+        val origin = strokeOrigin ?: return
 
-        // Before the no-op guards below, deliberately: dragging across a cell
-        // that already holds the target mark still moves the crosshair.
-        if (_state.value.focusedCell != cell) {
-            _state.value = _state.value.copy(focusedCell = cell)
+        if (strokeAxis == null && cell != origin) {
+            val dx = abs(cell.x - origin.x)
+            val dy = abs(cell.y - origin.y)
+            strokeAxis = if (dx >= dy) StrokeAxis.ROW else StrokeAxis.COLUMN
+        }
+        val painted = when (strokeAxis) {
+            StrokeAxis.ROW -> CellCoord(cell.x, origin.y)
+            StrokeAxis.COLUMN -> CellCoord(origin.x, cell.y)
+            null -> cell
         }
 
-        if (strokeChanges.any { it.cell == cell }) return
+        // Before the no-op guards below, deliberately: dragging across a cell
+        // that already holds the target mark still moves the cursor.
+        if (_state.value.focusedCell != painted) {
+            _state.value = _state.value.copy(focusedCell = painted)
+        }
 
-        val from = session.marks.with(strokeChanges)[cell]
+        if (strokeChanges.any { it.cell == painted }) return
+
+        val from = session.marks.with(strokeChanges)[painted]
         if (from == target) return
 
-        strokeChanges.add(MarkChange(cell, from, target))
-        _state.value = _state.value.copy(session = session.applying(strokeChanges))
+        strokeChanges.add(MarkChange(painted, from, target))
+        _state.value = _state.value.copy(
+            session = session.applying(strokeChanges),
+            markTicks = _state.value.markTicks + 1,
+        )
     }
 
     /**
@@ -235,6 +304,8 @@ class PuzzleViewModel(
         val changes = strokeChanges.toList()
         strokeChanges = mutableListOf()
         strokeTarget = null
+        strokeOrigin = null
+        strokeAxis = null
         if (changes.isEmpty()) return
 
         val next = base.applying(changes)

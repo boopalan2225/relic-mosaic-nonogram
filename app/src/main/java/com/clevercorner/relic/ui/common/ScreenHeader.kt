@@ -31,6 +31,11 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * callers that pass it through from a shared screen signature keep
  * compiling; this header no longer draws a Home control for it -- the
  * compass chrome has been removed app-wide, see [BackButton].
+ *
+ * [titleAlignment] defaults to left -- the house style everywhere else --
+ * but a screen with a leading [onBack] and a same-width trailing slot (the
+ * Museum's gear, say) can centre it instead and have the title land
+ * genuinely centred in the row, since the two reserved slots cancel out.
  */
 @Composable
 fun ScreenHeader(
@@ -39,6 +44,7 @@ fun ScreenHeader(
     subtitle: String? = null,
     onBack: (() -> Unit)? = null,
     onHome: (() -> Unit)? = null,
+    titleAlignment: Alignment.Horizontal = Alignment.Start,
     trailing: @Composable (() -> Unit)? = null,
 ) {
     val colors = RelicTheme.colors
@@ -58,6 +64,7 @@ fun ScreenHeader(
 
         Column(
             modifier = Modifier.weight(1f),
+            horizontalAlignment = titleAlignment,
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
             Text(

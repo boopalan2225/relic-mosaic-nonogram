@@ -324,6 +324,14 @@ fun RelicNavHost(
                             launchSingleTop = true
                         }
                     },
+                    // A locked sibling has nothing to dig; its card opens the
+                    // Museum instead, where an uninstalled expedition already
+                    // renders as "Locked" rather than dead-ending the tap.
+                    onOpenMuseum = {
+                        navController.navigate(Routes.MUSEUM) {
+                            popUpTo(Routes.HOME)
+                        }
+                    },
                     onBack = goBack,
                     onHome = homeAction(),
                 )
@@ -349,7 +357,6 @@ fun RelicNavHost(
                             ?.set(RESTORED_KEY, true)
                         navController.popBackStack()
                     },
-                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }

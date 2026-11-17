@@ -74,7 +74,13 @@ suspend fun PointerInputScope.detectBoardGestures(
 
                 travelled > viewConfiguration.touchSlop -> {
                     painting = true
-                    onPaintStart(change.position)
+                    // The stroke begins where the finger **landed**, not where
+                    // it happened to cross the slop threshold. Starting at the
+                    // current position skipped the first cell on quick swipes
+                    // and, worse, let the stroke's locked axis be decided by a
+                    // cell the player never pressed.
+                    onPaintStart(first.position)
+                    onPaintContinue(change.position)
                     change.consume()
                 }
             }

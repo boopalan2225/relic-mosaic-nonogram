@@ -65,6 +65,7 @@ fun MuseumScreen(
                 state.totalPuzzles,
             ),
             onBack = onBack, onHome = onHome,
+            titleAlignment = Alignment.CenterHorizontally,
             trailing = {
                 SettingsButton(onSettings)
             },

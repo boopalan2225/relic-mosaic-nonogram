@@ -78,11 +78,6 @@ data class RelicColors(
 
     /** The single rule drawn around the whole puzzle board. */
     val boardFrame: Color,
-    /** Wash over the row and column of the cell under the finger. */
-    val crosshair: Color,
-    /** Chip behind the clue numbers those crosshair cells answer to. */
-    val crosshairClue: Color,
-    /** Fill of the selected half of the fill/cross toggle. */
     /** Fill of the banner badge on the current-expedition card. */
     val ribbon: Color,
     /** Lettering on [ribbon]. */
@@ -123,6 +118,20 @@ data class RelicColors(
     val heroCtaOnColor: Color,
     /** Ground behind a shortcut card's transparent artwork. Never a tint over it. */
     val shortcutArtWash: Color,
+
+    // The dig table: the puzzle screen's own jewel-green surfaces. Separate
+    // tokens rather than reused hero ones because the hero card is parchment
+    // in light theme and this is deliberately not.
+    val jewelField: Color,
+    val jewelFieldDeep: Color,
+    val jewelPanel: Color,
+    val jewelPanelDeep: Color,
+    val jewelOnPanel: Color,
+    val jewelOnPanelMuted: Color,
+    val jewelBoard: Color,
+    val jewelBoardLine: Color,
+    val jewelBoardRule: Color,
+    val jewelCross: Color,
 ) {
     /**
      * Fill for a correct cell when solid-fill mode is on.
@@ -163,8 +172,6 @@ private val LightRelicColors = RelicColors(
     homeFooterGround = LightHomeFooterGround,
     onScenery = OnScenery,
     boardFrame = LightBoardFrame,
-    crosshair = LightCrosshair,
-    crosshairClue = LightCrosshairClue,
     ribbon = LightRibbon,
     onRibbon = LightOnRibbon,
     paintSelected = PaintSelected,
@@ -182,6 +189,16 @@ private val LightRelicColors = RelicColors(
     heroCtaDeep = LightHeroCtaDeep,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = LightShortcutArtWash,
+    jewelField = LightJewelField,
+    jewelFieldDeep = LightJewelFieldDeep,
+    jewelPanel = LightJewelPanel,
+    jewelPanelDeep = LightJewelPanelDeep,
+    jewelOnPanel = JewelOnPanel,
+    jewelOnPanelMuted = JewelOnPanelMuted,
+    jewelBoard = LightJewelBoard,
+    jewelBoardLine = LightJewelBoardLine,
+    jewelBoardRule = LightJewelBoardRule,
+    jewelCross = LightJewelCross,
 )
 
 private val DarkRelicColors = RelicColors(
@@ -210,8 +227,6 @@ private val DarkRelicColors = RelicColors(
     homeFooterGround = DarkHomeFooterGround,
     onScenery = OnScenery,
     boardFrame = DarkBoardFrame,
-    crosshair = DarkCrosshair,
-    crosshairClue = DarkCrosshairClue,
     ribbon = DarkRibbon,
     onRibbon = DarkOnRibbon,
     paintSelected = PaintSelected,
@@ -229,6 +244,16 @@ private val DarkRelicColors = RelicColors(
     heroCtaDeep = DarkHeroCtaDeep,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = DarkShortcutArtWash,
+    jewelField = DarkJewelField,
+    jewelFieldDeep = DarkJewelFieldDeep,
+    jewelPanel = DarkJewelPanel,
+    jewelPanelDeep = DarkJewelPanelDeep,
+    jewelOnPanel = JewelOnPanel,
+    jewelOnPanelMuted = JewelOnPanelMuted,
+    jewelBoard = DarkJewelBoard,
+    jewelBoardLine = DarkJewelBoardLine,
+    jewelBoardRule = DarkJewelBoardRule,
+    jewelCross = DarkJewelCross,
 )
 
 private val LocalRelicColors = staticCompositionLocalOf<RelicColors> {

@@ -46,7 +46,7 @@ fun HintCard(hint: HintResult, onDismiss: () -> Unit, modifier: Modifier = Modif
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(colors.surface, shape)
+            .background(colors.jewelPanel, shape)
             .border(1.dp, colors.gold, shape)
             .padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
@@ -59,12 +59,12 @@ fun HintCard(hint: HintResult, onDismiss: () -> Unit, modifier: Modifier = Modif
             Text(
                 text = hint.explain(),
                 style = MaterialTheme.typography.bodyMedium,
-                color = colors.textPrimary,
+                color = colors.jewelOnPanel,
             )
         }
 
         TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.hint_dismiss))
+            Text(stringResource(R.string.hint_dismiss), color = colors.gold)
         }
     }
 }

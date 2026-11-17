@@ -29,7 +29,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
  * The expedition map: a painted band, a sheet of parchment, the dig, one
- * action, and the rest of the category.
+ * action, and a shelf of where to dig next.
  *
  * ### What this screen is not any more
  *
@@ -53,6 +53,7 @@ fun ExpeditionMapScreen(
     viewModel: ExpeditionMapViewModel,
     onDig: (PlotCoord) -> Unit,
     onOpenExpedition: (String) -> Unit,
+    onOpenMuseum: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -77,6 +78,7 @@ fun ExpeditionMapScreen(
                 onPlotTap = viewModel::selectPlot,
                 onDig = onDig,
                 onOpenExpedition = onOpenExpedition,
+                onOpenMuseum = onOpenMuseum,
                 onBack = onBack,
                 onHome = onHome,
             )
@@ -91,6 +93,7 @@ private fun MapContent(
     onPlotTap: (PlotCoord) -> Unit,
     onDig: (PlotCoord) -> Unit,
     onOpenExpedition: (String) -> Unit,
+    onOpenMuseum: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
 ) {
@@ -162,9 +165,11 @@ private fun MapContent(
             )
 
             ExpeditionFilmstrip(
-                siblings = state.siblings,
+                shelf = state.shelf,
+                moreInMuseum = state.moreInMuseum,
                 cache = cache,
                 onOpen = onOpenExpedition,
+                onOpenMuseum = onOpenMuseum,
             )
         }
     }

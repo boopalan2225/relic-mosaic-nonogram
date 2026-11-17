@@ -1,38 +1,24 @@
 package com.clevercorner.relic.ui.map
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.ui.common.BackButton
-import com.clevercorner.relic.ui.common.CategoryGlyph
-import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.HeaderScene
 import com.clevercorner.relic.ui.common.SceneryHeader
-import com.clevercorner.relic.ui.common.descriptionRes
-import com.clevercorner.relic.ui.common.goldFrame
-import com.clevercorner.relic.ui.common.heroSurfaceGradient
-import com.clevercorner.relic.ui.common.labelRes
+import com.clevercorner.relic.ui.common.paintedBandHeight
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -56,7 +42,6 @@ fun MapHeaderBand(
     onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
-    val colors = RelicTheme.colors
 
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // The band's height is decided here because this is the only scope
@@ -67,8 +52,7 @@ fun MapHeaderBand(
         // how the back button ended up sitting on top of the category
         // emblem on first run.
         val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-        val painted = (maxWidth / BandAspect).coerceIn(BandMinHeight, BandMaxHeight)
-        val height = statusBar + painted
+        val height = statusBar + paintedBandHeight(maxWidth, BandAspect, BandMinHeight, BandMaxHeight)
 
         SceneryHeader(
             scene = HeaderScene.EXPEDITION,
@@ -106,20 +90,4 @@ private const val BandAspect = 3.2f
 private val BandMinHeight = 118.dp
 private val BandMaxHeight: Dp = 168.dp
 
-/** How much of the band's width the category block may use before the arch. */
-private const val IdentityWidthShare = 0.58f
-
 private val ChromeInset = 14.dp
-
-/**
- * Clears the parchment sheet, which is pulled up over the band's foot, and
- * keeps the block off the back button stacked above it.
- */
-private val IdentityBottomInset = 16.dp
-
-private val EmblemSize = 44.dp
-private val EmblemCorner = 13.dp
-private val EmblemGlyphSize = 24.dp
-
-/** The tagline sits a shade under the title without dropping below 4.5:1. */
-private const val TaglineAlpha = 0.92f

@@ -121,3 +121,20 @@ fun SceneryHeader(
 
 /** How dark the text wash gets at its strongest, left-hand end. */
 private const val ScrimAlpha = 0.55f
+
+/**
+ * How tall a painted band should be for the width it has been given.
+ *
+ * Shared by every band rather than re-guessed per screen: the clamps are
+ * the interesting part and they are a property of *the painting*, not of
+ * the screen showing it. Without the ceiling a tablet gets a billboard;
+ * without the floor a small phone squeezes the band until the chrome
+ * standing on it overlaps whatever is written below.
+ *
+ * Callers add their own insets. A band that bleeds behind the status bar
+ * needs the painted ratio *plus* that strip, and one drawn inside the safe
+ * area does not — which is exactly the kind of thing that cannot be
+ * decided here.
+ */
+fun paintedBandHeight(width: Dp, aspect: Float, min: Dp, max: Dp): Dp =
+    (width / aspect).coerceIn(min, max)

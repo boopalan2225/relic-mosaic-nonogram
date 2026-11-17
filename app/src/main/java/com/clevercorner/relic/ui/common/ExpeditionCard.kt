@@ -1,13 +1,19 @@
 package com.clevercorner.relic.ui.common
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -18,7 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.draw.blur
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -86,35 +92,61 @@ fun ExpeditionCard(
         enabled = playable,
         modifier = modifier.fillMaxWidth(),
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = colors.surface),
+        colors = CardDefaults.cardColors(containerColor = colors.heroSurface),
+        border = BorderStroke(FrameWidth, goldFrame()),
     ) {
         Column {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .background(colors.action)
+                    .background(heroSurfaceGradient())
                     .padding(horizontal = 10.dp, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                CategoryGlyph(summary.category, Color.White, size = 16.dp)
+                CategoryGlyph(summary.category, colors.heroOnSurface, size = 16.dp)
                 Text(
                     text = category,
                     style = MaterialTheme.typography.labelMedium,
                     fontWeight = FontWeight.Bold,
-                    color = Color.White,
+                    color = colors.heroOnSurface,
                     maxLines = 1,
                 )
             }
 
-            ArtworkFitted(
-                image = image,
-                asset = summary.expedition.art,
-                placeholder = colors.plotCover,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .aspectRatio(1.1f),
-            )
+            Box {
+                ArtworkFitted(
+                    image = image,
+                    asset = summary.expedition.art,
+                    placeholder = colors.plotCover,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .aspectRatio(1.1f)
+                        // Blurred, not just unreachable: this is the same
+                        // "not yet installed" state the map's filmstrip
+                        // shows with a blur rather than a flat disable, so
+                        // a not-yet-unlocked exhibit reads as something to
+                        // want rather than something broken.
+                        .then(if (!playable) Modifier.blur(LockedArtBlurRadius) else Modifier),
+                )
+                if (!playable) {
+                    Box(
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .background(colors.heroSurface.copy(alpha = LockedVeilAlpha)),
+                    )
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(LockDiscSize)
+                            .background(heroSurfaceGradient(), CircleShape)
+                            .border(FrameWidth, goldFrame(), CircleShape),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        LockGlyph(colors.heroOnSurface, size = LockGlyphSize)
+                    }
+                }
+            }
 
             Column(
                 modifier = Modifier.padding(12.dp),
@@ -129,20 +161,14 @@ fun ExpeditionCard(
                 )
 
                 if (!playable) {
-                    // Not yet installed. Said plainly with a lock, rather
-                    // than a 0/36 bar that would misread as "not started"
-                    // about something that does not exist yet.
-                    Row(
-                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        LockGlyph(colors.textSecondary, size = 14.dp)
-                        Text(
-                            text = stringResource(R.string.expedition_locked),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = colors.textSecondary,
-                        )
-                    }
+                    // The medallion over the art already says "locked" --
+                    // this is the plain-language version for anyone who
+                    // cannot see it, not a second visual cue.
+                    Text(
+                        text = stringResource(R.string.expedition_locked),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = colors.textSecondary,
+                    )
                 } else if (showProgress) {
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -169,3 +195,12 @@ fun ExpeditionCard(
         }
     }
 }
+
+/** Enough blur to lose detail, not enough to lose the painting's palette. */
+private val LockedArtBlurRadius = 9.dp
+
+/** Enough of the painting to tempt, not enough to spend the reveal. */
+private const val LockedVeilAlpha = 0.5f
+
+private val LockDiscSize = 48.dp
+private val LockGlyphSize = 26.dp

@@ -29,20 +29,24 @@ data class Catalog(
     val totalPuzzles: Int get() = expeditions.sumOf(Expedition::plotCount)
 
     /**
-     * Every expedition in the same category as [expeditionId], in catalogue
-     * order and **including** the expedition itself.
+     * A short, catalogue-order shelf for the map's "where next" row:
+     * [expeditionId] always first -- however deep it actually sits in the
+     * manifest, the current dig is the one card that must never scroll out
+     * of reach -- followed by up to [limit] - 1 others in catalogue order.
      *
-     * Including it is deliberate: the map's filmstrip draws the whole
-     * category with the current dig highlighted in place, so "the others"
-     * would only force the caller to rebuild the row it actually wants.
-     * Unknown ids give an empty list rather than a guess.
+     * Deliberately not "every expedition in this category" any more: most
+     * categories only hold one or two, so that row was never going to grow
+     * past a couple of cards no matter how big the catalogue got. This
+     * shelf draws from the *whole* catalogue instead, and deliberately
+     * stops at [limit] rather than listing everything -- the Museum is
+     * where "everything" already lives; this is a few doors over, not the
+     * whole building. Unknown ids throw, same as [expedition].
      */
-    fun siblingsOf(expeditionId: String): List<Expedition> =
-        groupOf(expeditionId)?.expeditions.orEmpty()
-
-    /** The category group holding [expeditionId], or null if nothing does. */
-    private fun groupOf(expeditionId: String): CategoryGroup? =
-        groups.firstOrNull { group -> group.expeditions.any { it.id == expeditionId } }
+    fun shelfFor(expeditionId: String, limit: Int): List<Expedition> {
+        val current = expedition(expeditionId)
+        val others = expeditions.filterNot { it.id == expeditionId }
+        return (listOf(current) + others).take(limit)
+    }
 }
 
 /**

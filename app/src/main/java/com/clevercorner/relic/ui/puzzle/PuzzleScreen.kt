@@ -3,25 +3,18 @@ package com.clevercorner.relic.ui.puzzle
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -31,48 +24,40 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
-import com.clevercorner.relic.domain.art.MapGrid
-import com.clevercorner.relic.domain.art.PlotCoord
-import com.clevercorner.relic.domain.art.SourceSize
 import com.clevercorner.relic.ui.art.plotArtwork
-import com.clevercorner.relic.ui.common.BackButton
-import com.clevercorner.relic.ui.common.SettingsButton
-import com.clevercorner.relic.ui.common.CrossGlyph
-import com.clevercorner.relic.ui.common.LightbulbGlyph
-import com.clevercorner.relic.ui.common.PlotThumbnail
-import com.clevercorner.relic.ui.common.UndoGlyph
-import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.theme.RelicTheme
-import androidx.compose.ui.graphics.ImageBitmap
-import kotlin.math.roundToInt
 
 /**
- * Puzzle screen: clues, board, and the few controls a calm puzzle needs.
+ * The dig table: a jewel-green field, a stepped clue-and-grid assembly on
+ * it, and the few controls a calm puzzle needs.
  *
- * No timer, no lives, no fail state. Section 1, and it is load-bearing for the
- * whole product rather than a nicety.
+ * No timer, no lives, no fail state. Section 1, and it is load-bearing for
+ * the whole product rather than a nicety.
+ *
+ * The teal field is the puzzle screen's own identity, not a parchment page
+ * wearing a tint -- it is deliberately the one screen in Relic that reads
+ * as a table rather than a page, because a dig table is what the board
+ * actually is. Dark theme only takes the lights down on the same table.
  */
 @Composable
 fun PuzzleScreen(
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
-    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -82,22 +67,55 @@ fun PuzzleScreen(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.background),
+            .background(Brush.verticalGradient(listOf(colors.jewelField, colors.jewelFieldDeep))),
     ) {
+        FieldFlourishes(Modifier.fillMaxSize())
+
         when (state.phase) {
             PuzzlePhase.LOADING -> CircularProgressIndicator(Modifier.align(Alignment.Center))
 
             PuzzlePhase.FAILED_TO_LOAD -> Text(
                 text = state.error ?: "Could not load this puzzle",
-                color = colors.textSecondary,
+                color = colors.jewelOnPanelMuted,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .align(Alignment.Center)
                     .padding(32.dp),
             )
 
-            else -> PuzzleContent(state, viewModel, onBackToMap, onHome, onSettings)
+            else -> PuzzleContent(state, viewModel, onBackToMap, onSettings)
         }
+    }
+}
+
+/**
+ * Two faint gold arcs on the field, echoing the mosaic arches elsewhere in
+ * the app's art. Purely atmospheric: drawn once, under everything, at low
+ * alpha, and never interactive or informative.
+ */
+@Composable
+private fun FieldFlourishes(modifier: Modifier = Modifier) {
+    val colors = RelicTheme.colors
+    Canvas(modifier) {
+        val stroke = size.minDimension * 0.012f
+        drawArc(
+            color = colors.gold.copy(alpha = 0.08f),
+            startAngle = 150f,
+            sweepAngle = 70f,
+            useCenter = false,
+            topLeft = Offset(-size.width * 0.35f, -size.height * 0.08f),
+            size = Size(size.width * 0.9f, size.width * 0.9f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke),
+        )
+        drawArc(
+            color = colors.gold.copy(alpha = 0.06f),
+            startAngle = 300f,
+            sweepAngle = 80f,
+            useCenter = false,
+            topLeft = Offset(size.width * 0.45f, size.height * 0.78f),
+            size = Size(size.width * 0.95f, size.width * 0.95f),
+            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke),
+        )
     }
 }
 
@@ -106,18 +124,31 @@ private fun PuzzleContent(
     state: PuzzleUiState,
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
-    onHome: (() -> Unit)?,
     onSettings: () -> Unit,
 ) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
+    // The board will not draw without a session either, but the panel and
+    // the toolbar around it have no business appearing before the puzzle.
     val session = state.session ?: return
     val colors = RelicTheme.colors
 
     // 20 distinct clue strings per puzzle, so the cache never thrashes.
     val measurer = rememberTextMeasurer(cacheSize = 64)
-    val clueStyle = MaterialTheme.typography.labelMedium.copy(color = colors.textSecondary)
+    // The clues now sit on the dig table's own panels, drawn inside the
+    // board canvas -- see [BoardPalette] -- so their ink is panel ink, not
+    // page ink.
+    val clueStyle = MaterialTheme.typography.labelMedium.copy(color = colors.jewelOnPanel)
+    // A finished line's numbers are spent. Faded rather than hidden, and
+    // only to 0.65: the player still has to read them to count the line
+    // next door, so this is a "done" state, not a disabled one.
+    val clueDoneStyle = clueStyle.copy(color = colors.jewelOnPanelMuted.copy(alpha = 0.75f))
 
+    val plotNumber = expedition.grid.indexOf(plot) + 1
+
+    // Gutters are sized from the actual clue counts, so a puzzle whose
+    // longest row clue is one number does not reserve space for five. The
+    // panel needs them as much as the board does: it is cut to fit.
     val maxRowClues = remember(session.puzzleId) {
         session.clues.rows.maxOf { it.runs.size.coerceAtLeast(1) }
     }
@@ -125,44 +156,83 @@ private fun PuzzleContent(
         session.clues.columns.maxOf { it.runs.size.coerceAtLeast(1) }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(horizontal = 16.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        PuzzleHeader(state, onBackToMap, onHome, onSettings)
+    Column(Modifier.fillMaxSize()) {
+        // Not drawn: this is the board's tick, thump and click. Hoisted to
+        // the content root so it survives the board being rebuilt.
+        BoardFeedback(state)
 
-        Box(
+        PuzzleHeaderBand(
+            title = expedition.title,
+            plotLabel = stringResource(R.string.puzzle_plot, plotNumber, expedition.plotCount),
+            progress = state.progress,
+            found = session.foundCount,
+            target = session.targetCount,
+            // Back leaves the plot for the map it came from -- the same
+            // action the finished state's button has always offered, now
+            // reachable before you solve it too.
+            onBack = onBackToMap,
+            onSettings = onSettings,
+        )
+
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f)
+                .fillMaxSize()
+                .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            BoardViewport(
-                state = state,
-                viewModel = viewModel,
-                maxRowClues = maxRowClues,
-                maxColumnClues = maxColumnClues,
-                measurer = measurer,
-                clueStyle = clueStyle,
-            )
-        }
+            BoardSlot(
+                aspect = boardAspectRatio(session.size, maxRowClues, maxColumnClues),
+                modifier = Modifier.weight(1f),
+            ) {
+                BoardViewport(
+                    state = state,
+                    viewModel = viewModel,
+                    maxRowClues = maxRowClues,
+                    maxColumnClues = maxColumnClues,
+                    measurer = measurer,
+                    clueStyle = clueStyle,
+                    clueDoneStyle = clueDoneStyle,
+                )
+            }
 
-        state.hint?.let { hint ->
-            HintCard(hint = hint, onDismiss = viewModel::dismissHint)
-        }
+            state.hint?.let { hint ->
+                HintCard(hint = hint, onDismiss = viewModel::dismissHint)
+            }
 
-        if (state.isComplete) {
-            RestoredActions(onBackToMap)
-        } else {
-            SolvingControls(state, viewModel)
-            FieldNoteCard(
-                artwork = state.artwork,
-                source = expedition.art.size,
-                grid = expedition.grid,
-                plot = plot,
-                note = expedition.note,
-            )
+            if (state.isComplete) {
+                RestoredActions(tiles = session.targetCount, onBackToMap = onBackToMap)
+            } else {
+                SolvingControls(state, viewModel)
+            }
+        }
+    }
+}
+
+/**
+ * Sizes the board's canvas and nothing more.
+ *
+ * There is no surface, frame or padding drawn here any more. The stepped
+ * clue panels and the cream sheet are objects on the dig table in their
+ * own right now -- see `drawCluePanels`/`drawSheet` in
+ * [PuzzleBoardDrawing.kt] -- and they are painted directly on the teal
+ * field by the board's own canvas, at exactly the rect [layoutBoard]
+ * computes. A second frame wrapped around the outside would double the
+ * gold rule the mock shows once, around the grid itself.
+ */
+@Composable
+private fun BoardSlot(
+    aspect: Float,
+    modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
+) {
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        // Width-first, then capped by the height on offer: a wide board on
+        // a short screen must shrink rather than overflow the column.
+        val width = minOf(maxWidth, maxHeight * aspect)
+        val height = minOf(maxHeight, width / aspect)
+
+        Box(Modifier.width(width).height(height)) {
+            content()
         }
     }
 }
@@ -187,13 +257,14 @@ private fun BoardViewport(
     viewModel: PuzzleViewModel,
     maxRowClues: Int,
     maxColumnClues: Int,
-    measurer: androidx.compose.ui.text.TextMeasurer,
-    clueStyle: androidx.compose.ui.text.TextStyle,
+    measurer: TextMeasurer,
+    clueStyle: TextStyle,
+    clueDoneStyle: TextStyle,
 ) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
     val session = state.session ?: return
-    val colors = RelicTheme.colors
+    val boardPalette = rememberBoardPalette()
 
     var scale by remember(session.puzzleId) { mutableFloatStateOf(1f) }
     var offset by remember(session.puzzleId) { mutableStateOf(Offset.Zero) }
@@ -261,13 +332,13 @@ private fun BoardViewport(
                 artwork = state.artwork,
                 artPlacement = placement,
                 layout = layout,
-                colors = colors,
+                palette = boardPalette,
                 isComplete = state.isComplete,
                 solidFill = state.solidFillMode,
                 hintCells = state.hintCells,
                 focus = state.focusedCell,
             )
-            drawClues(session, layout, measurer, clueStyle, colors, state.focusedCell)
+            drawClues(session, layout, measurer, clueStyle, clueDoneStyle)
         }
 
         if (boardLayout != null && interactive) {
@@ -285,288 +356,3 @@ private fun BoardViewport(
 
 /** Enough magnification to make a 10x10 board comfortable, not a microscope. */
 private const val MAX_BOARD_ZOOM = 3.5f
-
-/**
- * Back, a centered "Title / Plot N of total" and the hint count + settings --
- * matching the concept's puzzle header exactly, rather than the badge-and-
- * thumbnail layout an earlier pass invented.
- */
-@Composable
-private fun PuzzleHeader(
-    state: PuzzleUiState,
-    onBackToMap: () -> Unit,
-    onHome: (() -> Unit)?,
-    onSettings: () -> Unit,
-) {
-    val expedition = state.expedition ?: return
-    val plot = state.plot ?: return
-    val colors = RelicTheme.colors
-
-    val plotNumber = expedition.grid.indexOf(plot) + 1
-    val plotText = stringResource(R.string.puzzle_plot, plotNumber, expedition.plotCount)
-
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        // Back leaves the plot for the map it came from, which is exactly
-        // what `onBackToMap` already did for the button on the finished
-        // state -- same action, now reachable before you solve it too.
-        //
-        // The compass Home button that used to sit here is gone app-wide;
-        // Back is the only drawn navigation control in this header now.
-        BackButton(onBackToMap)
-
-        Column(
-            modifier = Modifier.weight(1f),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(1.dp),
-        ) {
-            Text(
-                text = expedition.title,
-                style = MaterialTheme.typography.titleMedium,
-                color = colors.textPrimary,
-                maxLines = 2,
-                textAlign = TextAlign.Center,
-            )
-            Text(
-                text = plotText,
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.textSecondary,
-                maxLines = 1,
-                textAlign = TextAlign.Center,
-            )
-        }
-
-        SettingsButton(onSettings)
-    }
-}
-
-@Composable
-private fun SolvingControls(state: PuzzleUiState, viewModel: PuzzleViewModel) {
-    val colors = RelicTheme.colors
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        PaintModeToggle(state.paintMode, viewModel::setPaintMode)
-
-        Box(
-            Modifier
-                .size(width = 1.dp, height = 32.dp)
-                .background(colors.gridLineMajor),
-        )
-
-        PillButton(
-            onClick = viewModel::undo,
-            enabled = state.canUndo,
-            modifier = Modifier.weight(1f),
-        ) {
-            UndoGlyph(if (state.canUndo) colors.textPrimary else colors.textSecondary)
-            Spacer(Modifier.size(6.dp))
-            Text(stringResource(R.string.puzzle_undo), color = colors.textPrimary)
-        }
-
-        PillButton(
-            onClick = viewModel::useHint,
-            enabled = state.hintsRemaining > 0,
-            modifier = Modifier.weight(1f),
-        ) {
-            LightbulbGlyph(if (state.hintsRemaining > 0) colors.gold else colors.textSecondary)
-            Spacer(Modifier.size(6.dp))
-            Text(stringResource(R.string.puzzle_hint), color = colors.textPrimary)
-            Spacer(Modifier.size(6.dp))
-            HintCountBadge(state.hintsRemaining)
-        }
-    }
-}
-
-/**
- * The board toolbar's button shape: a bordered pill on the surface.
- *
- * One definition for Undo and Hint rather than two `OutlinedButton`s with
- * matching-by-accident padding. Material's own outlined button brings a
- * colour scheme and corner radius that would both have to be overridden
- * here anyway.
- */
-@Composable
-private fun PillButton(
-    onClick: () -> Unit,
-    enabled: Boolean,
-    modifier: Modifier = Modifier,
-    content: @Composable RowScope.() -> Unit,
-) {
-    val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier = modifier
-            // Section 7: 48dp minimum for anything tappable.
-            .heightIn(min = 48.dp)
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.gridLineMajor, shape)
-            .alpha(if (enabled) 1f else 0.45f)
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 14.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-        content = content,
-    )
-}
-
-/**
- * Hints left, on the Hint button itself.
- *
- * This used to be a separate chip up in the header, which meant the control
- * and the number it governs sat at opposite ends of the screen. The design
- * puts them together and it is plainly right.
- *
- * The label takes Material's `onPrimary` rather than a hardcoded white:
- * white clears 5:1 on the light teal but only 2.9:1 on the brighter dark-
- * theme teal, and `onPrimary` is already the per-theme answer to exactly
- * that question.
- */
-@Composable
-private fun HintCountBadge(count: Int) {
-    val colors = RelicTheme.colors
-    Box(
-        modifier = Modifier
-            .size(22.dp)
-            .background(if (count > 0) colors.action else colors.textSecondary, CircleShape),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = count.toString(),
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onPrimary,
-        )
-    }
-}
-
-/**
- * Fill/Cross as one segmented control rather than two separate chips.
- *
- * The two marks are mutually exclusive paint modes, not independent filters,
- * so a single toggle with a moving highlight communicates "pick one" at a
- * glance in a way two chips sitting side by side do not.
- *
- * A pill with an inset chip, per the design: the selected half is a warm
- * cream key that reads as pressed in both themes, rather than the teal fill
- * it used to take -- teal is the app's "go" colour and a paint mode is a
- * state, not an action.
- */
-@Composable
-private fun PaintModeToggle(mode: PaintMode, onModeChange: (PaintMode) -> Unit) {
-    val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier = Modifier
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.gridLineMajor, shape)
-            .padding(4.dp),
-        horizontalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        PaintMode.entries.forEach { entry ->
-            val selected = mode == entry
-            val tint = if (selected) colors.paintOnSelected else colors.textSecondary
-            Box(
-                modifier = Modifier
-                    .size(width = 52.dp, height = 40.dp)
-                    .clip(shape)
-                    .background(if (selected) colors.paintSelected else Color.Transparent)
-                    .clickable { onModeChange(entry) },
-                contentAlignment = Alignment.Center,
-            ) {
-                when (entry) {
-                    PaintMode.FILL -> FilledSquareGlyph(tint)
-                    PaintMode.CROSS -> CrossGlyph(tint)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun FilledSquareGlyph(tint: Color) {
-    Box(
-        modifier = Modifier
-            .size(16.dp)
-            .background(tint, RoundedCornerShape(3.dp)),
-    )
-}
-
-/**
- * A collapsible discovery note, tappable to expand.
- *
- * The thumbnail reuses the plot's own artwork crop, matching the concept's
- * field-note card without a second illustration to source or ship.
- */
-@Composable
-private fun FieldNoteCard(
-    artwork: ImageBitmap?,
-    source: SourceSize,
-    grid: MapGrid,
-    plot: PlotCoord,
-    note: String,
-) {
-    val colors = RelicTheme.colors
-    var expanded by remember { mutableStateOf(false) }
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
-            .background(colors.surface)
-            .clickable { expanded = !expanded }
-            .padding(10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-    ) {
-        PlotThumbnail(
-            artwork = artwork,
-            source = source,
-            grid = grid,
-            plot = plot,
-            placeholder = colors.plotCover,
-            modifier = Modifier.size(40.dp),
-        )
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.puzzle_field_note),
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.textPrimary,
-            )
-            Text(
-                text = note,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary,
-                maxLines = if (expanded) Int.MAX_VALUE else 2,
-            )
-        }
-    }
-}
-
-@Composable
-private fun RestoredActions(onBackToMap: () -> Unit) {
-    val colors = RelicTheme.colors
-
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text(
-            text = stringResource(R.string.puzzle_restored),
-            style = MaterialTheme.typography.titleMedium,
-            color = colors.textPrimary,
-        )
-        Button(
-            onClick = onBackToMap,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 48.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = colors.action),
-        ) {
-            Text(stringResource(R.string.puzzle_back_to_map))
-        }
-    }
-}

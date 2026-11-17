@@ -47,9 +47,14 @@ fun DrawScope.drawCheckGlyph(center: Offset, radius: Float, color: Color) {
 }
 
 fun DrawScope.drawLockGlyph(center: Offset, radius: Float, color: Color) {
-    val stroke = radius * 0.26f
-    val shackleRadius = radius * 0.5f
-    val shackleCenter = Offset(center.x, center.y - radius * 0.15f)
+    // An ironbound clasp rather than a flat padlock blob: the shackle and
+    // the body are both outlines -- the same "hollow metal" trick
+    // [drawGearGlyph] uses -- so the glyph reads as forged hardware sitting
+    // *on* whatever it is drawn over (a card, a medallion, parchment)
+    // rather than a solid icon stamped flat on top of it.
+    val stroke = radius * 0.22f
+    val shackleRadius = radius * 0.46f
+    val shackleCenter = Offset(center.x, center.y - radius * 0.22f)
     drawArc(
         color = color,
         startAngle = 180f,
@@ -59,12 +64,23 @@ fun DrawScope.drawLockGlyph(center: Offset, radius: Float, color: Color) {
         size = Size(shackleRadius * 2, shackleRadius * 2),
         style = Stroke(width = stroke, cap = StrokeCap.Round),
     )
-    val bodySize = Size(radius * 1.3f, radius * 0.9f)
+
+    val bodySize = Size(radius * 1.5f, radius * 1.05f)
+    val bodyTopLeft = Offset(center.x - bodySize.width / 2f, center.y - radius * 0.06f)
     drawRoundRect(
         color = color,
-        topLeft = Offset(center.x - bodySize.width / 2f, center.y - radius * 0.05f),
+        topLeft = bodyTopLeft,
         size = bodySize,
-        cornerRadius = CornerRadius(radius * 0.18f),
+        cornerRadius = CornerRadius(radius * 0.22f),
+        style = Stroke(width = stroke * 0.85f),
+    )
+
+    // The keyhole: the one filled mark on the glyph, sitting in the body's
+    // hollow centre where it reads clearly against whatever sits behind.
+    drawCircle(
+        color = color,
+        radius = radius * 0.13f,
+        center = Offset(bodyTopLeft.x + bodySize.width / 2f, bodyTopLeft.y + bodySize.height * 0.55f),
     )
 }
 
@@ -80,10 +96,20 @@ fun DrawScope.drawInfoGlyph(center: Offset, radius: Float, color: Color) {
     )
 }
 
+/**
+ * A fuller collar, chunkier teeth and one engraved inner ring -- the flat
+ * eight-tooth ring this replaced read as a generic utility icon once it
+ * started sitting inside the gold-framed, gradient-filled chrome the rest
+ * of the app's buttons wear. The inner ring is cheap to add precisely
+ * because the collar is a [Stroke], not a fill: its centre is genuinely
+ * hollow, so a second ring drawn there composites against whatever the
+ * glyph sits on instead of disappearing into an opaque body of the same
+ * colour.
+ */
 fun DrawScope.drawGearGlyph(center: Offset, radius: Float, color: Color) {
-    val bodyRadius = radius * 0.55f
-    val toothLength = radius * 0.3f
-    val toothWidth = radius * 0.26f
+    val bodyRadius = radius * 0.6f
+    val toothLength = radius * 0.32f
+    val toothWidth = radius * 0.3f
     val teeth = 8
     repeat(teeth) { i ->
         rotate(degrees = 360f / teeth * i, pivot = center) {
@@ -91,11 +117,17 @@ fun DrawScope.drawGearGlyph(center: Offset, radius: Float, color: Color) {
                 color = color,
                 topLeft = Offset(center.x - toothWidth / 2f, center.y - bodyRadius - toothLength * 0.6f),
                 size = Size(toothWidth, toothLength),
-                cornerRadius = CornerRadius(toothWidth * 0.3f),
+                cornerRadius = CornerRadius(toothWidth * 0.32f),
             )
         }
     }
-    drawCircle(color = color, radius = bodyRadius, center = center, style = Stroke(width = bodyRadius * 0.5f))
+    drawCircle(color = color, radius = bodyRadius, center = center, style = Stroke(width = bodyRadius * 0.58f))
+    drawCircle(
+        color = color.copy(alpha = color.alpha * 0.5f),
+        radius = bodyRadius * 0.4f,
+        center = center,
+        style = Stroke(width = radius * 0.05f),
+    )
 }
 
 fun DrawScope.drawLightbulbGlyph(center: Offset, radius: Float, color: Color) {

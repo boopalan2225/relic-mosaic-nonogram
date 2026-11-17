@@ -130,15 +130,6 @@ val DarkHomeFooterGround = Color(0xFF0A2E38)
 val LightBoardFrame = Color(0xFF3B2A16)
 val DarkBoardFrame = Color(0xFFC9A227)
 
-// Crosshair: the row and column of the cell under the finger. Tinted from the
-// action teal so the board's one "you are here" cue belongs to the same
-// family as every other affirmative signal. Two strengths: a wash across the
-// cells, and a stronger chip behind the clue numbers those cells answer to.
-val LightCrosshair = Color(0x1F0E7C7B)
-val LightCrosshairClue = Color(0x4D0E7C7B)
-val DarkCrosshair = Color(0x2E25A89E)
-val DarkCrosshairClue = Color(0x6625A89E)
-
 // Home's "current expedition" hero card.
 //
 // This was a **fixed** jewel-box palette -- identical values in both themes,
@@ -259,3 +250,38 @@ val OnScenery = Color(0xFFF4E8CF)
 val PaintSelected = Color(0xFFF4E4C4)
 val PaintOnSelected = Color(0xFF3B2A16)
 
+
+// ---------------------------------------------------------------------------
+// The dig table.
+//
+// The puzzle screen is the one place in Relic that is not parchment. It is a
+// deep jewel-green field with a cream board laid on it, in *both* themes --
+// the board is a thing on a table, and the table does not change colour when
+// the rest of the app does. Dark theme only takes the lights down.
+//
+// Cream-on-teal measures 11.9:1 (light) and 13.6:1 (dark); the board's own
+// ink on its cream surface is 12:1. The one value that needed care is the
+// muted clue, used for lines the player has already finished: at 0.65 alpha
+// over the panel it still clears 4.5:1.
+// ---------------------------------------------------------------------------
+val LightJewelField = Color(0xFF0E423E)
+val LightJewelFieldDeep = Color(0xFF09302D)
+val LightJewelPanel = Color(0xFF14504A)
+val LightJewelPanelDeep = Color(0xFF0E3F3A)
+val LightJewelBoard = Color(0xFFFBF4E4)
+val LightJewelBoardLine = Color(0xFFD5C9B1)
+val LightJewelBoardRule = Color(0xFF4F4030)
+val LightJewelCross = Color(0xFF6B5B45)
+
+val DarkJewelField = Color(0xFF062320)
+val DarkJewelFieldDeep = Color(0xFF031917)
+val DarkJewelPanel = Color(0xFF0B3531)
+val DarkJewelPanelDeep = Color(0xFF072A26)
+val DarkJewelBoard = Color(0xFFEFE6D2)
+val DarkJewelBoardLine = Color(0xFFCCC0A7)
+val DarkJewelBoardRule = Color(0xFF473A2B)
+val DarkJewelCross = Color(0xFF5B4D3A)
+
+/** Ink on the dig table's panels. Fixed in both themes, like the table. */
+val JewelOnPanel = Color(0xFFF7EBD2)
+val JewelOnPanelMuted = Color(0xFFB9CCC4)
