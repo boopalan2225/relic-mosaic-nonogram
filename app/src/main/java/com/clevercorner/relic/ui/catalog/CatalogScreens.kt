@@ -22,9 +22,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
-import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.ExpeditionCard
-import com.clevercorner.relic.ui.common.GearGlyph
+import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -37,8 +36,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * visible from day one -- matching [ExpeditionCard]'s ribbon-and-progress
  * style everywhere it appears, including here -- so a player can see the
  * whole scope of the game, not just what they have already earned.
- * "Museum" is reached through one of Home's two doors, so it gets the same
- * Home control every other drill-down has, plus the trailing gear.
+ * "Museum" is reached through one of Home's two doors, and carries the
+ * trailing gear every settings-reachable screen does.
  */
 @Composable
 fun MuseumScreen(
@@ -67,9 +66,7 @@ fun MuseumScreen(
             ),
             onBack = onBack, onHome = onHome,
             trailing = {
-                CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
-                    GearGlyph(colors.textPrimary)
-                }
+                SettingsButton(onSettings)
             },
         )
 

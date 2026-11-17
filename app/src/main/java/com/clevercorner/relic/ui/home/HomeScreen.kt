@@ -36,6 +36,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -270,7 +271,8 @@ private fun HomeSettingsButton(
         )
         Text(
             text = stringResource(R.string.settings_title),
-            style = RelicTheme.type.body,
+            style = RelicTheme.type.actionLabel,
+            fontWeight = FontWeight.Bold,
             color = colors.heroOnSurface,
         )
     }

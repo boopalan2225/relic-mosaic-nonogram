@@ -89,8 +89,6 @@ fun ExpeditionTitleBlock(
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        LaurelSprigGlyph(colors.gold, mirrored = true, size = LaurelSize)
-
         Column(
             modifier = Modifier.weight(1f),
             verticalArrangement = Arrangement.spacedBy(4.dp),
@@ -119,7 +117,6 @@ fun ExpeditionTitleBlock(
             }
         }
 
-        LaurelSprigGlyph(colors.gold, size = LaurelSize)
     }
 }
 

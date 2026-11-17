@@ -28,7 +28,6 @@ import com.clevercorner.relic.ui.common.BackButton
 import com.clevercorner.relic.ui.common.CategoryGlyph
 import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.HeaderScene
-import com.clevercorner.relic.ui.common.HomeButton
 import com.clevercorner.relic.ui.common.SceneryHeader
 import com.clevercorner.relic.ui.common.descriptionRes
 import com.clevercorner.relic.ui.common.goldFrame
@@ -44,10 +43,11 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * the one piece of chrome that can tell a player which of four very
  * different collections they have wandered into.
  *
- * Chrome is Back, and Home only when Home would do something Back does not.
- * Settings and the old info dialog are gone: Settings is one tap away
- * through Home's gear, and the "info" the dialog held -- the expedition's
- * field note -- is now permanently on the sheet below.
+ * Chrome is Back, full stop. The compass Home button that used to share
+ * this row is gone app-wide; Settings and the old info dialog were already
+ * gone before that -- Settings lives one tap away through Home's gear, and
+ * the "info" the dialog held -- the expedition's field note -- is now
+ * permanently on the sheet below.
  */
 @Composable
 fun MapHeaderBand(
@@ -86,63 +86,8 @@ fun MapHeaderBand(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 BackButton(onBack)
-                if (onHome != null) HomeButton(onHome)
-            }
-
-            Row(
-                modifier = Modifier
-                    .align(Alignment.BottomStart)
-                    .fillMaxWidth(IdentityWidthShare)
-                    .padding(start = ChromeInset, bottom = IdentityBottomInset),
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                CategoryEmblem(category)
-
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = stringResource(category.labelRes()),
-                        style = RelicTheme.type.displayTitle,
-                        color = colors.onScenery,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = stringResource(category.descriptionRes()),
-                        style = RelicTheme.type.body,
-                        color = colors.onScenery.copy(alpha = TaglineAlpha),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
             }
         }
-    }
-}
-
-/**
- * The category's mark, in a gold-framed tile.
- *
- * The vector glyph rather than a painted emblem per category: four more
- * paintings to carry, each needing a light and a dark cut, to say something
- * the word beside it already says. The frame and the material are Home's,
- * so the tile reads as a piece of the same set of objects.
- */
-@Composable
-private fun CategoryEmblem(category: ArtCategory) {
-    val shape = RoundedCornerShape(EmblemCorner)
-    Box(
-        modifier = Modifier
-            .size(EmblemSize)
-            .background(heroSurfaceGradient(), shape)
-            .border(FrameWidth, goldFrame(), shape),
-        contentAlignment = Alignment.Center,
-    ) {
-        CategoryGlyph(
-            category = category,
-            tint = RelicTheme.colors.heroOnSurface,
-            size = EmblemGlyphSize,
-        )
     }
 }
 

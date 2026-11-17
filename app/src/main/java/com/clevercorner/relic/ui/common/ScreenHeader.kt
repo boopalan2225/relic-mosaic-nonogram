@@ -16,7 +16,7 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * Title bar with a back action and an optional Home action.
+ * Title bar with a back action and optional trailing chrome.
  *
  * Not Material's TopAppBar: Relic wants a two-line editorial header on its own
  * paper background, and bending the app bar into that shape costs more than
@@ -27,8 +27,10 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * and both reserve their space when absent -- when this was "collapse the
  * gap if there is no button", the title jumped sideways between screens.
  *
- * [onBack] goes up one level; [onHome] leaves the whole drill. See
- * [BackButton] for why both exist and when each is drawn.
+ * [onBack] goes up one level. The optional [onHome] is accepted purely so
+ * callers that pass it through from a shared screen signature keep
+ * compiling; this header no longer draws a Home control for it -- the
+ * compass chrome has been removed app-wide, see [BackButton].
  */
 @Composable
 fun ScreenHeader(
@@ -48,17 +50,10 @@ fun ScreenHeader(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        // Back first, then Home: nearest destination nearest the edge, and
-        // the order never changes, so the control under the thumb does not
-        // depend on which screen you happen to be on.
         if (onBack != null) {
             BackButton(onBack)
         } else {
             Spacer(Modifier.size(CircleIconButtonSize))
-        }
-
-        if (onHome != null) {
-            HomeButton(onHome)
         }
 
         Column(

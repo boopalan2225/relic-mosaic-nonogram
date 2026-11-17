@@ -25,10 +25,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ArtworkFitted
-import com.clevercorner.relic.ui.common.CircleIconButton
-import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.BackButton
-import com.clevercorner.relic.ui.common.HomeButton
+import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -154,9 +152,9 @@ fun DailyDigScreen(
  * Shared header for the screens behind Home's two doors.
  *
  * They used to be tab roots with nowhere to go but sideways. With the tab bar
- * gone they are drill-downs, so each one gets the same Home control every
- * other drill-down has -- the back gesture still works, but it only ever
- * undoes one step.
+ * gone they are drill-downs, reachable only by Back -- the compass "Home"
+ * chrome that used to sit beside it is gone app-wide, so Back is the single
+ * drawn navigation control here.
  */
 @Composable
 private fun TabHeader(
@@ -174,15 +172,12 @@ private fun TabHeader(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         BackButton(onBack)
-        if (onHome != null) HomeButton(onHome)
         Text(
             text = title,
             style = MaterialTheme.typography.headlineSmall,
             color = colors.textPrimary,
             modifier = Modifier.weight(1f),
         )
-        CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
-            GearGlyph(colors.textPrimary)
-        }
+        SettingsButton(onSettings)
     }
 }

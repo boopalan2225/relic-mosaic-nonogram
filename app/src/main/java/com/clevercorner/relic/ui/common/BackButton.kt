@@ -9,8 +9,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 /**
  * "Up one level", as a [CircleIconButton].
  *
- * This reverses an earlier rule -- recorded in [HomeButton] and in
- * `RelicNavHost` -- that no screen should draw its own back control because
+ * This reverses an earlier rule -- recorded in the Home button's old kdoc and
+ * in `RelicNavHost` -- that no screen should draw its own back control because
  * "back is the system gesture's job". That argument was half right, and the
  * wrong half is worth spelling out so it does not get re-litigated:
  *
@@ -26,17 +26,19 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *   corner is reachable by people for whom that swipe is not, and it is
  *   reachable one-handed on a large screen where the far edge is not.
  *
- * What the old rule got *right* is kept: [HomeButton] is a different
- * control, not a louder version of this one. Back goes up exactly one
- * level; Home leaves an arbitrarily deep drill in a single tap. They are
- * only ever drawn together when they would actually do different things --
- * see `RelicNavHost`, which hides Home on any screen Back would already
- * take you home from.
+ * The chrome compass ("Home") button that used to sit beside this one has
+ * since been removed app-wide; Back is now the only drawn navigation
+ * control in every header. The reasoning above still stands for why a
+ * drawn control exists at all.
  *
- * The glyph is the plain chevron rather than something more ornate.
- * Everything else in the header is decoration the player can take or leave;
- * this is the control they reach for when they are lost, and a wayfinding
- * control is the wrong place to be charming.
+ * The ring is now cut from the same material as [CategoryEmblem] --
+ * `heroSurfaceGradient()` fill, `goldFrame()` border -- circular instead of
+ * the identity tile's rounded square, so it reads as the same family of
+ * chrome without borrowing the tile's shape. The chevron tints
+ * `heroOnSurface` rather than `textPrimary` for exactly the reason recorded
+ * against the Start Expedition CTA: a fill that changes between themes
+ * needs an on-colour that was actually checked against both of them, and
+ * `heroOnSurface` is the token built for that (9.0-12.5:1 either way).
  */
 @Composable
 fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
@@ -44,7 +46,10 @@ fun BackButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
         onClick = onClick,
         contentDescription = stringResource(R.string.cd_back),
         modifier = modifier,
+        background = heroSurfaceGradient(),
+        borderWidth = FrameWidth,
+        borderBrush = goldFrame(),
     ) {
-        ChevronLeftGlyph(RelicTheme.colors.textPrimary)
+        ChevronLeftGlyph(RelicTheme.colors.heroOnSurface)
     }
 }

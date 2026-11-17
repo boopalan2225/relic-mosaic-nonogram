@@ -52,10 +52,8 @@ import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.art.SourceSize
 import com.clevercorner.relic.ui.art.plotArtwork
 import com.clevercorner.relic.ui.common.BackButton
-import com.clevercorner.relic.ui.common.HomeButton
-import com.clevercorner.relic.ui.common.CircleIconButton
+import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.CrossGlyph
-import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.LightbulbGlyph
 import com.clevercorner.relic.ui.common.PlotThumbnail
 import com.clevercorner.relic.ui.common.UndoGlyph
@@ -315,8 +313,10 @@ private fun PuzzleHeader(
         // Back leaves the plot for the map it came from, which is exactly
         // what `onBackToMap` already did for the button on the finished
         // state -- same action, now reachable before you solve it too.
+        //
+        // The compass Home button that used to sit here is gone app-wide;
+        // Back is the only drawn navigation control in this header now.
         BackButton(onBackToMap)
-        if (onHome != null) HomeButton(onHome)
 
         Column(
             modifier = Modifier.weight(1f),
@@ -339,9 +339,7 @@ private fun PuzzleHeader(
             )
         }
 
-        CircleIconButton(onSettings, stringResource(R.string.cd_settings)) {
-            GearGlyph(colors.textPrimary)
-        }
+        SettingsButton(onSettings)
     }
 }
 
