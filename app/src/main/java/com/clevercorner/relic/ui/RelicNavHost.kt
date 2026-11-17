@@ -118,6 +118,11 @@ fun RelicNavHost(
     // else gets the insets applied for it here.
     val bleedsPastSystemBars = currentRoute == Routes.HOME || currentRoute == Routes.MAP
 
+    // Collected once up here rather than inside the Settings-only block
+    // below: the one ad slot at the bottom of this same composable needs it
+    // on every route, not just when Settings happens to be open.
+    val adsEnabled by container.saves.adsEnabled.collectAsStateWithLifecycle(initialValue = true)
+
     // Pop everything back to the start destination rather than pushing a
     // second Home on top of the stack -- otherwise "Home" would grow the back
     // stack, and the gesture would walk the player back down into the drill
@@ -240,6 +245,10 @@ fun RelicNavHost(
                     hapticsEnabled = hapticsEnabled,
                     onHapticsEnabledChange = { enabled ->
                         scope.launch { container.saves.setHapticsEnabled(enabled) }
+                    },
+                    adsEnabled = adsEnabled,
+                    onAdsEnabledChange = { enabled ->
+                        scope.launch { container.saves.setAdsEnabled(enabled) }
                     },
                     progress = SettingsProgress(
                         expeditionsCompleted = catalogState.recovered.size,
@@ -379,7 +388,13 @@ fun RelicNavHost(
         // Home is the one exception: it is the shop window, it is a painting
         // edge to edge, and a banner across the bottom of it is not a trade
         // worth making.
-        if (currentRoute != Routes.HOME) {
+        //
+        // `adsEnabled` off means this whole Box is never composed, not just
+        // the AdView inside it -- so there is no empty 50dp+padding gap left
+        // behind. The column above reclaims that space the same way it does
+        // on Home already, rather than the toggle swapping one placeholder
+        // for another.
+        if (currentRoute != Routes.HOME && adsEnabled) {
             Box(
                 Modifier
                     .fillMaxWidth()

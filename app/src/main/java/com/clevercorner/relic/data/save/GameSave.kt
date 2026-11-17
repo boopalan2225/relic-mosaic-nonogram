@@ -25,6 +25,13 @@ data class GameSaveDto(
     val soundEnabled: Boolean = true,
     /** A short haptic tick when a cell is marked. */
     val hapticsEnabled: Boolean = true,
+    /**
+     * The one ad slot in the app (see
+     * [com.clevercorner.relic.ui.common.AdBanner]). Off means off
+     * everywhere -- there is exactly one banner to hide, not a per-screen
+     * setting.
+     */
+    val adsEnabled: Boolean = true,
     val activeExpeditionId: String? = null,
     val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
 )

@@ -110,6 +110,12 @@
     <string name="settings_haptics">Haptic feedback</string>
     <string name="settings_haptics_body">A light tap on the glass when you mark a cell.</string>
 
+    <!-- Ads. One toggle controls the one banner slot in the whole app
+         (RelicNavHost's AdBanner); off hides it everywhere, not per-screen. -->
+    <string name="settings_ads">Ads</string>
+    <string name="settings_show_ads">Show ads</string>
+    <string name="settings_show_ads_body">Banner ads help keep Relic free. Turn them off any time -- the layout closes up the space, nothing else changes.</string>
+
     <!-- Progress. Mirrors the counts already shown on Home and the Museum,
          gathered into one place for a player checking in on everything. -->
     <string name="settings_progress">Progress</string>

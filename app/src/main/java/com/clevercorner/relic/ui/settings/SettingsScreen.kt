@@ -27,6 +27,7 @@ import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LockGlyph
 import com.clevercorner.relic.ui.common.OverlapSquaresGlyph
 import com.clevercorner.relic.ui.common.PlayGlyph
+import com.clevercorner.relic.ui.common.AdGlyph
 import com.clevercorner.relic.ui.common.HapticGlyph
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.SpeakerGlyph
@@ -76,6 +77,9 @@ data class SettingsProgress(
  * - **Accessibility** -- `accent` (Terracotta). Its first real use anywhere.
  * - **Sound & Touch** -- `action` (teal), the same colour its switches
  *   already turned on with.
+ * - **Ads** -- gold, reused from Appearance rather than a fourth token: a
+ *   single toggle doesn't earn a colour of its own, and gold already reads
+ *   as "a plain preference switch" from the theme chips above it.
  * - **Progress** and **About** stay uncoloured at the section level: their
  *   rows already carry their own colour individually (Progress's two stat
  *   numbers; About's Rate/How to Play/About Relic rows), and giving the
@@ -119,6 +123,8 @@ fun SettingsScreen(
     onSoundEnabledChange: (Boolean) -> Unit,
     hapticsEnabled: Boolean,
     onHapticsEnabledChange: (Boolean) -> Unit,
+    adsEnabled: Boolean,
+    onAdsEnabledChange: (Boolean) -> Unit,
     progress: SettingsProgress,
     onAbout: () -> Unit,
     onResetProgress: () -> Unit,
@@ -182,6 +188,17 @@ fun SettingsScreen(
                         onHapticsEnabledChange(enabled)
                         if (enabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     },
+                )
+            }
+
+            SettingsSection(stringResource(R.string.settings_ads), accent = colors.gold) {
+                ToggleRow(
+                    icon = { tint -> AdGlyph(tint) },
+                    title = stringResource(R.string.settings_show_ads),
+                    body = stringResource(R.string.settings_show_ads_body),
+                    checked = adsEnabled,
+                    onCheckedChange = onAdsEnabledChange,
+                    accentColor = colors.gold,
                 )
             }
 

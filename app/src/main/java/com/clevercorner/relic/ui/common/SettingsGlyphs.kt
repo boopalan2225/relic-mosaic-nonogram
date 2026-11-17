@@ -185,6 +185,24 @@ fun DrawScope.drawCodeGlyph(center: Offset, radius: Float, color: Color) {
     )
 }
 
+/** A banner frame with two text lines: the "ad banner" concept for the Ads toggle. */
+fun DrawScope.drawAdGlyph(center: Offset, radius: Float, color: Color) {
+    val stroke = radius * 0.16f
+    val w = radius * 1.7f
+    val h = radius * 1.1f
+    drawRoundRect(
+        color = color,
+        topLeft = Offset(center.x - w / 2, center.y - h / 2),
+        size = Size(w, h),
+        cornerRadius = CornerRadius(radius * 0.22f),
+        style = Stroke(width = stroke),
+    )
+    val lineY1 = center.y - h * 0.14f
+    val lineY2 = center.y + h * 0.2f
+    drawLine(color, Offset(center.x - w * 0.28f, lineY1), Offset(center.x + w * 0.1f, lineY1), stroke * 0.8f, cap = StrokeCap.Round)
+    drawLine(color, Offset(center.x - w * 0.28f, lineY2), Offset(center.x + w * 0.32f, lineY2), stroke * 0.8f, cap = StrokeCap.Round)
+}
+
 @Composable
 fun SunGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
@@ -238,5 +256,12 @@ fun StarGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) 
 fun CodeGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawCodeGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
+    }
+}
+
+@Composable
+fun AdGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+    Canvas(modifier.size(size)) {
+        drawAdGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }

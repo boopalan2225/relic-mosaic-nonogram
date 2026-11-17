@@ -36,6 +36,9 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
     /** A short haptic tick when a cell is marked. */
     val hapticsEnabled: Flow<Boolean> = store.data.map { it.hapticsEnabled }
 
+    /** The one ad slot in the app. Off hides it everywhere, not per-screen. */
+    val adsEnabled: Flow<Boolean> = store.data.map { it.adsEnabled }
+
     /**
      * Progress for one expedition.
      *
@@ -80,6 +83,10 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     suspend fun setHapticsEnabled(enabled: Boolean) {
         store.updateData { it.copy(hapticsEnabled = enabled) }
+    }
+
+    suspend fun setAdsEnabled(enabled: Boolean) {
+        store.updateData { it.copy(adsEnabled = enabled) }
     }
 
     suspend fun setActiveExpedition(expeditionId: String) {
