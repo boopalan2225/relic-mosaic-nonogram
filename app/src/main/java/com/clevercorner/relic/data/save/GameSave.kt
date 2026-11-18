@@ -34,14 +34,57 @@ data class GameSaveDto(
     val adsEnabled: Boolean = true,
     val activeExpeditionId: String? = null,
     /**
-     * The purse: earned by restoring plots, spent opening an expedition
-     * out of turn. See `CoinEconomy` for every number that moves it.
+     * The purse: earned by restoring plots and the sources in
+     * [com.clevercorner.relic.domain.model.CoinSource], spent opening an
+     * expedition out of turn. See `CoinEconomy` for every number that
+     * moves it.
      *
-     * Starts empty rather than seeded. A handful of free coins on install
-     * would let a brand-new player skip the one expedition that teaches
-     * the game, which is a strange thing to be given for free.
+     * Not seeded beyond [welcomeBonusGranted] -- and that one bonus is
+     * deliberately far below the cheapest expedition price, so a brand
+     * new install still cannot buy its way past the one expedition that
+     * teaches the game. A handful of coins to explore the wallet screen
+     * with is not the same thing as a free skip.
      */
     val coins: Int = 0,
+    /** Every coin ever earned. Never decreases -- spending moves [coins], not this. */
+    val lifetimeCoinsEarned: Int = 0,
+    /** Every coin ever spent. Mirrors [lifetimeCoinsEarned] on the other side of the ledger. */
+    val lifetimeCoinsSpent: Int = 0,
+    /** Whether the one-time new-player bonus has already been granted. */
+    val welcomeBonusGranted: Boolean = false,
+    /**
+     * This install's shareable code.
+     *
+     * Generated once, the first time it is needed, and kept forever after
+     * -- see `SaveRepository.ensureReferralCode()`. Blank until then
+     * rather than generated at save-creation time, so a player who never
+     * opens the wallet screen never pays the (tiny) cost of having one.
+     */
+    val referralCode: String = "",
+    /** Whether this install has already redeemed someone else's code. */
+    val referralRedeemed: Boolean = false,
+    /**
+     * Consecutive game-days the daily featured plot has been claimed on.
+     * Game-day is the device clock's local date -- see the honesty note
+     * on `SaveRepository.claimDailyReward()` for what that does and does
+     * not guarantee.
+     */
+    val dailyStreakCount: Int = 0,
+    /** The last game-day (`LocalDate.toEpochDay()`) a daily reward was claimed, or -1. */
+    val dailyStreakLastEpochDay: Long = -1,
+    /** How many rewarded-ad views have paid out today, for [com.clevercorner.relic.domain.model.CoinEconomy.RewardedAdDailyCap]. */
+    val adRewardsToday: Int = 0,
+    /** The game-day [adRewardsToday] is counting, so it resets the day it turns over. */
+    val adRewardsEpochDay: Long = -1,
+    /**
+     * A bounded window onto recent earns and spends, newest first.
+     *
+     * Capped at [MAX_TRANSACTIONS] rather than kept forever: this backs a
+     * "recent activity" list on the wallet screen, not an audit trail an
+     * offline single-save game has no authority to certify anyway. See
+     * the class doc for why there is no server-side ledger to defer to.
+     */
+    val recentTransactions: List<TransactionDto> = emptyList(),
     /**
      * Expeditions opened with coins, as ids.
      *
@@ -53,6 +96,31 @@ data class GameSaveDto(
      */
     val purchasedExpeditions: List<String> = emptyList(),
     val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
+)
+
+/**
+ * One line of coin activity, for the wallet's recent-activity list.
+ *
+ * This is the local, offline stand-in for the reference spec's
+ * server-authoritative transaction ledger. It cannot do what that ledger
+ * does -- there is no server here to be the source of truth, no
+ * cross-device reconciliation, nothing a support team could audit after
+ * the fact. What it *can* do, honestly: give the player a readable record
+ * of where their own coins came from and went, on this one device, and
+ * give the atomic `updateData` blocks that write it a natural place to
+ * prove to themselves (and to anyone reading the code later) that an earn
+ * or a spend actually happened exactly once.
+ */
+@Serializable
+data class TransactionDto(
+    val id: String,
+    /** "EARN" or "SPEND". A String, not the domain enum -- this is wire format. */
+    val type: String,
+    /** The `CoinSource` name this moved against. */
+    val source: String,
+    /** Always positive; [type] carries the direction. */
+    val amount: Int,
+    val atEpochMillis: Long,
 )
 
 @Serializable
@@ -78,6 +146,9 @@ data class BoardSaveDto(
 )
 
 const val CURRENT_SAVE_VERSION = 1
+
+/** How many recent transactions the wallet keeps around to show. */
+const val MAX_TRANSACTIONS = 30
 
 /**
  * DataStore serializer for the save.

@@ -208,6 +208,8 @@ private fun PuzzleContent(
                 RestoredActions(
                     tiles = session.targetCount,
                     coinsAwarded = state.coinsAwarded,
+                    dailyBonusAwarded = state.dailyBonusAwarded,
+                    dailyStreakAfterClaim = state.dailyStreakAfterClaim,
                     onBackToMap = onBackToMap,
                 )
             } else {

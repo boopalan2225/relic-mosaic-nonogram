@@ -273,6 +273,8 @@ private fun FilledSquareGlyph(tint: Color) {
 fun RestoredActions(
     tiles: Int,
     coinsAwarded: Int,
+    dailyBonusAwarded: Int,
+    dailyStreakAfterClaim: Int?,
     onBackToMap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -316,6 +318,19 @@ fun RestoredActions(
                 style = MaterialTheme.typography.labelLarge,
                 fontWeight = FontWeight.Bold,
                 color = colors.gold,
+            )
+        }
+        // A second line, not folded into the one above: this plot paid
+        // twice today for two different reasons, and the player should be
+        // able to tell "that was the dig" from "that was today's feature"
+        // rather than wonder why the usual reward looked unusually large.
+        if (dailyBonusAwarded > 0) {
+            Text(
+                text = dailyStreakAfterClaim?.let {
+                    stringResource(R.string.daily_bonus_earned_with_streak, dailyBonusAwarded, it)
+                } ?: stringResource(R.string.daily_bonus_earned, dailyBonusAwarded),
+                style = MaterialTheme.typography.labelMedium,
+                color = colors.jewelOnPanelMuted,
             )
         }
         PrimaryActionPill(

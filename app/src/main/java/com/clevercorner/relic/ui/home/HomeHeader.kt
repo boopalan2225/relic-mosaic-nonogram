@@ -44,7 +44,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *   to spend it.
  */
 @Composable
-internal fun HomeHeader(height: Dp, coins: Int, modifier: Modifier = Modifier) {
+internal fun HomeHeader(height: Dp, coins: Int, onOpenCoins: () -> Unit, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(height)) {
         RelicWordmark(
             Modifier
@@ -54,6 +54,7 @@ internal fun HomeHeader(height: Dp, coins: Int, modifier: Modifier = Modifier) {
         )
         CoinPurse(
             coins = coins,
+            onClick = onOpenCoins,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .statusBarsPadding()

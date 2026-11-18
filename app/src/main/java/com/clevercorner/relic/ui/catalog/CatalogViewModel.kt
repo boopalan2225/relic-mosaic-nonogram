@@ -156,6 +156,14 @@ class CatalogViewModel(
     val state: StateFlow<CatalogUiState> = _state.asStateFlow()
 
     init {
+        // First thing this app's "app start" equivalent does: there is no
+        // login screen to hang a welcome bonus on, so loading the catalogue
+        // -- which every entry point does before showing anything -- stands
+        // in for it. Idempotent inside the save, so firing this on every
+        // catalogue load (including a config change that recreates this
+        // ViewModel) costs nothing once the flag is already set.
+        viewModelScope.launch { saves.grantWelcomeBonusIfNeeded() }
+
         viewModelScope.launch {
             val catalog = runCatching { content.catalog() }.getOrElse { failure ->
                 _state.value = CatalogUiState(

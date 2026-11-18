@@ -36,8 +36,65 @@
     <string name="unlock_purse_label">Your purse</string>
     <string name="unlock_confirm">Unlock for %1$d</string>
     <string name="unlock_short_by">%1$d coins short. Restore a few more patches.</string>
+    <string name="unlock_earn_more">Earn more coins</string>
     <string name="unlock_dismiss">Not yet</string>
     <string name="expedition_price_tag">Unlock for %1$d</string>
+    <string name="cd_open_wallet">Open your wallet</string>
+
+    <!-- Daily featured dig: a bonus on top of the ordinary plot reward for
+         solving the one plot the day picks out. Rides the existing puzzle
+         flow rather than a second one (see PuzzleViewModel). -->
+    <string name="daily_bonus_earned">+%1$d daily dig bonus</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d daily dig bonus — %2$d-day streak!</string>
+
+    <!-- Wallet screen: balance, lifetime totals, and every way this
+         offline app can honestly let a player earn coins. -->
+    <string name="coins_title">Wallet</string>
+    <string name="coins_balance_label">Spendable now</string>
+    <string name="coins_lifetime_earned_label">Lifetime earned</string>
+    <string name="coins_lifetime_spent_label">Lifetime spent</string>
+    <string name="coins_activity_title">Recent activity</string>
+    <string name="coins_activity_empty">Nothing here yet — dig a patch to start the ledger.</string>
+    <string name="coins_source_PLOT_RESTORED">Patch restored</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Expedition finished</string>
+    <string name="coins_source_WELCOME_BONUS">Welcome bonus</string>
+    <string name="coins_source_DAILY_PUZZLE">Daily featured dig</string>
+    <string name="coins_source_STREAK_MILESTONE">Streak milestone</string>
+    <string name="coins_source_REFERRAL">Referral redeemed</string>
+    <string name="coins_source_REWARDED_AD">Watched an ad</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Expedition unlocked</string>
+    <string name="coins_source_DEBUG_GRANT">Developer grant</string>
+
+    <string name="coins_earn_title">Ways to earn coins</string>
+
+    <string name="coins_ad_title">Watch a rewarded ad</string>
+    <string name="coins_ad_body">%1$d coins for one completed view.</string>
+    <string name="coins_ad_remaining">%1$d of %2$d left today</string>
+    <string name="coins_ad_exhausted">Today\'s ad coins are claimed. More tomorrow.</string>
+    <string name="coins_ad_loading">Fetching an ad\u2026</string>
+    <string name="coins_ad_unavailable">No ad to show right now. Try again shortly.</string>
+    <string name="coins_ad_watch">Watch now</string>
+
+    <string name="coins_daily_title">Today\'s featured dig</string>
+    <string name="coins_daily_body_available">Solve a plot in %1$s today for a bonus, on top of its usual reward.</string>
+    <string name="coins_daily_body_claimed">Claimed for today. A new plot is featured tomorrow.</string>
+    <string name="coins_daily_body_none">Nothing to feature right now — every reachable plot is already restored.</string>
+    <string name="coins_daily_streak">%1$d-day streak</string>
+    <string name="coins_daily_go_dig">Go dig it</string>
+
+    <string name="coins_referral_title">Invite a friend</string>
+    <string name="coins_referral_your_code">Your code</string>
+    <string name="coins_referral_share">Share code</string>
+    <string name="coins_referral_redeem_label">Have a friend\'s code?</string>
+    <string name="coins_referral_redeem_hint">Enter their code</string>
+    <string name="coins_referral_redeem_action">Redeem</string>
+    <string name="coins_referral_redeemed">Already redeemed — one per install.</string>
+    <string name="coins_referral_success">+%1$d coins. Welcome aboard!</string>
+    <string name="coins_referral_self">That\'s your own code.</string>
+    <string name="coins_referral_already">You\'ve already redeemed a code.</string>
+    <string name="coins_referral_invalid">Enter a code first.</string>
+    <string name="coins_referral_honesty_note">Shared from one device to another, not checked against a server — this app keeps no accounts.</string>
+    <string name="coins_share_text">Dig up ancient art with me in Relic! Use my code %1$s for a coin bonus.</string>
 
     <!-- Home -->
     <string name="home_current_expedition">Current Expedition</string>
@@ -61,7 +118,6 @@
 
     <!-- Daily Dig -->
     <string name="daily_dig_title">Daily Dig</string>
-    <string name="daily_dig_body">A fresh daily puzzle is still being prepared. Check back soon.</string>
 
     <!-- Archive / Field Notes -->
     <string name="archive_title">Field Notes</string>

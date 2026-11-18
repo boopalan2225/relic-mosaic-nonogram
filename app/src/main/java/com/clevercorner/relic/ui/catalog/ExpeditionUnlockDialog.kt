@@ -50,11 +50,14 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * impatient player is not stuck, not so a patient one feels cheated;
  * leading with "finish X and this opens for nothing" keeps the purchase an
  * option rather than a toll. For the same reason there is no hard sell
- * when the purse is short -- just the gap, stated plainly, and no store to
- * be sent to, because there is nothing in this app to buy coins with.
+ * when the purse is short -- just the gap, a straight path to the wallet
+ * screen for closing it honestly, and nowhere pretending to sell coins
+ * directly, because there is nothing in this app that does.
  *
  * @param blockedBy the expedition whose completion would open this one for
  *   free, if the catalogue has one to name.
+ * @param onEarnMoreCoins where "short by N coins" sends the player. Only
+ *   shown when the purse cannot cover [summary]'s price.
  */
 @Composable
 fun ExpeditionUnlockDialog(
@@ -63,6 +66,7 @@ fun ExpeditionUnlockDialog(
     blockedBy: ExpeditionSummary?,
     onDismiss: () -> Unit,
     onUnlock: () -> Unit,
+    onEarnMoreCoins: () -> Unit,
 ) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(22.dp)
@@ -142,6 +146,13 @@ fun ExpeditionUnlockDialog(
                     color = colors.heroOnSurfaceMuted,
                     textAlign = TextAlign.Center,
                 )
+                TextButton(onClick = onEarnMoreCoins) {
+                    Text(
+                        text = stringResource(R.string.unlock_earn_more),
+                        color = colors.heroOnSurface,
+                        fontWeight = FontWeight.Bold,
+                    )
+                }
             }
 
             TextButton(onClick = onDismiss) {
@@ -211,6 +222,7 @@ fun ExpeditionUnlockHost(
     prompt: UnlockPrompt,
     state: CatalogUiState,
     onUnlock: (ExpeditionSummary) -> Unit,
+    onEarnMoreCoins: () -> Unit,
 ) {
     val pending = prompt.pendingId ?: return
     val summary = state.summaries.firstOrNull { it.expedition.id == pending } ?: return
@@ -223,6 +235,10 @@ fun ExpeditionUnlockHost(
         onUnlock = {
             onUnlock(summary)
             prompt.dismiss()
+        },
+        onEarnMoreCoins = {
+            prompt.dismiss()
+            onEarnMoreCoins()
         },
     )
 }

@@ -13,6 +13,9 @@ import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.model.Expedition
+import com.clevercorner.relic.domain.model.dailyFeaturedPlot
+import com.clevercorner.relic.domain.model.todayEpochDay
+import com.clevercorner.relic.domain.model.unlockedExpeditionIds
 import com.clevercorner.relic.domain.puzzle.CellMark
 import com.clevercorner.relic.domain.puzzle.HintResult
 import com.clevercorner.relic.domain.puzzle.MarkChange
@@ -22,6 +25,7 @@ import com.clevercorner.relic.domain.puzzle.nextHint
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 import kotlin.math.abs
 
@@ -82,6 +86,15 @@ data class PuzzleUiState(
      * purse did not actually receive.
      */
     val coinsAwarded: Int = 0,
+    /**
+     * The extra coins from today's featured plot, on top of [coinsAwarded]
+     * -- see [com.clevercorner.relic.domain.model.dailyFeaturedPlot]. Zero
+     * on every plot except the one day's dig picks out, and zero on that
+     * one too if its bonus was already claimed earlier today.
+     */
+    val dailyBonusAwarded: Int = 0,
+    /** The streak after claiming [dailyBonusAwarded], for the celebration line. Null when no bonus was claimed. */
+    val dailyStreakAfterClaim: Int? = null,
     /** Feedback settings, mirrored the same way so the board can answer a touch. */
     val soundEnabled: Boolean = true,
     val hapticsEnabled: Boolean = true,
@@ -149,6 +162,9 @@ class PuzzleViewModel(
     private var strokeOrigin: CellCoord? = null
     private var strokeAxis: StrokeAxis? = null
 
+    /** Whether this exact plot is today's featured dig, computed once at load. */
+    private var isDailyFeature: Boolean = false
+
     init {
         viewModelScope.launch { load() }
         // Collected rather than read once: toggling solid-fill in settings
@@ -210,6 +226,29 @@ class PuzzleViewModel(
 
         val image = runCatching { artworkCache.fullArtwork(expedition.art) }.getOrNull()
         _state.value = _state.value.copy(artwork = image)
+
+        isDailyFeature = isTodaysFeaturedPlot(expedition, plot)
+    }
+
+    /**
+     * Whether [plot] in [expedition] is the one day's dig picked out.
+     *
+     * A full catalogue read just to answer one yes/no question looks
+     * heavier than it is: the catalogue is parsed once and cached by
+     * [ContentRepository], and this runs once per puzzle load, not per
+     * frame. The alternative -- threading the answer down from whatever
+     * screen linked here -- would mean every entry point into a puzzle
+     * (the map, the filmstrip, a future deep link) has to know about the
+     * daily economy to pass it along. One cheap read here is cheaper than
+     * that coupling.
+     */
+    private suspend fun isTodaysFeaturedPlot(expedition: Expedition, plot: PlotCoord): Boolean {
+        val catalog = runCatching { content.catalog() }.getOrNull() ?: return false
+        val progressById = saves.allProgress(catalog.expeditions).firstOrNull() ?: return false
+        val purchasedIds = saves.purchasedExpeditionIds.firstOrNull() ?: emptySet()
+        val unlocked = unlockedExpeditionIds(catalog.expeditions, progressById, purchasedIds)
+        val featured = dailyFeaturedPlot(catalog.expeditions, progressById, unlocked, todayEpochDay())
+        return featured?.first?.id == expedition.id && featured.second == plot
     }
 
     // Note: no artwork release in onCleared. The map this screen returns to
@@ -399,9 +438,19 @@ class PuzzleViewModel(
                 plotIndex = expedition.grid.indexOf(plot),
                 puzzleId = session.puzzleId,
             )
+            // A second, independent reward, not folded into the call above:
+            // the plot reward is paid for digging, the daily bonus is paid
+            // for digging *today's* one spotlighted plot, and the two must
+            // stay separable so the ledger -- and the celebration card --
+            // can say which was which.
+            val dailyClaim = if (isDailyFeature) {
+                saves.claimDailyReward(hintsUsed = session.hintsUsed, epochDay = todayEpochDay())
+            } else null
             _state.value = _state.value.copy(
                 phase = PuzzlePhase.RESTORED,
                 coinsAwarded = awarded,
+                dailyBonusAwarded = dailyClaim?.total ?: 0,
+                dailyStreakAfterClaim = dailyClaim?.newStreakCount,
             )
         }
     }

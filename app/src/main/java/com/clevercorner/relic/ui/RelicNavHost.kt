@@ -35,6 +35,8 @@ import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
 import com.clevercorner.relic.ui.common.AdBanner
+import com.clevercorner.relic.ui.coins.CoinsScreen
+import com.clevercorner.relic.ui.coins.CoinsViewModel
 import com.clevercorner.relic.ui.home.HomeScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapViewModel
@@ -52,6 +54,7 @@ private object Routes {
     const val CATEGORIES = "categories"
     const val CATEGORY = "category/{categoryId}"
     const val MUSEUM = "museum"
+    const val COINS = "coins"
     const val DAILY_DIG = "daily_dig"
     const val ARCHIVE = "archive"
     const val SETTINGS = "settings"
@@ -167,6 +170,7 @@ fun RelicNavHost(
                     onDailyDig = { navController.navigate(Routes.DAILY_DIG) },
                     onMuseum = { navController.navigate(Routes.MUSEUM) },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
+                    onOpenCoins = { navController.navigate(Routes.COINS) },
                 )
             }
 
@@ -188,6 +192,7 @@ fun RelicNavHost(
                     viewModel = catalogViewModel(container),
                     category = ArtCategory.fromId(categoryId),
                     onOpenExpedition = { navController.navigate(Routes.map(it)) },
+                    onOpenCoins = { navController.navigate(Routes.COINS) },
                     onBack = goBack,
                     onHome = homeAction(),
                 )
@@ -198,6 +203,7 @@ fun RelicNavHost(
                     viewModel = catalogViewModel(container),
                     onOpenExhibit = { navController.navigate(Routes.exhibit(it)) },
                     onOpenMap = { navController.navigate(Routes.map(it)) },
+                    onOpenCoins = { navController.navigate(Routes.COINS) },
                     onBack = goBack,
                     onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
@@ -206,6 +212,11 @@ fun RelicNavHost(
 
             composable(Routes.DAILY_DIG) {
                 DailyDigScreen(
+                    viewModel = viewModel(factory = CoinsViewModel.factory(container)),
+                    onOpenFeaturedPlot = { expeditionId, plotIndex ->
+                        navController.navigate(Routes.puzzle(expeditionId, plotIndex))
+                    },
+                    onOpenWallet = { navController.navigate(Routes.COINS) },
                     onBack = goBack,
                     onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
@@ -265,6 +276,17 @@ fun RelicNavHost(
                     },
                     onGrantCoins = {
                         scope.launch { container.saves.grantCoins(DebugCoinGrant) }
+                    },
+                    onBack = goBack,
+                    onHome = homeAction(),
+                )
+            }
+
+            composable(Routes.COINS) {
+                CoinsScreen(
+                    viewModel = viewModel(factory = CoinsViewModel.factory(container)),
+                    onOpenDailyFeature = { expeditionId, plotIndex ->
+                        navController.navigate(Routes.puzzle(expeditionId, plotIndex))
                     },
                     onBack = goBack,
                     onHome = homeAction(),

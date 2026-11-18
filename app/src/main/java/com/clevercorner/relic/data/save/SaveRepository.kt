@@ -2,6 +2,7 @@ package com.clevercorner.relic.data.save
 
 import androidx.datastore.core.DataStore
 import com.clevercorner.relic.domain.model.CoinEconomy
+import com.clevercorner.relic.domain.model.CoinSource
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.model.ExpeditionProgress
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
@@ -9,9 +10,28 @@ import com.clevercorner.relic.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import java.util.UUID
 
 /** A board the player has started but not finished. */
 data class SavedBoard(val marks: PuzzleMarks, val hintsUsed: Int)
+
+/** How a referral code redemption went. */
+enum class ReferralResult { SUCCESS, SELF_REFERRAL, ALREADY_REDEEMED, INVALID_CODE }
+
+/** How a rewarded-ad credit went. */
+sealed interface AdRewardResult {
+    data class Granted(val amount: Int) : AdRewardResult
+    data object DailyCapReached : AdRewardResult
+}
+
+/** What claiming today's featured plot paid, broken down for the celebration UI. */
+data class DailyClaimResult(
+    val puzzleCoins: Int,
+    val streakCoins: Int,
+    val newStreakCount: Int,
+) {
+    val total: Int get() = puzzleCoins + streakCoins
+}
 
 /**
  * Reads and writes progress.
@@ -42,6 +62,30 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     /** The purse, for every screen that shows a balance or a price. */
     val coins: Flow<Int> = store.data.map { it.coins }
+
+    /** Every coin ever earned. For the wallet's "lifetime earned" line. */
+    val lifetimeCoinsEarned: Flow<Int> = store.data.map { it.lifetimeCoinsEarned }
+
+    /** Every coin ever spent. For the wallet's "lifetime spent" line. */
+    val lifetimeCoinsSpent: Flow<Int> = store.data.map { it.lifetimeCoinsSpent }
+
+    /** Newest-first recent activity, for the wallet's ledger list. */
+    val recentTransactions: Flow<List<TransactionDto>> = store.data.map { it.recentTransactions }
+
+    /** Consecutive game-days the daily reward has been claimed. */
+    val dailyStreakCount: Flow<Int> = store.data.map { it.dailyStreakCount }
+
+    /** The last game-day a daily reward was claimed, or -1 if never. */
+    val dailyStreakLastEpochDay: Flow<Long> = store.data.map { it.dailyStreakLastEpochDay }
+
+    /** Whether this install has already redeemed a referral code. */
+    val referralRedeemed: Flow<Boolean> = store.data.map { it.referralRedeemed }
+
+    /** How many of today's rewarded-ad credits are left, given the daily cap. */
+    fun adRewardsRemainingToday(epochDay: Long): Flow<Int> = store.data.map { save ->
+        val usedToday = if (save.adRewardsEpochDay == epochDay) save.adRewardsToday else 0
+        (CoinEconomy.RewardedAdDailyCap - usedToday).coerceAtLeast(0)
+    }
 
     /** Expeditions the player has bought their way into. */
     val purchasedExpeditionIds: Flow<Set<String>> =
@@ -154,11 +198,18 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
             // read: stale indices from a larger map must not conjure a
             // completion bonus the player never earned.
             val restoredInRange = restored.count { it in 0 until expedition.plotCount }
+            val finishing = restoredInRange >= expedition.plotCount
             awarded = CoinEconomy.plotReward(restoredInRange, expedition.plotCount)
 
-            save.withExpedition(expedition.id) {
+            var next = save.withExpedition(expedition.id) {
                 it.copy(restoredPlots = restored, boards = it.boards - puzzleId)
-            }.copy(coins = save.coins + awarded)
+            }
+            // Two ledger lines, not one "plot + maybe bonus" lump sum: the
+            // activity list should be able to say "that one was the finishing
+            // bonus" rather than leaving the player to do the arithmetic.
+            next = next.earn(CoinEconomy.PlotReward, CoinSource.PLOT_RESTORED)
+            if (finishing) next = next.earn(CoinEconomy.ExpeditionBonus, CoinSource.EXPEDITION_COMPLETE)
+            next
         }
         return awarded
     }
@@ -179,12 +230,153 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
         store.updateData { save ->
             purchased = expeditionId !in save.purchasedExpeditions && save.coins >= cost
             if (!purchased) return@updateData save
-            save.copy(
-                coins = save.coins - cost,
-                purchasedExpeditions = save.purchasedExpeditions + expeditionId,
-            )
+            save.spend(cost, CoinSource.EXPEDITION_PURCHASE)
+                .copy(purchasedExpeditions = save.purchasedExpeditions + expeditionId)
         }
         return purchased
+    }
+
+    /**
+     * Grants [CoinEconomy.WelcomeBonus], once per install.
+     *
+     * Called from [com.clevercorner.relic.ui.catalog.CatalogViewModel] on
+     * its first load rather than from a dedicated "first run" hook -- the
+     * catalogue loading *is* first run, for an app with no login screen to
+     * hang the concept on, and the idempotency guard inside this
+     * `updateData` makes calling it again on every subsequent load free.
+     *
+     * @return the amount granted, or 0 if this install already has it.
+     */
+    suspend fun grantWelcomeBonusIfNeeded(): Int {
+        var granted = 0
+        store.updateData { save ->
+            granted = 0
+            if (save.welcomeBonusGranted) return@updateData save
+            granted = CoinEconomy.WelcomeBonus
+            save.earn(granted, CoinSource.WELCOME_BONUS).copy(welcomeBonusGranted = true)
+        }
+        return granted
+    }
+
+    /**
+     * This install's shareable code, generating one the first time it is
+     * asked for.
+     *
+     * Deliberately not a server-issued code: there is no account system to
+     * issue one from, so this is eight characters of local randomness.
+     * Good enough to make a "here's my code" share button honest about
+     * what it is; see [redeemReferralCode] for what it cannot promise.
+     */
+    suspend fun ensureReferralCode(): String {
+        val existing = store.data.first().referralCode
+        if (existing.isNotBlank()) return existing
+
+        var code = existing
+        store.updateData { save ->
+            if (save.referralCode.isNotBlank()) {
+                code = save.referralCode
+                return@updateData save
+            }
+            code = UUID.randomUUID().toString().take(REFERRAL_CODE_LENGTH).uppercase()
+            save.copy(referralCode = code)
+        }
+        return code
+    }
+
+    /**
+     * Redeems someone else's referral code for [CoinEconomy.ReferralReward],
+     * once per install.
+     *
+     * **Honesty note, because the reference spec's "validate the code"
+     * requirement implies a server this app does not have:** this can only
+     * check the two things a single offline device is actually in a
+     * position to check -- that the code is not blank, and that it is not
+     * the player's own. It cannot confirm the code was ever issued to a
+     * real other player, or that it has not already been redeemed by a
+     * hundred other installs; that needs a backend to arbitrate, which is
+     * exactly the "server is the source of truth" requirement this whole
+     * app does not meet. Shipping this as if it were fraud-proof would be
+     * a worse outcome than not shipping it, so it is not claimed to be.
+     */
+    suspend fun redeemReferralCode(code: String, ownCode: String): ReferralResult {
+        val trimmed = code.trim()
+        if (trimmed.isEmpty()) return ReferralResult.INVALID_CODE
+        if (trimmed.equals(ownCode, ignoreCase = true)) return ReferralResult.SELF_REFERRAL
+
+        var result = ReferralResult.ALREADY_REDEEMED
+        store.updateData { save ->
+            if (save.referralRedeemed) {
+                result = ReferralResult.ALREADY_REDEEMED
+                return@updateData save
+            }
+            result = ReferralResult.SUCCESS
+            save.earn(CoinEconomy.ReferralReward, CoinSource.REFERRAL).copy(referralRedeemed = true)
+        }
+        return result
+    }
+
+    /**
+     * Claims today's featured-plot bonus and advances the streak.
+     *
+     * One claim per game-day: a second call on the same [epochDay] is a
+     * no-op that returns null, the same idempotency shape as
+     * [completePlot]. The streak continues only on a claim the very next
+     * day; any larger gap -- including one -- restarts it at 1, because a
+     * streak that forgives missed days is not measuring what it says it is
+     * measuring.
+     *
+     * @param epochDay `LocalDate.now().toEpochDay()` from the caller. See
+     *   the class-level honesty note: this is the device clock, not a
+     *   server's, so changing the system date changes the streak. An
+     *   offline single-player game has no authority to do better than that.
+     */
+    suspend fun claimDailyReward(hintsUsed: Int, epochDay: Long): DailyClaimResult? {
+        var result: DailyClaimResult? = null
+        store.updateData { save ->
+            result = null
+            if (save.dailyStreakLastEpochDay == epochDay) return@updateData save
+
+            val continuing = save.dailyStreakLastEpochDay == epochDay - 1
+            val newStreak = if (continuing) save.dailyStreakCount + 1 else 1
+            val puzzleCoins = CoinEconomy.dailyPuzzleReward(hintsUsed)
+            val milestoneHit = newStreak % CoinEconomy.StreakMilestoneInterval == 0
+            val streakCoins = if (milestoneHit) CoinEconomy.StreakMilestoneReward else 0
+
+            result = DailyClaimResult(puzzleCoins, streakCoins, newStreak)
+
+            var next = save.copy(dailyStreakCount = newStreak, dailyStreakLastEpochDay = epochDay)
+            next = next.earn(puzzleCoins, CoinSource.DAILY_PUZZLE)
+            if (milestoneHit) next = next.earn(streakCoins, CoinSource.STREAK_MILESTONE)
+            next
+        }
+        return result
+    }
+
+    /**
+     * Credits [CoinEconomy.RewardedAdReward] for one verified ad completion,
+     * subject to [CoinEconomy.RewardedAdDailyCap].
+     *
+     * The caller -- [com.clevercorner.relic.ui.common.RewardedAdController]
+     * -- only calls this from the SDK's own "user earned reward" callback,
+     * never from a tap or a dismiss, so "verified" here means what the
+     * reference spec means by it: the ad provider said the view completed,
+     * not that the player asked to be paid.
+     *
+     * @param epochDay today, so the cap resets when the day turns over.
+     */
+    suspend fun grantAdReward(epochDay: Long): AdRewardResult {
+        var result: AdRewardResult = AdRewardResult.DailyCapReached
+        store.updateData { save ->
+            val usedToday = if (save.adRewardsEpochDay == epochDay) save.adRewardsToday else 0
+            if (usedToday >= CoinEconomy.RewardedAdDailyCap) {
+                result = AdRewardResult.DailyCapReached
+                return@updateData save
+            }
+            result = AdRewardResult.Granted(CoinEconomy.RewardedAdReward)
+            save.earn(CoinEconomy.RewardedAdReward, CoinSource.REWARDED_AD)
+                .copy(adRewardsToday = usedToday + 1, adRewardsEpochDay = epochDay)
+        }
+        return result
     }
 
     /**
@@ -197,7 +389,7 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
      * balance is, in debug builds exactly as in release ones.
      */
     suspend fun grantCoins(amount: Int) {
-        store.updateData { it.copy(coins = it.coins + amount) }
+        store.updateData { it.earn(amount, CoinSource.DEBUG_GRANT) }
     }
 
     /**
@@ -213,12 +405,72 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
                 expeditions = emptyMap(),
                 // Coins and purchases are progress too: leaving a full purse
                 // behind a wiped catalogue would hand the tester every
-                // expedition back on the next tap.
+                // expedition back on the next tap. Lifetime totals, the
+                // welcome-bonus flag, the referral code/redemption and the
+                // streak all go with it for the same reason -- this is a
+                // full "pretend this install never happened" reset, not a
+                // partial one that leaves the wallet's history dangling.
                 coins = 0,
+                lifetimeCoinsEarned = 0,
+                lifetimeCoinsSpent = 0,
+                welcomeBonusGranted = false,
+                referralCode = "",
+                referralRedeemed = false,
+                dailyStreakCount = 0,
+                dailyStreakLastEpochDay = -1,
+                adRewardsToday = 0,
+                adRewardsEpochDay = -1,
+                recentTransactions = emptyList(),
                 purchasedExpeditions = emptyList(),
             )
         }
     }
+}
+
+/** Shortest code that still feels deliberate rather than a typo of itself. */
+private const val REFERRAL_CODE_LENGTH = 8
+
+/**
+ * Applies one earn to the purse and appends it to the activity log.
+ *
+ * Every coin that enters the save goes through here -- there is exactly one
+ * place that increments [GameSaveDto.coins] upward, so "how much did we
+ * award" and "what does the ledger say we awarded" cannot quietly drift
+ * apart the way they would if five call sites each did `copy(coins = ...)`
+ * by hand.
+ */
+private fun GameSaveDto.earn(amount: Int, source: CoinSource): GameSaveDto {
+    if (amount <= 0) return this
+    return copy(
+        coins = coins + amount,
+        lifetimeCoinsEarned = lifetimeCoinsEarned + amount,
+        recentTransactions = recordTransaction("EARN", source, amount),
+    )
+}
+
+/**
+ * Applies one spend to the purse and appends it to the activity log.
+ *
+ * Callers are expected to have already checked affordability inside the
+ * same `updateData` block -- this function trusts that and does not clamp,
+ * so a caller that skips the check would be the one introducing a negative
+ * balance, not this one silently hiding the bug.
+ */
+private fun GameSaveDto.spend(amount: Int, source: CoinSource): GameSaveDto = copy(
+    coins = coins - amount,
+    lifetimeCoinsSpent = lifetimeCoinsSpent + amount,
+    recentTransactions = recordTransaction("SPEND", source, amount),
+)
+
+private fun GameSaveDto.recordTransaction(type: String, source: CoinSource, amount: Int): List<TransactionDto> {
+    val entry = TransactionDto(
+        id = UUID.randomUUID().toString(),
+        type = type,
+        source = source.name,
+        amount = amount,
+        atEpochMillis = System.currentTimeMillis(),
+    )
+    return (listOf(entry) + recentTransactions).take(MAX_TRANSACTIONS)
 }
 
 private fun GameSaveDto.withExpedition(

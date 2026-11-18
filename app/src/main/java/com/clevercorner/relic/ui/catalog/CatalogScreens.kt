@@ -54,6 +54,7 @@ fun MuseumScreen(
     viewModel: CatalogViewModel,
     onOpenExhibit: (String) -> Unit,
     onOpenMap: (String) -> Unit,
+    onOpenCoins: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
     onSettings: () -> Unit,
@@ -63,7 +64,7 @@ fun MuseumScreen(
     val colors = RelicTheme.colors
     val unlockPrompt = rememberUnlockPrompt()
 
-    ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins)
+    ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins, onEarnMoreCoins = onOpenCoins)
 
     Column(
         modifier = modifier
@@ -102,7 +103,7 @@ fun MuseumScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.textSecondary,
             )
-            CoinPurse(state.coins)
+            CoinPurse(state.coins, onClick = onOpenCoins)
         }
 
         if (state.summaries.isEmpty()) {

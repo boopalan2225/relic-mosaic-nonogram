@@ -37,6 +37,7 @@ fun CategoryExpeditionsScreen(
     viewModel: CatalogViewModel,
     category: ArtCategory,
     onOpenExpedition: (String) -> Unit,
+    onOpenCoins: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -46,7 +47,7 @@ fun CategoryExpeditionsScreen(
     val items = state.byCategory.firstOrNull { it.first == category }?.second.orEmpty()
     val unlockPrompt = rememberUnlockPrompt()
 
-    ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins)
+    ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins, onEarnMoreCoins = onOpenCoins)
 
     Column(
         modifier = modifier
@@ -56,7 +57,7 @@ fun CategoryExpeditionsScreen(
         ScreenHeader(
             title = stringResource(category.labelRes()),
             onBack = onBack, onHome = onHome,
-            trailing = { CoinPurse(state.coins) },
+            trailing = { CoinPurse(state.coins, onClick = onOpenCoins) },
         )
 
         LazyVerticalGrid(

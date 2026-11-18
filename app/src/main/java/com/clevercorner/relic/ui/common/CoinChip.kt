@@ -2,6 +2,7 @@ package com.clevercorner.relic.ui.common
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
@@ -14,6 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.TextStyle
@@ -66,11 +68,16 @@ fun CoinAmount(
  * Cut from [heroSurfaceGradient] and ruled with [goldFrame], the same
  * material as Home's doors and the Settings pill, so the balance reads as
  * another object on the table rather than a HUD element bolted over the
- * painting. It is deliberately **not** a button: there is nothing to buy
- * here, only in front of the thing being bought.
+ * painting.
+ *
+ * @param onClick optional, and the one thing that makes this a button
+ *   rather than a readout: every screen that shows the purse also wants it
+ *   to be the door into the wallet (recent activity, the earning methods,
+ *   the referral code). Null where it is purely informational -- today,
+ *   nowhere; kept for a screen that wants the number without the door.
  */
 @Composable
-fun CoinPurse(coins: Int, modifier: Modifier = Modifier) {
+fun CoinPurse(coins: Int, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(percent = 50)
 
@@ -79,6 +86,15 @@ fun CoinPurse(coins: Int, modifier: Modifier = Modifier) {
             .clip(shape)
             .background(heroSurfaceGradient())
             .border(FrameWidth, goldFrame(), shape)
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(
+                        role = Role.Button,
+                        onClickLabel = stringResource(R.string.cd_open_wallet),
+                        onClick = onClick,
+                    )
+                } else Modifier,
+            )
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

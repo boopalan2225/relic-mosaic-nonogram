@@ -24,11 +24,55 @@ object CoinEconomy {
     /** Paid once, on the plot that finishes an expedition. */
     const val ExpeditionBonus = 100
 
+    /** Granted once per install, the first time the catalogue loads. */
+    const val WelcomeBonus = 50
+
+    /** Granted once, the first time a referral code is redeemed. */
+    const val ReferralReward = 50
+
+    /** Granted per completed rewarded-ad view. Spec reference value. */
+    const val RewardedAdReward = 12
+
+    /**
+     * How many rewarded-ad views pay out per game-day.
+     *
+     * Not in the reference doc, but section 8 explicitly asks for "any
+     * limits or cooldowns on rewarded ads" to be configurable, and an
+     * uncapped 12-coins-on-demand would make every other source in this
+     * object decorative -- a player who just watches ads back to back
+     * would out-earn the whole catalogue in an afternoon. The cap is what
+     * keeps ads a *meaningful top-up* rather than the entire economy.
+     */
+    const val RewardedAdDailyCap = 5
+
+    /** How many consecutive game-days of play earn the streak milestone. */
+    const val StreakMilestoneInterval = 30
+
+    /** Paid every [StreakMilestoneInterval]th consecutive day. Spec reference value. */
+    const val StreakMilestoneReward = 160
+
+    /**
+     * What today's featured plot pays, on top of its ordinary
+     * [PlotReward], the first time it is solved today.
+     *
+     * Spec asks for an 8-15 range where "a flawless escape earns more".
+     * This game's nearest equivalent to "flawless" is hints spent: zero
+     * hints is the one everyone who raced through is tempted to want
+     * rewarded, and the floor stays inside the asked-for range rather
+     * than falling out the bottom of it for a heavily-hinted solve.
+     */
+    fun dailyPuzzleReward(hintsUsed: Int): Int = when {
+        hintsUsed <= 0 -> 15
+        hintsUsed == 1 -> 12
+        hintsUsed == 2 -> 10
+        else -> 8
+    }
+
     /** What the second expedition in the catalogue costs to open early. */
-    private const val FirstUnlockCost = 200
+    private const val FirstUnlockCost = 280
 
     /** How much dearer each subsequent expedition is than the one before. */
-    private const val UnlockCostStep = 100
+    private const val UnlockCostStep = 150
 
     /**
      * The price of opening the expedition at [catalogueIndex] without
@@ -37,10 +81,36 @@ object CoinEconomy {
      * Index 0 is free and always has been -- the first dig is the game's
      * front door, and a front door with a price is a paywall.
      *
-     * The curve rises so that buying your way through the whole catalogue
-     * is always more expensive than playing it, while skipping *one*
-     * expedition stays within reach of having finished *one*: a 30-plot
-     * expedition pays 400 coins, and the next two cost 200 and 300.
+     * ### Why 280, stepping by 150
+     *
+     * Section 5's balancing rule: a direct-unlock price should sit above
+     * what the *non-ad* sources in this object can plausibly deliver
+     * during the window a player would actually want to skip ahead in,
+     * so a rewarded ad is a genuine shortcut rather than a skin on a
+     * button nobody needs. Working from every non-ad source configured
+     * here -- not ads alone, as section 5 insists:
+     *
+     * - [WelcomeBonus] (50) and [ReferralReward] (50) each land once,
+     *   ever, so they count once against the *first* locked expedition
+     *   and are already spent for every one after it.
+     * - The daily featured plot pays a generous 13-coin average (using
+     *   the top of the range, not the middle, so this estimate is not
+     *   quietly flattering itself) for every day the catalogue has been
+     *   installed.
+     * - The 30-day streak milestone (160) only enters the sum once a
+     *   full month of daily play has passed.
+     *
+     * Ten days of free play before wanting to skip the second expedition
+     * is a reasonable window: 50 + 50 + 10×13 = 230. 280 sits above that
+     * by exactly four rewarded ads (4×12 = 48) -- reachable in minutes,
+     * not required forever, and nowhere close to impossible. Each later
+     * tier assumes proportionally more elapsed time (and therefore more
+     * accumulated non-ad income, including -- past day 30 -- the streak
+     * milestone), so the step is wider than the welcome/referral/ad
+     * numbers alone would justify. This is a starting curve, not a
+     * verdict: re-run this arithmetic in this comment whenever a reward
+     * amount, a price, or the intended pace of play changes, per
+     * section 5's own instruction not to set and forget it.
      */
     fun unlockCost(catalogueIndex: Int): Int =
         if (catalogueIndex <= 0) 0 else FirstUnlockCost + (catalogueIndex - 1) * UnlockCostStep
@@ -55,6 +125,26 @@ object CoinEconomy {
      */
     fun plotReward(restoredCount: Int, plotCount: Int): Int =
         PlotReward + if (restoredCount >= plotCount) ExpeditionBonus else 0
+}
+
+/**
+ * Every place a coin can come from or go to, for the activity ledger.
+ *
+ * One enum rather than a free-text `source` field (the reference spec's
+ * suggestion): a typo in a string is a silent accounting bug that shows up
+ * as "where did 12 coins go", and this way the compiler catches it instead.
+ */
+enum class CoinSource {
+    PLOT_RESTORED,
+    EXPEDITION_COMPLETE,
+    WELCOME_BONUS,
+    DAILY_PUZZLE,
+    STREAK_MILESTONE,
+    REFERRAL,
+    REWARDED_AD,
+    EXPEDITION_PURCHASE,
+    /** Settings → Developer Tools, debug builds only. Never a real player-facing source. */
+    DEBUG_GRANT,
 }
 
 /**

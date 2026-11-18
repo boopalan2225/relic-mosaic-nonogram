@@ -88,6 +88,7 @@ fun HomeScreen(
     onDailyDig: () -> Unit,
     onMuseum: () -> Unit,
     onSettings: () -> Unit,
+    onOpenCoins: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -141,6 +142,7 @@ fun HomeScreen(
                 HomeHeader(
                     height = sceneryHeight * scenery.sceneFraction,
                     coins = state.coins,
+                    onOpenCoins = onOpenCoins,
                 )
 
                 when {
