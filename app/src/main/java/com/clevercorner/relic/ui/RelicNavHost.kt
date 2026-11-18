@@ -261,6 +261,8 @@ fun RelicNavHost(
                     onAdsEnabledChange = { enabled ->
                         scope.launch { container.saves.setAdsEnabled(enabled) }
                     },
+                    coins = catalogState.coins,
+                    onOpenCoins = { navController.navigate(Routes.COINS) },
                     progress = SettingsProgress(
                         expeditionsCompleted = catalogState.recovered.size,
                         totalExpeditions = catalogState.summaries.size,

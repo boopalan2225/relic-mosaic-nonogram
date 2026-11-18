@@ -3,6 +3,7 @@ package com.clevercorner.relic.ui.coins
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,10 +28,10 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.data.save.TransactionDto
 import com.clevercorner.relic.domain.model.CoinSource
 import com.clevercorner.relic.ui.common.CoinAmount
-import com.clevercorner.relic.ui.common.FrameWidth
+import com.clevercorner.relic.ui.common.CoinGlyph
+import com.clevercorner.relic.ui.common.LaurelSprigGlyph
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.goldFrame
-import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.theme.RelicTheme
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -41,13 +42,18 @@ import java.util.Locale
  * game has to earn more -- a rewarded ad, today's featured dig, and a
  * referral code.
  *
+ * Dressed in the same material as Home, deliberately: a gold-framed card
+ * is the one object this app has ever called "important," and a treasury
+ * is exactly the kind of thing that word belongs to. See [WalletCard].
+ *
  * Reached from the purse chip wherever it appears (Home, Museum, the
- * category browser) and from the unlock till's "Earn more coins" when a
- * player is short. Those are the two moods this screen has to serve:
- * idle curiosity about where coins came from, and someone who just hit a
- * wall and wants to know what to do about it right now. The balance sits
- * at the top for the first mood; "Ways to earn coins" sits right under it,
- * not buried below the activity log, for the second.
+ * category browser), from the new Wallet entry on Settings, and from the
+ * unlock till's "Earn more coins" when a player is short. Those are the
+ * two moods this screen has to serve: idle curiosity about where coins
+ * came from, and someone who just hit a wall and wants to know what to do
+ * about it right now. The balance sits at the top for the first mood;
+ * "Ways to earn coins" sits right under it, not buried below the activity
+ * log, for the second.
  *
  * @param onOpenDailyFeature expedition id and plot index of today's
  *   featured dig, for the "Go dig it" button.
@@ -80,96 +86,126 @@ fun CoinsScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp)
                 .padding(bottom = 24.dp),
-            verticalArrangement = Arrangement.spacedBy(20.dp),
+            verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
-            BalanceCard(
+            TreasuryCard(
                 coins = state.coins,
                 lifetimeEarned = state.lifetimeEarned,
                 lifetimeSpent = state.lifetimeSpent,
             )
 
-            Text(
-                text = stringResource(R.string.coins_earn_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = colors.textPrimary,
-            )
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                WalletSectionLabel(stringResource(R.string.coins_earn_title))
 
-            RewardedAdCard(
-                remainingToday = state.adRewardsRemainingToday,
-                message = state.adRewardMessage,
-                onEarned = viewModel::onAdRewardEarned,
-                onMessageShown = viewModel::consumeAdRewardMessage,
-            )
+                RewardedAdCard(
+                    remainingToday = state.adRewardsRemainingToday,
+                    message = state.adRewardMessage,
+                    onEarned = viewModel::onAdRewardEarned,
+                    onMessageShown = viewModel::consumeAdRewardMessage,
+                )
 
-            DailyFeatureCard(
-                feature = state.dailyFeature,
-                claimedToday = state.claimedToday,
-                streakCount = state.streakCount,
-                onGoDig = onOpenDailyFeature,
-            )
+                DailyFeatureCard(
+                    feature = state.dailyFeature,
+                    claimedToday = state.claimedToday,
+                    streakCount = state.streakCount,
+                    onGoDig = onOpenDailyFeature,
+                )
 
-            ReferralCard(
-                code = state.referralCode,
-                redeemed = state.referralRedeemed,
-                message = state.referralMessage,
-                onRedeem = viewModel::redeemReferral,
-                onMessageShown = viewModel::consumeReferralMessage,
-            )
+                ReferralCard(
+                    code = state.referralCode,
+                    redeemed = state.referralRedeemed,
+                    message = state.referralMessage,
+                    onRedeem = viewModel::redeemReferral,
+                    onMessageShown = viewModel::consumeReferralMessage,
+                )
+            }
 
-            ActivityLog(transactions = state.transactions)
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                WalletSectionLabel(stringResource(R.string.coins_activity_title), dot = colors.textSecondary)
+                ActivityLog(transactions = state.transactions)
+            }
         }
     }
 }
 
-/** Current spendable balance, with lifetime earned/spent underneath as context. */
+/**
+ * The hero of the screen: a glowing medallion, the balance in its biggest
+ * type anywhere in the app, and lifetime earned/spent as a pair of small
+ * gold-rimmed pills rather than plain stacked text -- the same move
+ * [com.clevercorner.relic.ui.catalog.ExpeditionCard] makes with its ribbon
+ * badge, here applied to a number instead of a word.
+ */
 @Composable
-private fun BalanceCard(coins: Int, lifetimeEarned: Int, lifetimeSpent: Int) {
+private fun TreasuryCard(coins: Int, lifetimeEarned: Int, lifetimeSpent: Int) {
     val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(20.dp)
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(heroSurfaceGradient())
-            .border(FrameWidth, goldFrame(), shape)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Text(
-            text = stringResource(R.string.coins_balance_label),
-            style = MaterialTheme.typography.labelLarge,
-            color = colors.heroOnSurfaceMuted,
-        )
-        CoinAmount(
-            amount = coins,
-            tint = colors.heroOnSurface,
-            glyphSize = 28.dp,
-            style = MaterialTheme.typography.headlineMedium,
-        )
+    WalletCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            LifetimeStat(stringResource(R.string.coins_lifetime_earned_label), lifetimeEarned)
-            LifetimeStat(stringResource(R.string.coins_lifetime_spent_label), lifetimeSpent)
+            LaurelSprigGlyph(colors.heroOnSurfaceMuted)
+            Text(
+                text = stringResource(R.string.coins_balance_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.heroOnSurfaceMuted,
+                modifier = Modifier.padding(horizontal = 10.dp),
+            )
+            LaurelSprigGlyph(colors.heroOnSurfaceMuted, mirrored = true)
+        }
+
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+            GoldGlow(size = 84.dp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                CoinGlyph(colors.heroOnSurface, size = 22.dp)
+                Text(
+                    text = coins.toString(),
+                    style = MaterialTheme.typography.displaySmall,
+                    fontWeight = FontWeight.Bold,
+                    color = colors.heroOnSurface,
+                )
+            }
+        }
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            LifetimeStatPill(
+                label = stringResource(R.string.coins_lifetime_earned_label),
+                amount = lifetimeEarned,
+                modifier = Modifier.weight(1f),
+            )
+            LifetimeStatPill(
+                label = stringResource(R.string.coins_lifetime_spent_label),
+                amount = lifetimeSpent,
+                modifier = Modifier.weight(1f),
+            )
         }
     }
 }
 
+/** One lifetime stat, as a small gold-rimmed capsule rather than bare text. */
 @Composable
-private fun LifetimeStat(label: String, amount: Int) {
+private fun LifetimeStatPill(label: String, amount: Int, modifier: Modifier = Modifier) {
     val colors = RelicTheme.colors
-    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+    val shape = RoundedCornerShape(percent = 50)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(colors.heroSurfaceDeep)
+            .border(1.dp, goldFrame(), shape)
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = colors.heroOnSurfaceMuted,
             textAlign = TextAlign.Center,
         )
-        CoinAmount(amount = amount, tint = colors.heroOnSurfaceMuted, glyphSize = 12.dp)
+        CoinAmount(amount = amount, tint = colors.heroOnSurface, glyphSize = 12.dp)
     }
 }
 
@@ -178,20 +214,14 @@ private fun LifetimeStat(label: String, amount: Int) {
 private fun ActivityLog(transactions: List<TransactionDto>) {
     val colors = RelicTheme.colors
 
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    if (transactions.isEmpty()) {
         Text(
-            text = stringResource(R.string.coins_activity_title),
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold,
-            color = colors.textPrimary,
+            text = stringResource(R.string.coins_activity_empty),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.textSecondary,
         )
-        if (transactions.isEmpty()) {
-            Text(
-                text = stringResource(R.string.coins_activity_empty),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary,
-            )
-        } else {
+    } else {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             transactions.forEach { TransactionRow(it) }
         }
     }
@@ -207,8 +237,9 @@ private fun TransactionRow(transaction: TransactionDto) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.surface, RoundedCornerShape(10.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
+            .background(colors.surface, RoundedCornerShape(12.dp))
+            .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {

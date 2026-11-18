@@ -40,6 +40,7 @@
     <string name="unlock_dismiss">Not yet</string>
     <string name="expedition_price_tag">Unlock for %1$d</string>
     <string name="cd_open_wallet">Open your wallet</string>
+    <string name="settings_wallet_body">Balance, lifetime totals, and ways to earn more.</string>
 
     <!-- Daily featured dig: a bonus on top of the ordinary plot reward for
          solving the one plot the day picks out. Rides the existing puzzle

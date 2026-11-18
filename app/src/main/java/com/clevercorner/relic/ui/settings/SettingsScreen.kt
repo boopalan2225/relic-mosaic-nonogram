@@ -125,6 +125,8 @@ fun SettingsScreen(
     onHapticsEnabledChange: (Boolean) -> Unit,
     adsEnabled: Boolean,
     onAdsEnabledChange: (Boolean) -> Unit,
+    coins: Int,
+    onOpenCoins: () -> Unit,
     progress: SettingsProgress,
     onAbout: () -> Unit,
     onResetProgress: () -> Unit,
@@ -154,6 +156,8 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
+            WalletHeroCard(coins = coins, onClick = onOpenCoins)
+
             SettingsSection(stringResource(R.string.settings_theme), accent = colors.gold) {
                 ThemeChipRow(themeMode, onThemeModeChange)
             }

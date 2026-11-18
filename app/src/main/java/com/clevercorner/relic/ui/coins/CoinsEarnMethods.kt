@@ -1,15 +1,10 @@
 package com.clevercorner.relic.ui.coins
 
 import android.content.Intent
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -22,7 +17,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -30,42 +25,31 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.save.AdRewardResult
 import com.clevercorner.relic.data.save.ReferralResult
-import com.clevercorner.relic.ui.common.PillFill
+import com.clevercorner.relic.domain.model.CoinEconomy
+import com.clevercorner.relic.ui.common.AdGlyph
+import com.clevercorner.relic.ui.common.CalendarGlyph
+import com.clevercorner.relic.ui.common.CodeGlyph
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.RewardedAdState
 import com.clevercorner.relic.ui.common.rememberRewardedAdController
 import com.clevercorner.relic.ui.theme.RelicTheme
-import com.clevercorner.relic.domain.model.CoinEconomy
 import kotlinx.coroutines.delay
 
 /** How long a transient result line ("+12 coins", "That's your own code") stays up before clearing itself. */
 private const val MessageDismissMillis = 4000L
 
-/** Shared frame for every card in the earning-methods list: the same object, different content. */
 @Composable
-private fun EarnMethodCard(content: @Composable ColumnScope.() -> Unit) {
+private fun CardTitleRow(title: String, glyph: @Composable (Color) -> Unit) {
     val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(16.dp)
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(colors.surface)
-            .border(1.dp, colors.outline, shape)
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        content = content,
-    )
-}
-
-@Composable
-private fun CardTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleSmall,
-        fontWeight = FontWeight.Bold,
-        color = RelicTheme.colors.textPrimary,
-    )
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        WalletIconBadge { tint -> glyph(tint) }
+        Text(
+            text = title,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+            color = colors.heroOnSurface,
+        )
+    }
 }
 
 /**
@@ -89,12 +73,12 @@ internal fun RewardedAdCard(
         onMessageShown()
     }
 
-    EarnMethodCard {
-        CardTitle(stringResource(R.string.coins_ad_title))
+    WalletCard {
+        CardTitleRow(stringResource(R.string.coins_ad_title)) { tint -> AdGlyph(tint) }
         Text(
             text = stringResource(R.string.coins_ad_body, CoinEconomy.RewardedAdReward),
             style = MaterialTheme.typography.bodySmall,
-            color = colors.textSecondary,
+            color = colors.heroOnSurfaceMuted,
         )
 
         val exhausted = remainingToday <= 0
@@ -105,7 +89,7 @@ internal fun RewardedAdCard(
                 stringResource(R.string.coins_ad_remaining, remainingToday, CoinEconomy.RewardedAdDailyCap)
             },
             style = MaterialTheme.typography.labelMedium,
-            color = colors.textSecondary,
+            color = colors.heroOnSurfaceMuted,
         )
 
         when {
@@ -118,17 +102,17 @@ internal fun RewardedAdCard(
             message is AdRewardResult.DailyCapReached -> Text(
                 text = stringResource(R.string.coins_ad_exhausted),
                 style = MaterialTheme.typography.labelLarge,
-                color = colors.textSecondary,
+                color = colors.heroOnSurfaceMuted,
             )
             controller.state == RewardedAdState.LOADING -> Text(
                 text = stringResource(R.string.coins_ad_loading),
                 style = MaterialTheme.typography.labelMedium,
-                color = colors.textSecondary,
+                color = colors.heroOnSurfaceMuted,
             )
             controller.state == RewardedAdState.UNAVAILABLE -> Text(
                 text = stringResource(R.string.coins_ad_unavailable),
                 style = MaterialTheme.typography.labelMedium,
-                color = colors.textSecondary,
+                color = colors.heroOnSurfaceMuted,
             )
         }
 
@@ -138,7 +122,6 @@ internal fun RewardedAdCard(
             enabled = !exhausted && controller.state == RewardedAdState.READY,
             pulsing = false,
             laurels = false,
-            fill = PillFill.ACTION,
         )
     }
 }
@@ -156,13 +139,13 @@ internal fun DailyFeatureCard(
 ) {
     val colors = RelicTheme.colors
 
-    EarnMethodCard {
+    WalletCard {
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            CardTitle(stringResource(R.string.coins_daily_title))
+            CardTitleRow(stringResource(R.string.coins_daily_title)) { tint -> CalendarGlyph(tint) }
             if (streakCount > 0) {
                 Text(
                     text = stringResource(R.string.coins_daily_streak, streakCount),
@@ -180,7 +163,7 @@ internal fun DailyFeatureCard(
                 else -> stringResource(R.string.coins_daily_body_available, feature.expeditionTitle)
             },
             style = MaterialTheme.typography.bodySmall,
-            color = colors.textSecondary,
+            color = colors.heroOnSurfaceMuted,
         )
 
         if (feature != null && !claimedToday) {
@@ -189,7 +172,6 @@ internal fun DailyFeatureCard(
                 onClick = { onGoDig(feature.expeditionId, feature.plotIndex) },
                 pulsing = false,
                 laurels = false,
-                fill = PillFill.ACTION,
             )
         }
     }
@@ -218,8 +200,8 @@ internal fun ReferralCard(
         onMessageShown()
     }
 
-    EarnMethodCard {
-        CardTitle(stringResource(R.string.coins_referral_title))
+    WalletCard {
+        CardTitleRow(stringResource(R.string.coins_referral_title)) { tint -> CodeGlyph(tint) }
 
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -230,13 +212,13 @@ internal fun ReferralCard(
                 Text(
                     text = stringResource(R.string.coins_referral_your_code),
                     style = MaterialTheme.typography.labelSmall,
-                    color = colors.textSecondary,
+                    color = colors.heroOnSurfaceMuted,
                 )
                 Text(
                     text = code.ifBlank { "\u2026" },
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = colors.textPrimary,
+                    color = colors.heroOnSurface,
                 )
             }
             PrimaryActionPill(
@@ -258,13 +240,13 @@ internal fun ReferralCard(
             Text(
                 text = stringResource(R.string.coins_referral_redeemed),
                 style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary,
+                color = colors.heroOnSurfaceMuted,
             )
         } else {
             Text(
                 text = stringResource(R.string.coins_referral_redeem_label),
                 style = MaterialTheme.typography.labelMedium,
-                color = colors.textSecondary,
+                color = colors.heroOnSurfaceMuted,
             )
             OutlinedTextField(
                 value = input,
@@ -273,10 +255,13 @@ internal fun ReferralCard(
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = colors.action,
-                    unfocusedBorderColor = colors.outline,
-                    focusedTextColor = colors.textPrimary,
-                    unfocusedTextColor = colors.textPrimary,
+                    focusedBorderColor = colors.heroOnSurface,
+                    unfocusedBorderColor = colors.heroOnSurfaceMuted,
+                    focusedTextColor = colors.heroOnSurface,
+                    unfocusedTextColor = colors.heroOnSurface,
+                    focusedPlaceholderColor = colors.heroOnSurfaceMuted,
+                    unfocusedPlaceholderColor = colors.heroOnSurfaceMuted,
+                    cursorColor = colors.heroOnSurface,
                 ),
             )
             PrimaryActionPill(
@@ -290,21 +275,21 @@ internal fun ReferralCard(
 
         when (message) {
             ReferralResult.SUCCESS -> FeedbackLine(stringResource(R.string.coins_referral_success, CoinEconomy.ReferralReward), colors.gold)
-            ReferralResult.SELF_REFERRAL -> FeedbackLine(stringResource(R.string.coins_referral_self), colors.textSecondary)
-            ReferralResult.ALREADY_REDEEMED -> FeedbackLine(stringResource(R.string.coins_referral_already), colors.textSecondary)
-            ReferralResult.INVALID_CODE -> FeedbackLine(stringResource(R.string.coins_referral_invalid), colors.textSecondary)
+            ReferralResult.SELF_REFERRAL -> FeedbackLine(stringResource(R.string.coins_referral_self), colors.heroOnSurfaceMuted)
+            ReferralResult.ALREADY_REDEEMED -> FeedbackLine(stringResource(R.string.coins_referral_already), colors.heroOnSurfaceMuted)
+            ReferralResult.INVALID_CODE -> FeedbackLine(stringResource(R.string.coins_referral_invalid), colors.heroOnSurfaceMuted)
             null -> Unit
         }
 
         Text(
             text = stringResource(R.string.coins_referral_honesty_note),
             style = MaterialTheme.typography.labelSmall,
-            color = colors.textSecondary,
+            color = colors.heroOnSurfaceMuted,
         )
     }
 }
 
 @Composable
-private fun FeedbackLine(text: String, color: androidx.compose.ui.graphics.Color) {
+private fun FeedbackLine(text: String, color: Color) {
     Text(text = text, style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold, color = color)
 }
