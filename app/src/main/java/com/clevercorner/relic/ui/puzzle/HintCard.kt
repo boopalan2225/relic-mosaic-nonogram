@@ -2,19 +2,18 @@ package com.clevercorner.relic.ui.puzzle
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -25,18 +24,36 @@ import com.clevercorner.relic.domain.puzzle.Deduction
 import com.clevercorner.relic.domain.puzzle.DeductionKind
 import com.clevercorner.relic.domain.puzzle.HintResult
 import com.clevercorner.relic.domain.puzzle.LineOrientation
-import com.clevercorner.relic.ui.common.LightbulbGlyph
+import com.clevercorner.relic.ui.common.LampGlyph
+import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * The hint, in words.
+ * The hint, in words, in a lane of its own above the toolbar.
  *
  * The domain decides *what* follows and why; this only phrases it. Keeping
  * the wording here is what lets `domain/` stay free of Android resources
  * (sequencing rule 2) while still producing a hint that teaches.
  *
+ * ### Why there is no button, and why it stopped floating
+ *
+ * It used to be a row with a "Got it" button on the end. The button cost
+ * about 90dp of the card's width, so the explanation wrapped onto a
+ * fourth line and the card got taller still. Now the whole card is the
+ * dismiss target -- one tap anywhere, a far bigger and more forgiving hit
+ * area than the button ever was.
+ *
+ * Then it was tried as an overlay floating over the foot of the board, to
+ * stop the board resizing when a hint appeared. That fixed the resize by
+ * **covering the bottom rows of the puzzle it was explaining**, which is
+ * a worse bug than the one it replaced: a hint that hides the board is
+ * not a hint. It takes layout height again; the board gives up the space
+ * and eases into it. See the hint lane in `PuzzleScreen`.
+ *
  * It is a live region so a screen reader announces the explanation when it
- * appears, rather than leaving it to be discovered by swiping.
+ * appears, rather than leaving it to be discovered by swiping. It is
+ * deliberately **not** on a timer: an explanation that vanishes while you
+ * are still reading it is worse than no explanation.
  */
 @Composable
 fun HintCard(hint: HintResult, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
@@ -46,28 +63,31 @@ fun HintCard(hint: HintResult, onDismiss: () -> Unit, modifier: Modifier = Modif
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .background(colors.jewelPanel, shape)
+            .shadow(HintLift, shape)
+            .background(heroSurfaceGradient(), shape)
             .border(1.dp, colors.gold, shape)
-            .padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 4.dp)
+            .clickable(onClickLabel = stringResource(R.string.hint_dismiss), onClick = onDismiss)
+            .padding(horizontal = 12.dp, vertical = 10.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
         horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalAlignment = Alignment.Top,
     ) {
-        LightbulbGlyph(colors.gold, Modifier.padding(top = 2.dp))
+        LampGlyph(colors.gold, Modifier.padding(top = 2.dp))
 
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = hint.explain(),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.jewelOnPanel,
-            )
-        }
-
-        TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text(stringResource(R.string.hint_dismiss), color = colors.gold)
-        }
+        Text(
+            text = hint.explain(),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.heroOnSurface,
+            modifier = Modifier.weight(1f),
+        )
     }
 }
+
+/**
+ * Enough shadow to read as a card over the board rather than a patch of
+ * page that changed colour. The only elevation on this screen.
+ */
+private val HintLift = 8.dp
 
 @Composable
 private fun HintResult.explain(): String = when (this) {

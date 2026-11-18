@@ -455,11 +455,11 @@ private fun homeGround(sceneryBottom: Float, pathwayTop: Float): Brush {
     val bodyEnd = (pathwayTop - FooterBlend).coerceIn(bodyStart, 1f)
 
     return Brush.verticalGradient(
-        0f to colors.homeSceneryEdge,
-        sceneryEnd to colors.homeSceneryEdge,
-        bodyStart to colors.homeBodySurface,
-        bodyEnd to colors.homeBodySurface,
-        1f to colors.homeFooterGround,
+        0f to colors.pageCrown,
+        sceneryEnd to colors.pageCrown,
+        bodyStart to colors.pageSurface,
+        bodyEnd to colors.pageSurface,
+        1f to colors.pageGround,
     )
 }
 

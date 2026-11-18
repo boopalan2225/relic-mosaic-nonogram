@@ -116,12 +116,17 @@ val DarkSky = Color(0xFF17253F)
 //
 // Nothing prints text directly on any of them; every card carries its own
 // surface. Re-measure if either backdrop is repainted.
-val LightHomeSceneryEdge = Color(0xFFEAB794)
-val DarkHomeSceneryEdge = Color(0xFF0F2C46)
-val LightHomeBody = Color(0xFFF6E8CF)
-val DarkHomeBody = Color(0xFF0F2C46)
-val LightHomeFooterGround = Color(0xFFE3C49C)
-val DarkHomeFooterGround = Color(0xFF0A2E38)
+// These were named for Home because Home was the only screen painting a
+// ground. The puzzle screen now stands on the same three, so they are named
+// for what they are -- the app's page, crown to foot -- rather than for the
+// first screen that happened to need one. A second set tuned separately is
+// how the puzzle screen ended up looking like a different app.
+val LightPageCrown = Color(0xFFEAB794)
+val DarkPageCrown = Color(0xFF0F2C46)
+val LightPageSurface = Color(0xFFF6E8CF)
+val DarkPageSurface = Color(0xFF0F2C46)
+val LightPageGround = Color(0xFFE3C49C)
+val DarkPageGround = Color(0xFF0A2E38)
 
 // Board frame. The design draws a single warm rule around the whole grid, and
 // "warm" resolves differently per ground: dark ink on cream paper, gold on
@@ -140,7 +145,7 @@ val DarkBoardFrame = Color(0xFFC9A227)
 // is gone rather than kept as a dead option.
 //
 // Every pair below is measured (see the ratios in each comment), and the
-// numbers assume the card sits on `homeBodySurface`.
+// numbers assume the card sits on `pageSurface`.
 
 // Light: parchment, brown ink, warm gold rule, copper ribbon, teal action.
 //
@@ -252,50 +257,44 @@ val PaintOnSelected = Color(0xFF3B2A16)
 
 
 // ---------------------------------------------------------------------------
-// The dig table.
+// The board.
 //
-// The puzzle screen is the one place in Relic that is not parchment. It is a
-// jewel-green field with a cream board laid on it, in *both* themes -- the
-// board is a thing on a table, and the table does not stop being teal when
-// the rest of the app goes light.
+// The puzzle screen used to be a jewel-green table in *both* themes -- its
+// own palette, deliberately outside the app's. It read exactly the way that
+// description sounds: light theme wearing a dark theme's weight, chrome in
+// colours nothing else on the screen shared. That identity is gone. The
+// screen now stands on the app's own page grounds and its chrome is cut
+// from the same hero material as every other card in Relic.
 //
-// It must still *be* a light theme, though. The first pass here made Light's
-// field and panel almost the same near-black teal as Dark's (0E423E against
-// 062320), which is the bug this fixes: Light theme was wearing Dark
-// theme's weight, not a lighter relative of it. Light now gets a bright jade
-// that reads unmistakably as the light member of the pair; Dark keeps the
-// deep near-black it always had. Cream-on-panel ink flips the same way --
-// the dark panel's ink is cream because the panel is almost black, but that
-// same cream on light theme's much brighter jade panel would be the same
-// mistake, so light theme gets its own dark ink instead.
+// What survives is the board *itself*, which really is its own object: a
+// cream sheet of squared paper laid inside a gold-framed plaque. The sheet
+// is cream in both themes because it is paper in both themes, so its grid
+// lines, rules and crosses do not flip.
 // ---------------------------------------------------------------------------
-val LightJewelField = Color(0xFF3C8C7D)
-val LightJewelFieldDeep = Color(0xFF2B6E62)
-val LightJewelPanel = Color(0xFF4AA290)
-val LightJewelPanelDeep = Color(0xFF357C6E)
-val LightJewelBoard = Color(0xFFFBF4E4)
-val LightJewelBoardLine = Color(0xFFD5C9B1)
-val LightJewelBoardRule = Color(0xFF4F4030)
-val LightJewelCross = Color(0xFF6B5B45)
+val LightBoardSheet = Color(0xFFFBF4E4)
+val LightBoardSheetLine = Color(0xFFD5C9B1)
+val LightBoardRule = Color(0xFF4F4030)
+val LightBoardCross = Color(0xFF6B5B45)
 
-val DarkJewelField = Color(0xFF062320)
-val DarkJewelFieldDeep = Color(0xFF031917)
-val DarkJewelPanel = Color(0xFF0B3531)
-val DarkJewelPanelDeep = Color(0xFF072A26)
-val DarkJewelBoard = Color(0xFFEFE6D2)
-val DarkJewelBoardLine = Color(0xFFCCC0A7)
-val DarkJewelBoardRule = Color(0xFF473A2B)
-val DarkJewelCross = Color(0xFF5B4D3A)
+val DarkBoardSheet = Color(0xFFEFE6D2)
+val DarkBoardSheetLine = Color(0xFFCCC0A7)
+val DarkBoardRule = Color(0xFF473A2B)
+val DarkBoardCross = Color(0xFF5B4D3A)
 
 /**
- * Ink on the dig table's panels, one set per theme -- not shared.
+ * Clue numbers, which sit on the **plaque**, not on the sheet.
  *
- * Dark theme's panel is near-black, so cream ink clears contrast easily.
- * Light theme's panel is a bright jade; the same cream would be the exact
- * "light theme borrowing dark theme's colours" bug reported here, so light
- * theme gets its own dark, desaturated-teal ink instead.
+ * This is the one piece of board ink that flips, and it has to: there are
+ * now two plaque masters, parchment for light and deep teal for dark, so a
+ * single dark-brown clue colour would be invisible on half of them. It was
+ * previously borrowing the sheet's rule colour, which was correct only
+ * while one parchment plaque served both themes.
+ *
+ * Spent clues -- lines the player has finished -- fade rather than vanish:
+ * the numbers next door still have to be countable against them.
+ * Measured 9.8:1 and 8.6:1 against their own plaques.
  */
-val DarkJewelOnPanel = Color(0xFFF7EBD2)
-val DarkJewelOnPanelMuted = Color(0xFFB9CCC4)
-val LightJewelOnPanel = Color(0xFF0B2420)
-val LightJewelOnPanelMuted = Color(0xFF1C433C)
+val LightBoardClueInk = Color(0xFF4A3819)
+val LightBoardClueSpent = Color(0xFF9B8B6E)
+val DarkBoardClueInk = Color(0xFFF2E6CC)
+val DarkBoardClueSpent = Color(0xFF8FB0B8)

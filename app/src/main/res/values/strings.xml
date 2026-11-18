@@ -145,13 +145,24 @@
     <string name="puzzle_restored_body">%1$d tesserae back where they belong.</string>
     <string name="puzzle_back_to_map">Back to Map</string>
 
+    <!-- Lives: the puzzle screen's hearts. See PuzzleLives.kt. -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d life left</item>
+        <item quantity="other">%1$d lives left</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">You\'re out of lives</string>
+    <string name="puzzle_lives_out_body">Three wrong tesserae and the hearts are spent. Refill them and keep the work you have done, or clear the plot and start the dig again.</string>
+    <string name="puzzle_lives_out_watch">Watch an ad to refill</string>
+    <string name="puzzle_lives_out_restart">Restart plot</string>
+    <string name="puzzle_hint_watch">Watch an ad for one more hint</string>
+
     <!-- Hints. The deduction engine supplies the facts; these phrase them. -->
     <string name="hint_line_row">Row %1$d</string>
     <string name="hint_line_column">Column %1$d</string>
     <string name="hint_overlap">%1$s is clued %2$s. However those runs slide, they always cover the highlighted cells — so those must be filled.</string>
     <string name="hint_forced">In %1$s, clued %2$s, what you have already marked leaves only one place the runs can sit. The highlighted cells follow.</string>
     <string name="hint_line_complete">%1$s already shows every filled cell its clue %2$s calls for, so the highlighted cells must be empty.</string>
-    <string name="hint_contradiction">One of your marks disagrees with the answer — look again at row %1$d, column %2$d. Nothing further can be deduced until it changes.</string>
+    <string name="hint_contradiction">A mark at row %1$d, column %2$d disagrees with the answer. Nothing more can be deduced until it changes.</string>
     <string name="hint_nothing">No single-line deduction is available right now.</string>
     <string name="hint_dismiss">Got it</string>
 

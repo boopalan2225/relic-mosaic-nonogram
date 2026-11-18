@@ -40,14 +40,86 @@ data class PuzzleSession(
         }
 
     /**
-     * A filled mark where the answer is empty.
+     * Whether [mark] on [cell] contradicts the answer.
      *
-     * With mistake assistance on (the recommended default in section 4) these
-     * are shown as mistakes and, crucially, reveal no artwork — so the picture
-     * can never be used to brute-force the logic.
+     * **Both directions count.** A fill where the answer is empty is
+     * wrong, and so is a cross where the answer is filled: the player has
+     * asserted "nothing here" about a tile of the mosaic. Only the first
+     * half used to be enforced, which made Cross mode a free action --
+     * you could cross the whole board, lose nothing, and end up in a
+     * position the plot could never be solved from while the hint engine
+     * refused to speak, because it has always counted both (see
+     * [nextHint]). A rule the hints obey and the hearts ignore is not a
+     * rule, it is a bug with two opinions.
+     *
+     * [CellMark.UNKNOWN] is never wrong: clearing a cell withdraws a
+     * claim, and withdrawing a claim cannot be a mistake.
      */
-    fun isMistake(cell: CellCoord): Boolean =
-        marks[cell] == CellMark.FILLED && !solution.isFilled(cell)
+    fun disagrees(cell: CellCoord, mark: CellMark): Boolean = when (mark) {
+        CellMark.FILLED -> !solution.isFilled(cell)
+        CellMark.CROSSED -> solution.isFilled(cell)
+        CellMark.UNKNOWN -> false
+    }
+
+    /**
+     * A mark the answer disagrees with.
+     *
+     * Transient by design. A wrong mark is *corrected* the moment the
+     * stroke carrying it is committed -- see [withMistakesCorrected] -- so
+     * this predicate describes a board mid-stroke, not a board at rest.
+     * It used to describe a board at rest, which is how a plot could end
+     * up wearing twenty red scars while all three hearts were still lit:
+     * the marks were permanent and the hearts were not.
+     */
+    fun isMistake(cell: CellCoord): Boolean = disagrees(cell, marks[cell])
+
+    /**
+     * Every cell currently holding a mark the answer disagrees with, in
+     * reading order -- which is what lets the hint engine take the first
+     * one and point at it without sorting anything.
+     *
+     * Deliberately *not* written as `buildList { for (y in 0 until size) ... }`:
+     * inside that builder, `size` is the list's own size -- zero, on the
+     * first pass -- so the loop never runs and the board reports itself
+     * spotless while twenty wrong marks sit on it. Comprehensions over
+     * the board's own range cannot be captured by a receiver that way.
+     */
+    val mistakes: List<CellCoord>
+        get() = (0 until size)
+            .flatMap { y -> (0 until size).map { x -> CellCoord(x, y) } }
+            .filter(::isMistake)
+
+    /**
+     * The same board with every wrong mark withdrawn.
+     *
+     * A wrong fill proves the cell is empty, and a cross is how this board
+     * writes "empty" -- so correcting is not the game being lenient, it is
+     * the game writing down what the player just learned. The cost is
+     * charged in hearts by the caller, once per stroke, which is the only
+     * place failure is allowed to mean anything.
+     *
+     * A wrong **cross** is cleared rather than turned into a fill, and the
+     * asymmetry is deliberate: filling it would *pay* the player for being
+     * wrong. The corrected cell would reveal its tile and advance the
+     * progress bar, so three sloppy strokes in Cross mode would uncover
+     * three rows of the picture -- a cheat code with a heart-shaped price
+     * tag. Clearing says "not that" and leaves the work where it belongs.
+     *
+     * **No undo entry.** The stroke that caused this is already on the
+     * stack with its original `from`, and undo restores `from` rather than
+     * reversing `to` -- so one press still puts the board back exactly as
+     * it was, and the history keeps an honest record of what the player
+     * actually did.
+     */
+    fun withMistakesCorrected(): PuzzleSession {
+        val corrections = mistakes.map { cell ->
+            val from = marks[cell]
+            val to = if (from == CellMark.FILLED) CellMark.CROSSED else CellMark.UNKNOWN
+            MarkChange(cell, from, to)
+        }
+        if (corrections.isEmpty()) return this
+        return copy(marks = marks.with(corrections))
+    }
 
     /**
      * Whether this cell's image window is currently uncovered.

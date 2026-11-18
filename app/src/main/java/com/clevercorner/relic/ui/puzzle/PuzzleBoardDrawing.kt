@@ -61,88 +61,138 @@ data class BoardLayout(
 }
 
 /**
- * Clue gutters, measured **in cells**, so the numbers scale with the board
- * and stay legible instead of shrinking into the margin on small screens.
+ * How much room the clue numbers actually need, in pixels.
  *
- * Pulled out of [layoutBoard] because the panel that frames the board has
- * to reserve exactly the same space -- see [boardAspectRatio]. Two copies
- * of these constants is two chances for the frame to stop fitting what it
- * frames.
+ * **Measured, not estimated.** The gutters used to be reserved in *cells*
+ * -- 0.62 of a cell per row number, 0.78 per column number -- which is
+ * the wrong unit entirely: the clue style is a fixed sp size and does not
+ * scale with the board, so a formula in cells is a guess that has to be
+ * generous enough never to clip. It was, by roughly double. The player
+ * paid for that guess twice: once in cell size, and once in a board that
+ * sat jammed against the right-hand frame with a hand's width of empty
+ * parchment on the left, because the gutter was reserving space the
+ * numbers never used.
+ *
+ * Measuring costs one pass over 2N short strings, cached by the
+ * [TextMeasurer], at the one moment the puzzle is loaded.
  */
-private fun rowGutterCells(maxRowClues: Int): Float =
-    (maxRowClues.coerceAtLeast(1) * 0.62f) + 0.55f
+data class ClueGutters(val rowWidth: Float, val columnHeight: Float)
 
-private fun columnGutterCells(maxColumnClues: Int): Float =
-    (maxColumnClues.coerceAtLeast(1) * 0.78f) + 0.45f
+fun measureClueGutters(
+    session: PuzzleSession,
+    measurer: TextMeasurer,
+    style: TextStyle,
+): ClueGutters = ClueGutters(
+    rowWidth = session.clues.rows
+        .maxOf { measurer.measure(it.asRowText(), style).size.width }
+        .toFloat(),
+    columnHeight = session.clues.columns
+        .maxOf { measurer.measure(it.asColumnText(), style).size.height }
+        .toFloat(),
+)
 
 /**
- * Where the plaque's parchment actually is, as fractions of the whole
- * image.
+ * The gap between a clue and the board edge, in cells. Shared with
+ * [drawClues], which must leave exactly the gap the layout reserved.
+ */
+const val CluePadCells = 0.3f
+
+/**
+ * Where the plaque's field actually is, as fractions of the whole image.
  *
  * The background art is not a rectangle of paper -- it is a gold frame with
  * a flower finial standing proud of its top edge, a peeled corner at the
  * upper left and a ruled flourish along the bottom. The board and its clue
- * numbers have to live inside the *parchment*, not inside the bitmap.
+ * numbers have to live inside the *field*, not inside the bitmap.
  *
- * These four numbers were **measured off the asset, not eyeballed**: build
- * a mask of "pixels that are not saturated gold", then take the largest
- * all-true axis-aligned rectangle in it. Three different saturation
- * thresholds agreed to within half a percent, which is the only reason to
- * trust them. Re-derive the same way if the art is ever replaced -- a
- * guessed inset is how the grid ended up sitting on the gold the first
- * time.
+ * These four numbers were **measured off the assets, not eyeballed**: mask
+ * the pixels that are saturated gold, then find the flat field inside
+ * them. There are two masters now, parchment and teal, and both were
+ * measured -- they are cropped to one shared canvas so that they agree,
+ * and the values below clear the wider of the two. `tools/frame-inset.py`
+ * is the measurement; re-run it if either master is replaced. A guessed
+ * inset is how the grid ended up sitting on the gold the first time.
+ *
+ * They are **tight on purpose**. Generous insets here are not a safety
+ * margin, they are cells the player does not get: every percent of field
+ * given back to the frame shrinks the grid inside it. The masters were
+ * also cropped to their own alpha bounds for the same reason -- they used
+ * to carry about 7% of fully transparent pixels around the outside, which
+ * the layout dutifully reserved space for and the player saw as nothing
+ * at all.
  *
  * They live next to the gutter functions deliberately: [layoutBoard] and
  * [boardAspectRatio] both have to agree about them, and a frame that
  * disagrees with the thing it frames is the whole class of bug this
  * arrangement exists to prevent.
  */
-private const val FrameInsetLeft = 0.100f
-private const val FrameInsetRight = 0.100f
-private const val FrameInsetTop = 0.175f
-private const val FrameInsetBottom = 0.115f
+private const val FrameInsetLeft = 0.045f
+private const val FrameInsetRight = 0.045f
+private const val FrameInsetTop = 0.150f
+// Deeper than the measurement alone asks for. The flat field ends at 0.051
+// on the parchment master and 0.073 on the teal one, but the teal master
+// also carries a ruled flourish *inside* its field along the bottom edge --
+// so a value that merely clears the gold still parks the grid's last row on
+// the rule. This clears the rule too.
+private const val FrameInsetBottom = 0.105f
 
 private const val FrameInnerWidth = 1f - FrameInsetLeft - FrameInsetRight
 private const val FrameInnerHeight = 1f - FrameInsetTop - FrameInsetBottom
 
 /**
- * Width-to-height of the board, its gutters *and* the plaque around them,
- * for callers that want to give it exactly the room it needs and not a
- * pixel more.
+ * The largest cell that fits a board, its clue gutters **and** the plaque
+ * around them into [available].
  *
- * A square board is not a square problem: five columns of row clues on a
- * puzzle with one row of column clues is a distinctly wide rectangle. The
- * frame then adds its own margin on each side, which is why the gutter
- * total is divided back up by the parchment's share of the image.
+ * One function, two callers, and that is the point: the slot that sizes
+ * the plaque and the layout that places the grid inside it have to agree
+ * to the pixel, or the grid drifts off-centre in its own frame. Solving
+ * for the cell is straightforward once the gutters are in pixels --
+ *
+ *     cell * boardSize + clueText + CluePadCells * cell = usable
+ *
+ * -- which rearranges to the expression below.
  */
-fun boardAspectRatio(boardSize: Int, maxRowClues: Int, maxColumnClues: Int): Float =
-    ((boardSize + rowGutterCells(maxRowClues)) / FrameInnerWidth) /
-        ((boardSize + columnGutterCells(maxColumnClues)) / FrameInnerHeight)
+private fun cellSizeFor(available: Size, boardSize: Int, gutters: ClueGutters): Float {
+    val fromWidth = (available.width * FrameInnerWidth - gutters.rowWidth) / (boardSize + CluePadCells)
+    val fromHeight = (available.height * FrameInnerHeight - gutters.columnHeight) / (boardSize + CluePadCells)
+    return minOf(fromWidth, fromHeight).coerceAtLeast(1f)
+}
+
+/**
+ * The plaque's ideal size within the space on offer: as large as the
+ * space allows, shaped so the board and its gutters fill the field
+ * exactly.
+ *
+ * This replaced a `boardAspectRatio` returning a single ratio. A ratio
+ * cannot express this any more: the gutters are now an absolute number of
+ * pixels rather than a multiple of the cell, so the shape of the whole
+ * assembly depends on how big it ends up being.
+ */
+fun plaqueSizeFor(available: Size, boardSize: Int, gutters: ClueGutters): Size {
+    val cell = cellSizeFor(available, boardSize, gutters)
+    val side = cell * boardSize
+    return Size(
+        width = (side + gutters.rowWidth + CluePadCells * cell) / FrameInnerWidth,
+        height = (side + gutters.columnHeight + CluePadCells * cell) / FrameInnerHeight,
+    )
+}
 
 fun layoutBoard(
     available: Size,
     boardSize: Int,
-    maxRowClues: Int,
-    maxColumnClues: Int,
+    gutters: ClueGutters,
 ): BoardLayout {
-    val rowGutterCells = rowGutterCells(maxRowClues)
-    val columnGutterCells = columnGutterCells(maxColumnClues)
-
-    // Everything below measures against the parchment, not the canvas: the
+    // Everything below measures against the field, not the canvas: the
     // frame's margin is spoken for before a single cell is sized.
     val usableWidth = available.width * FrameInnerWidth
     val usableHeight = available.height * FrameInnerHeight
 
-    val cellSize = minOf(
-        usableWidth / (boardSize + rowGutterCells),
-        usableHeight / (boardSize + columnGutterCells),
-    )
-
-    val rowGutter = rowGutterCells * cellSize
-    val columnGutter = columnGutterCells * cellSize
+    val cellSize = cellSizeFor(available, boardSize, gutters)
+    val rowGutter = gutters.rowWidth + CluePadCells * cellSize
+    val columnGutter = gutters.columnHeight + CluePadCells * cellSize
     val side = cellSize * boardSize
 
-    // Centre the whole assembly, gutters included, within the parchment.
+    // Centre the whole assembly, gutters included, within the field.
     val left = available.width * FrameInsetLeft +
         rowGutter + (usableWidth - (side + rowGutter)) / 2f
     val top = available.height * FrameInsetTop +
@@ -178,6 +228,8 @@ fun DrawScope.drawPuzzleBoard(
     isComplete: Boolean,
     solidFill: Boolean = false,
     hintCells: List<CellCoord> = emptyList(),
+    blunderCells: Set<CellCoord> = emptySet(),
+    blunderFade: Float = 0f,
     focus: CellCoord? = null,
 ) {
     drawBoardBackground(boardBackground)
@@ -199,16 +251,68 @@ fun DrawScope.drawPuzzleBoard(
     }
 
     drawBoardGrid(layout, palette)
+    drawBlunderFlash(session, blunderCells, blunderFade, layout, palette)
     drawHintHighlight(hintCells, layout, palette)
     drawFocusRing(focus, layout, palette)
+}
+
+/**
+ * The mark that just cost a heart, going out like an ember.
+ *
+ * ### Why this is a flash and not a state
+ *
+ * A wrong fill used to be a permanent object on the board: a blood-red
+ * tile with a white X cut out of it, which stayed there until the player
+ * undid it. Three problems, in rising order of seriousness. It was the
+ * loudest thing on a screen whose whole pitch is calm. It had no
+ * relationship to the hearts, so a board could carry twenty red scars
+ * with all three lamps still lit -- the punishment and the record of it
+ * were two unrelated systems. And it was *useless information held in the
+ * most expensive way*: once you know a cell is wrong, the cell is empty,
+ * and "empty" is what a cross means.
+ *
+ * So the mark is corrected the instant the stroke lands (see
+ * [com.clevercorner.relic.domain.puzzle.PuzzleSession.withMistakesCorrected])
+ * and this draws over the top of it while the memory is warm: a wash of
+ * the mistake colour that fades out, leaving whatever the correction put
+ * there. One heart, one flash, no scar.
+ *
+ * The cross on the wash is drawn only where the board actually ends up
+ * holding one -- a wrong *cross* is cleared rather than corrected, and
+ * stamping the glyph anyway would flash the player the very mark that was
+ * just taken away.
+ *
+ * Drawn *above* the grid so the fading wash does not take the rules with
+ * it, and below the hint ring and cursor, which are live chrome.
+ */
+private fun DrawScope.drawBlunderFlash(
+    session: PuzzleSession,
+    cells: Set<CellCoord>,
+    fade: Float,
+    layout: BoardLayout,
+    palette: BoardPalette,
+) {
+    if (cells.isEmpty() || fade <= 0f) return
+    for (cell in cells) {
+        val rect = layout.cellRect(cell)
+        drawRect(
+            color = palette.mistake.copy(alpha = palette.mistake.alpha * fade),
+            topLeft = rect.topLeft,
+            size = rect.size,
+        )
+        if (session.marks[cell] == CellMark.CROSSED) {
+            drawCellCross(rect, palette.onMistake.copy(alpha = fade), CrossWeightStrong)
+        }
+    }
 }
 
 /**
  * The cream sheet the puzzle is drawn on.
  *
  * Laid before the artwork so the sheet's rounded corners stay cream where
- * the square grid does not reach, and after the clue panels so it hides
- * the edge they are tucked behind.
+ * the square grid does not reach, and over the plaque so the grid keeps a
+ * clean silhouette whichever master is behind it. Paper in both themes --
+ * see [BoardPalette].
  */
 private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
     drawRoundRect(
@@ -222,19 +326,22 @@ private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
 private const val SheetCorner = 0.22f
 
 /**
- * The plaque the whole assembly sits on: frame, parchment and all.
+ * The plaque the whole assembly sits on: frame, field and all.
  *
  * Drawn to the full canvas rather than to the board, because [layoutBoard]
- * has already set the board and its clue gutters inside this image's
- * parchment area. That is the entire contract between the two: the layout
- * keeps off the gold, so the background can simply fill the space it was
- * given and nothing has to be clipped or re-centred here.
+ * has already set the board and its clue gutters inside this image's flat
+ * field. That is the entire contract between the two: the layout keeps off
+ * the gold, so the background can simply fill the space it was given and
+ * nothing has to be clipped or re-centred here.
  *
  * It is stretched, not fitted. The art is portrait and a board with its
  * gutters is nearer square, so fitting it would letterbox the plaque and
  * cost the board real size on a phone screen -- a frame is the one kind of
  * art that survives being stretched, and keeping the cells big matters
  * more than the finial's exact proportions.
+ *
+ * Which master arrives here is [puzzleBoardPlaque]'s business, not this
+ * function's. It draws whatever bitmap it is handed.
  */
 private fun DrawScope.drawBoardBackground(background: ImageBitmap) {
     drawImage(
@@ -334,20 +441,27 @@ private fun DrawScope.drawCellCovers(
                 continue
             }
 
-            when {
-                // A wrong fill shows as a mistake and reveals nothing. The
-                // picture must never be usable to shortcut the logic.
-                session.isMistake(cell) -> {
-                    drawRect(palette.mistake, rect.topLeft, rect.size)
-                    drawCellCross(layout.cellRect(cell), palette.cell, CrossWeightStrong)
-                }
+            when (session.marks[cell]) {
+                // A correct fill was revealed above, so a fill still here
+                // is one the answer disagrees with, mid-stroke -- the only
+                // time one can exist, since committing the stroke corrects
+                // it. Shown as a plain fill rather than as the artwork
+                // underneath: the picture must never be usable to shortcut
+                // the logic, and a cell that silently stayed blank under
+                // the finger would read as a dropped touch.
+                CellMark.FILLED -> drawRect(palette.solidFill, rect.topLeft, rect.size)
 
-                session.marks[cell] == CellMark.CROSSED -> {
+                // Including a cross the answer disagrees with. It draws as
+                // an ordinary cross for the length of the stroke and is
+                // cleared when the stroke lands: a cross that looked wrong
+                // while the finger was still down would give the answer
+                // away for free.
+                CellMark.CROSSED -> {
                     drawRect(palette.cell, rect.topLeft, rect.size)
                     drawCellCross(layout.cellRect(cell), palette.cross, CrossWeightNormal)
                 }
 
-                else -> drawRect(palette.cell, rect.topLeft, rect.size)
+                CellMark.UNKNOWN -> drawRect(palette.cell, rect.topLeft, rect.size)
             }
         }
     }
@@ -422,7 +536,7 @@ fun DrawScope.drawClues(
     style: TextStyle,
     doneStyle: TextStyle,
 ) {
-    val cluePad = layout.cellSize * 0.3f
+    val cluePad = layout.cellSize * CluePadCells
     val satisfiedRows = session.satisfiedRows
     val satisfiedColumns = session.satisfiedColumns
 

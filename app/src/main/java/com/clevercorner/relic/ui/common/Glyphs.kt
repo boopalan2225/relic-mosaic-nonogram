@@ -10,6 +10,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
@@ -97,48 +98,105 @@ fun DrawScope.drawInfoGlyph(center: Offset, radius: Float, color: Color) {
 }
 
 /**
- * A fuller collar, chunkier teeth and one engraved inner ring -- the flat
- * eight-tooth ring this replaced read as a generic utility icon once it
- * started sitting inside the gold-framed, gradient-filled chrome the rest
- * of the app's buttons wear. The inner ring is cheap to add precisely
- * because the collar is a [Stroke], not a fill: its centre is genuinely
- * hollow, so a second ring drawn there composites against whatever the
- * glyph sits on instead of disappearing into an opaque body of the same
- * colour.
+ * Six fat teeth and one heavy collar.
+ *
+ * Was eight slim teeth, a thin collar and a faint engraved inner ring. At
+ * 18dp that is three concentric greys inside a circle: it rendered as a
+ * record, not a gear. Fewer teeth means each one is wide enough to survive
+ * antialiasing, and dropping the inner ring leaves the centre genuinely
+ * empty -- which is both what reads as *hollow metal* and what stops the
+ * glyph turning to mush at small sizes.
  */
 fun DrawScope.drawGearGlyph(center: Offset, radius: Float, color: Color) {
-    val bodyRadius = radius * 0.6f
-    val toothLength = radius * 0.32f
-    val toothWidth = radius * 0.3f
-    val teeth = 8
+    val bodyRadius = radius * 0.52f
+    val toothLength = radius * 0.58f
+    val toothWidth = radius * 0.30f
+    val teeth = 6
     repeat(teeth) { i ->
         rotate(degrees = 360f / teeth * i, pivot = center) {
             drawRoundRect(
                 color = color,
-                topLeft = Offset(center.x - toothWidth / 2f, center.y - bodyRadius - toothLength * 0.6f),
+                topLeft = Offset(center.x - toothWidth / 2f, center.y - bodyRadius - toothLength * 0.64f),
                 size = Size(toothWidth, toothLength),
-                cornerRadius = CornerRadius(toothWidth * 0.32f),
+                cornerRadius = CornerRadius(toothWidth * 0.3f),
             )
         }
     }
-    drawCircle(color = color, radius = bodyRadius, center = center, style = Stroke(width = bodyRadius * 0.58f))
-    drawCircle(
-        color = color.copy(alpha = color.alpha * 0.5f),
-        radius = bodyRadius * 0.4f,
-        center = center,
-        style = Stroke(width = radius * 0.05f),
-    )
+    // Thin enough that the teeth read as teeth. A heavy collar swallows
+    // them and the whole glyph collapses into an octagon with a hole.
+    drawCircle(color = color, radius = bodyRadius, center = center, style = Stroke(width = bodyRadius * 0.44f))
 }
 
-fun DrawScope.drawLightbulbGlyph(center: Offset, radius: Float, color: Color) {
-    val bulbRadius = radius * 0.6f
-    val bulbCenter = Offset(center.x, center.y - radius * 0.15f)
-    drawCircle(color, radius = bulbRadius, center = bulbCenter, style = Stroke(width = bulbRadius * 0.3f))
-    drawRoundRect(
+/**
+ * A lit oil lamp: the hint.
+ *
+ * This replaces a lightbulb, which was wrong twice over. It was wrong for
+ * the setting -- nothing else in Relic is newer than about 200 AD -- and
+ * it was wrong on the glass, because a bulb at 18dp is a circle outline
+ * with a small rectangle under it, which is to say a circle. The lamp has
+ * a silhouette no other glyph on the toolbar shares: long on one axis,
+ * with a flame standing clear above the spout.
+ *
+ * Drawn inside `0.92 * radius` so the spout and the flame -- the parts
+ * that reach furthest -- stay inside the canvas instead of being clipped
+ * flat by its bounds.
+ */
+fun DrawScope.drawLampGlyph(center: Offset, radius: Float, color: Color) {
+    val u = radius * 0.92f
+    val spout = Offset(center.x - u * 0.92f, center.y + u * 0.14f)
+
+    // The vessel: a shallow boat, spout at the left, swelling to the right.
+    drawPath(
+        path = Path().apply {
+            moveTo(spout.x, spout.y)
+            lineTo(center.x + u * 0.60f, center.y + u * 0.06f)
+            cubicTo(
+                center.x + u * 0.62f, center.y + u * 0.72f,
+                center.x + u * 0.10f, center.y + u * 0.86f,
+                center.x - u * 0.22f, center.y + u * 0.80f,
+            )
+            cubicTo(
+                center.x - u * 0.52f, center.y + u * 0.74f,
+                center.x - u * 0.78f, center.y + u * 0.46f,
+                spout.x, spout.y,
+            )
+            close()
+        },
         color = color,
-        topLeft = Offset(center.x - radius * 0.22f, center.y + radius * 0.25f),
-        size = Size(radius * 0.44f, radius * 0.3f),
-        cornerRadius = CornerRadius(radius * 0.08f),
+    )
+
+    // The handle, hooked off the back. A stroke, and hung far enough out
+    // that its hole clears the vessel: overlapping the two leaves a
+    // notch bitten out of the bowl and the lamp reads as a teacup.
+    val handleRadius = u * 0.25f
+    drawArc(
+        color = color,
+        startAngle = -62f,
+        sweepAngle = 200f,
+        useCenter = false,
+        topLeft = Offset(center.x + u * 0.66f - handleRadius, center.y + u * 0.40f - handleRadius),
+        size = Size(handleRadius * 2, handleRadius * 2),
+        style = Stroke(width = u * 0.15f, cap = StrokeCap.Round),
+    )
+
+    // The flame, standing on the wick. Teardrop, leaning the way a flame
+    // leans: up and very slightly back over the oil.
+    drawPath(
+        path = Path().apply {
+            moveTo(spout.x + u * 0.10f, spout.y - u * 0.98f)
+            cubicTo(
+                spout.x + u * 0.46f, spout.y - u * 0.52f,
+                spout.x + u * 0.30f, spout.y - u * 0.04f,
+                spout.x + u * 0.04f, spout.y - u * 0.04f,
+            )
+            cubicTo(
+                spout.x - u * 0.24f, spout.y - u * 0.06f,
+                spout.x - u * 0.16f, spout.y - u * 0.56f,
+                spout.x + u * 0.10f, spout.y - u * 0.98f,
+            )
+            close()
+        },
+        color = color,
     )
 }
 
@@ -359,31 +417,49 @@ const val CrossWeightNormal = 0.26f
 const val CrossWeightStrong = 0.34f
 
 /**
- * A counter-clockwise arrow returning to its start: undo.
+ * An arrow curving back the way it came: undo.
  *
- * An arc with an arrowhead rather than a glyph font, for the same reason as
- * everything else here -- it recolours per theme and scales to any density.
+ * Two earlier attempts and what each got wrong. The first swept 290
+ * degrees at a thin 0.2-radius stroke, which at 18dp is a ring with a
+ * nick out of it -- indistinguishable from a spinner, and read as one.
+ * The second cut back to a half turn and hung the arrowhead off the arc's
+ * **nine o'clock** end, where the tangent is vertical, then tilted the
+ * head 22 degrees by hand to try to make it look like it belonged. It
+ * did not: a head that is neither along the curve nor across it reads as
+ * a flag tied to a hoop, which is exactly what shipped.
+ *
+ * This one puts the head at **twelve o'clock**, and that single choice
+ * removes the fudge factor -- the tangent at the top of a circle is
+ * horizontal, so a flat left-pointing triangle is perfectly along the
+ * curve with no rotation at all. The tail runs clockwise from under the
+ * head, down the right, round the bottom and back up the left, stopping
+ * short so the gap sits in the open upper-left where the head is
+ * pointing. Head at the top pointing left is also the most-seen undo
+ * glyph on the platform, which is worth more than any originality here.
  */
 fun DrawScope.drawUndoGlyph(center: Offset, radius: Float, color: Color) {
-    val stroke = radius * 0.2f
-    val r = radius * 0.68f
+    val r = radius * 0.62f
+    val stroke = radius * 0.24f
+    val head = radius * 0.5f
+    // From twelve o'clock, clockwise, stopping at eight o'clock's worth
+    // short of its own tail.
     drawArc(
         color = color,
-        startAngle = 20f,
-        sweepAngle = 290f,
+        startAngle = 270f,
+        sweepAngle = 280f,
         useCenter = false,
         topLeft = Offset(center.x - r, center.y - r),
         size = Size(r * 2, r * 2),
         style = Stroke(width = stroke, cap = StrokeCap.Round),
     )
-    // Arrowhead on the tail end of the sweep, pointing back down into it.
-    val tip = Offset(center.x + r * 0.94f, center.y - r * 0.34f)
-    val head = radius * 0.34f
+    // Base set slightly past the arc's start so it swallows the round
+    // cap rather than sitting next to it.
+    val anchor = Offset(center.x, center.y - r)
     drawPath(
         path = Path().apply {
-            moveTo(tip.x, tip.y)
-            lineTo(tip.x - head, tip.y - head * 0.25f)
-            lineTo(tip.x - head * 0.2f, tip.y + head * 0.85f)
+            moveTo(anchor.x - head, anchor.y)
+            lineTo(anchor.x + head * 0.25f, anchor.y - head * 0.72f)
+            lineTo(anchor.x + head * 0.25f, anchor.y + head * 0.72f)
             close()
         },
         color = color,
@@ -426,6 +502,35 @@ fun DrawScope.drawCoinGlyph(center: Offset, radius: Float, color: Color) {
     drawCircle(color, radius * 0.16f, center)
 }
 
+/**
+ * A heart: the puzzle screen's unit of patience.
+ *
+ * This replaced a lamp-flame teardrop, which tested as too abstract to
+ * read at a glance -- a heart is the one glyph that needs no caption to
+ * say "this is a life", because every player has seen it mean exactly
+ * that in a dozen other games before they ever opened this one. [lit]
+ * draws it solid; a spent life is the same outline with nothing in it,
+ * which reads at a glance in a way that a dimmed fill does not.
+ */
+fun DrawScope.drawHeartGlyph(center: Offset, radius: Float, color: Color, lit: Boolean = true) {
+    val heart = Path().apply {
+        moveTo(center.x, center.y + radius * 0.82f)
+        cubicTo(
+            center.x - radius * 1.05f, center.y - radius * 0.05f,
+            center.x - radius * 0.65f, center.y - radius * 0.95f,
+            center.x, center.y - radius * 0.38f,
+        )
+        cubicTo(
+            center.x + radius * 0.65f, center.y - radius * 0.95f,
+            center.x + radius * 1.05f, center.y - radius * 0.05f,
+            center.x, center.y + radius * 0.82f,
+        )
+        close()
+    }
+    if (lit) drawPath(heart, color)
+    else drawPath(heart, color, style = Stroke(radius * 0.22f, join = StrokeJoin.Round))
+}
+
 private val ICON_SIZE = 18.dp
 
 @Composable
@@ -457,6 +562,18 @@ fun UndoGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) 
 }
 
 @Composable
+fun HeartGlyph(tint: Color, lit: Boolean, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+    Canvas(modifier.size(size)) {
+        drawHeartGlyph(
+            center = Offset(this.size.width / 2f, this.size.height / 2f),
+            radius = this.size.minDimension / 2f,
+            color = tint,
+            lit = lit,
+        )
+    }
+}
+
+@Composable
 fun PlayGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawPlayGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
@@ -478,9 +595,9 @@ fun GearGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) 
 }
 
 @Composable
-fun LightbulbGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+fun LampGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
-        drawLightbulbGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
+        drawLampGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 

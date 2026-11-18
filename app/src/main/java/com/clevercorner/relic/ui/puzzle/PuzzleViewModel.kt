@@ -22,6 +22,8 @@ import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
 import com.clevercorner.relic.domain.puzzle.PuzzleSession
 import com.clevercorner.relic.domain.puzzle.nextHint
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -66,6 +68,34 @@ data class PuzzleUiState(
      * the place stays marked while you look up at the clue.
      */
     val focusedCell: CellCoord? = null,
+    /**
+     * Hearts still beating. One stops each time a stroke lays down a
+     * mark the answer disagrees with; at zero the dig stops until the
+     * player restarts the plot or watches an ad to relight them.
+     *
+     * Session state, not saved state. Leaving the plot and coming back
+     * relights the hearts, which is a loophole only in a game that was
+     * trying to punish you -- this one is explicitly no-timer, no-fail
+     * (section 1), and lives are here for tension, not for a wall.
+     */
+    val livesRemaining: Int = LIFE_BUDGET,
+    /**
+     * Hints bought with an ad view, on top of [HINT_BUDGET].
+     *
+     * Separate from the session's `hintsUsed` because that number is
+     * persisted and feeds the daily bonus: an earned hint must not look
+     * like an unspent one.
+     */
+    val hintsGranted: Int = 0,
+    /**
+     * Cells the last stroke got wrong, for as long as the flash lasts.
+     *
+     * The marks themselves are already corrected to crosses by the time
+     * this is set -- see [PuzzleSession.withMistakesCorrected]. This is
+     * the *event*, not the state: it is what lets the board say "here,
+     * this is what cost you a heart" and then let it go.
+     */
+    val blunderCells: Set<CellCoord> = emptySet(),
     /** The last hint asked for, kept on screen until dismissed or superseded. */
     val hint: HintResult? = null,
     /**
@@ -100,8 +130,23 @@ data class PuzzleUiState(
     val hapticsEnabled: Boolean = true,
     val error: String? = null,
 ) {
-    val canUndo: Boolean get() = phase == PuzzlePhase.SOLVING && session?.canUndo == true
+    val canUndo: Boolean get() = canPlay && session?.canUndo == true
     val isComplete: Boolean get() = phase == PuzzlePhase.RESTORED
+
+    /**
+     * Whether the board accepts marks right now.
+     *
+     * Being out of hearts is deliberately **not** a [PuzzlePhase]. The
+     * phases are the load-solve-restore sequence, each of which draws a
+     * different screen; running out is a modal interruption to solving
+     * that the player is expected to leave again, and giving it a phase
+     * would mean every `when` on phase has to decide what a half-solved
+     * board looks like.
+     */
+    val canPlay: Boolean get() = phase == PuzzlePhase.SOLVING && livesRemaining > 0
+
+    /** The dig has stalled: the dialog is up, the board is frozen behind it. */
+    val isOutOfLives: Boolean get() = phase == PuzzlePhase.SOLVING && livesRemaining <= 0
 
     /**
      * How much of the picture is out of the ground, `0f..1f`.
@@ -121,19 +166,32 @@ data class PuzzleUiState(
         }
 
     /**
-     * Hints left on this puzzle.
+     * Hints left on this puzzle: the fixed stock, plus anything earned.
      *
-     * [HINT_BUDGET] is a fixed stock, not a designed economy -- section 9
-     * leaves hint allowance explicitly open as a product decision. This is
-     * enough to make the control in the UI mean something until that
-     * decision is made.
+     * [HINT_BUDGET] is a stock, not a designed economy -- section 9 leaves
+     * hint allowance explicitly open as a product decision. Two rather
+     * than three because running out is now a *feature*: an exhausted
+     * hint button offers an ad for one more, which never happened when
+     * the stock outlasted the average puzzle.
      */
     val hintsRemaining: Int
-        get() = (HINT_BUDGET - (session?.hintsUsed ?: 0)).coerceAtLeast(0)
+        get() = (HINT_BUDGET + hintsGranted - (session?.hintsUsed ?: 0)).coerceAtLeast(0)
 }
 
 /** See [PuzzleUiState.hintsRemaining]. */
-private const val HINT_BUDGET = 3
+private const val HINT_BUDGET = 2
+
+/** See [PuzzleUiState.livesRemaining]. */
+const val LIFE_BUDGET = 3
+
+/**
+ * How long a wrong mark stays red.
+ *
+ * Long enough to be seen and connected to the heart that just went out,
+ * short enough that the player is not waiting on it to carry on marking.
+ * The board stays live throughout -- this is a flash, not a penalty box.
+ */
+private const val BLUNDER_FLASH_MS = 850L
 
 /**
  * Drives one puzzle.
@@ -158,9 +216,13 @@ class PuzzleViewModel(
     private var strokeChanges = mutableListOf<MarkChange>()
     private var strokeTarget: CellMark? = null
 
-    /** Where the current stroke began, and the line it was locked to. */
+    /** Where the current stroke began, what was there, and the line it was locked to. */
     private var strokeOrigin: CellCoord? = null
+    private var strokeOriginMark: CellMark? = null
     private var strokeAxis: StrokeAxis? = null
+
+    /** The countdown that takes the red off the last blunder. */
+    private var blunderFade: Job? = null
 
     /** Whether this exact plot is today's featured dig, computed once at load. */
     private var isDailyFeature: Boolean = false
@@ -214,7 +276,13 @@ class PuzzleViewModel(
             solution = solution,
             marks = saved?.marks ?: PuzzleMarks.empty(solution.size),
             hintsUsed = saved?.hintsUsed ?: 0,
-        )
+            // Saves written before marks were corrected on the spot can
+            // still carry wrong ones, in either direction. Left alone a
+            // wrong fill would be invisible -- it reveals no artwork, so
+            // it draws as bare ground -- and either kind makes the plot
+            // unsolvable, because `isSolved` compares the marks to the
+            // answer exactly.
+        ).withMistakesCorrected()
         committed = session
 
         _state.value = PuzzleUiState(
@@ -277,7 +345,7 @@ class PuzzleViewModel(
      */
     fun startStroke(cell: CellCoord) {
         val session = committed ?: return
-        if (_state.value.phase != PuzzlePhase.SOLVING) return
+        if (!_state.value.canPlay) return
 
         val wanted = when (_state.value.paintMode) {
             PaintMode.FILL -> CellMark.FILLED
@@ -289,6 +357,7 @@ class PuzzleViewModel(
 
         strokeTarget = target
         strokeOrigin = cell
+        strokeOriginMark = session.marks[cell]
         strokeAxis = null
         strokeChanges = mutableListOf()
         extendStroke(cell)
@@ -308,6 +377,23 @@ class PuzzleViewModel(
      * that line rather than dropped. Projecting, not ignoring: a swipe that
      * drifts a row downward still paints the row it started on, with no gaps
      * where the finger wandered.
+     *
+     * ### A drag continues what the first touch started
+     *
+     * Past the origin, a stroke only writes over cells that look like the
+     * one the finger went down on. The origin itself may overwrite
+     * anything -- it was aimed at -- but the cells swept up afterwards
+     * were not, and crossing off the empty remainder of a row by feel is
+     * the single most common gesture in the game. Without this guard that
+     * sweep converts any correct fill it clips into a cross, which now
+     * costs a heart ([PuzzleSession.disagrees]) and deletes work the
+     * player had already earned. One clipped cell, two punishments, for a
+     * gesture the board is designed around.
+     *
+     * It leaks nothing: the test is against the player's own marks, never
+     * against the answer. And it leaves erasing intact -- an erase stroke
+     * starts on a marked cell, so "cells like the origin" is exactly the
+     * run it is there to rub out.
      */
     fun extendStroke(cell: CellCoord) {
         val session = committed ?: return
@@ -335,6 +421,7 @@ class PuzzleViewModel(
 
         val from = session.marks.with(strokeChanges)[painted]
         if (from == target) return
+        if (painted != origin && from != strokeOriginMark) return
 
         strokeChanges.add(MarkChange(painted, from, target))
         _state.value = _state.value.copy(
@@ -354,24 +441,103 @@ class PuzzleViewModel(
         strokeChanges = mutableListOf()
         strokeTarget = null
         strokeOrigin = null
+        strokeOriginMark = null
         strokeAxis = null
         if (changes.isEmpty()) return
 
-        val next = base.applying(changes)
+        val next = base.applying(changes).withMistakesCorrected()
         committed = next
+        // Every wrong mark in this stroke, for the flash. The board itself
+        // no longer holds them: `withMistakesCorrected` has already turned
+        // the bad fills into crosses and cleared the bad crosses, so this
+        // is the only record that they happened and it lasts
+        // [BLUNDER_FLASH_MS].
+        val blunders = changes.blundersAgainst(base)
         // The player moved, so the previous hint is about a board that no
         // longer exists.
-        _state.value = _state.value.copy(session = next, hint = null)
+        _state.value = _state.value.copy(
+            session = next,
+            hint = null,
+            blunderCells = blunders,
+            // Charged per *stroke*, not per cell. A drag that crosses four
+            // wrong cells is one misread of one clue, and billing it as
+            // four would make a life a tax on using the gesture the
+            // board is designed around.
+            livesRemaining = _state.value.livesRemaining - if (blunders.isEmpty()) 0 else 1,
+        )
+        if (blunders.isNotEmpty()) fadeBlunderFlash()
 
         if (next.isSolved) completePlot(next) else persist(next)
     }
 
+    /**
+     * Takes the red off the board a moment after it lands.
+     *
+     * The cross underneath is the lasting record; the red is only there
+     * long enough to say *which* mark cost the heart. Cancelling the
+     * previous job matters: two quick blunders would otherwise have the
+     * first one's timer wipe the second one's flash early.
+     */
+    private fun fadeBlunderFlash() {
+        blunderFade?.cancel()
+        blunderFade = viewModelScope.launch {
+            delay(BLUNDER_FLASH_MS)
+            _state.value = _state.value.copy(blunderCells = emptySet())
+        }
+    }
+
+    /** The cells in this stroke that the answer disagrees with. */
+    private fun List<MarkChange>.blundersAgainst(session: PuzzleSession): Set<CellCoord> =
+        filterTo(mutableSetOf()) { session.disagrees(it.cell, it.to) }
+            .mapTo(mutableSetOf()) { it.cell }
+
+    /**
+     * Refills every heart, leaving the board exactly as it is.
+     *
+     * The caller is responsible for having actually earned this -- it is
+     * wired to a rewarded ad's verified-completion callback and nothing
+     * else. See [com.clevercorner.relic.ui.common.RewardedAdController].
+     */
+    fun refillLives() {
+        _state.value = _state.value.copy(livesRemaining = LIFE_BUDGET, blunderCells = emptySet())
+    }
+
+    /** One more hint, earned the same way and with the same caveat. */
+    fun grantHint() {
+        _state.value = _state.value.copy(hintsGranted = _state.value.hintsGranted + 1)
+    }
+
+    /**
+     * Clears the plot back to bare ground and refills the hearts.
+     *
+     * Hints already spent stay spent. The board is the thing being given
+     * back, and refunding the hints too would make "restart" the cheapest
+     * way to farm them.
+     */
+    fun restartPlot() {
+        val session = committed ?: return
+        val next = PuzzleSession.start(
+            puzzleId = session.puzzleId,
+            solution = session.solution,
+            hintsUsed = session.hintsUsed,
+        )
+        committed = next
+        _state.value = _state.value.copy(
+            session = next,
+            hint = null,
+            focusedCell = null,
+            blunderCells = emptySet(),
+            livesRemaining = LIFE_BUDGET,
+        )
+        persist(next)
+    }
+
     fun undo() {
         val base = committed ?: return
-        if (_state.value.phase != PuzzlePhase.SOLVING) return
+        if (!_state.value.canPlay) return
         val next = base.undone()
         committed = next
-        _state.value = _state.value.copy(session = next, hint = null)
+        _state.value = _state.value.copy(session = next, hint = null, blunderCells = emptySet())
         persist(next)
     }
 
@@ -390,7 +556,7 @@ class PuzzleViewModel(
      */
     fun useHint() {
         val session = committed ?: return
-        if (_state.value.phase != PuzzlePhase.SOLVING) return
+        if (!_state.value.canPlay) return
         if (_state.value.hintsRemaining <= 0) return
 
         when (val hint = session.nextHint()) {

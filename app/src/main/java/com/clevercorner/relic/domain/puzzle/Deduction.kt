@@ -53,29 +53,6 @@ sealed interface HintResult {
 }
 
 /**
- * The first mark that disagrees with the answer, in reading order.
- *
- * Covers both directions of wrong: a filled cell that should be empty (what
- * mistake assistance already highlights) and a crossed cell that should be
- * filled (which it does not, because crossing is an optional annotation --
- * but it still poisons deduction).
- */
-fun PuzzleSession.firstIncorrectMark(): CellCoord? {
-    for (y in 0 until size) {
-        for (x in 0 until size) {
-            val cell = CellCoord(x, y)
-            val shouldBeFilled = solution.isFilled(cell)
-            when (marks[cell]) {
-                CellMark.FILLED -> if (!shouldBeFilled) return cell
-                CellMark.CROSSED -> if (shouldBeFilled) return cell
-                CellMark.UNKNOWN -> Unit
-            }
-        }
-    }
-    return null
-}
-
-/**
  * Finds the next single-line deduction available from the current marks.
  *
  * Rows first, then columns, each in index order, so the same board always
@@ -98,9 +75,20 @@ fun PuzzleSession.nextDeduction(): Deduction? {
     return null
 }
 
-/** A hint: the explained deduction, the bad mark blocking one, or nothing left. */
+/**
+ * A hint: the explained deduction, the bad mark blocking one, or nothing left.
+ *
+ * [HintResult.Contradiction] is close to unreachable now and that is the
+ * point. Every stroke is corrected against the answer the instant it is
+ * committed ([PuzzleSession.withMistakesCorrected]) and hints only ever
+ * apply marks the solver proved, so a board at rest cannot carry a wrong
+ * mark for this to find. It stays as the honest answer to "what if one
+ * gets through anyway" -- a legacy save, a future mode that stops
+ * correcting -- because the alternative is reasoning from a false premise
+ * and calling it a hint.
+ */
 fun PuzzleSession.nextHint(): HintResult {
-    firstIncorrectMark()?.let { return HintResult.Contradiction(it) }
+    mistakes.firstOrNull()?.let { return HintResult.Contradiction(it) }
     return nextDeduction()?.let(HintResult::Explained) ?: HintResult.Nothing
 }
 

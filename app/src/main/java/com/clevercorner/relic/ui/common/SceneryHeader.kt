@@ -66,6 +66,11 @@ enum class HeaderScene {
  * @param height the band's height. Computed by the caller, which is the only
  *   scope that knows how wide the screen is and how much of it this band has
  *   been given.
+ * @param bottomFade the colour the painting dissolves into at its foot, or
+ *   null to end it on a hard edge. Opt-in rather than always-on because
+ *   this band is shared: a header that meets a plinth of a known colour
+ *   wants the dissolve, and one that meets a torn parchment sheet already
+ *   has an edge treatment of its own.
  * @param textScrim draw a left-to-right darkening wash under [content].
  *   Required wherever text sits on the painting. The band is dark in its text
  *   region, which is reassuring until the foliage reaches in: a cream label
@@ -80,6 +85,7 @@ fun SceneryHeader(
     height: Dp,
     modifier: Modifier = Modifier,
     textScrim: Boolean = false,
+    bottomFade: Color? = null,
     content: @Composable BoxScope.() -> Unit,
 ) {
     val dark = RelicTheme.isDark
@@ -115,12 +121,37 @@ fun SceneryHeader(
             )
         }
 
+        // Drawn after the scrim and before the content: this is the
+        // painting ending, not a veil over the chrome standing on it.
+        bottomFade?.let { fade ->
+            Box(
+                Modifier
+                    .matchParentSize()
+                    .background(
+                        Brush.verticalGradient(
+                            FadeStart to Color.Transparent,
+                            1f to fade,
+                        )
+                    )
+            )
+        }
+
         content()
     }
 }
 
 /** How dark the text wash gets at its strongest, left-hand end. */
 private const val ScrimAlpha = 0.55f
+
+/**
+ * Where [SceneryHeader]'s bottom dissolve begins, as a fraction of the
+ * band's height.
+ *
+ * Late: the painting is the subject and a fade that starts halfway up is
+ * a fade over the subject. This one only touches the ground at the foot
+ * of the frame, which is the part that has to meet the plinth.
+ */
+private const val FadeStart = 0.68f
 
 /**
  * How tall a painted band should be for the width it has been given.

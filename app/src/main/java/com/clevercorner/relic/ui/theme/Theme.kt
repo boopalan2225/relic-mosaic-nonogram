@@ -46,8 +46,16 @@ data class RelicColors(
     val cellUnknown: Color,
     /** A cell the player has crossed off as empty. */
     val cellCrossed: Color,
-    /** A filled cell that contradicts the answer, with mistake assistance on. */
-    val cellMistake: Color,
+    /**
+     * Jeopardy: the wash over a mark the answer disagrees with, and the
+     * fill of a heart that is still beating.
+     *
+     * One token for both on purpose -- a heart *is* a mistake not yet
+     * made, and the two are read in the same glance when one of them
+     * goes out. It was `cellMistake` while the board was the only thing
+     * that used it.
+     */
+    val mistake: Color,
     /** Hairlines between cells. Drawn over the artwork, never baked into it. */
     val gridLine: Color,
     /** Heavier rule every five cells, so the eye can count runs. */
@@ -64,14 +72,18 @@ data class RelicColors(
     val sky: Color,
 
     /**
-     * Home's three grounds, top to bottom: the colour the backdrop ends
-     * on, the body the cards sit on, and the ground the pathway blends
+     * The app's three grounds, top to bottom: the colour a backdrop ends
+     * on, the body cards sit on, and the ground a footer silhouette blends
      * into. In dark the first two are the same value on purpose -- see
-     * [DarkHomeSceneryEdge].
+     * [DarkPageCrown].
+     *
+     * Shared by Home and the puzzle screen. Named for the page rather than
+     * for Home, which was the first screen to need one but is no longer the
+     * only one.
      */
-    val homeSceneryEdge: Color,
-    val homeBodySurface: Color,
-    val homeFooterGround: Color,
+    val pageCrown: Color,
+    val pageSurface: Color,
+    val pageGround: Color,
 
     /** Cream lettering laid over a painted scenery header. See [OnScenery]. */
     val onScenery: Color,
@@ -119,19 +131,26 @@ data class RelicColors(
     /** Ground behind a shortcut card's transparent artwork. Never a tint over it. */
     val shortcutArtWash: Color,
 
-    // The dig table: the puzzle screen's own jewel-green surfaces. Separate
-    // tokens rather than reused hero ones because the hero card is parchment
-    // in light theme and this is deliberately not.
-    val jewelField: Color,
-    val jewelFieldDeep: Color,
-    val jewelPanel: Color,
-    val jewelPanelDeep: Color,
-    val jewelOnPanel: Color,
-    val jewelOnPanelMuted: Color,
-    val jewelBoard: Color,
-    val jewelBoardLine: Color,
-    val jewelBoardRule: Color,
-    val jewelCross: Color,
+    /**
+     * The board: a cream sheet of squared paper inside a gold-framed
+     * plaque. Its own tokens because it is genuinely its own object --
+     * paper in both themes, so none of these four flip.
+     *
+     * Everything *around* the board -- the header plaque, the toolbar, the
+     * hint card -- is cut from the hero material above instead. It used to
+     * have a parallel jewel-green palette, which is what made the puzzle
+     * screen read as a different app in light theme.
+     */
+    val boardSheet: Color,
+    val boardSheetLine: Color,
+    val boardRule: Color,
+    val boardCross: Color,
+    /**
+     * Clue numbers, which sit on the plaque rather than the sheet, and so
+     * are the one piece of board ink that flips. See [LightBoardClueInk].
+     */
+    val boardClueInk: Color,
+    val boardClueSpent: Color,
 ) {
     /**
      * Fill for a correct cell when solid-fill mode is on.
@@ -160,16 +179,16 @@ private val LightRelicColors = RelicColors(
     // wants 3:1 against the cell behind it; 0.55 measured 2.6:1 on cream.
     // 0.85 reaches 4.5:1 and matches the design's firmly-inked X.
     cellCrossed = LightTextSecondary.copy(alpha = 0.85f),
-    cellMistake = MistakeLight,
+    mistake = MistakeLight,
     gridLine = LightTextSecondary.copy(alpha = 0.25f),
     gridLineMajor = LightTextSecondary.copy(alpha = 0.55f),
     plotCover = LightGroundAvailable,
     plotCoverLocked = LightGroundLocked,
     wordmark = LightWordmark,
     sky = LightSky,
-    homeSceneryEdge = LightHomeSceneryEdge,
-    homeBodySurface = LightHomeBody,
-    homeFooterGround = LightHomeFooterGround,
+    pageCrown = LightPageCrown,
+    pageSurface = LightPageSurface,
+    pageGround = LightPageGround,
     onScenery = OnScenery,
     boardFrame = LightBoardFrame,
     ribbon = LightRibbon,
@@ -189,16 +208,12 @@ private val LightRelicColors = RelicColors(
     heroCtaDeep = LightHeroCtaDeep,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = LightShortcutArtWash,
-    jewelField = LightJewelField,
-    jewelFieldDeep = LightJewelFieldDeep,
-    jewelPanel = LightJewelPanel,
-    jewelPanelDeep = LightJewelPanelDeep,
-    jewelOnPanel = LightJewelOnPanel,
-    jewelOnPanelMuted = LightJewelOnPanelMuted,
-    jewelBoard = LightJewelBoard,
-    jewelBoardLine = LightJewelBoardLine,
-    jewelBoardRule = LightJewelBoardRule,
-    jewelCross = LightJewelCross,
+    boardSheet = LightBoardSheet,
+    boardSheetLine = LightBoardSheetLine,
+    boardRule = LightBoardRule,
+    boardCross = LightBoardCross,
+    boardClueInk = LightBoardClueInk,
+    boardClueSpent = LightBoardClueSpent,
 )
 
 private val DarkRelicColors = RelicColors(
@@ -215,16 +230,16 @@ private val DarkRelicColors = RelicColors(
     cellUnknown = DarkCellUnknown,
     // Matched to light's 0.85 for the same reason. Measures 6.4:1 here.
     cellCrossed = DarkTextSecondary.copy(alpha = 0.85f),
-    cellMistake = MistakeDark,
+    mistake = MistakeDark,
     gridLine = DarkTextSecondary.copy(alpha = 0.28f),
     gridLineMajor = DarkTextSecondary.copy(alpha = 0.58f),
     plotCover = DarkGroundAvailable,
     plotCoverLocked = DarkGroundLocked,
     wordmark = DarkWordmark,
     sky = DarkSky,
-    homeSceneryEdge = DarkHomeSceneryEdge,
-    homeBodySurface = DarkHomeBody,
-    homeFooterGround = DarkHomeFooterGround,
+    pageCrown = DarkPageCrown,
+    pageSurface = DarkPageSurface,
+    pageGround = DarkPageGround,
     onScenery = OnScenery,
     boardFrame = DarkBoardFrame,
     ribbon = DarkRibbon,
@@ -244,16 +259,12 @@ private val DarkRelicColors = RelicColors(
     heroCtaDeep = DarkHeroCtaDeep,
     heroCtaOnColor = HeroCtaOnColor,
     shortcutArtWash = DarkShortcutArtWash,
-    jewelField = DarkJewelField,
-    jewelFieldDeep = DarkJewelFieldDeep,
-    jewelPanel = DarkJewelPanel,
-    jewelPanelDeep = DarkJewelPanelDeep,
-    jewelOnPanel = DarkJewelOnPanel,
-    jewelOnPanelMuted = DarkJewelOnPanelMuted,
-    jewelBoard = DarkJewelBoard,
-    jewelBoardLine = DarkJewelBoardLine,
-    jewelBoardRule = DarkJewelBoardRule,
-    jewelCross = DarkJewelCross,
+    boardSheet = DarkBoardSheet,
+    boardSheetLine = DarkBoardSheetLine,
+    boardRule = DarkBoardRule,
+    boardCross = DarkBoardCross,
+    boardClueInk = DarkBoardClueInk,
+    boardClueSpent = DarkBoardClueSpent,
 )
 
 private val LocalRelicColors = staticCompositionLocalOf<RelicColors> {
@@ -287,7 +298,7 @@ private fun RelicColors.toMaterialScheme(dark: Boolean) = if (dark) {
         surfaceVariant = surfaceVariant,
         onSurfaceVariant = textSecondary,
         outline = outline,
-        error = cellMistake,
+        error = mistake,
     )
 } else {
     lightColorScheme(
@@ -303,7 +314,7 @@ private fun RelicColors.toMaterialScheme(dark: Boolean) = if (dark) {
         surfaceVariant = surfaceVariant,
         onSurfaceVariant = textSecondary,
         outline = outline,
-        error = cellMistake,
+        error = mistake,
     )
 }
 

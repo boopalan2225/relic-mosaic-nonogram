@@ -117,9 +117,13 @@ fun RelicNavHost(
     val currentRoute = backStackEntry?.destination?.route
 
     // Home and Map are the two painted screens: sky behind the clock, art
-    // behind the gesture bar. They inset their own controls and everything
-    // else gets the insets applied for it here.
-    val bleedsPastSystemBars = currentRoute == Routes.HOME || currentRoute == Routes.MAP
+    // behind the gesture bar. Puzzle joined them for the same reason --
+    // its own gradient ground is the thing that should show behind both
+    // bars, not a hard-edged stop where this screen's own padding used to
+    // start. All three inset their own controls and everything else gets
+    // the insets applied for it here.
+    val bleedsPastSystemBars =
+        currentRoute == Routes.HOME || currentRoute == Routes.MAP || currentRoute == Routes.PUZZLE
 
     // Collected once up here rather than inside the Settings-only block
     // below: the one ad slot at the bottom of this same composable needs it
@@ -378,6 +382,15 @@ fun RelicNavHost(
                             container, entry.expeditionId(), entry.plotIndex()
                         ),
                     ),
+                    // The ad banner below is a sibling of this whole NavHost,
+                    // not a child -- see the Box at the foot of this
+                    // composable. The screen still needs to know whether it
+                    // is there: with no ad, this screen's own toolbar is the
+                    // last thing before the gesture bar and must clear it
+                    // itself, and with one, the ad already carries that
+                    // clearance and a second helping here would just be a
+                    // blank gap sitting above the banner.
+                    reservesNavigationBarSpace = !adsEnabled,
                     onBackToMap = {
                         navController.previousBackStackEntry
                             ?.savedStateHandle

@@ -1,8 +1,10 @@
 package com.clevercorner.relic.ui.puzzle
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -10,9 +12,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,12 +28,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -41,84 +41,70 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.ui.art.plotArtwork
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * The dig table: a jewel-green field, a stepped clue-and-grid assembly on
- * it, and the few controls a calm puzzle needs.
+ * The plot: a painted nameplate, a framed board, the few controls a calm
+ * puzzle needs, and ruins along the foot of the page.
  *
- * No timer, no lives, no fail state. Section 1, and it is load-bearing for
- * the whole product rather than a nicety.
+ * No timer and no fail state -- section 1 is firm about that, and it is
+ * load-bearing for the whole product rather than a nicety. Lives (item 2
+ * of the redesign brief) are the one piece of tension this screen does
+ * carry: three wrong marks freezes the board behind [OutOfLivesDialog],
+ * which offers a reset or an ad rather than ending anything.
  *
- * The teal field is the puzzle screen's own identity, not a parchment page
- * wearing a tint -- it is deliberately the one screen in Relic that reads
- * as a table rather than a page, because a dig table is what the board
- * actually is. Dark theme only takes the lights down on the same table.
+ * ### This screen is not a special case any more
+ *
+ * It used to be: a jewel-green "dig table" with its own palette, identical
+ * in both themes on the argument that a table does not change colour when
+ * the lights go on. The cost was a light theme assembled out of dark-theme
+ * values and chrome that matched nothing else in Relic. It now stands on
+ * [puzzleGround] -- the same crown/surface/ground ramp Home paints -- and
+ * everything around the board is cut from the same hero material as the
+ * cards everywhere else.
+ *
+ * What stayed special is the thing that earns it: the board, which really
+ * is an object rather than a page. See [BoardPalette].
  */
 @Composable
 fun PuzzleScreen(
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
     onSettings: () -> Unit,
+    reservesNavigationBarSpace: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
-    val boardBackground = ImageBitmap.imageResource(R.drawable.puzzle_board_frame)
 
     Box(
         modifier = modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(colors.jewelField, colors.jewelFieldDeep))),
+            .background(puzzleGround()),
     ) {
-        FieldFlourishes(Modifier.fillMaxSize())
-
         when (state.phase) {
             PuzzlePhase.LOADING -> CircularProgressIndicator(Modifier.align(Alignment.Center))
 
             PuzzlePhase.FAILED_TO_LOAD -> Text(
                 text = state.error ?: "Could not load this puzzle",
-                color = colors.jewelOnPanelMuted,
+                color = colors.textSecondary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier
                     .align(Alignment.Center)
                     .padding(32.dp),
             )
 
-            else -> PuzzleContent(state, viewModel, onBackToMap, onSettings)
+            else -> PuzzleContent(state, viewModel, onBackToMap, onSettings, reservesNavigationBarSpace)
         }
-    }
-}
 
-/**
- * Two faint gold arcs on the field, echoing the mosaic arches elsewhere in
- * the app's art. Purely atmospheric: drawn once, under everything, at low
- * alpha, and never interactive or informative.
- */
-@Composable
-private fun FieldFlourishes(modifier: Modifier = Modifier) {
-    val colors = RelicTheme.colors
-    Canvas(modifier) {
-        val stroke = size.minDimension * 0.012f
-        drawArc(
-            color = colors.gold.copy(alpha = 0.08f),
-            startAngle = 150f,
-            sweepAngle = 70f,
-            useCenter = false,
-            topLeft = Offset(-size.width * 0.35f, -size.height * 0.08f),
-            size = Size(size.width * 0.9f, size.width * 0.9f),
-            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke),
-        )
-        drawArc(
-            color = colors.gold.copy(alpha = 0.06f),
-            startAngle = 300f,
-            sweepAngle = 80f,
-            useCenter = false,
-            topLeft = Offset(size.width * 0.45f, size.height * 0.78f),
-            size = Size(size.width * 0.95f, size.width * 0.95f),
-            style = androidx.compose.ui.graphics.drawscope.Stroke(width = stroke),
-        )
+        if (state.isOutOfLives) {
+            OutOfLivesDialog(
+                onRestart = viewModel::restartPlot,
+                onLivesRefilled = viewModel::refillLives,
+            )
+        }
     }
 }
 
@@ -128,37 +114,34 @@ private fun PuzzleContent(
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
     onSettings: () -> Unit,
+    reservesNavigationBarSpace: Boolean,
 ) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
-    // The board will not draw without a session either, but the panel and
+    // The board will not draw without a session either, but the plaque and
     // the toolbar around it have no business appearing before the puzzle.
     val session = state.session ?: return
-    val colors = RelicTheme.colors
 
     // 20 distinct clue strings per puzzle, so the cache never thrashes.
     val measurer = rememberTextMeasurer(cacheSize = 64)
-    // Clue ink is board ink, not page ink, and the board is now a painted
-    // parchment plaque -- the *same* light parchment in both themes, because
-    // it is one bitmap. So the numbers take the board's own dark tokens
-    // rather than `jewelOnPanel`, which is cream in dark theme and would be
-    // cream-on-cream here.
-    val clueStyle = MaterialTheme.typography.labelMedium.copy(color = colors.jewelBoardRule)
+    // Clue ink is board ink, and it comes from the board's own palette --
+    // *not* from the page's text tokens and no longer from the grid rule
+    // either. The numbers sit on the plaque, there are now two plaque
+    // masters, and a single dark brown was legible on exactly one of them.
+    val palette = rememberBoardPalette()
+    val clueStyle = MaterialTheme.typography.labelMedium.copy(color = palette.clueInk)
     // A finished line's numbers are spent. Faded rather than hidden, and
     // only part way: the player still has to read them to count the line
     // next door, so this is a "done" state, not a disabled one.
-    val clueDoneStyle = clueStyle.copy(color = colors.jewelCross.copy(alpha = 0.7f))
+    val clueDoneStyle = clueStyle.copy(color = palette.clueSpent)
 
     val plotNumber = expedition.grid.indexOf(plot) + 1
 
-    // Gutters are sized from the actual clue counts, so a puzzle whose
-    // longest row clue is one number does not reserve space for five. The
-    // panel needs them as much as the board does: it is cut to fit.
-    val maxRowClues = remember(session.puzzleId) {
-        session.clues.rows.maxOf { it.runs.size.coerceAtLeast(1) }
-    }
-    val maxColumnClues = remember(session.puzzleId) {
-        session.clues.columns.maxOf { it.runs.size.coerceAtLeast(1) }
+    // Gutters are sized from the clue numbers as they will actually be
+    // drawn -- see [measureClueGutters]. The plaque needs them as much as
+    // the board does: it is cut to fit.
+    val gutters = remember(session.puzzleId, clueStyle) {
+        measureClueGutters(session, measurer, clueStyle)
     }
 
     Column(Modifier.fillMaxSize()) {
@@ -172,77 +155,129 @@ private fun PuzzleContent(
             progress = state.progress,
             found = session.foundCount,
             target = session.targetCount,
+            livesRemaining = state.livesRemaining,
             // Back leaves the plot for the map it came from -- the same
             // action the finished state's button has always offered, now
             // reachable before you solve it too.
             onBack = onBackToMap,
-            onSettings = onSettings,
         )
 
         Column(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .weight(1f)
+                .padding(horizontal = PageInset, vertical = ColumnGutter),
+            verticalArrangement = Arrangement.spacedBy(ColumnGutter),
         ) {
-            BoardSlot(
-                aspect = boardAspectRatio(session.size, maxRowClues, maxColumnClues),
-                modifier = Modifier.weight(1f),
+            Box(Modifier.weight(1f)) {
+                BoardSlot(
+                    boardSize = session.size,
+                    gutters = gutters,
+                    modifier = Modifier.fillMaxSize(),
+                ) {
+                    BoardViewport(
+                        state = state,
+                        viewModel = viewModel,
+                        palette = palette,
+                        gutters = gutters,
+                        measurer = measurer,
+                        clueStyle = clueStyle,
+                        clueDoneStyle = clueDoneStyle,
+                    )
+                }
+            }
+
+            // The hardware end of the page: the hint, when there is one,
+            // and the controls. Grouped in their own column so the gutter
+            // between them exists only when the hint does -- a `spacedBy`
+            // in the outer column would hold a gap open for a card that
+            // is not there.
+            //
+            // The hint used to float over the foot of the board, which
+            // kept the board a constant size at the price of *covering
+            // the bottom two rows of the puzzle it was explaining*. It
+            // takes real height again, and [animateContentSize] is what
+            // makes that affordable: the board eases into its new size
+            // instead of snapping, so the cost is a moment of motion
+            // rather than the thing you are reading about disappearing.
+            Column(
+                modifier = Modifier.animateContentSize(),
+                verticalArrangement = Arrangement.spacedBy(ColumnGutter),
             ) {
-                BoardViewport(
-                    state = state,
-                    viewModel = viewModel,
-                    maxRowClues = maxRowClues,
-                    maxColumnClues = maxColumnClues,
-                    measurer = measurer,
-                    clueStyle = clueStyle,
-                    clueDoneStyle = clueDoneStyle,
-                )
-            }
+                state.hint?.let { hint ->
+                    HintCard(hint = hint, onDismiss = viewModel::dismissHint)
+                }
 
-            state.hint?.let { hint ->
-                HintCard(hint = hint, onDismiss = viewModel::dismissHint)
-            }
-
-            if (state.isComplete) {
-                RestoredActions(
-                    tiles = session.targetCount,
-                    coinsAwarded = state.coinsAwarded,
-                    dailyBonusAwarded = state.dailyBonusAwarded,
-                    dailyStreakAfterClaim = state.dailyStreakAfterClaim,
-                    onBackToMap = onBackToMap,
-                )
-            } else {
-                SolvingControls(state, viewModel)
+                if (state.isComplete) {
+                    RestoredActions(
+                        tiles = session.targetCount,
+                        coinsAwarded = state.coinsAwarded,
+                        dailyBonusAwarded = state.dailyBonusAwarded,
+                        dailyStreakAfterClaim = state.dailyStreakAfterClaim,
+                        onBackToMap = onBackToMap,
+                    )
+                } else {
+                    SolvingControls(state, viewModel, onSettings)
+                }
             }
         }
+
+        // Last row, so whatever the nav host puts below -- the ad banner,
+        // or nothing -- lands under the skyline rather than in front of it.
+        //
+        // [reservesNavigationBarSpace] only ever lifts the *footer*, not the
+        // controls above it: the toolbar is already clear of the gesture
+        // bar by however tall the footer is, and when an ad banner is
+        // present it carries its own clearance -- padding here too would
+        // just be a blank gap sitting above the banner. See `RelicNavHost`.
+        PuzzleFooter(
+            modifier = if (reservesNavigationBarSpace) {
+                Modifier.navigationBarsPadding()
+            } else {
+                Modifier
+            },
+        )
     }
 }
 
 /**
- * Sizes the board's canvas and nothing more.
+ * Sizes the board's plaque and nothing more.
  *
- * There is no surface, frame or padding drawn here any more. The stepped
- * clue panels and the cream sheet are objects on the dig table in their
- * own right now -- see `drawCluePanels`/`drawSheet` in
- * [PuzzleBoardDrawing.kt] -- and they are painted directly on the teal
- * field by the board's own canvas, at exactly the rect [layoutBoard]
- * computes. A second frame wrapped around the outside would double the
- * gold rule the mock shows once, around the grid itself.
+ * There is no surface or frame drawn here: the plaque *is* a bitmap, and
+ * [layoutBoard] places the grid and its clue gutters inside that bitmap's
+ * painted parchment. A second frame wrapped around the outside would
+ * double the gold rule the art already draws once.
+ *
+ * Centred rather than top-aligned. The column around it now spends real
+ * height on a header band and a footer, so on most screens the plaque has
+ * slack either side of it -- and a plaque pinned to the top of its slack
+ * with a gap underneath looks like a layout bug rather than a margin.
  */
 @Composable
 private fun BoardSlot(
-    aspect: Float,
+    boardSize: Int,
+    gutters: ClueGutters,
     modifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
-    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
-        // Width-first, then capped by the height on offer: a wide board on
-        // a short screen must shrink rather than overflow the column.
-        val width = minOf(maxWidth, maxHeight * aspect)
-        val height = minOf(maxHeight, width / aspect)
+    BoxWithConstraints(modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+        val density = LocalDensity.current
+        // Asked for in pixels and answered in pixels, because the clue
+        // gutters inside are a measured pixel width rather than a share of
+        // the board -- so the plaque's shape depends on its size, and a
+        // single aspect ratio cannot describe it. See [plaqueSizeFor].
+        val plaque = with(density) {
+            plaqueSizeFor(
+                available = Size(maxWidth.toPx(), maxHeight.toPx()),
+                boardSize = boardSize,
+                gutters = gutters,
+            )
+        }
 
-        Box(Modifier.width(width).height(height)) {
+        Box(
+            Modifier
+                .width(with(density) { plaque.width.toDp() })
+                .height(with(density) { plaque.height.toDp() })
+        ) {
             content()
         }
     }
@@ -266,8 +301,8 @@ private fun BoardSlot(
 private fun BoardViewport(
     state: PuzzleUiState,
     viewModel: PuzzleViewModel,
-    maxRowClues: Int,
-    maxColumnClues: Int,
+    palette: BoardPalette,
+    gutters: ClueGutters,
     measurer: TextMeasurer,
     clueStyle: TextStyle,
     clueDoneStyle: TextStyle,
@@ -275,22 +310,30 @@ private fun BoardViewport(
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
     val session = state.session ?: return
-    val boardPalette = rememberBoardPalette()
-    // Loaded here, not inside the Canvas: `imageResource` is a composable
-    // (it caches against the composition), and a draw lambda is not a
-    // composable scope. Hoisting it also means the bitmap is decoded once
-    // per board rather than once per frame.
-    val boardBackground = ImageBitmap.imageResource(R.drawable.puzzle_board_frame)
+    val plaque = puzzleBoardPlaque()
 
     var scale by remember(session.puzzleId) { mutableFloatStateOf(1f) }
     var offset by remember(session.puzzleId) { mutableStateOf(Offset.Zero) }
     var viewport by remember { mutableStateOf(Size.Zero) }
 
-    val interactive = state.phase == PuzzlePhase.SOLVING
-    val boardLayout = remember(viewport, session.size, maxRowClues, maxColumnClues) {
+    val interactive = state.canPlay
+    val boardLayout = remember(viewport, session.size, gutters) {
         if (viewport == Size.Zero) null
-        else layoutBoard(viewport, session.size, maxRowClues, maxColumnClues)
+        else layoutBoard(viewport, session.size, gutters)
     }
+
+    // The red on a wrong mark is an event, not a state, so it fades out
+    // on its own clock. The cells outlive the fade in a local: the view
+    // model clears them when the flash is over, and a set that vanishes
+    // mid-animation would cut the fade off at whatever alpha it had
+    // reached.
+    var flashing by remember(session.puzzleId) { mutableStateOf(emptySet<CellCoord>()) }
+    if (state.blunderCells.isNotEmpty()) flashing = state.blunderCells
+    val blunderFade by animateFloatAsState(
+        targetValue = if (state.blunderCells.isEmpty()) 0f else 1f,
+        animationSpec = tween(if (state.blunderCells.isEmpty()) BlunderFadeMs else 0),
+        label = "blunderFade",
+    )
 
     Box(
         modifier = Modifier
@@ -305,7 +348,7 @@ private fun BoardViewport(
             .pointerInput(session.puzzleId, interactive, state.paintMode) {
                 if (!interactive) return@pointerInput
                 val layoutFor = {
-                    layoutBoard(size.toSize(), session.size, maxRowClues, maxColumnClues)
+                    layoutBoard(size.toSize(), session.size, gutters)
                 }
                 detectBoardGestures(
                     onPaintStart = { point -> layoutFor().cellAt(point)?.let(viewModel::startStroke) },
@@ -333,7 +376,7 @@ private fun BoardViewport(
             }
     ) {
         Canvas(Modifier.fillMaxSize()) {
-            val layout = layoutBoard(size, session.size, maxRowClues, maxColumnClues)
+            val layout = layoutBoard(size, session.size, gutters)
             val placement = plotArtwork(
                 source = expedition.art.size,
                 grid = expedition.grid,
@@ -346,13 +389,15 @@ private fun BoardViewport(
                 grid = expedition.grid,
                 plot = plot,
                 artwork = state.artwork,
-                boardBackground = boardBackground,
+                boardBackground = plaque,
                 artPlacement = placement,
                 layout = layout,
-                palette = boardPalette,
+                palette = palette,
                 isComplete = state.isComplete,
                 solidFill = state.solidFillMode,
                 hintCells = state.hintCells,
+                blunderCells = flashing,
+                blunderFade = blunderFade,
                 focus = state.focusedCell,
             )
             drawClues(session, layout, measurer, clueStyle, clueDoneStyle)
@@ -371,5 +416,21 @@ private fun BoardViewport(
     }
 }
 
+/**
+ * Margin either side of the board and the toolbar.
+ *
+ * Modest, because the plaque is not the only thing providing one: the
+ * bitmap carries about 4% of transparent margin of its own on each side,
+ * so a generous inset here gets added to that and the board ends up
+ * floating in the middle of the screen looking undersized.
+ */
+private val PageInset = 14.dp
+
+/** Space between the plaque, the hint card and the toolbar. */
+private val ColumnGutter = 14.dp
+
 /** Enough magnification to make a 10x10 board comfortable, not a microscope. */
 private const val MAX_BOARD_ZOOM = 3.5f
+
+/** How long the red takes to leave a corrected mistake. */
+private const val BlunderFadeMs = 450
