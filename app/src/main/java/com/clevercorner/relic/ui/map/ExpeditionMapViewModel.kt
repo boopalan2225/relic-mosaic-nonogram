@@ -17,6 +17,7 @@ import com.clevercorner.relic.domain.model.ExpeditionProgress
 import com.clevercorner.relic.domain.model.PlotState
 import com.clevercorner.relic.domain.model.plotState
 import com.clevercorner.relic.domain.model.suggestedNextPlot
+import com.clevercorner.relic.domain.model.unlockedExpeditionIds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -30,9 +31,22 @@ data class SiblingExpedition(
     val art: ArtAsset,
     /** Whether its puzzle bank is installed. An announced-but-empty one wears a lock. */
     val isPlayable: Boolean,
+    /**
+     * Whether progression or a purchase has opened it -- see
+     * [com.clevercorner.relic.domain.model.unlockedExpeditionIds].
+     *
+     * Kept apart from [isPlayable] even though the card draws them the
+     * same, because they are different facts with different fixes: one
+     * wants a content update, the other wants a finished expedition or a
+     * handful of coins.
+     */
+    val isUnlocked: Boolean,
     /** Whether this is the expedition the map is currently showing. */
     val isCurrent: Boolean,
-)
+) {
+    /** Installed *and* opened: the only combination that can be dug. */
+    val isOpen: Boolean get() = isPlayable && isUnlocked
+}
 
 /** What the map screen needs in order to draw. */
 data class MapUiState(
@@ -113,6 +127,14 @@ class ExpeditionMapViewModel(
 
         val progress = saves.progress(expedition).first()
         val shelf = catalog.shelfFor(expeditionId, ShelfLimit)
+        // The shelf shows locks, so it has to know the unlock rule -- and
+        // it has to be the *same* rule the Museum uses, which is why both
+        // ask the domain rather than each keeping a notion of its own.
+        val unlocked = unlockedExpeditionIds(
+            expeditions = catalog.expeditions,
+            progressById = saves.allProgress(catalog.expeditions).first(),
+            purchasedIds = saves.purchasedExpeditionIds.first(),
+        )
         _state.value = MapUiState(
             expedition = expedition,
             progress = progress,
@@ -123,6 +145,7 @@ class ExpeditionMapViewModel(
                     title = entry.title,
                     art = entry.art,
                     isPlayable = entry.isPlayable,
+                    isUnlocked = entry.id in unlocked,
                     isCurrent = entry.id == expeditionId,
                 )
             },

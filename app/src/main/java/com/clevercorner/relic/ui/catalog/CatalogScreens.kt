@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,14 +23,22 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.common.CoinPurse
 import com.clevercorner.relic.ui.common.ExpeditionCard
 import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * Museum: every installed artwork, each showing its real progress or a plain
- * "Locked" state for what is not installed yet.
+ * Museum: every installed artwork, each showing its real progress, a price
+ * tag, or a plain "Locked".
+ *
+ * This is where the coin economy surfaces. A locked expedition is not a
+ * dead card: it carries what opening it early costs, and tapping it opens
+ * the till (see [ExpeditionUnlockDialog]). The two roads in -- finish the
+ * one before it, or pay -- are decided in
+ * [com.clevercorner.relic.domain.model.unlockedExpeditionIds], not here;
+ * this screen only shows the answer and takes the tap.
  *
  * Previously this screen showed only finished artworks and stayed empty
  * until the first one was done. The brief now wants the full collection
@@ -37,7 +46,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * style everywhere it appears, including here -- so a player can see the
  * whole scope of the game, not just what they have already earned.
  * "Museum" is reached through one of Home's two doors, and carries the
- * trailing gear every settings-reachable screen does.
+ * trailing gear every settings-reachable screen does, plus the purse,
+ * since this is the one screen where a balance is about to matter.
  */
 @Composable
 fun MuseumScreen(
@@ -51,6 +61,9 @@ fun MuseumScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
+    val unlockPrompt = rememberUnlockPrompt()
+
+    ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins)
 
     Column(
         modifier = modifier
@@ -70,6 +83,27 @@ fun MuseumScreen(
                 SettingsButton(onSettings)
             },
         )
+
+        // The purse gets its own line rather than a seat in the header's
+        // trailing slot. That slot already holds the gear, and the Museum's
+        // title is centred on the arithmetic that the leading back button
+        // and the trailing control are the same width -- hanging a second,
+        // wider chip there would quietly shove the title off centre on
+        // every phone narrower than a tablet.
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 20.dp, end = 20.dp, top = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                text = stringResource(R.string.unlock_purse_label),
+                style = MaterialTheme.typography.labelLarge,
+                color = colors.textSecondary,
+            )
+            CoinPurse(state.coins)
+        }
 
         if (state.summaries.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
@@ -95,8 +129,14 @@ fun MuseumScreen(
                 ExpeditionCard(
                     summary = summary,
                     cache = viewModel.artwork,
+                    unlocked = summary.isUnlocked,
+                    unlockCost = summary.unlockCost,
                     onClick = {
-                        if (summary.isComplete) onOpenExhibit(summary.expedition.id) else onOpenMap(summary.expedition.id)
+                        when {
+                            !summary.isUnlocked -> unlockPrompt.ask(summary.expedition.id)
+                            summary.isComplete -> onOpenExhibit(summary.expedition.id)
+                            else -> onOpenMap(summary.expedition.id)
+                        }
                     },
                 )
             }

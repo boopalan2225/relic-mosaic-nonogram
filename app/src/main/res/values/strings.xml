@@ -25,6 +25,20 @@
     <string name="categories_subtitle">Each expedition reveals a large artwork in linked puzzles.</string>
     <string name="expedition_locked">Locked</string>
 
+    <!-- Coins. The two roads into a locked expedition: finish the one before
+         it, or pay for it. Prices come from CoinEconomy, never from here. -->
+    <string name="coins_amount">%1$d coins</string>
+    <string name="coins_earned">+%1$d coins</string>
+    <string name="unlock_title">Open this dig early?</string>
+    <string name="unlock_free_path">Finish %1$s and this one opens for nothing.</string>
+    <string name="unlock_free_path_unknown">Finish the expedition before this one and it opens for nothing.</string>
+    <string name="unlock_price_label">Price</string>
+    <string name="unlock_purse_label">Your purse</string>
+    <string name="unlock_confirm">Unlock for %1$d</string>
+    <string name="unlock_short_by">%1$d coins short. Restore a few more patches.</string>
+    <string name="unlock_dismiss">Not yet</string>
+    <string name="expedition_price_tag">Unlock for %1$d</string>
+
     <!-- Home -->
     <string name="home_current_expedition">Current Expedition</string>
     <!-- Restored-of-total on the home card. Deliberately not puzzle_plot
@@ -149,7 +163,9 @@
     <string name="settings_developer_tools">Developer Tools</string>
     <string name="settings_developer_tools_body">Tap to show</string>
     <string name="settings_reset_progress">Reset all progress</string>
-    <string name="settings_reset_progress_body">Clears every expedition\'s restored plots and saved boards. Settings are kept.</string>
+    <string name="settings_reset_progress_body">Clears every expedition\'s restored plots, saved boards, coins and unlocks. Settings are kept.</string>
+    <string name="settings_grant_coins">Grant 1000 coins</string>
+    <string name="settings_grant_coins_body">Debug builds only. Tops up the purse so the unlock prices can be tried out.</string>
     <string name="settings_reset_progress_dialog_title">Reset all progress?</string>
     <string name="settings_reset_progress_dialog_body">Every expedition goes back to untouched ground. This cannot be undone.</string>
     <string name="settings_reset_progress_confirm">Reset</string>

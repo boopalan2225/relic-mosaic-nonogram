@@ -1,6 +1,7 @@
 package com.clevercorner.relic.data.save
 
 import androidx.datastore.core.DataStore
+import com.clevercorner.relic.domain.model.CoinEconomy
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.model.ExpeditionProgress
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
@@ -38,6 +39,13 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     /** The one ad slot in the app. Off hides it everywhere, not per-screen. */
     val adsEnabled: Flow<Boolean> = store.data.map { it.adsEnabled }
+
+    /** The purse, for every screen that shows a balance or a price. */
+    val coins: Flow<Int> = store.data.map { it.coins }
+
+    /** Expeditions the player has bought their way into. */
+    val purchasedExpeditionIds: Flow<Set<String>> =
+        store.data.map { it.purchasedExpeditions.toSet() }
 
     /**
      * Progress for one expedition.
@@ -117,27 +125,79 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
     }
 
     /**
-     * Records a solved plot. One atomic step, and idempotent.
+     * Records a solved plot and pays for it. One atomic step, and idempotent.
      *
-     * Marking restored and discarding the working board happen in the same
-     * update, so there is no instant where a plot is both restored and still
-     * in progress. Re-completing an already-restored plot is a no-op rather
-     * than a second reward — which is exactly what happens when a player
-     * finishes, backgrounds the app during the reveal, and returns.
+     * Marking restored, discarding the working board and crediting the purse
+     * happen in the same update, so there is no instant where a plot is both
+     * restored and still in progress, and none where it is restored but
+     * unpaid. Re-completing an already-restored plot is a no-op rather than a
+     * second reward — which is exactly what happens when a player finishes,
+     * backgrounds the app during the reveal, and returns.
+     *
+     * Takes the whole [expedition] rather than its id because the completion
+     * bonus depends on whether *this* plot is the last one, and only the
+     * expedition knows how many there are.
+     *
+     * @return the coins awarded; zero when the plot was already restored.
      */
-    suspend fun completePlot(expeditionId: String, plotIndex: Int, puzzleId: String) {
+    suspend fun completePlot(expedition: Expedition, plotIndex: Int, puzzleId: String): Int {
+        var awarded = 0
         store.updateData { save ->
-            save.withExpedition(expeditionId) { expedition ->
-                if (plotIndex in expedition.restoredPlots) {
-                    expedition
-                } else {
-                    expedition.copy(
-                        restoredPlots = expedition.restoredPlots + plotIndex,
-                        boards = expedition.boards - puzzleId,
-                    )
-                }
-            }
+            // Reset per attempt: DataStore may re-run this block, and a
+            // reward that accumulated across retries would be a gift.
+            awarded = 0
+            val current = save.expeditions[expedition.id] ?: ExpeditionSaveDto()
+            if (plotIndex in current.restoredPlots) return@updateData save
+
+            val restored = current.restoredPlots + plotIndex
+            // Counted in range, for the same reason progress is clamped on
+            // read: stale indices from a larger map must not conjure a
+            // completion bonus the player never earned.
+            val restoredInRange = restored.count { it in 0 until expedition.plotCount }
+            awarded = CoinEconomy.plotReward(restoredInRange, expedition.plotCount)
+
+            save.withExpedition(expedition.id) {
+                it.copy(restoredPlots = restored, boards = it.boards - puzzleId)
+            }.copy(coins = save.coins + awarded)
         }
+        return awarded
+    }
+
+    /**
+     * Opens an expedition early, for coins.
+     *
+     * Check and debit happen inside one `updateData`, which DataStore
+     * serialises — so two taps on the same button cannot both pass the
+     * balance check and charge twice. The caller gets a straight answer
+     * rather than having to re-read the purse and infer one.
+     *
+     * @return true if the purchase went through; false if the player could
+     *   not afford it, or already owns it.
+     */
+    suspend fun purchaseExpedition(expeditionId: String, cost: Int): Boolean {
+        var purchased = false
+        store.updateData { save ->
+            purchased = expeditionId !in save.purchasedExpeditions && save.coins >= cost
+            if (!purchased) return@updateData save
+            save.copy(
+                coins = save.coins - cost,
+                purchasedExpeditions = save.purchasedExpeditions + expeditionId,
+            )
+        }
+        return purchased
+    }
+
+    /**
+     * Developer Tools only (`SettingsScreen.kt`, gated behind
+     * `BuildConfig.DEBUG`). Tops the purse up so the unlock till can be
+     * exercised without restoring twenty patches first.
+     *
+     * Lives beside [resetProgress] rather than hiding in the UI layer
+     * because the save is the only thing allowed to decide what a coin
+     * balance is, in debug builds exactly as in release ones.
+     */
+    suspend fun grantCoins(amount: Int) {
+        store.updateData { it.copy(coins = it.coins + amount) }
     }
 
     /**
@@ -147,7 +207,17 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
      * solid-fill -- untouched. A player's settings are not "progress".
      */
     suspend fun resetProgress() {
-        store.updateData { it.copy(activeExpeditionId = null, expeditions = emptyMap()) }
+        store.updateData {
+            it.copy(
+                activeExpeditionId = null,
+                expeditions = emptyMap(),
+                // Coins and purchases are progress too: leaving a full purse
+                // behind a wiped catalogue would hand the tester every
+                // expedition back on the next tap.
+                coins = 0,
+                purchasedExpeditions = emptyList(),
+            )
+        }
     }
 }
 

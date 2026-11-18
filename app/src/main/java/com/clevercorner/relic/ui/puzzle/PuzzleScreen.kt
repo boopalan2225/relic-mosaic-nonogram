@@ -30,6 +30,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -63,6 +65,7 @@ fun PuzzleScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
+    val boardBackground = ImageBitmap.imageResource(R.drawable.puzzle_board_frame)
 
     Box(
         modifier = modifier
@@ -135,14 +138,16 @@ private fun PuzzleContent(
 
     // 20 distinct clue strings per puzzle, so the cache never thrashes.
     val measurer = rememberTextMeasurer(cacheSize = 64)
-    // The clues now sit on the dig table's own panels, drawn inside the
-    // board canvas -- see [BoardPalette] -- so their ink is panel ink, not
-    // page ink.
-    val clueStyle = MaterialTheme.typography.labelMedium.copy(color = colors.jewelOnPanel)
+    // Clue ink is board ink, not page ink, and the board is now a painted
+    // parchment plaque -- the *same* light parchment in both themes, because
+    // it is one bitmap. So the numbers take the board's own dark tokens
+    // rather than `jewelOnPanel`, which is cream in dark theme and would be
+    // cream-on-cream here.
+    val clueStyle = MaterialTheme.typography.labelMedium.copy(color = colors.jewelBoardRule)
     // A finished line's numbers are spent. Faded rather than hidden, and
-    // only to 0.65: the player still has to read them to count the line
+    // only part way: the player still has to read them to count the line
     // next door, so this is a "done" state, not a disabled one.
-    val clueDoneStyle = clueStyle.copy(color = colors.jewelOnPanelMuted.copy(alpha = 0.75f))
+    val clueDoneStyle = clueStyle.copy(color = colors.jewelCross.copy(alpha = 0.7f))
 
     val plotNumber = expedition.grid.indexOf(plot) + 1
 
@@ -200,7 +205,11 @@ private fun PuzzleContent(
             }
 
             if (state.isComplete) {
-                RestoredActions(tiles = session.targetCount, onBackToMap = onBackToMap)
+                RestoredActions(
+                    tiles = session.targetCount,
+                    coinsAwarded = state.coinsAwarded,
+                    onBackToMap = onBackToMap,
+                )
             } else {
                 SolvingControls(state, viewModel)
             }
@@ -265,6 +274,11 @@ private fun BoardViewport(
     val plot = state.plot ?: return
     val session = state.session ?: return
     val boardPalette = rememberBoardPalette()
+    // Loaded here, not inside the Canvas: `imageResource` is a composable
+    // (it caches against the composition), and a draw lambda is not a
+    // composable scope. Hoisting it also means the bitmap is decoded once
+    // per board rather than once per frame.
+    val boardBackground = ImageBitmap.imageResource(R.drawable.puzzle_board_frame)
 
     var scale by remember(session.puzzleId) { mutableFloatStateOf(1f) }
     var offset by remember(session.puzzleId) { mutableStateOf(Offset.Zero) }
@@ -330,6 +344,7 @@ private fun BoardViewport(
                 grid = expedition.grid,
                 plot = plot,
                 artwork = state.artwork,
+                boardBackground = boardBackground,
                 artPlacement = placement,
                 layout = layout,
                 palette = boardPalette,

@@ -14,6 +14,8 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.MapGrid
 import com.clevercorner.relic.domain.art.PlotCoord
@@ -74,14 +76,48 @@ private fun columnGutterCells(maxColumnClues: Int): Float =
     (maxColumnClues.coerceAtLeast(1) * 0.78f) + 0.45f
 
 /**
- * Width-to-height of the board *and its gutters*, for callers that want to
- * give it exactly the room it needs and not a pixel more.
+ * Where the plaque's parchment actually is, as fractions of the whole
+ * image.
+ *
+ * The background art is not a rectangle of paper -- it is a gold frame with
+ * a flower finial standing proud of its top edge, a peeled corner at the
+ * upper left and a ruled flourish along the bottom. The board and its clue
+ * numbers have to live inside the *parchment*, not inside the bitmap.
+ *
+ * These four numbers were **measured off the asset, not eyeballed**: build
+ * a mask of "pixels that are not saturated gold", then take the largest
+ * all-true axis-aligned rectangle in it. Three different saturation
+ * thresholds agreed to within half a percent, which is the only reason to
+ * trust them. Re-derive the same way if the art is ever replaced -- a
+ * guessed inset is how the grid ended up sitting on the gold the first
+ * time.
+ *
+ * They live next to the gutter functions deliberately: [layoutBoard] and
+ * [boardAspectRatio] both have to agree about them, and a frame that
+ * disagrees with the thing it frames is the whole class of bug this
+ * arrangement exists to prevent.
+ */
+private const val FrameInsetLeft = 0.100f
+private const val FrameInsetRight = 0.100f
+private const val FrameInsetTop = 0.175f
+private const val FrameInsetBottom = 0.115f
+
+private const val FrameInnerWidth = 1f - FrameInsetLeft - FrameInsetRight
+private const val FrameInnerHeight = 1f - FrameInsetTop - FrameInsetBottom
+
+/**
+ * Width-to-height of the board, its gutters *and* the plaque around them,
+ * for callers that want to give it exactly the room it needs and not a
+ * pixel more.
  *
  * A square board is not a square problem: five columns of row clues on a
- * puzzle with one row of column clues is a distinctly wide rectangle.
+ * puzzle with one row of column clues is a distinctly wide rectangle. The
+ * frame then adds its own margin on each side, which is why the gutter
+ * total is divided back up by the parchment's share of the image.
  */
 fun boardAspectRatio(boardSize: Int, maxRowClues: Int, maxColumnClues: Int): Float =
-    (boardSize + rowGutterCells(maxRowClues)) / (boardSize + columnGutterCells(maxColumnClues))
+    ((boardSize + rowGutterCells(maxRowClues)) / FrameInnerWidth) /
+        ((boardSize + columnGutterCells(maxColumnClues)) / FrameInnerHeight)
 
 fun layoutBoard(
     available: Size,
@@ -92,18 +128,25 @@ fun layoutBoard(
     val rowGutterCells = rowGutterCells(maxRowClues)
     val columnGutterCells = columnGutterCells(maxColumnClues)
 
+    // Everything below measures against the parchment, not the canvas: the
+    // frame's margin is spoken for before a single cell is sized.
+    val usableWidth = available.width * FrameInnerWidth
+    val usableHeight = available.height * FrameInnerHeight
+
     val cellSize = minOf(
-        available.width / (boardSize + rowGutterCells),
-        available.height / (boardSize + columnGutterCells),
+        usableWidth / (boardSize + rowGutterCells),
+        usableHeight / (boardSize + columnGutterCells),
     )
 
     val rowGutter = rowGutterCells * cellSize
     val columnGutter = columnGutterCells * cellSize
     val side = cellSize * boardSize
 
-    // Centre the whole assembly, gutters included.
-    val left = rowGutter + (available.width - (side + rowGutter)) / 2f
-    val top = columnGutter + (available.height - (side + columnGutter)) / 2f
+    // Centre the whole assembly, gutters included, within the parchment.
+    val left = available.width * FrameInsetLeft +
+        rowGutter + (usableWidth - (side + rowGutter)) / 2f
+    val top = available.height * FrameInsetTop +
+        columnGutter + (usableHeight - (side + columnGutter)) / 2f
 
     return BoardLayout(
         boardRect = Rect(Offset(left, top), Size(side, side)),
@@ -128,6 +171,7 @@ fun DrawScope.drawPuzzleBoard(
     grid: MapGrid,
     plot: PlotCoord,
     artwork: ImageBitmap?,
+    boardBackground: ImageBitmap,
     artPlacement: ArtPlacement,
     layout: BoardLayout,
     palette: BoardPalette,
@@ -136,7 +180,7 @@ fun DrawScope.drawPuzzleBoard(
     hintCells: List<CellCoord> = emptyList(),
     focus: CellCoord? = null,
 ) {
-    drawCluePanels(layout, palette)
+    drawBoardBackground(boardBackground)
     drawSheet(layout, palette)
 
     if (artwork != null) {
@@ -155,61 +199,8 @@ fun DrawScope.drawPuzzleBoard(
     }
 
     drawBoardGrid(layout, palette)
-    drawBoardFrame(layout, palette)
     drawHintHighlight(hintCells, layout, palette)
-    if (!isComplete) drawFocusRing(focus, layout, palette)
-}
-
-/**
- * The two clue panels, as cards tucked under the board.
- *
- * The design frames the gutters as their own objects -- a panel above for
- * the column clues, one down the left for the rows -- stepped around the
- * sheet rather than sharing one big tray with it. That is what makes the
- * clues read as a *legend* beside the board instead of as marginalia
- * floating in the same space the puzzle lives in.
- *
- * Each panel is extended past the board's edge by [PanelTuck] cells and
- * then painted over by the sheet. Overlapping is far cheaper than mitring:
- * it gives the stepped silhouette with two rounded rectangles and no path
- * arithmetic, and the join can never show a seam because the sheet is
- * opaque and drawn second.
- */
-private fun DrawScope.drawCluePanels(layout: BoardLayout, palette: BoardPalette) {
-    val rect = layout.boardRect
-    val tuck = layout.cellSize * PanelTuck
-    val bleed = layout.cellSize * PanelBleed
-    val corner = CornerRadius(layout.cellSize * 0.3f)
-    val edge = layout.cellSize * 0.045f
-
-    val columns = Rect(
-        left = rect.left - bleed,
-        top = rect.top - layout.columnGutter - bleed,
-        right = rect.right + bleed,
-        bottom = rect.top + tuck,
-    )
-    val rows = Rect(
-        left = rect.left - layout.rowGutter - bleed,
-        top = rect.top - bleed,
-        right = rect.left + tuck,
-        bottom = rect.bottom + bleed,
-    )
-
-    for (panel in listOf(columns, rows)) {
-        drawRoundRect(
-            color = palette.panel,
-            topLeft = panel.topLeft,
-            size = panel.size,
-            cornerRadius = corner,
-        )
-        drawRoundRect(
-            color = palette.frame,
-            topLeft = panel.topLeft,
-            size = panel.size,
-            cornerRadius = corner,
-            style = Stroke(width = edge),
-        )
-    }
+    drawFocusRing(focus, layout, palette)
 }
 
 /**
@@ -228,13 +219,30 @@ private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
     )
 }
 
-/** How far each clue panel runs under the sheet, in cells. */
-private const val PanelTuck = 0.45f
-
-/** How far each clue panel stands proud of the sheet, in cells. */
-private const val PanelBleed = 0.22f
-
 private const val SheetCorner = 0.22f
+
+/**
+ * The plaque the whole assembly sits on: frame, parchment and all.
+ *
+ * Drawn to the full canvas rather than to the board, because [layoutBoard]
+ * has already set the board and its clue gutters inside this image's
+ * parchment area. That is the entire contract between the two: the layout
+ * keeps off the gold, so the background can simply fill the space it was
+ * given and nothing has to be clipped or re-centred here.
+ *
+ * It is stretched, not fitted. The art is portrait and a board with its
+ * gutters is nearer square, so fitting it would letterbox the plaque and
+ * cost the board real size on a phone screen -- a frame is the one kind of
+ * art that survives being stretched, and keeping the cells big matters
+ * more than the finial's exact proportions.
+ */
+private fun DrawScope.drawBoardBackground(background: ImageBitmap) {
+    drawImage(
+        image = background,
+        dstOffset = IntOffset.Zero,
+        dstSize = IntSize(size.width.toInt(), size.height.toInt()),
+    )
+}
 
 /**
  * The gold cursor on the cell last touched. Outline, so it never hides a mark.
@@ -261,17 +269,6 @@ private fun DrawScope.drawFocusRing(
     )
 }
 
-/** One warm rule around the whole grid, as the design frames it. */
-private fun DrawScope.drawBoardFrame(layout: BoardLayout, palette: BoardPalette) {
-    val stroke = layout.cellSize * 0.07f
-    drawRoundRect(
-        color = palette.frame,
-        topLeft = layout.boardRect.topLeft,
-        size = layout.boardRect.size,
-        cornerRadius = CornerRadius(layout.cellSize * SheetCorner),
-        style = Stroke(width = stroke),
-    )
-}
 
 /**
  * Rings the cells the current hint is talking about.

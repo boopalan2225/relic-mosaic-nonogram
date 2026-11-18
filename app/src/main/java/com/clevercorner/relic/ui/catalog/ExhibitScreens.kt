@@ -140,13 +140,16 @@ fun ExpeditionCompleteScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
     val summary = state.summaries.firstOrNull { it.expedition.id == expeditionId }
-    // Never suggest an expedition whose puzzles are not installed yet (§3:
-    // the catalogue can announce all six before M3 finishes generating the
-    // other four). The card that would normally open it is already disabled
-    // for the same reason; this is the second gate, for the path that skips
-    // the card entirely.
+    // Never suggest an expedition the player cannot actually walk into:
+    // not one whose puzzles are not installed (§3: the catalogue may
+    // announce more than is generated), and not one still behind the
+    // unlock gate either -- "Next Expedition" taking you to a locked map
+    // would be the app picking your pocket's argument for you. The cards
+    // that open those are already gated the same way; this is the second
+    // gate, for the path that skips the card entirely.
     val next = state.summaries.firstOrNull {
-        it.expedition.isPlayable && !it.isComplete && it.expedition.id != expeditionId
+        it.expedition.isPlayable && it.isUnlocked && !it.isComplete &&
+            it.expedition.id != expeditionId
     }
 
     Column(

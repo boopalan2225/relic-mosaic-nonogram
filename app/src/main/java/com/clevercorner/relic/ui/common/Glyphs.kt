@@ -411,6 +411,21 @@ fun DrawScope.drawPlayGlyph(center: Offset, radius: Float, color: Color) {
     )
 }
 
+/**
+ * A struck coin: a milled rim, an inner ring, and a stamp in the middle.
+ *
+ * Outlined rather than a filled disc, because this is drawn in gold on a
+ * gold-framed chip as often as not, and a solid blob at 16dp reads as a
+ * full stop. The rings also keep it legible beside a numeral at body size,
+ * which is where it spends almost all of its life.
+ */
+fun DrawScope.drawCoinGlyph(center: Offset, radius: Float, color: Color) {
+    val rim = radius * 0.2f
+    drawCircle(color, radius - rim / 2f, center, style = Stroke(rim))
+    drawCircle(color, radius * 0.52f, center, style = Stroke(rim * 0.7f))
+    drawCircle(color, radius * 0.16f, center)
+}
+
 private val ICON_SIZE = 18.dp
 
 @Composable
@@ -508,6 +523,13 @@ fun CalendarGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SI
 fun BookGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawBookGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
+    }
+}
+
+@Composable
+fun CoinGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+    Canvas(modifier.size(size)) {
+        drawCoinGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 

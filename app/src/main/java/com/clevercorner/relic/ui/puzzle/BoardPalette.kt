@@ -29,10 +29,8 @@ data class BoardPalette(
     val mistake: Color,
     /** The X drawn on a mistake. The sheet colour, so it reads as cut out. */
     val onMistake: Color,
-    /** Gold: the grid's frame, the clue panels' edge, hints and the cursor. */
+    /** Gold: hint rings and the cell cursor. */
     val frame: Color,
-    val panel: Color,
-    val panelDeep: Color,
     val solidFill: Color,
 )
 
@@ -48,8 +46,6 @@ fun rememberBoardPalette(): BoardPalette {
         mistake = colors.cellMistake,
         onMistake = colors.jewelBoard,
         frame = colors.gold,
-        panel = colors.jewelPanel,
-        panelDeep = colors.jewelPanelDeep,
         solidFill = colors.cellFilledSolid,
     )
 }

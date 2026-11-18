@@ -72,6 +72,16 @@ data class PuzzleUiState(
     val markTicks: Int = 0,
     /** Accessibility setting, mirrored from the save so drawing can read it. */
     val solidFillMode: Boolean = false,
+    /**
+     * Coins paid for the plot just restored, including the expedition
+     * bonus if this was the last one.
+     *
+     * Only meaningful in [PuzzlePhase.RESTORED], and read back from the
+     * write that granted it rather than recomputed here -- the save decides
+     * what a plot is worth, so the celebration cannot claim a reward the
+     * purse did not actually receive.
+     */
+    val coinsAwarded: Int = 0,
     /** Feedback settings, mirrored the same way so the board can answer a touch. */
     val soundEnabled: Boolean = true,
     val hapticsEnabled: Boolean = true,
@@ -384,12 +394,15 @@ class PuzzleViewModel(
         viewModelScope.launch {
             val plot = _state.value.plot ?: return@launch
             val expedition = _state.value.expedition ?: return@launch
-            saves.completePlot(
-                expeditionId = expedition.id,
+            val awarded = saves.completePlot(
+                expedition = expedition,
                 plotIndex = expedition.grid.indexOf(plot),
                 puzzleId = session.puzzleId,
             )
-            _state.value = _state.value.copy(phase = PuzzlePhase.RESTORED)
+            _state.value = _state.value.copy(
+                phase = PuzzlePhase.RESTORED,
+                coinsAwarded = awarded,
+            )
         }
     }
 

@@ -272,6 +272,7 @@ private fun FilledSquareGlyph(tint: Color) {
 @Composable
 fun RestoredActions(
     tiles: Int,
+    coinsAwarded: Int,
     onBackToMap: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -306,6 +307,17 @@ fun RestoredActions(
             style = MaterialTheme.typography.bodySmall,
             color = colors.jewelOnPanelMuted,
         )
+        // The pay packet. Shown only when there is one: re-entering a plot
+        // that was already restored pays nothing, and a "+0 coins" would be
+        // a worse lie than silence.
+        if (coinsAwarded > 0) {
+            Text(
+                text = stringResource(R.string.coins_earned, coinsAwarded),
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold,
+                color = colors.gold,
+            )
+        }
         PrimaryActionPill(
             label = stringResource(R.string.puzzle_back_to_map),
             onClick = onBackToMap,

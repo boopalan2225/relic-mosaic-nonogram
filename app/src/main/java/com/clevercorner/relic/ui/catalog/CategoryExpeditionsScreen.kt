@@ -15,6 +15,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.domain.model.ArtCategory
+import com.clevercorner.relic.ui.common.CoinPurse
 import com.clevercorner.relic.ui.common.ExpeditionCard
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.labelRes
@@ -25,8 +26,11 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * into. "Mosaic Floor", "Expedition 1 of 3" and so on are artworks shown
  * here, not categories.
  *
- * Reuses the same [ExpeditionCard] the old flat Collection grid used. The
- * content and card are proven; only the entry point changed.
+ * Reuses the same [ExpeditionCard] the old flat Collection grid used, and
+ * the same unlock rules the Museum uses -- a locked expedition wears its
+ * price here too, and tapping it opens the same till. Two browsers of the
+ * same catalogue disagreeing about what is open would be a bug, so they
+ * are given no opportunity to.
  */
 @Composable
 fun CategoryExpeditionsScreen(
@@ -40,6 +44,9 @@ fun CategoryExpeditionsScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
     val items = state.byCategory.firstOrNull { it.first == category }?.second.orEmpty()
+    val unlockPrompt = rememberUnlockPrompt()
+
+    ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins)
 
     Column(
         modifier = modifier
@@ -49,6 +56,7 @@ fun CategoryExpeditionsScreen(
         ScreenHeader(
             title = stringResource(category.labelRes()),
             onBack = onBack, onHome = onHome,
+            trailing = { CoinPurse(state.coins) },
         )
 
         LazyVerticalGrid(
@@ -62,7 +70,15 @@ fun CategoryExpeditionsScreen(
                 ExpeditionCard(
                     summary = summary,
                     cache = viewModel.artwork,
-                    onClick = { onOpenExpedition(summary.expedition.id) },
+                    unlocked = summary.isUnlocked,
+                    unlockCost = summary.unlockCost,
+                    onClick = {
+                        if (summary.isUnlocked) {
+                            onOpenExpedition(summary.expedition.id)
+                        } else {
+                            unlockPrompt.ask(summary.expedition.id)
+                        }
+                    },
                 )
             }
         }

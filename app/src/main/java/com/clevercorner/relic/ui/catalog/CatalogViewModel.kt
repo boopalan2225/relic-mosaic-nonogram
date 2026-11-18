@@ -10,18 +10,36 @@ import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.domain.model.ArtCategory
+import com.clevercorner.relic.domain.model.CoinEconomy
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.model.ExpeditionProgress
+import com.clevercorner.relic.domain.model.unlockedExpeditionIds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /** One expedition plus its progress, ready to render as a card. */
 data class ExpeditionSummary(
     val expedition: Expedition,
     val progress: ExpeditionProgress,
+    /**
+     * Whether progression or a purchase has opened this expedition up yet,
+     * independent of [Expedition.isPlayable].
+     *
+     * The two are different gates: `isPlayable` means "a puzzle bank is
+     * installed", this means "the player may dig here". See
+     * [com.clevercorner.relic.domain.model.unlockedExpeditionIds] for the
+     * two roads in — finish the one before it, or pay [unlockCost].
+     */
+    val isUnlocked: Boolean = true,
+    /**
+     * What opening this one early costs. Zero for the first expedition,
+     * which is never locked and therefore never for sale.
+     */
+    val unlockCost: Int = 0,
 ) {
     val restored: Int get() = progress.restoredCount
     val total: Int get() = expedition.plotCount
@@ -29,6 +47,14 @@ data class ExpeditionSummary(
     val isStarted: Boolean get() = progress.isStarted
     val fraction: Float get() = progress.completionFraction(total)
     val category: ArtCategory get() = expedition.category
+
+    /**
+     * Whether this expedition can be bought right now: locked, installed,
+     * and priced within the purse. The Museum's cards and the unlock
+     * dialog both ask this, so it is answered once.
+     */
+    fun isAffordable(coins: Int): Boolean =
+        !isUnlocked && expedition.isPlayable && coins >= unlockCost
 
     /**
      * Whether the player has ever looked at this artwork -- started or
@@ -46,6 +72,8 @@ data class ExpeditionSummary(
 data class CatalogUiState(
     val summaries: List<ExpeditionSummary> = emptyList(),
     val activeExpeditionId: String? = null,
+    /** The purse, for the Home and Museum coin chips and the unlock dialog. */
+    val coins: Int = 0,
     val isLoading: Boolean = true,
     val error: String? = null,
 ) {
@@ -59,8 +87,20 @@ data class CatalogUiState(
     /** What Continue should open: whatever was last played, else the first. */
     val current: ExpeditionSummary?
         get() = summaries.firstOrNull { it.expedition.id == activeExpeditionId }
-            ?: summaries.firstOrNull { it.expedition.isPlayable && !it.isComplete }
+            ?: summaries.firstOrNull { it.isUnlocked && it.expedition.isPlayable && !it.isComplete }
             ?: summaries.firstOrNull()
+
+    /**
+     * The expedition standing between the player and [id] — the one whose
+     * completion opens it for nothing.
+     *
+     * Named rather than merely counted, because "finish Dolphins of the
+     * Courtyard first" is an invitation and "locked" is a wall.
+     */
+    fun predecessorOf(id: String): ExpeditionSummary? =
+        summaries.indexOfFirst { it.expedition.id == id }
+            .takeIf { it > 0 }
+            ?.let { summaries[it - 1] }
 
     /**
      * Every installed expedition except [current], in catalogue order.
@@ -85,6 +125,19 @@ data class CatalogUiState(
             if (items.isEmpty()) null else category to items
         }
 }
+
+/**
+ * The three saved things a catalogue row is built from, carried together.
+ *
+ * Exists only so [CatalogViewModel]'s `combine` has a name for its tuple
+ * instead of a `Triple` whose `first`/`second`/`third` the reader has to
+ * keep straight.
+ */
+private data class CatalogSnapshot(
+    val progressById: Map<String, ExpeditionProgress>,
+    val coins: Int,
+    val purchasedIds: Set<String>,
+)
 
 /**
  * Backs Home, Collection and Museum.
@@ -113,17 +166,33 @@ class CatalogViewModel(
             }
 
             val expeditions = catalog.expeditions
-            // Collected rather than read once: finishing a plot must update the
-            // Collection count without anyone remembering to refresh it.
-            saves.allProgress(expeditions).collectLatest { progressById ->
+            // Collected rather than read once: finishing a plot must update
+            // the Collection count -- and the purse, and what the purse can
+            // afford -- without anyone remembering to refresh them. One
+            // combine rather than three collectors, so a card can never
+            // render a price against last frame's balance.
+            combine(
+                saves.allProgress(expeditions),
+                saves.coins,
+                saves.purchasedExpeditionIds,
+                ::CatalogSnapshot,
+            ).collectLatest { snapshot ->
+                val unlocked = unlockedExpeditionIds(
+                    expeditions = expeditions,
+                    progressById = snapshot.progressById,
+                    purchasedIds = snapshot.purchasedIds,
+                )
                 _state.value = _state.value.copy(
-                    summaries = expeditions.map { expedition ->
+                    summaries = expeditions.mapIndexed { index, expedition ->
                         ExpeditionSummary(
                             expedition = expedition,
-                            progress = progressById[expedition.id]
+                            progress = snapshot.progressById[expedition.id]
                                 ?: ExpeditionProgress(expedition.id),
+                            isUnlocked = expedition.id in unlocked,
+                            unlockCost = CoinEconomy.unlockCost(index),
                         )
                     },
+                    coins = snapshot.coins,
                     isLoading = false,
                 )
             }
@@ -133,6 +202,21 @@ class CatalogViewModel(
             saves.activeExpeditionId.collectLatest { id ->
                 _state.value = _state.value.copy(activeExpeditionId = id)
             }
+        }
+    }
+
+    /**
+     * Buys the way into a locked expedition.
+     *
+     * Fire-and-forget on purpose: the purse, the unlock set and every card
+     * that reads them all hang off the same save flow, so a successful
+     * purchase redraws the Museum by itself. The repository re-checks the
+     * balance atomically, so a double tap debits once — this does not need
+     * to guard what the store already guarantees.
+     */
+    fun unlockWithCoins(summary: ExpeditionSummary) {
+        viewModelScope.launch {
+            saves.purchaseExpedition(summary.expedition.id, summary.unlockCost)
         }
     }
 

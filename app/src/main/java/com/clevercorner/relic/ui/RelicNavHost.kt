@@ -263,6 +263,9 @@ fun RelicNavHost(
                     onResetProgress = {
                         scope.launch { container.saves.resetProgress() }
                     },
+                    onGrantCoins = {
+                        scope.launch { container.saves.grantCoins(DebugCoinGrant) }
+                    },
                     onBack = goBack,
                     onHome = homeAction(),
                 )
@@ -434,6 +437,16 @@ private fun catalogViewModel(container: AppContainer): CatalogViewModel =
 
 private fun NavBackStackEntry.expeditionId(): String =
     requireNotNull(arguments?.getString(ARG_EXPEDITION)) { "Route is missing $ARG_EXPEDITION" }
+
+/**
+ * What one tap of the debug coin grant is worth.
+ *
+ * Enough to buy the dearest expedition in the catalogue outright, so a
+ * tester can reach any corner of the unlock flow in one tap instead of
+ * counting taps. Debug builds only -- the row that spends it is behind
+ * `BuildConfig.DEBUG`.
+ */
+private const val DebugCoinGrant = 1000
 
 private fun NavBackStackEntry.plotIndex(): Int =
     requireNotNull(arguments?.getInt(ARG_PLOT)) { "Route is missing $ARG_PLOT" }

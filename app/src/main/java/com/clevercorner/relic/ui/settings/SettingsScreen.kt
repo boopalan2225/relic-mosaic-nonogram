@@ -128,6 +128,8 @@ fun SettingsScreen(
     progress: SettingsProgress,
     onAbout: () -> Unit,
     onResetProgress: () -> Unit,
+    /** Debug-only: tops the purse up so the unlock till can be tested. */
+    onGrantCoins: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
@@ -243,7 +245,10 @@ fun SettingsScreen(
                     stringResource(R.string.settings_debug_section),
                     accent = MaterialTheme.colorScheme.error,
                 ) {
-                    DeveloperToolsRow(onResetProgress = onResetProgress)
+                    DeveloperToolsRow(
+                    onResetProgress = onResetProgress,
+                    onGrantCoins = onGrantCoins,
+                )
                 }
             }
 

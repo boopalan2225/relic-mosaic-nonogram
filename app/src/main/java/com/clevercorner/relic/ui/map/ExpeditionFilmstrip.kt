@@ -59,10 +59,10 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *
  * Tapping a playable card *replaces* this map rather than stacking another
  * one; see `RelicNavHost`, which owns that rule. Tapping a *locked* one --
- * announced in the manifest, no puzzle bank installed yet -- opens the
- * Museum instead: there is nothing here to dig, but the Museum already
- * knows how to show an uninstalled expedition as "Locked" rather than
- * dead-ending the tap on a card that visibly looks like a button.
+ * either no puzzle bank installed yet, or not yet unlocked by progress or
+ * coins -- opens the Museum instead: there is nothing here to dig, and the
+ * Museum is where both the lock and the price tag already live, rather
+ * than dead-ending the tap on a card that visibly looks like a button.
  *
  * The row itself already scrolls (it is a [LazyRow]), so a longer shelf is
  * a content change, not a layout one.
@@ -146,7 +146,7 @@ private fun FilmstripCard(
         .then(
             when {
                 sibling.isCurrent -> Modifier
-                sibling.isPlayable -> Modifier.clickable { onOpen(sibling.id) }
+                sibling.isOpen -> Modifier.clickable { onOpen(sibling.id) }
                 else -> Modifier.clickable(onClickLabel = lockedLabel) { onOpenMuseum() }
             }
         )
@@ -174,9 +174,9 @@ private fun FilmstripCard(
                     // exists and a locked card is there to be wanted. A
                     // no-op below API 31 (RenderEffect's floor) -- the veil
                     // below is what actually obscures on older devices.
-                    .then(if (!sibling.isPlayable) Modifier.blur(LockedArtBlurRadius) else Modifier),
+                    .then(if (!sibling.isOpen) Modifier.blur(LockedArtBlurRadius) else Modifier),
             )
-            if (!sibling.isPlayable) {
+            if (!sibling.isOpen) {
                 // The veil: a warm, parchment-toned haze over the art,
                 // doing on every Android version what the blur above only
                 // does from API 31 -- and, blur aside, still the thing that
@@ -218,7 +218,7 @@ private fun FilmstripCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .semantics {
-                    if (!sibling.isPlayable) contentDescription = lockedLabel
+                    if (!sibling.isOpen) contentDescription = lockedLabel
                 },
         )
     }

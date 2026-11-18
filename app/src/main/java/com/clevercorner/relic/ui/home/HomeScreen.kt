@@ -140,6 +140,7 @@ fun HomeScreen(
                 // it was painted to do.
                 HomeHeader(
                     height = sceneryHeight * scenery.sceneFraction,
+                    coins = state.coins,
                 )
 
                 when {

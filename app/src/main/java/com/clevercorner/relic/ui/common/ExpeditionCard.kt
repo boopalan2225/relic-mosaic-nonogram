@@ -62,11 +62,24 @@ fun ArtCategory.descriptionRes(): Int = when (this) {
  * and counts into the image; these are native and reflect the actual save,
  * which is the difference between a screenshot and a product.
  *
- * "Locked" here means *not yet installed* (`Expedition.isPlayable == false`),
- * not a progression gate -- every playable expedition is reachable from the
- * moment it is installed, per section 3's unlock policy. A future real lock
- * (e.g. "finish the previous one first") would be a different, explicit flag,
- * not an overload of this one.
+ * "Locked" here means one of two different things, and the card draws them
+ * identically on purpose: either the expedition is *not yet installed*
+ * (`Expedition.isPlayable == false`), or it is installed but progression
+ * has not opened it yet (see [ExpeditionSummary.isUnlocked]). Players do
+ * not need to know which kind of "not yet" they are looking at -- blurred
+ * art and a gold medallion say it either way.
+ *
+ * The one place the two part company is the foot of the card. A locked
+ * expedition with a [unlockCost] shows its price and stays tappable, since
+ * there is something to do about it; one without shows a plain "Locked"
+ * and does not, since there is not. That is also why the price is passed
+ * in rather than read off the summary: a caller that has not thought about
+ * the coin economy gets the old, inert lock rather than a buy button it
+ * never meant to offer.
+ *
+ * @param unlocked whether progression or a purchase has opened this one.
+ * @param unlockCost what opening it early costs, or null to offer no such
+ *   road at all.
  */
 @Composable
 fun ExpeditionCard(
@@ -75,6 +88,8 @@ fun ExpeditionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     showProgress: Boolean = true,
+    unlocked: Boolean = true,
+    unlockCost: Int? = null,
 ) {
     val colors = RelicTheme.colors
     val density = LocalDensity.current
@@ -84,12 +99,19 @@ fun ExpeditionCard(
     val image by rememberThumbnail(cache, summary.expedition.art, targetPx)
 
     val category = stringResource(summary.category.labelRes())
-    val playable = summary.expedition.isPlayable
+    // Either reason -- not installed, or installed but not yet reached --
+    // renders identically: the art is blurred, the medallion is shown, and
+    // the card does not open. Players do not need to know which kind of
+    // "not yet" they are looking at.
+    val locked = !summary.expedition.isPlayable || !unlocked
+    // A price turns the lock from a wall into a door. The content gate
+    // still has the final say: nothing can be bought that is not installed.
+    val forSale = locked && summary.expedition.isPlayable && unlockCost != null
     val shape = RoundedCornerShape(14.dp)
 
     Card(
         onClick = onClick,
-        enabled = playable,
+        enabled = !locked || forSale,
         modifier = modifier.fillMaxWidth(),
         shape = shape,
         colors = CardDefaults.cardColors(containerColor = colors.heroSurface),
@@ -127,9 +149,9 @@ fun ExpeditionCard(
                         // shows with a blur rather than a flat disable, so
                         // a not-yet-unlocked exhibit reads as something to
                         // want rather than something broken.
-                        .then(if (!playable) Modifier.blur(LockedArtBlurRadius) else Modifier),
+                        .then(if (locked) Modifier.blur(LockedArtBlurRadius) else Modifier),
                 )
-                if (!playable) {
+                if (locked) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
@@ -160,7 +182,23 @@ fun ExpeditionCard(
                     maxLines = 2,
                 )
 
-                if (!playable) {
+                if (forSale) {
+                    // A price, not a padlock repeated in words: this is the
+                    // one locked state the player can do something about,
+                    // so the foot of the card says what and for how much.
+                    Row(
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        CoinGlyph(colors.gold, size = 14.dp)
+                        Text(
+                            text = stringResource(R.string.expedition_price_tag, unlockCost ?: 0),
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = colors.textPrimary,
+                        )
+                    }
+                } else if (locked) {
                     // The medallion over the art already says "locked" --
                     // this is the plain-language version for anyone who
                     // cannot see it, not a second visual cue.

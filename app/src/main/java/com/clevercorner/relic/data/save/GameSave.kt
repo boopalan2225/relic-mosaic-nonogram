@@ -33,6 +33,25 @@ data class GameSaveDto(
      */
     val adsEnabled: Boolean = true,
     val activeExpeditionId: String? = null,
+    /**
+     * The purse: earned by restoring plots, spent opening an expedition
+     * out of turn. See `CoinEconomy` for every number that moves it.
+     *
+     * Starts empty rather than seeded. A handful of free coins on install
+     * would let a brand-new player skip the one expedition that teaches
+     * the game, which is a strange thing to be given for free.
+     */
+    val coins: Int = 0,
+    /**
+     * Expeditions opened with coins, as ids.
+     *
+     * Stored, unlike the rest of the unlock rule, because a purchase is
+     * the one part of it that cannot be re-derived from progress: it is
+     * something the player *did*, not something the save implies. A list
+     * rather than a set only because that is what JSON has; it is read
+     * back as a set.
+     */
+    val purchasedExpeditions: List<String> = emptyList(),
     val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
 )
 

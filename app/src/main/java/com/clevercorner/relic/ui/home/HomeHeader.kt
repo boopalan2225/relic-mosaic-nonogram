@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CircleIconButton
+import com.clevercorner.relic.ui.common.CoinPurse
 import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.RelicWordmark
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -34,18 +35,29 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * grounds, and the objection stands wherever the art is busy; it is
  * answered here rather than dodged. The corner it lands in is open sky in
  * both masters, and the control is an opaque bordered circle rather than a
- * bare glyph.
+ * bare glyph. The purse opposite it answers the same objection the same
+ * way: an opaque, gold-ruled chip, in the other patch of open sky.
  *
  * @param height how much of the scene this header stands in front of.
+ * @param coins the purse, shown here because Home is where a player asks
+ *   "can I afford to skip ahead yet?" before going looking for somewhere
+ *   to spend it.
  */
 @Composable
-internal fun HomeHeader(height: Dp, modifier: Modifier = Modifier) {
+internal fun HomeHeader(height: Dp, coins: Int, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(height)) {
         RelicWordmark(
             Modifier
                 .align(Alignment.TopCenter)
                 .statusBarsPadding()
                 .padding(top = WordmarkTopInset),
+        )
+        CoinPurse(
+            coins = coins,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .statusBarsPadding()
+                .padding(PurseInset),
         )
     }
 }
@@ -59,5 +71,5 @@ internal fun HomeHeader(height: Dp, modifier: Modifier = Modifier) {
  */
 private val WordmarkTopInset = 10.dp
 
-/** Horizontal and vertical inset of the gear from the band's top-right corner. */
-private val SettingsInset = 16.dp
+/** Horizontal and vertical inset of the purse from the band's top-right corner. */
+private val PurseInset = 16.dp

@@ -255,19 +255,24 @@ val PaintOnSelected = Color(0xFF3B2A16)
 // The dig table.
 //
 // The puzzle screen is the one place in Relic that is not parchment. It is a
-// deep jewel-green field with a cream board laid on it, in *both* themes --
-// the board is a thing on a table, and the table does not change colour when
-// the rest of the app does. Dark theme only takes the lights down.
+// jewel-green field with a cream board laid on it, in *both* themes -- the
+// board is a thing on a table, and the table does not stop being teal when
+// the rest of the app goes light.
 //
-// Cream-on-teal measures 11.9:1 (light) and 13.6:1 (dark); the board's own
-// ink on its cream surface is 12:1. The one value that needed care is the
-// muted clue, used for lines the player has already finished: at 0.65 alpha
-// over the panel it still clears 4.5:1.
+// It must still *be* a light theme, though. The first pass here made Light's
+// field and panel almost the same near-black teal as Dark's (0E423E against
+// 062320), which is the bug this fixes: Light theme was wearing Dark
+// theme's weight, not a lighter relative of it. Light now gets a bright jade
+// that reads unmistakably as the light member of the pair; Dark keeps the
+// deep near-black it always had. Cream-on-panel ink flips the same way --
+// the dark panel's ink is cream because the panel is almost black, but that
+// same cream on light theme's much brighter jade panel would be the same
+// mistake, so light theme gets its own dark ink instead.
 // ---------------------------------------------------------------------------
-val LightJewelField = Color(0xFF0E423E)
-val LightJewelFieldDeep = Color(0xFF09302D)
-val LightJewelPanel = Color(0xFF14504A)
-val LightJewelPanelDeep = Color(0xFF0E3F3A)
+val LightJewelField = Color(0xFF3C8C7D)
+val LightJewelFieldDeep = Color(0xFF2B6E62)
+val LightJewelPanel = Color(0xFF4AA290)
+val LightJewelPanelDeep = Color(0xFF357C6E)
 val LightJewelBoard = Color(0xFFFBF4E4)
 val LightJewelBoardLine = Color(0xFFD5C9B1)
 val LightJewelBoardRule = Color(0xFF4F4030)
@@ -282,6 +287,15 @@ val DarkJewelBoardLine = Color(0xFFCCC0A7)
 val DarkJewelBoardRule = Color(0xFF473A2B)
 val DarkJewelCross = Color(0xFF5B4D3A)
 
-/** Ink on the dig table's panels. Fixed in both themes, like the table. */
-val JewelOnPanel = Color(0xFFF7EBD2)
-val JewelOnPanelMuted = Color(0xFFB9CCC4)
+/**
+ * Ink on the dig table's panels, one set per theme -- not shared.
+ *
+ * Dark theme's panel is near-black, so cream ink clears contrast easily.
+ * Light theme's panel is a bright jade; the same cream would be the exact
+ * "light theme borrowing dark theme's colours" bug reported here, so light
+ * theme gets its own dark, desaturated-teal ink instead.
+ */
+val DarkJewelOnPanel = Color(0xFFF7EBD2)
+val DarkJewelOnPanelMuted = Color(0xFFB9CCC4)
+val LightJewelOnPanel = Color(0xFF0B2420)
+val LightJewelOnPanelMuted = Color(0xFF1C433C)

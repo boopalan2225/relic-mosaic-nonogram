@@ -96,14 +96,16 @@ fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTh
 }
 
 /**
- * Developer Tools, expanded in place. The only tool today is a destructive
- * reset behind a confirmation dialog -- see `SaveRepository.resetProgress()`.
+ * Developer Tools, expanded in place. Two tools: a destructive reset
+ * behind a confirmation dialog -- see `SaveRepository.resetProgress()` --
+ * and a coin grant, which exists because testing the unlock till
+ * otherwise means restoring twenty patches by hand every install.
  * Gated by [BuildConfig.DEBUG] at the call site in [SettingsScreen]. Tinted
  * with the error colour throughout, not just on the reset label itself --
  * this whole row only exists to get at something destructive.
  */
 @Composable
-fun DeveloperToolsRow(onResetProgress: () -> Unit) {
+fun DeveloperToolsRow(onResetProgress: () -> Unit, onGrantCoins: () -> Unit) {
     val colors = RelicTheme.colors
     val errorColor = MaterialTheme.colorScheme.error
     var expanded by remember { mutableStateOf(false) }
@@ -139,28 +141,18 @@ fun DeveloperToolsRow(onResetProgress: () -> Unit) {
             )
         }
         if (expanded) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .clickable(role = Role.Button) { confirming = true }
-                    .semantics(mergeDescendants = true) {}
-                    .padding(start = 48.dp, bottom = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.settings_reset_progress),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                    Text(
-                        text = stringResource(R.string.settings_reset_progress_body),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = colors.textSecondary,
-                    )
-                }
-            }
+            DeveloperTool(
+                title = stringResource(R.string.settings_reset_progress),
+                body = stringResource(R.string.settings_reset_progress_body),
+                titleColor = errorColor,
+                onClick = { confirming = true },
+            )
+            DeveloperTool(
+                title = stringResource(R.string.settings_grant_coins),
+                body = stringResource(R.string.settings_grant_coins_body),
+                titleColor = colors.textPrimary,
+                onClick = onGrantCoins,
+            )
         }
     }
 
@@ -183,6 +175,45 @@ fun DeveloperToolsRow(onResetProgress: () -> Unit) {
                 }
             },
         )
+    }
+}
+
+/**
+ * One indented tool under the Developer Tools header.
+ *
+ * Extracted the moment there was a second one: two hand-rolled copies of
+ * the same indented title-and-body row is exactly how the indent on one of
+ * them ends up 4dp off a release later.
+ */
+@Composable
+private fun DeveloperTool(
+    title: String,
+    body: String,
+    titleColor: Color,
+    onClick: () -> Unit,
+) {
+    val colors = RelicTheme.colors
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clickable(role = Role.Button, onClick = onClick)
+            .semantics(mergeDescendants = true) {}
+            .padding(start = 48.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.bodyLarge,
+                color = titleColor,
+            )
+            Text(
+                text = body,
+                style = MaterialTheme.typography.bodySmall,
+                color = colors.textSecondary,
+            )
+        }
     }
 }
 
