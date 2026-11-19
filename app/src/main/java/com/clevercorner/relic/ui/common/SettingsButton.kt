@@ -17,9 +17,11 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * one declaration -- the usual story when the same six lines show up a
  * third time.
  *
- * Deliberately absent from the Expedition map and the Home screen: the map
- * never carried a settings control (see `MapHeaderBand`), and Home draws
- * its own gear as part of its hero card rather than as header chrome.
+ * Deliberately absent from Home, which draws its own gear as part of its
+ * hero card rather than as header chrome. On the Expedition map it sits on
+ * the parchment sheet beside the expedition's name rather than on the
+ * painted band: that band is cropped onto the mosaic arch and the face, and
+ * chrome does not get to sit on the subject.
  */
 @Composable
 fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {

@@ -31,9 +31,11 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *
  * Chrome is Back, full stop. The compass Home button that used to share
  * this row is gone app-wide; Settings and the old info dialog were already
- * gone before that -- Settings lives one tap away through Home's gear, and
- * the "info" the dialog held -- the expedition's field note -- is now
- * permanently on the sheet below.
+ * gone before that -- the "info" the dialog held, the expedition's field
+ * note, is now permanently on the sheet below, and Settings has joined it
+ * there rather than coming back up here. The band is cropped hard right
+ * onto the arch and the face, so trailing chrome has nowhere to stand that
+ * is not on top of the subject.
  */
 @Composable
 fun MapHeaderBand(
@@ -59,6 +61,12 @@ fun MapHeaderBand(
             height = height,
             // Mandatory wherever text sits on this painting. See [SceneryHeader].
             textScrim = true,
+            // The painting ends by *becoming* the parchment below it rather
+            // than stopping at an edge. The colour is the sheet's own
+            // opening stop, so band and sheet meet on the same value and
+            // read as one continuous surface -- which is the job the torn
+            // top edge used to do badly.
+            bottomFade = RelicTheme.colors.heroSurfaceHighlight,
         ) {
             Row(
                 modifier = Modifier

@@ -1,7 +1,6 @@
 package com.clevercorner.relic.ui.map
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
@@ -23,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.art.PlotCoord
+import com.clevercorner.relic.domain.model.CoinEconomy
 import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -40,9 +40,11 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * that scene in four parts, in reading order:
  *
  * 1. [MapHeaderBand] -- which collection this dig belongs to.
- * 2. [ExpeditionTitleBlock] -- which dig, and how far along.
+ * 2. [ExpeditionTitleBlock] -- which dig this is, and what it is of.
  * 3. [ExpeditionMap] -- the dig itself, and the only thing that matters.
- * 4. One [PrimaryActionPill], then [ExpeditionFilmstrip] for where to go next.
+ * 4. [DigProgressRail] -- how far out of the ground it is, and the bonus
+ *    waiting at the end of it.
+ * 5. One [PrimaryActionPill], then [ExpeditionFilmstrip] for where to go next.
  *
  * There is no ad slot here: `RelicNavHost` owns the app's single banner, so
  * the dashed rectangle at the foot of the concept already exists and adding
@@ -54,6 +56,7 @@ fun ExpeditionMapScreen(
     onDig: (PlotCoord) -> Unit,
     onOpenExpedition: (String) -> Unit,
     onOpenMuseum: () -> Unit,
+    onSettings: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
     modifier: Modifier = Modifier,
@@ -61,7 +64,18 @@ fun ExpeditionMapScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
 
-    Box(modifier.fillMaxSize().background(colors.background)) {
+    // The parchment's own foot, continued -- *not* the app's page colour.
+    //
+    // Whatever is left below the sheet (a tall phone, a small font scale,
+    // or the ad banner failing to fill and handing this screen its height
+    // back) used to be flat `background`, which in dark is navy against a
+    // teal sheet: a hard line across the screen with nothing on either
+    // side of it to justify the change. A page *ramp* was tried here first
+    // and has the same flaw for the same reason -- the problem was never
+    // that the fill was flat, it was that it was a different colour from
+    // the thing it met. Ending on the sheet's own last stop means the
+    // sheet simply runs to the bottom of the screen, at any height.
+    Box(modifier.fillMaxSize().background(colors.heroSurfaceDeep)) {
         when {
             state.error != null -> MapMessage { Text(
                 text = state.error!!,
@@ -79,6 +93,7 @@ fun ExpeditionMapScreen(
                 onDig = onDig,
                 onOpenExpedition = onOpenExpedition,
                 onOpenMuseum = onOpenMuseum,
+                onSettings = onSettings,
                 onBack = onBack,
                 onHome = onHome,
             )
@@ -94,6 +109,7 @@ private fun MapContent(
     onDig: (PlotCoord) -> Unit,
     onOpenExpedition: (String) -> Unit,
     onOpenMuseum: () -> Unit,
+    onSettings: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
 ) {
@@ -115,9 +131,9 @@ private fun MapContent(
             onHome = onHome,
         )
 
-        // Tucked under the foot of the painting, so the paper reads as
-        // lying on the scene rather than beginning after it. The overlap
-        // itself is the sheet's business; see [ParchmentSheet].
+        // The band does not stop, it dissolves: its foot fades into this
+        // sheet's opening colour, so the paper reads as the painting
+        // continuing rather than as a second object beginning.
         ParchmentSheet {
             // One gutter, declared once. The filmstrip is the single child
             // that does not take it, because it has to reach both edges.
@@ -126,8 +142,7 @@ private fun MapContent(
             ExpeditionTitleBlock(
                 title = expedition.title,
                 note = expedition.note,
-                restored = state.restoredCount,
-                total = state.plotCount,
+                onSettings = onSettings,
                 modifier = gutter,
             )
 
@@ -144,6 +159,13 @@ private fun MapContent(
                     // [fitArtwork] still centres inside whatever it is
                     // given, so an odd ratio costs margin, never a crop.
                     .aspectRatio(expedition.grid.columns.toFloat() / expedition.grid.rows),
+            )
+
+            DigProgressRail(
+                restored = state.restoredCount,
+                total = state.plotCount,
+                bonus = CoinEconomy.ExpeditionBonus,
+                modifier = gutter,
             )
 
             PrimaryActionPill(

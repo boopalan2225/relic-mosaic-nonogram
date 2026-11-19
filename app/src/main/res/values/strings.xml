@@ -127,6 +127,7 @@
     <!-- Map and puzzle -->
     <string name="map_count">%1$d / %2$d</string>
     <string name="map_count_plots">%1$d / %2$d plots</string>
+    <string name="map_plots_cleared">Plots cleared</string>
     <string name="map_start_digging">Start Digging</string>
     <string name="map_continue_digging">Continue Digging</string>
     <string name="map_expedition_complete">Expedition complete</string>
@@ -252,6 +253,8 @@
 
     <!-- Accessibility -->
     <string name="cd_progress">%1$d of %2$d plots restored</string>
+    <string name="cd_dig_bonus">Finishing this dig pays a bonus of %1$d coins</string>
+    <string name="cd_dig_bonus_earned">Dig finished. Bonus of %1$d coins earned.</string>
     <string name="cd_locked_plot">Locked plot</string>
     <string name="cd_available_plot">Plot ready to dig</string>
     <string name="cd_started_plot">Plot in progress</string>

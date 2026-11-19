@@ -76,6 +76,40 @@ val LightGroundLocked = Color(0xFFA38A68)
 val DarkGroundAvailable = Color(0xFF27395B)
 val DarkGroundLocked = Color(0xFF1A2743)
 
+// The excavation's two materials: the earth a plot is buried in, and the cut
+// stone capping it.
+//
+// These are **not** the ground tokens above, and the split is the whole reason
+// the map stopped looking like thirty-six buttons. `plotCover` doubles as the
+// placeholder behind every artwork in the app, so it has to belong to the
+// surface palette -- which in dark means navy. A trench lit by a lamp is not
+// navy. Earth is warm and nearly black at night; limestone stays pale and warm
+// in both themes, because a quarried block does not change colour when the sun
+// goes down, it only gets less of it.
+//
+// Keep the pair far apart in lightness. Crown, foot, groove shadow and carved
+// lock are all lerps between these two or toward black, so a narrow gap here
+// flattens the entire slab at once.
+val LightDigSoil = Color(0xFF83663F)
+val LightDigStone = Color(0xFFE8D5AF)
+val DarkDigSoil = Color(0xFF2B2419)
+val DarkDigStone = Color(0xFF8C7B5E)
+
+// The seal pressed into a restored plot, and the lettering on it.
+//
+// Fixed in both themes for the same reason as [GoldSoft], but a stronger
+// one: this disc sits on *artwork*. A mosaic does not change colour when the
+// app's theme does, so neither may the thing that has to stay legible on top
+// of it.
+//
+// Green rather than the action teal, which is what it used to be. Half the
+// catalogue is Mediterranean blue-green tesserae, and a teal seal landing on
+// teal tiles is a seal nobody can see. Oxidised bronze is the one saturated
+// colour antiquity genuinely owns that the rest of this palette does not
+// already use. White measures 5.2:1 on it.
+val SealVerdigris = Color(0xFF2E7A4F)
+val SealOnVerdigris = Color(0xFFFFFFFF)
+
 // Brand chrome. The wordmark is a deeper brown than body text so it reads as a
 // logo rather than a heading; the sky is the top of the header gradient that
 // stands in for the concept's painted backdrop.

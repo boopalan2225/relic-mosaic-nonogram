@@ -125,6 +125,25 @@ fun RelicNavHost(
     val bleedsPastSystemBars =
         currentRoute == Routes.HOME || currentRoute == Routes.MAP || currentRoute == Routes.PUZZLE
 
+    // What the screen above the banner ends on.
+    //
+    // The ad rail is a strip of this scope's own colour sitting under
+    // somebody else's screen, and an empty banner -- no fill, or a slow
+    // one -- leaves that strip visible as a band of flat colour across the
+    // foot of the app. On most routes nobody notices, because those screens
+    // also end on `background`. The map ends on parchment, so the same
+    // strip read as a navy gap under a teal sheet: the "weird gap at the
+    // bottom" that was first blamed on the map's own layout and is in fact
+    // entirely this Box.
+    //
+    // The slot keeps its reserved height either way -- space is reserved on
+    // purpose so an arriving ad never shoves the page -- it just stops
+    // announcing itself when it is empty.
+    val adRail = when (currentRoute) {
+        Routes.MAP -> RelicTheme.colors.heroSurfaceDeep
+        else -> RelicTheme.colors.background
+    }
+
     // Collected once up here rather than inside the Settings-only block
     // below: the one ad slot at the bottom of this same composable needs it
     // on every route, not just when Settings happens to be open.
@@ -363,6 +382,7 @@ fun RelicNavHost(
                             popUpTo(Routes.HOME)
                         }
                     },
+                    onSettings = { navController.navigate(Routes.SETTINGS) },
                     onBack = goBack,
                     onHome = homeAction(),
                 )
@@ -445,6 +465,9 @@ fun RelicNavHost(
             Box(
                 Modifier
                     .fillMaxWidth()
+                    // Before the inset, so the colour reaches behind the
+                    // gesture bar as well. See [adRail].
+                    .background(adRail)
                     // Map paints past the system bars, so the column above
                     // has had no inset applied and the banner would sit
                     // under the gesture bar. Applied here rather than

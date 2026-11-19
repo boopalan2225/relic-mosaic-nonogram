@@ -6,80 +6,78 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.GenericShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.clevercorner.relic.R
-import com.clevercorner.relic.ui.common.LaurelSprigGlyph
+import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * The sheet of parchment the whole dig is laid out on, torn along its top
- * edge and tucked under the painted band.
+ * The sheet of parchment the whole dig is laid out on, continuous with the
+ * painted band above it.
  *
- * Drawn rather than painted. The sheet has to stretch to whatever height
- * its contents need on whatever screen it lands on, and a bitmap edge would
- * either stretch with it -- turning a torn edge into a smeared one -- or
- * need a nine-patch whose stretchable region is precisely the part that
- * must not stretch.
+ * Its top edge used to be torn -- a generic shape of alternating lobes,
+ * drawn rather than painted so it could stretch to any height without
+ * smearing. The drawing was faithful and the idea was wrong: at phone size
+ * a row of lobes across a 360dp sheet does not read as a tear, it reads as
+ * a wave, and it put a hard cut between the painting and the expedition's
+ * own name. A cut shape is the wrong tool for joining two surfaces.
+ *
+ * The join is now a *fade*: the band dissolves into this sheet's opening
+ * colour (see `MapHeaderBand`), and the sheet simply begins where the band
+ * stops. Nothing is clipped, nothing is tucked under anything, and the two
+ * read as one surface because they end and begin on the same colour.
  *
  * It deliberately does **not** pad its content horizontally. The filmstrip
  * inside it has to run off both edges of the screen, and a sheet that pads
  * everything forces that one child to spend the rest of its life undoing
  * it. Children that want the gutter ask for [SheetGutter].
- *
- * @param overlap how far the sheet is tucked under whatever sits above it.
- *   Owned here rather than by the caller because the two halves of the
- *   trick have to agree: the sheet is *drawn* [overlap] higher and made
- *   [overlap] taller, so its foot lands exactly where an un-shifted sheet's
- *   would and the page does not end on a strip of bare background.
  */
 @Composable
 fun ParchmentSheet(
     modifier: Modifier = Modifier,
-    overlap: Dp = SheetOverlap,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .offset(y = -overlap)
-            .clip(TornSheetShape)
             .background(heroSurfaceGradient())
-            .padding(top = SheetTopPadding, bottom = SheetBottomPadding + overlap),
+            .padding(top = SheetTopPadding, bottom = SheetBottomPadding),
         verticalArrangement = Arrangement.spacedBy(10.dp),
         content = content,
     )
 }
 
 /**
- * Expedition name, its field note, and how much of it is out of the ground.
+ * Expedition name, its field note, and the way out to Settings.
  *
  * The note used to live behind an info button on the band. It is one
  * sentence; a dialog to read one sentence is a tap charged for nothing, and
  * the sheet has room for it.
+ *
+ * How far along the dig is used to be a chip in this block, squeezed in
+ * beside the note. It is now [DigProgressRail], under the excavation and
+ * next to what finishing it pays -- a fraction belongs beside the thing it
+ * is a fraction *of*, not beside the title.
+ *
+ * The gear is here rather than on the band for the rule the puzzle screen
+ * already settled: a gear is chrome, the painting is the subject, and
+ * chrome does not get to sit on the subject. This band is cropped hard
+ * right onto the mosaic arch and the face, so trailing chrome up there
+ * lands on exactly the thing worth looking at. Down here it is on flat
+ * parchment, where the worst it can cover is its own material.
  */
 @Composable
 fun ExpeditionTitleBlock(
     title: String,
     note: String,
-    restored: Int,
-    total: Int,
+    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
@@ -101,81 +99,18 @@ fun ExpeditionTitleBlock(
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = note,
-                    style = RelicTheme.type.body,
-                    color = colors.heroOnSurfaceMuted,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-                PlotsPill(restored = restored, total = total)
-            }
+            Text(
+                text = note,
+                style = RelicTheme.type.body,
+                color = colors.heroOnSurfaceMuted,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
 
+        SettingsButton(onSettings)
     }
 }
-
-/**
- * "11 / 36 plots", and the screen's only progress indicator.
- *
- * It replaced a labelled progress bar. The bar said the same thing twice --
- * a fraction in words above a fraction in pixels -- and the map itself is
- * already the most honest progress bar in the app: the picture is the
- * fraction.
- */
-@Composable
-private fun PlotsPill(restored: Int, total: Int) {
-    val colors = RelicTheme.colors
-    val announcement = stringResource(R.string.cd_progress, restored, total)
-
-    Text(
-        text = stringResource(R.string.map_count_plots, restored, total),
-        style = RelicTheme.type.progressLabel,
-        fontWeight = FontWeight.Bold,
-        color = colors.action,
-        maxLines = 1,
-        modifier = Modifier
-            .clip(PillShape)
-            .background(colors.action.copy(alpha = PillFillAlpha))
-            .padding(horizontal = 14.dp, vertical = 6.dp)
-            // The number is the whole content; a screen reader should hear
-            // the sentence, not "11 slash 36 plots".
-            .clearAndSetSemantics { contentDescription = announcement },
-    )
-}
-
-/**
- * A rectangle whose top edge has been torn off a larger sheet.
- *
- * Fractions of the sheet's own width, not dp: the lobes have to stay in
- * proportion when the sheet is 360dp wide and when it is 800dp, and a fixed
- * amplitude reads as a deckle on one and a crinkle on the other.
- */
-private val TornSheetShape: Shape = GenericShape { size, _ ->
-    val amplitude = size.width * TornAmplitudeShare
-    val lobeWidth = size.width / TornLobes
-
-    moveTo(0f, amplitude)
-    for (lobe in 0 until TornLobes) {
-        val startX = lobeWidth * lobe
-        val endX = lobeWidth * (lobe + 1)
-        // Alternating control points: the edge rises above the baseline and
-        // dips below it, which is what a tear does and a wave does not.
-        val controlY = if (lobe % 2 == 0) 0f else amplitude * 2f
-        quadraticTo((startX + endX) / 2f, controlY, endX, amplitude)
-    }
-    lineTo(size.width, size.height)
-    lineTo(0f, size.height)
-    close()
-}
-
-private const val TornLobes = 7
-private const val TornAmplitudeShare = 0.016f
 
 /**
  * The sheet's horizontal gutter, shared by everything on it that is not the
@@ -184,18 +119,8 @@ private const val TornAmplitudeShare = 0.016f
  */
 val SheetGutter = 16.dp
 
-/** Clears the torn edge before any content starts. */
-private val SheetTopPadding = 18.dp
-
-/** How far the parchment is tucked under the painted band above it. */
-val SheetOverlap = 12.dp
+/** Breathing room between the band's last pixel and the first line of text. */
+private val SheetTopPadding = 14.dp
 
 /** Keeps the last card clear of the ad banner's rail. */
 private val SheetBottomPadding = 12.dp
-
-private val LaurelSize = 26.dp
-
-private val PillShape = RoundedCornerShape(percent = 50)
-
-/** Enough tint to read as a chip, little enough to keep the label at 4.5:1. */
-private const val PillFillAlpha = 0.18f

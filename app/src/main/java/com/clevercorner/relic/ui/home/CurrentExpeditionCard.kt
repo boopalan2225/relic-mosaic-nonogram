@@ -25,7 +25,6 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -39,9 +38,9 @@ import com.clevercorner.relic.ui.common.HeroCardCorner
 import com.clevercorner.relic.ui.common.InnerRuleAlpha
 import com.clevercorner.relic.ui.common.InnerRuleWidth
 import com.clevercorner.relic.ui.common.PrimaryActionPill
+import com.clevercorner.relic.ui.common.ProgressTrack
 import com.clevercorner.relic.ui.common.SquareCorner
 import com.clevercorner.relic.ui.common.goldFrame
-import com.clevercorner.relic.ui.common.heroAccentGradient
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.innerHighlight
 import com.clevercorner.relic.ui.common.rememberThumbnail
@@ -215,51 +214,6 @@ private fun ExpeditionDetails(summary: ExpeditionSummary, modifier: Modifier = M
     }
 }
 
-/**
- * The progress bar.
- *
- * Drawn by hand rather than with `LinearProgressIndicator`, which spent
- * three overrides being argued out of its own opinions (a stop indicator, a
- * gap that reads as a crack on a 12dp pill, its own rounding) before it
- * drew what the concept shows. Two boxes and an outline is less code than
- * the configuration was.
- *
- * The outline is the point of it: an unfilled track with no border
- * disappears into a parchment card, and the bar then has no visible extent
- * to be a fraction *of*.
- */
-@Composable
-private fun ProgressTrack(fraction: Float) {
-    val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(50)
-
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .height(ProgressHeight)
-            .clip(shape)
-            .background(colors.heroFrame.copy(alpha = TrackFillAlpha))
-            .border(1.dp, colors.heroFrame, shape)
-            // The bar is decoration; the label above it already states the
-            // same fact in words, so a screen reader is spared "progress
-            // bar, thirty-one percent" immediately after "11 of 36 plots".
-            .clearAndSetSemantics { },
-    ) {
-        Box(
-            Modifier
-                .fillMaxWidth(fraction.coerceIn(0f, 1f))
-                .height(ProgressHeight)
-                .clip(shape)
-                // The accent teal, so the bar reporting progress keeps the
-                // one affirmative colour on the card now that the button
-                // beside it is cut from the card's own material.
-                .background(heroAccentGradient()),
-        )
-    }
-}
-
-
-
 /** "CURRENT EXPEDITION", on a banner straddling the card's top edge. */
 @Composable
 private fun ExpeditionRibbon(label: String) {
@@ -300,9 +254,6 @@ private const val ArtworkShare = 0.35f
 
 /** How far the rule under the title runs. Most of the column, not all of it. */
 private const val DividerShare = 0.92f
-
-private const val TrackFillAlpha = 0.22f
-private val ProgressHeight = 11.dp
 
 private val RibbonHeight = 28.dp
 private val RibbonTextInset = 20.dp

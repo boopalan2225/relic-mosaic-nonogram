@@ -66,6 +66,23 @@ data class RelicColors(
     /** Covering over a plot that is not reachable yet. Duller than [plotCover]. */
     val plotCoverLocked: Color,
 
+    /**
+     * The excavation's two materials: the earth a buried plot is set in, and
+     * the cut stone capping it. See [DarkDigSoil] for why these are not
+     * [plotCover] -- that one is also every artwork's placeholder and so
+     * belongs to the surface palette, which in dark is navy.
+     */
+    val digSoil: Color,
+    val digStone: Color,
+
+    /**
+     * The seal pressed into a restored plot, and the check cut into it.
+     * Does not flip -- see [SealVerdigris]: it is read against the artwork,
+     * which is the one thing in the app a theme may not touch.
+     */
+    val plotSeal: Color,
+    val plotSealOn: Color,
+
     /** The brand wordmark. A logo colour, not a text colour. */
     val wordmark: Color,
     /** Top of the header backdrop gradient, standing in for painted scenery. */
@@ -184,6 +201,10 @@ private val LightRelicColors = RelicColors(
     gridLineMajor = LightTextSecondary.copy(alpha = 0.55f),
     plotCover = LightGroundAvailable,
     plotCoverLocked = LightGroundLocked,
+    digSoil = LightDigSoil,
+    digStone = LightDigStone,
+    plotSeal = SealVerdigris,
+    plotSealOn = SealOnVerdigris,
     wordmark = LightWordmark,
     sky = LightSky,
     pageCrown = LightPageCrown,
@@ -235,6 +256,10 @@ private val DarkRelicColors = RelicColors(
     gridLineMajor = DarkTextSecondary.copy(alpha = 0.58f),
     plotCover = DarkGroundAvailable,
     plotCoverLocked = DarkGroundLocked,
+    digSoil = DarkDigSoil,
+    digStone = DarkDigStone,
+    plotSeal = SealVerdigris,
+    plotSealOn = SealOnVerdigris,
     wordmark = DarkWordmark,
     sky = DarkSky,
     pageCrown = DarkPageCrown,
