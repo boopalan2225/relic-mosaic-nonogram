@@ -165,10 +165,15 @@ private fun PuzzleContent(
         Column(
             modifier = Modifier
                 .weight(1f)
-                .padding(horizontal = PageInset, vertical = ColumnGutter),
-            verticalArrangement = Arrangement.spacedBy(ColumnGutter),
+                .padding(vertical = BoardGutter),
+            verticalArrangement = Arrangement.spacedBy(BoardGutter),
         ) {
-            Box(Modifier.weight(1f)) {
+            // The board gets a thinner side margin than the controls below
+            // it. The board is the one thing on this screen that is
+            // *width-bound*, so every dp of margin here is a slice of every
+            // cell the finger has to hit; the toolbar is not, and sitting
+            // 4dp from the screen edge would just look cramped.
+            Box(Modifier.weight(1f).padding(horizontal = BoardInset)) {
                 BoardSlot(
                     boardSize = session.size,
                     gutters = gutters,
@@ -200,7 +205,9 @@ private fun PuzzleContent(
             // instead of snapping, so the cost is a moment of motion
             // rather than the thing you are reading about disappearing.
             Column(
-                modifier = Modifier.animateContentSize(),
+                modifier = Modifier
+                    .padding(horizontal = PageInset)
+                    .animateContentSize(),
                 verticalArrangement = Arrangement.spacedBy(ColumnGutter),
             ) {
                 state.hint?.let { hint ->
@@ -417,17 +424,44 @@ private fun BoardViewport(
 }
 
 /**
- * Margin either side of the board and the toolbar.
+ * Margin either side of the toolbar and the hint card.
  *
  * Modest, because the plaque is not the only thing providing one: the
  * bitmap carries about 4% of transparent margin of its own on each side,
  * so a generous inset here gets added to that and the board ends up
- * floating in the middle of the screen looking undersized.
+ * floating in the middle of the screen looking undersized. That is why the
+ * board itself uses the thinner [BoardInset] instead.
  */
 private val PageInset = 14.dp
 
-/** Space between the plaque, the hint card and the toolbar. */
+/**
+ * Margin either side of the board.
+ *
+ * Was [PageInset] (14dp), then 4dp, now none. The board is the one thing on
+ * this screen that is *width-bound*, so every dp of margin here comes
+ * straight out of every cell the finger has to hit: 14dp to 0 is worth
+ * roughly 9% on a 10x10 at 360dp. The plaque's own gold rule is the
+ * margin now -- the art is cropped to its alpha bounds, so the frame
+ * itself is the outermost thing drawn. If a device with curved glass clips
+ * that rule, this is the one constant to raise.
+ */
+private val BoardInset = 0.dp
+
+/** Space between the hint card and the toolbar, when there is a hint. */
 private val ColumnGutter = 14.dp
+
+/**
+ * Space above the plaque, below it, and between it and the controls.
+ *
+ * Was [ColumnGutter] (14dp) in all three places, 42dp in total. On most
+ * phones the plaque is *height*-bound, not width-bound -- the header, the
+ * skyline footer and the toolbar leave it less height than its width wants
+ * -- so those 42dp were coming straight out of the card and the grid, and
+ * showed up as gaps down either side of a card that could not reach the
+ * screen edge. 6dp is enough to keep the card from touching its
+ * neighbours; the rest is cells.
+ */
+private val BoardGutter = 6.dp
 
 /** Enough magnification to make a 10x10 board comfortable, not a microscope. */
 private const val MAX_BOARD_ZOOM = 3.5f

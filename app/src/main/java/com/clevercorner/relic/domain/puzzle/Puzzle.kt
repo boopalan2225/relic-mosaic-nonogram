@@ -136,8 +136,8 @@ fun PuzzleMarks.columnRuns(x: Int): LineClue = runsIn(size) { y -> this[x, y] ==
 /**
  * The player's marks on one board.
  *
- * Immutable, so a board state can be snapshotted into Compose state, pushed
- * onto an undo stack and persisted without anyone defensively copying. A board
+ * Immutable, so a board state can be snapshotted into Compose state and
+ * persisted without anyone defensively copying. A board
  * is 100 cells; copying it on each stroke costs nothing measurable.
  */
 class PuzzleMarks private constructor(
@@ -151,7 +151,7 @@ class PuzzleMarks private constructor(
     fun contains(cell: CellCoord): Boolean =
         cell.x in 0 until size && cell.y in 0 until size
 
-    /** Applies a batch of changes at once, so a drag stroke is one undo step. */
+    /** Applies a batch of changes at once, so a drag stroke lands as one update. */
     fun with(changes: List<MarkChange>): PuzzleMarks {
         if (changes.isEmpty()) return this
         val next = cells.toMutableList()
@@ -200,7 +200,5 @@ class PuzzleMarks private constructor(
     }
 }
 
-/** One cell changing from one mark to another. Reversible, hence undoable. */
-data class MarkChange(val cell: CellCoord, val from: CellMark, val to: CellMark) {
-    fun reversed(): MarkChange = MarkChange(cell, to, from)
-}
+/** One cell changing from one mark to another. */
+data class MarkChange(val cell: CellCoord, val from: CellMark, val to: CellMark)

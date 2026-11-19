@@ -130,7 +130,6 @@ data class PuzzleUiState(
     val hapticsEnabled: Boolean = true,
     val error: String? = null,
 ) {
-    val canUndo: Boolean get() = canPlay && session?.canUndo == true
     val isComplete: Boolean get() = phase == PuzzlePhase.RESTORED
 
     /**
@@ -197,7 +196,7 @@ private const val BLUNDER_FLASH_MS = 850L
  * Drives one puzzle.
  *
  * Strokes are accumulated and committed as a unit, so dragging across twelve
- * cells costs one undo rather than twelve. The committed session is the only
+ * cells is one update rather than twelve. The committed session is the only
  * thing ever saved; the in-flight stroke is display state.
  */
 class PuzzleViewModel(
@@ -370,7 +369,7 @@ class PuzzleViewModel(
      * across glass is not straight. Free painting turned a quick swipe along
      * a row into a staircase of crosses through three other rows -- marks
      * the player never meant to make, on lines they were not even thinking
-     * about, all in a single undo step.
+     * about, all in a single stroke.
      *
      * So the first cell the drag leaves its origin for picks the axis, by
      * whichever delta is larger, and every later cell is **projected** onto
@@ -529,15 +528,6 @@ class PuzzleViewModel(
             blunderCells = emptySet(),
             livesRemaining = LIFE_BUDGET,
         )
-        persist(next)
-    }
-
-    fun undo() {
-        val base = committed ?: return
-        if (!_state.value.canPlay) return
-        val next = base.undone()
-        committed = next
-        _state.value = _state.value.copy(session = next, hint = null, blunderCells = emptySet())
         persist(next)
     }
 

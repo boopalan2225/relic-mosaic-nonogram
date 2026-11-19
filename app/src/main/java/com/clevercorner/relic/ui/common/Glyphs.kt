@@ -128,77 +128,127 @@ fun DrawScope.drawGearGlyph(center: Offset, radius: Float, color: Color) {
 }
 
 /**
- * A lit oil lamp: the hint.
+ * A genie lamp: the hint.
  *
- * This replaces a lightbulb, which was wrong twice over. It was wrong for
- * the setting -- nothing else in Relic is newer than about 200 AD -- and
- * it was wrong on the glass, because a bulb at 18dp is a circle outline
- * with a small rectangle under it, which is to say a circle. The lamp has
- * a silhouette no other glyph on the toolbar shares: long on one axis,
- * with a flame standing clear above the spout.
+ * Replaces a plain oil lamp, and went through a teapot on the way here:
+ * a round belly, a collar and flat lid, and a stubby spout is a teapot at
+ * any size. What makes a *genie's* lamp read at toolbar size is
+ * proportion, and each part is its own shape so none is lost to
+ * antialiasing:
  *
- * Drawn inside `0.92 * radius` so the spout and the flame -- the parts
- * that reach furthest -- stay inside the canvas instead of being clipped
- * flat by its bounds.
+ * - a **low, wide belly** on a short flared foot -- a boat, not a pot;
+ * - a **long S-curved spout** swinging up and away to the left;
+ * - a **flame** on the spout's tip, the one mark that says "magic" and the
+ *   part that survives being shrunk;
+ * - a **tall handle loop** rising above the belly on the right;
+ * - a **pointed onion dome** straight on the belly, with a round finial.
+ *
+ * Together that is the outline everyone already carries in their head for
+ * "rub it and a wish comes out" -- which is exactly the promise a hint
+ * button is making.
+ *
+ * Drawn inside `0.92 * radius` and nudged to sit optically centred, so the
+ * flame and the handle -- the parts that reach furthest -- stay inside
+ * the canvas instead of being clipped flat by its bounds.
  */
 fun DrawScope.drawLampGlyph(center: Offset, radius: Float, color: Color) {
     val u = radius * 0.92f
-    val spout = Offset(center.x - u * 0.92f, center.y + u * 0.14f)
+    // The glyph's vertical extent is about -0.78..0.64, so its midpoint
+    // sits 0.07 above the origin; push it down onto the canvas centre.
+    val origin = Offset(center.x, center.y + u * 0.07f)
+    fun p(x: Float, y: Float) = Offset(origin.x + x * u, origin.y + y * u)
 
-    // The vessel: a shallow boat, spout at the left, swelling to the right.
+    // The belly: low and wide -- a boat, not a pot. Height against width
+    // is the whole difference between a lamp and a teapot.
     drawPath(
         path = Path().apply {
-            moveTo(spout.x, spout.y)
-            lineTo(center.x + u * 0.60f, center.y + u * 0.06f)
-            cubicTo(
-                center.x + u * 0.62f, center.y + u * 0.72f,
-                center.x + u * 0.10f, center.y + u * 0.86f,
-                center.x - u * 0.22f, center.y + u * 0.80f,
-            )
-            cubicTo(
-                center.x - u * 0.52f, center.y + u * 0.74f,
-                center.x - u * 0.78f, center.y + u * 0.46f,
-                spout.x, spout.y,
-            )
+            moveTo(p(-0.34f, -0.02f))
+            cubicTo(p(-0.70f, 0.00f), p(-0.66f, 0.50f), p(-0.24f, 0.52f))
+            lineTo(p(0.24f, 0.52f))
+            cubicTo(p(0.66f, 0.50f), p(0.70f, 0.00f), p(0.34f, -0.02f))
             close()
         },
         color = color,
     )
 
-    // The handle, hooked off the back. A stroke, and hung far enough out
-    // that its hole clears the vessel: overlapping the two leaves a
-    // notch bitten out of the bowl and the lamp reads as a teacup.
-    val handleRadius = u * 0.25f
-    drawArc(
-        color = color,
-        startAngle = -62f,
-        sweepAngle = 200f,
-        useCenter = false,
-        topLeft = Offset(center.x + u * 0.66f - handleRadius, center.y + u * 0.40f - handleRadius),
-        size = Size(handleRadius * 2, handleRadius * 2),
-        style = Stroke(width = u * 0.15f, cap = StrokeCap.Round),
-    )
-
-    // The flame, standing on the wick. Teardrop, leaning the way a flame
-    // leans: up and very slightly back over the oil.
+    // The foot: short and flared. Any taller and it is a pedestal, and
+    // the lamp becomes a trophy.
     drawPath(
         path = Path().apply {
-            moveTo(spout.x + u * 0.10f, spout.y - u * 0.98f)
-            cubicTo(
-                spout.x + u * 0.46f, spout.y - u * 0.52f,
-                spout.x + u * 0.30f, spout.y - u * 0.04f,
-                spout.x + u * 0.04f, spout.y - u * 0.04f,
-            )
-            cubicTo(
-                spout.x - u * 0.24f, spout.y - u * 0.06f,
-                spout.x - u * 0.16f, spout.y - u * 0.56f,
-                spout.x + u * 0.10f, spout.y - u * 0.98f,
-            )
+            moveTo(p(-0.16f, 0.48f))
+            lineTo(p(-0.30f, 0.64f))
+            lineTo(p(0.30f, 0.64f))
+            lineTo(p(0.16f, 0.48f))
             close()
         },
         color = color,
     )
+
+    // The spout: a long S, leaving the belly low, running flat for a beat
+    // and then swinging up and away. The length is the point -- a short
+    // spout pours tea. Its base sits inside the belly so the two fuse.
+    drawPath(
+        path = Path().apply {
+            moveTo(p(-0.52f, 0.30f))
+            cubicTo(p(-0.80f, 0.30f), p(-0.70f, -0.05f), p(-0.96f, -0.28f))
+            lineTo(p(-0.84f, -0.34f))
+            cubicTo(p(-0.60f, -0.10f), p(-0.66f, 0.02f), p(-0.48f, 0.04f))
+            close()
+        },
+        color = color,
+    )
+
+    // The flame, standing on the wick at the spout's tip: the one mark that
+    // says "magic lamp" rather than "pretty vessel", and the part that
+    // survives being shrunk to a toolbar.
+    drawPath(
+        path = Path().apply {
+            moveTo(p(-0.90f, -0.78f))
+            cubicTo(p(-0.80f, -0.62f), p(-0.78f, -0.30f), p(-0.90f, -0.30f))
+            cubicTo(p(-1.02f, -0.30f), p(-1.00f, -0.62f), p(-0.90f, -0.78f))
+            close()
+        },
+        color = color,
+    )
+
+    // The handle: a tall stroked loop off the right shoulder, rising above
+    // the belly. Hung far enough out that its hole stays open -- pulled in
+    // tight it fills solid and reads as a lump.
+    drawPath(
+        path = Path().apply {
+            moveTo(p(0.50f, -0.02f))
+            cubicTo(p(1.00f, -0.34f), p(1.04f, 0.40f), p(0.56f, 0.38f))
+        },
+        color = color,
+        style = Stroke(width = u * 0.13f, cap = StrokeCap.Round),
+    )
+
+    // The lid: a pointed onion dome sitting straight on the belly, no collar
+    // -- a collar and a flat lid are what a teapot has.
+    drawPath(
+        path = Path().apply {
+            moveTo(p(-0.26f, -0.02f))
+            cubicTo(p(-0.30f, -0.30f), p(-0.08f, -0.34f), p(0f, -0.60f))
+            cubicTo(p(0.08f, -0.34f), p(0.30f, -0.30f), p(0.26f, -0.02f))
+            close()
+        },
+        color = color,
+    )
+
+    // The finial: one round knob on the dome's tip.
+    drawCircle(color = color, radius = u * 0.07f, center = p(0f, -0.64f))
 }
+
+/** [Path] builders that take an [Offset], so a glyph's points are written once, not as x/y pairs. */
+private fun Path.moveTo(to: Offset) = moveTo(to.x, to.y)
+
+private fun Path.lineTo(to: Offset) = lineTo(to.x, to.y)
+
+private fun Path.quadraticTo(control: Offset, to: Offset) =
+    quadraticTo(control.x, control.y, to.x, to.y)
+
+private fun Path.cubicTo(first: Offset, second: Offset, to: Offset) =
+    cubicTo(first.x, first.y, second.x, second.y, to.x, to.y)
 
 fun DrawScope.drawChevronRightGlyph(center: Offset, radius: Float, color: Color) {
     val stroke = radius * 0.28f
@@ -417,56 +467,6 @@ const val CrossWeightNormal = 0.26f
 const val CrossWeightStrong = 0.34f
 
 /**
- * An arrow curving back the way it came: undo.
- *
- * Two earlier attempts and what each got wrong. The first swept 290
- * degrees at a thin 0.2-radius stroke, which at 18dp is a ring with a
- * nick out of it -- indistinguishable from a spinner, and read as one.
- * The second cut back to a half turn and hung the arrowhead off the arc's
- * **nine o'clock** end, where the tangent is vertical, then tilted the
- * head 22 degrees by hand to try to make it look like it belonged. It
- * did not: a head that is neither along the curve nor across it reads as
- * a flag tied to a hoop, which is exactly what shipped.
- *
- * This one puts the head at **twelve o'clock**, and that single choice
- * removes the fudge factor -- the tangent at the top of a circle is
- * horizontal, so a flat left-pointing triangle is perfectly along the
- * curve with no rotation at all. The tail runs clockwise from under the
- * head, down the right, round the bottom and back up the left, stopping
- * short so the gap sits in the open upper-left where the head is
- * pointing. Head at the top pointing left is also the most-seen undo
- * glyph on the platform, which is worth more than any originality here.
- */
-fun DrawScope.drawUndoGlyph(center: Offset, radius: Float, color: Color) {
-    val r = radius * 0.62f
-    val stroke = radius * 0.24f
-    val head = radius * 0.5f
-    // From twelve o'clock, clockwise, stopping at eight o'clock's worth
-    // short of its own tail.
-    drawArc(
-        color = color,
-        startAngle = 270f,
-        sweepAngle = 280f,
-        useCenter = false,
-        topLeft = Offset(center.x - r, center.y - r),
-        size = Size(r * 2, r * 2),
-        style = Stroke(width = stroke, cap = StrokeCap.Round),
-    )
-    // Base set slightly past the arc's start so it swallows the round
-    // cap rather than sitting next to it.
-    val anchor = Offset(center.x, center.y - r)
-    drawPath(
-        path = Path().apply {
-            moveTo(anchor.x - head, anchor.y)
-            lineTo(anchor.x + head * 0.25f, anchor.y - head * 0.72f)
-            lineTo(anchor.x + head * 0.25f, anchor.y + head * 0.72f)
-            close()
-        },
-        color = color,
-    )
-}
-
-/**
  * A solid right-pointing triangle: play / proceed.
  *
  * Distinct from [drawChevronRightGlyph] on purpose. The chevron is a passive
@@ -551,13 +551,6 @@ fun LockGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) 
 fun CrossGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawCrossGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
-    }
-}
-
-@Composable
-fun UndoGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
-    Canvas(modifier.size(size)) {
-        drawUndoGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 

@@ -259,7 +259,7 @@ private val NameplateRule = 1.5.dp
 private val ChromeInset = 12.dp
 
 /** Breathing room above and below the course of tesserae. */
-private val PlinthPadding = 9.dp
+private val PlinthPadding = 6.dp
 
 /** How far the plinth takes to run out into the page below it. */
 private val PlinthFade = 22.dp

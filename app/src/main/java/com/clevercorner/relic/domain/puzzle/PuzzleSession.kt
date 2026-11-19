@@ -3,8 +3,7 @@ package com.clevercorner.relic.domain.puzzle
 import com.clevercorner.relic.domain.art.CellCoord
 
 /**
- * One puzzle in progress: the answer, the clues, the player's marks and enough
- * history to undo.
+ * One puzzle in progress: the answer, the clues and the player's marks.
  *
  * Immutable. Every action returns a new session, which is what makes "save the
  * result, *then* play the reveal animation" (section 5) straightforward — the
@@ -16,11 +15,8 @@ data class PuzzleSession(
     val clues: PuzzleClues,
     val marks: PuzzleMarks,
     val hintsUsed: Int = 0,
-    private val undoStack: List<List<MarkChange>> = emptyList(),
 ) {
     val size: Int get() = solution.size
-
-    val canUndo: Boolean get() = undoStack.isNotEmpty()
 
     /**
      * Solved when the filled marks are exactly the filled cells of the answer.
@@ -105,11 +101,9 @@ data class PuzzleSession(
      * three rows of the picture -- a cheat code with a heart-shaped price
      * tag. Clearing says "not that" and leaves the work where it belongs.
      *
-     * **No undo entry.** The stroke that caused this is already on the
-     * stack with its original `from`, and undo restores `from` rather than
-     * reversing `to` -- so one press still puts the board back exactly as
-     * it was, and the history keeps an honest record of what the player
-     * actually did.
+     * **No separate record.** The marks are all there is -- the board has no
+     * history -- so the correction simply lands on them, and the stroke that
+     * caused it stays visible to the caller as the mistake it was.
      */
     fun withMistakesCorrected(): PuzzleSession {
         val corrections = mistakes.map { cell ->
@@ -176,8 +170,8 @@ data class PuzzleSession(
     /**
      * Builds the change for setting one cell, or `null` if it would do nothing.
      *
-     * Filtering no-ops here keeps the undo stack honest: dragging back over
-     * cells you already painted should not cost extra undo presses.
+     * Filtering no-ops here keeps a drag honest: dragging back over cells
+     * you already painted is not a change and is not reported as one.
      */
     fun changeFor(cell: CellCoord, to: CellMark): MarkChange? {
         require(marks.contains(cell)) { "$cell is outside a ${size}x$size board" }
@@ -186,29 +180,20 @@ data class PuzzleSession(
     }
 
     /**
-     * Commits a batch of changes as a single undo step.
+     * Commits a batch of changes at once.
      *
-     * A drag stroke is one gesture, so it is one undo — anything else is
-     * infuriating to use.
+     * A drag stroke is one gesture, so it lands as one update.
      */
     fun applying(changes: List<MarkChange>): PuzzleSession {
         if (changes.isEmpty()) return this
-        return copy(marks = marks.with(changes), undoStack = undoStack + listOf(changes))
+        return copy(marks = marks.with(changes))
     }
 
     fun applying(cell: CellCoord, to: CellMark): PuzzleSession =
         applying(listOfNotNull(changeFor(cell, to)))
 
-    fun undone(): PuzzleSession {
-        val last = undoStack.lastOrNull() ?: return this
-        return copy(
-            marks = marks.with(last.map(MarkChange::reversed)),
-            undoStack = undoStack.dropLast(1),
-        )
-    }
-
     /**
-     * Applies a hint: marks the cells of one deduction, as a single undo step.
+     * Applies a hint: marks the cells of one deduction at once.
      *
      * Takes a list and a mark rather than one cell, because a real deduction
      * is often "these three cells are all empty" -- splitting that into three
@@ -221,7 +206,6 @@ data class PuzzleSession(
         return copy(
             marks = marks.with(changes),
             hintsUsed = hintsUsed + 1,
-            undoStack = undoStack + listOf(changes),
         )
     }
 

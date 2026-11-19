@@ -3,11 +3,14 @@ package com.clevercorner.relic.ui.puzzle
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -42,6 +45,9 @@ data class BoardLayout(
     val columnGutter: Float,
     val boardSize: Int,
 ) {
+    /** The radius of the board's outer corners, scaled with the cells so it looks the same at any size. */
+    val cornerRadius: Float get() = cellSize * BoardCorner
+
     fun cellRect(cell: CellCoord): Rect = Rect(
         offset = Offset(
             x = boardRect.left + cell.x * cellSize,
@@ -95,7 +101,7 @@ fun measureClueGutters(
  * The gap between a clue and the board edge, in cells. Shared with
  * [drawClues], which must leave exactly the gap the layout reserved.
  */
-const val CluePadCells = 0.3f
+const val CluePadCells = 0.2f
 
 /**
  * Where the plaque's field actually is, as fractions of the whole image.
@@ -126,8 +132,15 @@ const val CluePadCells = 0.3f
  * disagrees with the thing it frames is the whole class of bug this
  * arrangement exists to prevent.
  */
-private const val FrameInsetLeft = 0.045f
-private const val FrameInsetRight = 0.045f
+// Measured with tools/frame-inset.py: the flat field starts at 0.027/0.031
+// (parchment, left/right) and 0.023 (teal). 0.038 leaves the board's heavy
+// outer rule 0.7% (about 2.5dp at 360dp) clear of the nearest gold on the
+// tighter side -- it was 0.045, which gave away ~1.5% of the width per side
+// as empty margin. Going tighter than this puts the rule against the gold's
+// shadow. Left and right are one value because the board is centred in the
+// field; split them and it drifts off-centre in its own frame.
+private const val FrameInsetLeft = 0.038f
+private const val FrameInsetRight = 0.038f
 private const val FrameInsetTop = 0.150f
 // Deeper than the measurement alone asks for. The flat field ends at 0.051
 // on the parchment master and 0.073 on the teal one, but the teal master
@@ -233,27 +246,42 @@ fun DrawScope.drawPuzzleBoard(
     focus: CellCoord? = null,
 ) {
     drawBoardBackground(boardBackground)
-    drawSheet(layout, palette)
 
-    if (artwork != null) {
-        clipRect(
-            left = layout.boardRect.left,
-            top = layout.boardRect.top,
-            right = layout.boardRect.right,
-            bottom = layout.boardRect.bottom,
-        ) {
-            drawArtwork(artwork, artPlacement)
+    // Everything that lives on the grid is clipped to one rounded shape, so
+    // the board has a single silhouette. Rounding only the sheet (as this
+    // once did) is invisible: the artwork, the cell covers and the grid
+    // lines are all square and are drawn over it, so the corners looked
+    // square anyway.
+    val boardShape = Path().apply {
+        addRoundRect(RoundRect(layout.boardRect, CornerRadius(layout.cornerRadius)))
+    }
+    clipPath(boardShape) {
+        drawSheet(layout, palette)
+
+        if (artwork != null) {
+            clipRect(
+                left = layout.boardRect.left,
+                top = layout.boardRect.top,
+                right = layout.boardRect.right,
+                bottom = layout.boardRect.bottom,
+            ) {
+                drawArtwork(artwork, artPlacement)
+            }
         }
+
+        if (!isComplete) {
+            drawCellCovers(session, grid, plot, artPlacement, layout, palette, solidFill)
+        }
+
+        drawBoardGrid(layout, palette)
+        drawBlunderFlash(session, blunderCells, blunderFade, layout, palette)
+        drawHintHighlight(hintCells, layout, palette)
+        drawFocusRing(focus, layout, palette)
     }
 
-    if (!isComplete) {
-        drawCellCovers(session, grid, plot, artPlacement, layout, palette, solidFill)
-    }
-
-    drawBoardGrid(layout, palette)
-    drawBlunderFlash(session, blunderCells, blunderFade, layout, palette)
-    drawHintHighlight(hintCells, layout, palette)
-    drawFocusRing(focus, layout, palette)
+    // Over the clip edge, not inside it: a stroke inside the clip would lose
+    // its outer half and be thinner on the outside than the grid rules are.
+    drawBoardBorder(layout, palette)
 }
 
 /**
@@ -309,21 +337,48 @@ private fun DrawScope.drawBlunderFlash(
 /**
  * The cream sheet the puzzle is drawn on.
  *
- * Laid before the artwork so the sheet's rounded corners stay cream where
- * the square grid does not reach, and over the plaque so the grid keeps a
- * clean silhouette whichever master is behind it. Paper in both themes --
- * see [BoardPalette].
+ * Laid before the artwork so there is paper under every cell, and over the
+ * plaque so the grid keeps a clean silhouette whichever master is behind
+ * it. Paper in both themes -- see [BoardPalette]. A plain rectangle: the
+ * rounded corners come from the clip in [drawPuzzleBoard], which has to
+ * round the artwork and the cells as well, not just this.
  */
 private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
-    drawRoundRect(
+    drawRect(
         color = palette.cell,
         topLeft = layout.boardRect.topLeft,
         size = layout.boardRect.size,
-        cornerRadius = CornerRadius(layout.cellSize * SheetCorner),
     )
 }
 
-private const val SheetCorner = 0.22f
+/**
+ * The board's outer rule, with the same rounded corners the clip gives it.
+ *
+ * Replaces the first and last of the grid's straight rules: those run to
+ * the square corners, so they would poke out past the curve. Same weight
+ * and colour as them, so the edge reads as the grid's own.
+ */
+private fun DrawScope.drawBoardBorder(layout: BoardLayout, palette: BoardPalette) {
+    drawRoundRect(
+        color = palette.rule,
+        topLeft = layout.boardRect.topLeft,
+        size = layout.boardRect.size,
+        cornerRadius = CornerRadius(layout.cornerRadius),
+        style = Stroke(width = layout.cellSize * MajorRuleWeight),
+    )
+}
+
+/**
+ * How round the board's corners are, in cells.
+ *
+ * "A bit": about 8dp on a phone. Enough to read as a soft, crafted object
+ * rather than a spreadsheet, not so much that the corner cells lose their
+ * own corners and a fill there looks bitten.
+ */
+private const val BoardCorner = 0.30f
+
+/** The heavy rule's width in cells -- shared by the five-cell rules and the border. */
+private const val MajorRuleWeight = 0.075f
 
 /**
  * The plaque the whole assembly sits on: frame, field and all.
@@ -488,9 +543,11 @@ private fun DrawScope.drawCellCross(rect: Rect, color: Color, weight: Float) {
 private fun DrawScope.drawBoardGrid(layout: BoardLayout, palette: BoardPalette) {
     val rect = layout.boardRect
     val thin = layout.cellSize * 0.035f
-    val thick = layout.cellSize * 0.075f
+    val thick = layout.cellSize * MajorRuleWeight
 
-    for (i in 0..layout.boardSize) {
+    // Interior rules only: the outer edge is [drawBoardBorder]'s, because a
+    // straight rule would run out to the square corner the board no longer has.
+    for (i in 1 until layout.boardSize) {
         val major = i % 5 == 0
         val width = if (major) thick else thin
         val color = if (major) palette.rule else palette.gridLine

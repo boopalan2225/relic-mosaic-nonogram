@@ -51,8 +51,8 @@ fun BoardFeedback(state: PuzzleUiState) {
     }
 
     val linesDone = (session?.satisfiedRows?.size ?: 0) + (session?.satisfiedColumns?.size ?: 0)
-    // Only *gaining* a line is an event. Undoing one is not a punishment
-    // the hand needs to feel.
+    // Only *gaining* a line is an event. Losing one (a cleared cross, say)
+    // is not a punishment the hand needs to feel.
     val previousLines = remember(session?.puzzleId) { mutableIntStateOf(linesDone) }
     LaunchedEffect(linesDone) {
         val gained = linesDone > previousLines.intValue

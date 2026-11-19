@@ -45,7 +45,6 @@ import com.clevercorner.relic.ui.common.LampGlyph
 import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.RewardedAdState
-import com.clevercorner.relic.ui.common.UndoGlyph
 import com.clevercorner.relic.ui.common.WreathGlyph
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
@@ -86,17 +85,6 @@ fun SolvingControls(
         // mode every mark is made in, and the only one of the four whose
         // current *state* matters as much as its tap target.
         PaintModeToggle(state.paintMode, viewModel::setPaintMode, Modifier.weight(1f))
-
-        IconLabelButton(
-            onClick = viewModel::undo,
-            enabled = state.canUndo,
-            label = stringResource(R.string.puzzle_undo),
-        ) {
-            UndoGlyph(
-                tint = if (state.canUndo) colors.heroOnSurface else colors.heroOnSurfaceMuted,
-                size = ToolbarIcon,
-            )
-        }
 
         HintButton(state, viewModel)
 
@@ -154,7 +142,7 @@ private fun HintButton(state: PuzzleUiState, viewModel: PuzzleViewModel) {
     ) {
         LampGlyph(
             tint = if (exhausted) colors.heroOnSurfaceMuted else colors.gold,
-            size = ToolbarIcon,
+            size = HintIcon,
         )
     }
 }
@@ -165,13 +153,13 @@ private fun HintButton(state: PuzzleUiState, viewModel: PuzzleViewModel) {
  * One declaration rather than one per control, so the radius and the fill
  * cannot drift apart between the toggle, the buttons and the finished
  * card. [enabled] lets the panel *recede toward the page* rather than
- * swapping to a different token, which is what keeps a spent Undo looking
+ * swapping to a different token, which is what keeps a spent Hint looking
  * like the same object turned off instead of a different, plainer control.
  *
  * That recession is [heroSurfaceGradient]'s own `enabled` flag and not a
  * black wash over the top. A 22% black veil is a reasonable "off" on a
  * near-black panel and turns a parchment one into wet cement, which is
- * exactly what a disabled Undo looked like in light theme.
+ * exactly what a disabled control looked like in light theme.
  */
 @Composable
 private fun Modifier.toolbarSurface(shape: Shape, enabled: Boolean = true): Modifier =
@@ -179,9 +167,11 @@ private fun Modifier.toolbarSurface(shape: Shape, enabled: Boolean = true): Modi
         .background(heroSurfaceGradient(enabled), shape)
         .border(FrameWidth, goldFrame(), shape)
 
-/** Undo, Hint and Settings: same square of hardware, different glyph. */
 /**
- * Undo, Hint and Settings: an icon and a caption, no ring around either.
+ * Hint and Settings: an icon and a caption, no ring around either.
+ *
+ * Every icon sits in a slot of the same height ([IconSlotHeight]), centred,
+ * so a 32dp lamp and a 22dp gear still put their captions on one baseline.
  *
  * [semanticLabel] lets the screen reader hear something richer than the
  * caption on screen -- Hint's exhausted state needs "watch an ad for one
@@ -206,7 +196,7 @@ private fun IconLabelButton(
             .heightIn(min = ControlHeight)
             .clip(RoundedCornerShape(ControlCorner))
             .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 4.dp, vertical = 6.dp)
+            .padding(horizontal = 4.dp, vertical = ControlPaddingV)
             .clearAndSetSemantics {
                 contentDescription = semanticLabel
                 role = Role.Button
@@ -215,9 +205,14 @@ private fun IconLabelButton(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
-        Box(contentAlignment = Alignment.TopEnd) {
-            icon()
-            badge?.invoke(this)
+        Box(
+            modifier = Modifier.height(IconSlotHeight),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(contentAlignment = Alignment.TopEnd) {
+                icon()
+                badge?.invoke(this)
+            }
         }
         Text(
             text = label,
@@ -257,7 +252,7 @@ private fun HintBadge(count: Int, modifier: Modifier = Modifier) {
  *
  * This is the one control a stroke always goes through, so it keeps its
  * labels full-width rather than the smaller caption-under-icon treatment
- * Undo, Hint and Settings use: the others answer "what does this button
+ * Hint and Settings use: the others answer "what does this button
  * do", which a glyph plus a short word can manage, and this one answers
  * "what will my next tap *do*", which needs the room.
  *
@@ -432,9 +427,13 @@ fun RestoredActions(
  *
  * Bumped from the ringed design's 48dp: the icon buttons are no longer
  * square, they are an icon stacked over a caption, and 48dp of *height*
- * started clipping the caption's descenders before this moved to 56.
+ * started clipping the caption's descenders before this moved to 56. Now
+ * 60: the 32dp hint lamp ([HintIcon]) plus its caption and 4dp of padding
+ * needs about 59, and the Fill/Cross toggle shares the height, so it keeps
+ * the taller target. Not more -- the plaque above is height-bound, so every
+ * dp here is a dp off the card.
  */
-private val ControlHeight = 56.dp
+private val ControlHeight = 60.dp
 private val FrameWidth = 1.5.dp
 
 /**
@@ -446,20 +445,45 @@ private val FrameWidth = 1.5.dp
  */
 private val ToolbarIcon = 22.dp
 
+/**
+ * The hint lamp, bigger than its neighbours on purpose.
+ *
+ * The lamp is a wide, low silhouette -- a spout, a belly and a handle with
+ * empty corners above and below -- so at the gear's 22dp it carries far
+ * less ink than the gear does and reads as the smallest thing on the row,
+ * on the one control the player most wants to find when stuck.
+ */
+private val HintIcon = 32.dp
+
+/** Height of the icon area every toolbar button reserves, sized for the largest icon. */
+private val IconSlotHeight = HintIcon
+
 /** The hint count, small enough to perch on a corner without hiding the icon. */
 private val BadgeSize = 16.dp
+
+/** Padding above and below an [IconLabelButton]'s icon and caption; the badge's headroom comes out of this. */
+private val ControlPaddingV = 4.dp
 
 /**
  * How far off the icon's corner the badge hangs.
  *
  * Both values are bounded by the button's own padding: the Column clips
- * to its ripple shape, so a badge pushed further than the 4dp/6dp inset
- * around the icon gets its corner shaved off.
+ * to its ripple shape, so a badge pushed past the padding around the icon
+ * gets its corner shaved off. [BadgeOffsetY] is therefore *derived* from
+ * [ControlPaddingV] rather than a number of its own -- it was a literal
+ * (-5dp) tuned for 6dp of padding, and trimming the padding to 4dp to win
+ * back height for the board silently clipped the top of the bubble.
+ * Whoever changes the padding next now moves the badge with it. One dp is
+ * left clear for antialiasing.
+ *
+ * Declared after [ControlPaddingV] on purpose: top-level properties
+ * initialise in file order, and reading one that is further down is a
+ * compile error.
  */
 private val BadgeOffsetX = 7.dp
-private val BadgeOffsetY = (-5).dp
+private val BadgeOffsetY = -ControlPaddingV + 1.dp
 
-/** Keeps Undo, Hint and Settings from crowding each other at arm's length. */
+/** Keeps Hint and Settings from crowding each other at arm's length. */
 private val ControlMinWidth = 54.dp
 private val ControlCorner = 10.dp
 
