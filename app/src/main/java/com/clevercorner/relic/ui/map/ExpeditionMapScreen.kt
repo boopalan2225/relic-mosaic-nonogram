@@ -44,11 +44,18 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * 3. [ExpeditionMap] -- the dig itself, and the only thing that matters.
  * 4. [DigProgressRail] -- how far out of the ground it is, and the bonus
  *    waiting at the end of it.
- * 5. One [PrimaryActionPill], then [ExpeditionFilmstrip] for where to go next.
+ * 5. One [PrimaryActionPill], then [ExpeditionFilmstrip] for where to go
+ *    next -- skipped while the ad banner is showing, see below.
  *
- * There is no ad slot here: `RelicNavHost` owns the app's single banner, so
+ * * There is no ad slot here: `RelicNavHost` owns the app's single banner, so
  * the dashed rectangle at the foot of the concept already exists and adding
  * a second one would break the "one slot" rule the nav host enforces.
+ *
+ * That banner *does* reach down into this screen's say, though: when it is
+ * showing, the filmstrip hides. The two are both "more to see" shelves
+ * competing for the same cramped strip below the fold, and the ad is the
+ * one `RelicNavHost` already committed to rendering -- stacking the
+ * filmstrip under it would turn "one slot" into two clutter rows.
  */
 @Composable
 fun ExpeditionMapScreen(
@@ -59,6 +66,8 @@ fun ExpeditionMapScreen(
     onSettings: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
+    /** Whether `RelicNavHost`'s ad banner is showing under this screen. */
+    adsVisible: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -96,6 +105,7 @@ fun ExpeditionMapScreen(
                 onSettings = onSettings,
                 onBack = onBack,
                 onHome = onHome,
+                adsVisible = adsVisible,
             )
         }
     }
@@ -112,6 +122,7 @@ private fun MapContent(
     onSettings: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
+    adsVisible: Boolean,
 ) {
     val expedition = state.expedition ?: return
     val progress = state.progress ?: return
@@ -186,13 +197,19 @@ private fun MapContent(
                 fill = PillFill.ACTION,
             )
 
-            ExpeditionFilmstrip(
-                shelf = state.shelf,
-                moreInMuseum = state.moreInMuseum,
-                cache = cache,
-                onOpen = onOpenExpedition,
-                onOpenMuseum = onOpenMuseum,
-            )
+            // Hidden, not just skipped visually: with the ad banner already
+            // claiming this same real estate below the fold, a composed-but-
+            // invisible filmstrip would still eat the scroll and talkback
+            // order for a shelf nobody can see.
+            if (!adsVisible) {
+                ExpeditionFilmstrip(
+                    shelf = state.shelf,
+                    moreInMuseum = state.moreInMuseum,
+                    cache = cache,
+                    onOpen = onOpenExpedition,
+                    onOpenMuseum = onOpenMuseum,
+                )
+            }
         }
     }
 }

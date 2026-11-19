@@ -385,6 +385,7 @@ fun RelicNavHost(
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                     onBack = goBack,
                     onHome = homeAction(),
+                    adsVisible = adsEnabled,
                 )
             }
 
