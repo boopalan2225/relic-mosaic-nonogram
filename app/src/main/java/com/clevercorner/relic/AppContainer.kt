@@ -9,6 +9,7 @@ import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.ChromeImageCache
 import com.clevercorner.relic.data.content.ContentRepository
+import com.clevercorner.relic.data.games.PlayGamesSignIn
 import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
 import com.clevercorner.relic.data.save.SaveRepository
@@ -60,6 +61,8 @@ class AppContainer(context: Context) {
     val chrome = ChromeImageCache(applicationContext.resources)
 
     val saves = SaveRepository(saveStore)
+
+    val playGames = PlayGamesSignIn()
 
     init {
         // Decode the frames, headers and plaques now, on the IO scope,

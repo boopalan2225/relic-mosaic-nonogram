@@ -53,5 +53,10 @@ fun AdBanner(modifier: Modifier = Modifier) {
     )
 }
 
-/** Google's published test banner unit. See the class doc for why this is safe to ship. */
+/**
+ * Google's published test banner unit. See the class doc for why this is safe to ship.
+ *
+ * TODO(RELEASE-KEYS): replace with Relic's real banner ad unit id, together
+ * with the AdMob App ID in AndroidManifest.xml.
+ */
 private const val TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"

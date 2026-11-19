@@ -23,10 +23,23 @@
              test ad units load at all, and it must never be a real App ID
              without the account behind it. Swap for Relic's real App ID
              together with the real ad unit id in AdBanner.kt; neither works
-             without the other. -->
+             without the other.
+
+             TODO(RELEASE-KEYS): swap for Relic's real AdMob App ID before
+             release. It is the same public test ID ArrowEscape uses. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-3940256099942544~3347511713" />
+
+        <!-- Play Games Services app ID, read by PlayGamesSdk for automatic
+             sign-in. The value is a string resource, not inline, so it stays
+             a String (see donottranslate.xml).
+
+             TODO(RELEASE-KEYS): the resource holds a placeholder. Sign-in
+             does nothing until it is Relic's real ID. -->
+        <meta-data
+            android:name="com.google.android.gms.games.APP_ID"
+            android:value="@string/game_services_app_id" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

@@ -123,5 +123,10 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
     else -> null
 }
 
-/** Google's published test rewarded unit. See the class doc for why this is safe to ship. */
+/**
+ * Google's published test rewarded unit. See the class doc for why this is safe to ship.
+ *
+ * TODO(RELEASE-KEYS): replace with Relic's real rewarded ad unit id, together
+ * with the AdMob App ID in AndroidManifest.xml.
+ */
 private const val TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"

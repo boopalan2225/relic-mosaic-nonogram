@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+    TODO(RELEASE-KEYS): replace with Relic's own Play Games Services app ID
+    (Play Console > Grow > Play Games Services > Configuration).
+
+    This is the PLACEHOLDER copied from ArrowEscape, which is not a real
+    project either. With it, automatic sign-in will fail quietly (logged,
+    never shown, never fatal). It only starts working once this is a real
+    ID tied to com.clevercorner.relic and the release signing SHA-1 is
+    registered as a credential in the Play Console.
+
+    Must stay a string resource, not a Gradle manifest placeholder: AAPT
+    auto-types a purely numeric placeholder as an Integer, and the
+    games.APP_ID meta-data rejects anything that is not a String.
+
+    Find every key that still needs swapping:  grep -rn "RELEASE-KEYS" app/
+    -->
+    <string name="game_services_app_id" translatable="false">000000000000</string>
+</resources>

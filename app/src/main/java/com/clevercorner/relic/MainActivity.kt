@@ -24,6 +24,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val container = (application as RelicApplication).container
+        container.playGames.checkSignedIn(this)
 
         setContent {
             val themeMode by container.saves.themeMode

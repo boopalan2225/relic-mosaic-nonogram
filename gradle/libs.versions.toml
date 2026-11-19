@@ -18,6 +18,9 @@ kotlinxCoroutines = "1.10.2"
 # AdMob. Bump on your next real Gradle sync if a newer stable exists --
 # this environment can't reach Maven Central to check.
 playServicesAds = "23.6.0"
+# Play Games Services v2: automatic sign-in only (no cloud save, no
+# leaderboards). Same version ArrowEscape ships.
+playServicesGames = "22.1.0"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -55,6 +58,8 @@ kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-
 kotlinx-coroutines-android = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-android", version.ref = "kotlinxCoroutines" }
 # Section 9: banner ads only, reserved slot, never blocking a saved reveal.
 play-services-ads = { group = "com.google.android.gms", name = "play-services-ads", version.ref = "playServicesAds" }
+# Automatic Play Games sign-in. See PlayGamesSignIn.kt.
+play-services-games = { group = "com.google.android.gms", name = "play-services-games-v2", version.ref = "playServicesGames" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

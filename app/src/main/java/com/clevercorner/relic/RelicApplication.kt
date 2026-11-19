@@ -19,6 +19,9 @@ class RelicApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Play Games signs the player in by itself once initialised. Cheap and
+        // documented for Application.onCreate, so no background hop like ads.
+        container.playGames.initialize(this)
         // Off the main thread, explicitly.
         //
         // `MobileAds.initialize` is documented as asynchronous, and it is --
