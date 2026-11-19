@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.map
 
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** One entry in the map's "where next" shelf. */
+@Immutable
 data class SiblingExpedition(
     val id: String,
     val title: String,
@@ -49,6 +52,7 @@ data class SiblingExpedition(
 }
 
 /** What the map screen needs in order to draw. */
+@Immutable
 data class MapUiState(
     val expedition: Expedition? = null,
     val progress: ExpeditionProgress? = null,
@@ -92,6 +96,14 @@ data class MapUiState(
         }
 }
 
+/**
+ * `@Stable` rather than `@Immutable`: this object holds mutable internals,
+ * but the *reference* handed to composables never changes for the life of
+ * the screen, and every piece of state it exposes is observable. That is
+ * exactly the contract `@Stable` describes, and it is what lets composables
+ * taking one as a parameter skip recomposition.
+ */
+@Stable
 class ExpeditionMapViewModel(
     private val expeditionId: String,
     private val content: ContentRepository,

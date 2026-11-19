@@ -30,12 +30,12 @@ import com.clevercorner.relic.ui.art.fitArtwork
 @Composable
 fun rememberThumbnail(
     cache: ArtImageCache,
-    asset: ArtAsset,
+    asset: ArtAsset?,
     targetWidthPx: Int,
-): State<ImageBitmap?> = produceState<ImageBitmap?>(null, asset.id, targetWidthPx) {
+): State<ImageBitmap?> = produceState<ImageBitmap?>(null, asset?.id, targetWidthPx) {
+    if (asset == null) return@produceState
     if (targetWidthPx <= 0) return@produceState
-    value = runCatching { cache.thumbnail(asset, targetWidthPx) }.getOrNull()
-}
+    value = runCatching { cache.thumbnail(asset, targetWidthPx) }.getOrNull()}
 
 /** Loads the full-resolution artwork. At most one is resident; see [ArtImageCache]. */
 @Composable

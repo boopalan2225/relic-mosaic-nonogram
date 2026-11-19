@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.data.art.rememberChromeImage
 import com.clevercorner.relic.ui.common.ProgressTrack
 import com.clevercorner.relic.ui.common.heroFrameGradient
 import com.clevercorner.relic.ui.theme.RelicColors
@@ -122,7 +123,7 @@ fun DigProgressRail(
 @Composable
 private fun RewardChest(complete: Boolean, bonus: Int) {
     val colors = RelicTheme.colors
-    val chest = ImageBitmap.imageResource(R.drawable.map_chest)
+    val chest = rememberChromeImage(R.drawable.map_chest)
     val announcement = stringResource(
         if (complete) R.string.cd_dig_bonus_earned else R.string.cd_dig_bonus,
         bonus,

@@ -3,7 +3,7 @@ package com.clevercorner.relic.ui.puzzle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
@@ -11,6 +11,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.res.painterResource
 import com.clevercorner.relic.R
+import com.clevercorner.relic.data.art.rememberChromeImage
+import com.clevercorner.relic.data.art.rememberChromePainter
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -42,15 +44,16 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * slab rather than a space.
  */
 @Composable
-@ReadOnlyComposable
 fun puzzleGround(): Brush {
     val colors = RelicTheme.colors
-    return Brush.verticalGradient(
-        0f to colors.pageCrown,
-        CrownStop to colors.pageSurface,
-        BodyStop to colors.pageSurface,
-        1f to colors.pageGround,
-    )
+    return remember(colors) {
+        Brush.verticalGradient(
+            0f to colors.pageCrown,
+            CrownStop to colors.pageSurface,
+            BodyStop to colors.pageSurface,
+            1f to colors.pageGround,
+        )
+    }
 }
 
 /** Where the crown has finished becoming the body. Just below the plaque. */
@@ -74,7 +77,7 @@ private const val BodyStop = 0.78f
  * once per board instead of once per frame.
  */
 @Composable
-fun puzzleBoardPlaque(): ImageBitmap = ImageBitmap.imageResource(
+fun puzzleBoardPlaque(): ImageBitmap = rememberChromeImage(
     if (RelicTheme.isDark) R.drawable.puzzle_board_frame_dark
     else R.drawable.puzzle_board_frame_light,
 )
@@ -107,7 +110,7 @@ fun puzzleBoardPlaque(): ImageBitmap = ImageBitmap.imageResource(
 @Composable
 fun PuzzleFooter(modifier: Modifier = Modifier) {
     Image(
-        painter = painterResource(
+        painter = rememberChromePainter(
             if (RelicTheme.isDark) R.drawable.puzzle_footer_dark
             else R.drawable.puzzle_footer_light,
         ),

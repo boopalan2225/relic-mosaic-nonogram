@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui.home
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -41,6 +42,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.data.art.rememberChromePainter
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
 import com.clevercorner.relic.ui.catalog.ExpeditionSummary
@@ -102,7 +104,7 @@ fun HomeScreen(
         // heights follow from their own ratios. Nothing is cropped.
         val sceneryHeight = maxWidth / scenery.aspect
         val pathwayHeight = maxWidth / pathway.aspect
-        val scroll = rememberScrollState()
+        val scroll = rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }
 
         Box(
             Modifier
@@ -335,7 +337,7 @@ private val DarkScenery = HomeSceneryArt(R.drawable.header_home_dark, 1199f / 13
 @Composable
 private fun BoxScope.HomeScenery(art: HomeSceneryArt, scroll: ScrollState) {
     Image(
-        painter = painterResource(art.res),
+        painter = rememberChromePainter(art.res),
         // Decorative. It sits behind the wordmark, and "painting of some
         // ruins" helps nobody.
         contentDescription = null,
@@ -393,7 +395,7 @@ private val DarkPathway = PathwayArt(R.drawable.pathway_dark, 760f / 288f, 0.027
 private fun HomePathway(art: PathwayArt, renderedHeight: Dp) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Image(
-            painter = painterResource(art.res),
+            painter = rememberChromePainter(art.res),
             contentDescription = null,
             contentScale = ContentScale.FillWidth,
             modifier = Modifier

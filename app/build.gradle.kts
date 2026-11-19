@@ -24,9 +24,18 @@ android {
 
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
+            // R8 was entirely off. `optimization { enable = false }`
+            // disables the whole pipeline -- shrinking, obfuscation, the
+            // lot -- so the release build shipped every unused class in
+            // Play Services Ads and ran none of Compose's release-mode
+            // optimisations. The single largest cheap win in this module,
+            // and it was one line.
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
     compileOptions {
@@ -45,6 +54,30 @@ android {
         // Delivery art is already WebP. Re-compressing it in the APK wastes
         // build time and gains nothing.
         noCompress += "webp"
+    }
+}
+
+composeCompiler {
+    // Teaches the compiler that this app's `List`s and `ImageBitmap`s are
+    // never mutated in place, which is what lets ~30 composables taking
+    // them as parameters skip recomposition. Each entry carries its
+    // justification in the file itself.
+    stabilityConfigurationFile = layout.projectDirectory.file("compose-stability.conf")
+
+    // Opt-in, because it slows the build and is not wanted on a normal
+    // edit-compile cycle:
+    //
+    //   ./gradlew assembleRelease -PcomposeMetrics
+    //
+    // Reports land in build/compose-metrics and build/compose-reports.
+    // `*-composables.txt` lists every composable with its skippability;
+    // `*-classes.txt` lists every class inferred as unstable. The second
+    // is the one that matters -- guessing at stability is how you end up
+    // annotating things that were already fine and missing the one that
+    // was not.
+    if (project.findProperty("composeMetrics") != null) {
+        metricsDestination = layout.buildDirectory.dir("compose-metrics")
+        reportsDestination = layout.buildDirectory.dir("compose-reports")
     }
 }
 

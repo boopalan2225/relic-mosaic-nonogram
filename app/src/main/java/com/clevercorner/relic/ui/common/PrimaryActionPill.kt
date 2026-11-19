@@ -1,11 +1,6 @@
 package com.clevercorner.relic.ui.common
 
 import androidx.compose.animation.core.EaseInOutSine
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,6 +19,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -133,7 +129,7 @@ fun PrimaryActionPill(
                 // each edge travels ~3dp, so the gap absorbs it on a 360dp
                 // screen as well as a 412dp one.
                 .graphicsLayer {
-                    val scale = 1f + pulse * CtaPulseGrowth
+                    val scale = 1f + pulse.value * CtaPulseGrowth
                     scaleX = scale
                     scaleY = scale
                 }
@@ -183,34 +179,24 @@ fun PrimaryActionPill(
  * it wants inside its own `graphicsLayer`, so nothing here has to know it is
  * driving a zoom rather than a slide.
  *
- * Returns a flat `0f` -- and starts no transition at all -- when the motion
- * is unwanted, so a device with animations switched off is not quietly
- * driving an invisible animation at sixty frames a second.
+ * Returns a [State] rather than a `Float`, and the caller unwraps it inside
+ * `graphicsLayer {}`. The previous version returned the unwrapped value,
+ * which made the comment above the `graphicsLayer` block -- "a frame of the
+ * pulse costs a layer update and nothing else, no recomposition" -- an
+ * aspiration rather than a description: the snapshot read had already
+ * happened one line earlier, in composition, and recomposed the entire pill
+ * sixty times a second. See [rememberAmbientPulse].
  */
 @Composable
-private fun ctaPulse(active: Boolean): Float {
-    // Read unconditionally, before any early exit: short-circuiting it behind
-    // `active` would make a plain settings read appear and vanish from the
-    // composition depending on the button's state, which is a lot of subtlety
-    // to buy nothing.
-    val motionEnabled = rememberMotionEnabled()
-    if (!active || !motionEnabled) return 0f
-
-    val transition = rememberInfiniteTransition(label = "ctaPulse")
-    val phase by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            // Sine in *and* out: the pill eases away from both ends of the
-            // swell, which is what makes it read as breathing rather than as
-            // something being inflated and let go.
-            animation = tween(CtaPulsePeriodMillis, easing = EaseInOutSine),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "ctaPulsePhase",
-    )
-    return phase
-}
+private fun ctaPulse(active: Boolean): State<Float> = rememberAmbientPulse(
+    periodMillis = CtaPulsePeriodMillis,
+    label = "ctaPulse",
+    active = active,
+    // Sine in *and* out: the pill eases away from both ends of the swell,
+    // which is what makes it read as breathing rather than as something
+    // being inflated and let go.
+    easing = EaseInOutSine,
+)
 
 /**
  * One of the two painted sprigs flanking the pill.

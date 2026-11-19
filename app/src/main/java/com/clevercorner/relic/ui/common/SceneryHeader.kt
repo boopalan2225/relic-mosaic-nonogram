@@ -15,6 +15,7 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.data.art.rememberChromePainter
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /** Which painted backdrop a header wears. */
@@ -96,7 +97,7 @@ fun SceneryHeader(
             .height(height),
     ) {
         Image(
-            painter = painterResource(scene.drawableFor(dark)),
+            painter = rememberChromePainter(scene.drawableFor(dark)),
             // Decorative. Every one of these sits behind a real title, and
             // "painting of some ruins" helps nobody.
             contentDescription = null,

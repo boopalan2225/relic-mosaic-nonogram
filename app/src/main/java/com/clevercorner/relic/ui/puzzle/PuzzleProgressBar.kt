@@ -55,11 +55,15 @@ fun ProgressSparkleBar(
     val fraction = progress.coerceIn(0f, 1f)
     // Animated: a fill that jumps from one cell to the next should read as
     // the track *advancing*, not as a different bar appearing.
-    val shown by animateFloatAsState(targetValue = fraction, label = "puzzleProgress")
+    //
+    // Both of these stay wrapped. They are consumed only by `drawTrack`
+    // inside the `Canvas` lambda below, so unwrapping them here would turn
+    // a never-ending sparkle into a never-ending recomposition of this row.
+    val shown = animateFloatAsState(targetValue = fraction, label = "puzzleProgress")
     val description = stringResource(R.string.puzzle_progress, (fraction * 100).roundToInt())
 
     val twinkle = rememberInfiniteTransition(label = "sparkle")
-    val shimmer by twinkle.animateFloat(
+    val shimmer = twinkle.animateFloat(
         initialValue = 0.6f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(tween(SparklePeriodMs), RepeatMode.Reverse),
@@ -77,7 +81,7 @@ fun ProgressSparkleBar(
                 .height(ThumbSize)
                 .semantics { contentDescription = description },
         ) {
-            drawTrack(shown, shimmer, colors)
+            drawTrack(shown.value, shimmer.value, colors)
         }
 
         Text(

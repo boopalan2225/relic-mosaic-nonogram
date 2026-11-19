@@ -25,9 +25,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -129,7 +131,10 @@ fun GoldGlow(size: Dp, modifier: Modifier = Modifier) {
     val colors = RelicTheme.colors
     val motionEnabled = rememberMotionEnabled()
     val transition = rememberInfiniteTransition(label = "wallet-glow")
-    val pulse by transition.animateFloat(
+    // Not `by`. Both readers below are draw-phase blocks, so unwrapping it
+    // here would recompose this whole composable every frame of a glow that
+    // changes nothing but pixels. See `rememberAmbientPulse`.
+    val pulse = transition.animateFloat(
         initialValue = 0f,
         targetValue = if (motionEnabled) 1f else 0f,
         animationSpec = infiniteRepeatable(
@@ -142,19 +147,31 @@ fun GoldGlow(size: Dp, modifier: Modifier = Modifier) {
         modifier = modifier
             .size(size)
             .graphicsLayer {
-                val scale = 1f + pulse * 0.08f
+                val scale = 1f + pulse.value * 0.08f
                 scaleX = scale
                 scaleY = scale
             }
-            .background(
-                Brush.radialGradient(
-                    colors = listOf(
-                        colors.gold.copy(alpha = 0.35f + pulse * 0.1f),
-                        colors.gold.copy(alpha = 0f),
+            // `drawBehind` rather than `Modifier.background(brush)`: the
+            // gradient's inner alpha rides the pulse, and `background` wants
+            // its brush eagerly -- which would drag the read back up into
+            // composition and undo the point of the layer block above.
+            .drawBehind {
+                // `size` here would resolve to this composable's `size: Dp`
+                // parameter, not the DrawScope's, so the radius is taken
+                // from the scope explicitly.
+                val radius = this@drawBehind.size.minDimension / 2f
+                drawCircle(
+                    brush = Brush.radialGradient(
+                        colors = listOf(
+                            colors.gold.copy(alpha = 0.35f + pulse.value * 0.1f),
+                            colors.gold.copy(alpha = 0f),
+                        ),
+                        center = center,
+                        radius = radius,
                     ),
-                ),
-                CircleShape,
-            ),
+                    radius = radius,
+                )
+            },
     )
 }
 
@@ -176,9 +193,10 @@ fun CoinSparkles(size: Dp, modifier: Modifier = Modifier) {
     if (!rememberMotionEnabled()) return
     val colors = RelicTheme.colors
     val transition = rememberInfiniteTransition(label = "wallet-sparkle")
-    val twinkleA by sparkleAlpha(transition, delayMillis = 0)
-    val twinkleB by sparkleAlpha(transition, delayMillis = 700)
-    val twinkleC by sparkleAlpha(transition, delayMillis = 1400)
+    // State, not value: each `Sparkle` reads its own inside a `graphicsLayer`.
+    val twinkleA = sparkleAlpha(transition, delayMillis = 0)
+    val twinkleB = sparkleAlpha(transition, delayMillis = 700)
+    val twinkleC = sparkleAlpha(transition, delayMillis = 1400)
 
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
         Sparkle(twinkleA, size, xFraction = -0.40f, yFraction = -0.36f, tint = colors.gold)
@@ -204,13 +222,20 @@ private fun sparkleAlpha(transition: InfiniteTransition, delayMillis: Int) = tra
 )
 
 @Composable
-private fun Sparkle(alpha: Float, parentSize: Dp, xFraction: Float, yFraction: Float, tint: Color) {
+private fun Sparkle(
+    alpha: State<Float>,
+    parentSize: Dp,
+    xFraction: Float,
+    yFraction: Float,
+    tint: Color,
+) {
     Box(
         modifier = Modifier
             .offset(x = parentSize * xFraction, y = parentSize * yFraction)
             .graphicsLayer {
-                this.alpha = alpha
-                val scale = 0.5f + alpha * 0.5f
+                val value = alpha.value
+                this.alpha = value
+                val scale = 0.5f + value * 0.5f
                 scaleX = scale
                 scaleY = scale
             },

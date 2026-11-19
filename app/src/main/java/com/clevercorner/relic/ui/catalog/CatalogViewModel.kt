@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.catalog
 
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -22,6 +24,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /** One expedition plus its progress, ready to render as a card. */
+@Immutable
 data class ExpeditionSummary(
     val expedition: Expedition,
     val progress: ExpeditionProgress,
@@ -69,6 +72,7 @@ data class ExpeditionSummary(
     val isDiscovered: Boolean get() = isStarted || isComplete
 }
 
+@Immutable
 data class CatalogUiState(
     val summaries: List<ExpeditionSummary> = emptyList(),
     val activeExpeditionId: String? = null,
@@ -146,6 +150,14 @@ private data class CatalogSnapshot(
  * it?" — and differ only in how they filter and present the answer. Three
  * ViewModels would have been three copies of the same join.
  */
+/**
+ * `@Stable` rather than `@Immutable`: this object holds mutable internals,
+ * but the *reference* handed to composables never changes for the life of
+ * the screen, and every piece of state it exposes is observable. That is
+ * exactly the contract `@Stable` describes, and it is what lets composables
+ * taking one as a parameter skip recomposition.
+ */
+@Stable
 class CatalogViewModel(
     private val content: ContentRepository,
     private val saves: SaveRepository,

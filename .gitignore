@@ -1,23 +1,31 @@
+# --- IDE ---------------------------------------------------------------
 *.iml
+.idea/
+# --- Gradle / build ----------------------------------------------------
 .gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
 /build
+/app/build
 /captures
 .externalNativeBuild
 .cxx
-
-# Art masters (~75 MiB of PNG). The delivery WebP under app/src/main/ is
+local.properties
+# --- OS ----------------------------------------------------------------
+.DS_Store
+# --- Logs and build dumps ----------------------------------------------
+# These have ended up committed before. They are never source.
+*.log
+error-logs
+build-issue
+# --- Art masters -------------------------------------------------------
+# ~31 MiB of design source. The delivery WebP under app/src/main/ is
 # generated from these and IS tracked:
 #   level-arts/ -> assets/art/            by tools/export-art.sh
 #   chrome/     -> res/drawable-nodpi/    by tools/export-chrome.sh
 # See art-masters/README.md.
+#
+# NOTE: these entries only take effect for *untracked* files. The PNGs under
+# level-arts/ were committed before this rule existed, so they also had to be
+# removed from the index with `git rm --cached`. Adding a path here does not
+# untrack it retroactively.
 /art-masters/level-arts/
 /art-masters/chrome/
-local.properties

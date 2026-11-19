@@ -1,5 +1,6 @@
 package com.clevercorner.relic.domain.puzzle
 
+import androidx.compose.runtime.Immutable
 import com.clevercorner.relic.domain.art.CellCoord
 
 /**
@@ -9,6 +10,7 @@ import com.clevercorner.relic.domain.art.CellCoord
  * result, *then* play the reveal animation" (section 5) straightforward — the
  * saved value cannot be mutated out from under the animation by a stray touch.
  */
+@Immutable
 data class PuzzleSession(
     val puzzleId: String,
     val solution: PuzzleSolution,

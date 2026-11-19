@@ -1,5 +1,6 @@
 package com.clevercorner.relic.data.art
 
+import androidx.compose.runtime.Stable
 import android.content.res.AssetManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -38,6 +39,14 @@ import kotlinx.coroutines.withContext
  * screen transition where artwork gets swapped. Dropping the reference lets the
  * GC reclaim it once the last frame using it is gone — slightly later, always safe.
  */
+/**
+ * `@Stable` rather than `@Immutable`: this object holds mutable internals,
+ * but the *reference* handed to composables never changes for the life of
+ * the screen, and every piece of state it exposes is observable. That is
+ * exactly the contract `@Stable` describes, and it is what lets composables
+ * taking one as a parameter skip recomposition.
+ */
+@Stable
 class ArtImageCache(
     private val assets: AssetManager,
     private val thumbnailBudgetBytes: Int = DEFAULT_THUMBNAIL_BUDGET_BYTES,

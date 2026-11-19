@@ -1,18 +1,14 @@
 package com.clevercorner.relic.ui.map
 
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.State
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.RoundRect
@@ -34,7 +30,7 @@ import com.clevercorner.relic.domain.model.PlotState
 import com.clevercorner.relic.domain.model.plotState
 import com.clevercorner.relic.ui.art.ArtPlacement
 import com.clevercorner.relic.ui.art.drawArtwork
-import com.clevercorner.relic.ui.common.rememberMotionEnabled
+import com.clevercorner.relic.ui.common.rememberAmbientPulse
 import com.clevercorner.relic.ui.theme.RelicColors
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -73,7 +69,6 @@ fun ExpeditionMap(
     val dark = RelicTheme.isDark
     val lampPhase = rememberLampPhase()
     val mapArt = rememberMapArt()
-
     Box(modifier = modifier) {
         Canvas(
             modifier = Modifier
@@ -88,8 +83,33 @@ fun ExpeditionMap(
                         placement.plotAt(point, expedition.grid)?.let(onPlotTap)
                     }
                 }
+                // The stone ring is static geometry: four fixed corners and
+                // a deterministic walk of pool blocks, which depend on the
+                // canvas size and nothing else. It used to be rebuilt and
+                // re-rasterised -- about forty-five bicubic-sampled slices
+                // off a 1060x1085 master, plus four rotations -- on every
+                // frame of the lamp's breathing.
+                //
+                // `drawWithCache` runs the build once per size and keeps
+                // the result as a layer. The lamp redraws the dig; the wall
+                // around it is simply blitted.
+                .drawWithCache {
+                    val kerb = digKerbWidth(this.size)
+                    val placement = digPlacement(expedition.art.size, this.size, kerb)
+                    val outer = placement.bounds.inflate(kerb)
+                    onDrawWithContent {
+                        drawContent()
+                        drawStoneFrame(frame = mapArt.frame, outer = outer, thickness = kerb)
+                    }
+                }
         ) {
-            drawExcavation(expedition, progress, artwork, mapArt, colors, dark, lampPhase)
+            // `lampPhase.value` is unwrapped *here*, inside the draw lambda.
+            // Unwrapping it in the composable body above would make every
+            // frame of the lamp's breathing a recomposition of this whole
+            // screen instead of a redraw of this one Canvas.
+            drawExcavation(
+                expedition, progress, artwork, mapArt, colors, dark, lampPhase.value
+            )
         }
     }
 }
@@ -101,25 +121,22 @@ fun ExpeditionMap(
  * the player may touch -- the same rule Home's CTA follows. Thirty-five
  * tiles hold still; the invitation does not.
  *
- * Gated on [rememberMotionEnabled] so that the system-wide "remove
- * animations" switch stops it, as WCAG 2.2 SC 2.2.2 requires of anything
- * that starts by itself and never ends.
+ * Gated on the system-wide "remove animations" switch, as WCAG 2.2 SC 2.2.2
+ * requires of anything that starts by itself and never ends.
+ *
+ * Returns a [State], not a `Float`, and the value is unwrapped inside the
+ * `Canvas` lambda rather than here. See [rememberAmbientPulse] for why that
+ * distinction is the difference between a redraw and a full recomposition
+ * of this entire screen, sixty times a second.
  */
 @Composable
-private fun rememberLampPhase(): Float {
-    if (!rememberMotionEnabled()) return LampRest
-    val transition = rememberInfiniteTransition(label = "dig-lamp")
-    val phase by transition.animateFloat(
-        initialValue = 0f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(LampPeriodMillis, easing = LinearEasing),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "dig-lamp-phase",
-    )
-    return phase
-}
+private fun rememberLampPhase(): State<Float> = rememberAmbientPulse(
+    periodMillis = LampPeriodMillis,
+    label = "dig-lamp",
+    easing = LinearEasing,
+    // The bright end, not the mean: a lamp parked dark reads as broken.
+    rest = LampRest,
+)
 
 /**
  * The whole excavation picture, in the one order it is allowed to happen:
@@ -160,13 +177,85 @@ private fun DrawScope.drawExcavation(
             drawArtwork(artwork, placement)
         }
 
-        drawTiles(expedition, progress, placement, metrics, grout, art)
-        drawRestoredSeams(expedition, progress, placement)
+        drawPlots(expedition, progress, placement, metrics, grout, art, colors, artwork, lampPhase)
         drawSeals(expedition, progress, placement, metrics, art)
-        drawOpenPlots(expedition, progress, placement, metrics, colors, artwork, lampPhase)
     }
 
-    drawStoneFrame(art.frame, placement.bounds.inflate(kerb), kerb)
+    // The frame is drawn by the caller's `drawWithCache` layer, not here:
+    // it does not change between frames and rebuilding it per frame was the
+    // most expensive thing on this screen. See [ExpeditionMap].
+}
+
+/**
+ * Every plot that is not yet restored, in **one** pass.
+ *
+ * This replaced three separate full-grid walks -- covers, seams, then open
+ * plots -- each of which called `plotState` for every plot. On a 6x6 that
+ * was 108 state lookups and three loop setups per frame to paint 36 tiles.
+ * The passes were split for drawing *order*, so the order is preserved here
+ * by collecting the two overlays rather than by re-walking the grid.
+ *
+ * Edges are overlapped by half a pixel: adjacent float rectangles that
+ * merely touch can leave a visible hairline after rasterisation. Order
+ * matters: `uvToRect` -> `inflate(0.5)` -> `deflate(gutter)`.
+ */
+private fun DrawScope.drawPlots(
+    expedition: Expedition,
+    progress: ExpeditionProgress,
+    placement: ArtPlacement,
+    metrics: TileMetrics,
+    grout: Color,
+    art: MapArt,
+    colors: RelicColors,
+    artwork: ImageBitmap?,
+    lampPhase: Float,
+) {
+    val seamStroke = 1.dp.toPx()
+    // The lamps are deferred to a second pass so that no later neighbour's
+    // grout can paint over a halo. Everything else can be drawn in place.
+    var open: MutableList<Pair<Rect, Boolean>>? = null
+
+    for (plot in expedition.grid.allPlots()) {
+        val state = expedition.plotState(progress, plot)
+        val patch = placement.uvToRect(expedition.grid.plotUv(plot))
+
+        if (state == PlotState.RESTORED) {
+            // White seams around every revealed patch. Drawn per restored
+            // plot rather than as a grid across the whole slab: the buried
+            // half already has grout doing this job, and a hairline across
+            // a tile would just be a scratch on it.
+            drawRect(
+                color = Color.White.copy(alpha = SeamAlpha),
+                topLeft = patch.topLeft,
+                size = patch.size,
+                style = Stroke(seamStroke),
+            )
+            continue
+        }
+
+        val bled = patch.inflate(0.5f)
+        drawRect(grout, bled.topLeft, bled.size)
+        when (state) {
+            PlotState.LOCKED -> drawBitmap(art.tile, tileRect(bled, metrics))
+            PlotState.AVAILABLE, PlotState.IN_PROGRESS -> {
+                val list = open ?: mutableListOf<Pair<Rect, Boolean>>().also { open = it }
+                list += tileRect(bled, metrics) to (state == PlotState.IN_PROGRESS)
+            }
+            else -> Unit
+        }
+    }
+
+    open?.forEach { (block, started) ->
+        drawOpenDig(
+            block = block,
+            metrics = metrics,
+            colors = colors,
+            lampPhase = lampPhase,
+            started = started,
+            artwork = artwork,
+            placement = placement,
+        )
+    }
 }
 
 /**
@@ -179,61 +268,7 @@ private fun DrawScope.drawExcavation(
  */
 private fun tileRect(patch: Rect, metrics: TileMetrics): Rect = patch.deflate(metrics.gutter / 2f)
 
-/**
- * Covers every plot that is not restored: grout, then -- for the locked ones
- * -- the stone tile set in it.
- *
- * The open plot gets grout only here; its peek and lamp are [drawOpenPlots],
- * a later pass. Edges are overlapped by half a pixel: adjacent float
- * rectangles that merely touch can leave a visible hairline after
- * rasterisation. Order matters: `uvToRect` -> `inflate(0.5)` -> `deflate(gutter)`.
- */
-private fun DrawScope.drawTiles(
-    expedition: Expedition,
-    progress: ExpeditionProgress,
-    placement: ArtPlacement,
-    metrics: TileMetrics,
-    grout: Color,
-    art: MapArt,
-) {
-    for (plot in expedition.grid.allPlots()) {
-        val state = expedition.plotState(progress, plot)
-        if (state == PlotState.RESTORED) continue
 
-        val patch = placement.uvToRect(expedition.grid.plotUv(plot)).inflate(0.5f)
-        drawRect(grout, patch.topLeft, patch.size)
-        if (state == PlotState.LOCKED) drawBitmap(art.tile, tileRect(patch, metrics))
-    }
-}
-
-/**
- * The lamp over every open plot. A second pass, after all the tiles, so no
- * later neighbour's grout can paint over the halo.
- */
-private fun DrawScope.drawOpenPlots(
-    expedition: Expedition,
-    progress: ExpeditionProgress,
-    placement: ArtPlacement,
-    metrics: TileMetrics,
-    colors: RelicColors,
-    artwork: ImageBitmap?,
-    lampPhase: Float,
-) {
-    for (plot in expedition.grid.allPlots()) {
-        val state = expedition.plotState(progress, plot)
-        if (state != PlotState.AVAILABLE && state != PlotState.IN_PROGRESS) continue
-        val patch = placement.uvToRect(expedition.grid.plotUv(plot)).inflate(0.5f)
-        drawOpenDig(
-            block = tileRect(patch, metrics),
-            metrics = metrics,
-            colors = colors,
-            lampPhase = lampPhase,
-            started = state == PlotState.IN_PROGRESS,
-            artwork = artwork,
-            placement = placement,
-        )
-    }
-}
 
 /**
  * The seals, and the thread joining each to its restored neighbours.
@@ -272,32 +307,6 @@ private fun DrawScope.drawSeals(
     }
 }
 
-/**
- * White seams around every revealed patch.
- *
- * Drawn per restored plot rather than as a grid across the whole slab: the
- * buried half already has grout doing this job, and a hairline across a tile
- * would just be a scratch on it. Faint on purpose -- present enough that a
- * finished region visibly rejoins the picture, quiet enough not to cut the
- * picture into squares.
- */
-private fun DrawScope.drawRestoredSeams(
-    expedition: Expedition,
-    progress: ExpeditionProgress,
-    placement: ArtPlacement,
-) {
-    val stroke = 1.dp.toPx()
-    for (plot in expedition.grid.allPlots()) {
-        if (expedition.plotState(progress, plot) != PlotState.RESTORED) continue
-        val patch = placement.uvToRect(expedition.grid.plotUv(plot))
-        drawRect(
-            color = Color.White.copy(alpha = SeamAlpha),
-            topLeft = patch.topLeft,
-            size = patch.size,
-            style = Stroke(stroke),
-        )
-    }
-}
 
 private const val SeamAlpha = 0.45f
 

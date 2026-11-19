@@ -1,5 +1,6 @@
 package com.clevercorner.relic.domain.model
 
+import androidx.compose.runtime.Immutable
 import com.clevercorner.relic.domain.art.ASPECT_TOLERANCE
 import com.clevercorner.relic.domain.art.MapGrid
 import com.clevercorner.relic.domain.art.PlotCoord
@@ -45,6 +46,7 @@ data class ArtAsset(
  * bad manifest otherwise surfaces as a subtly misaligned picture several
  * screens later, which is a miserable thing to debug.
  */
+@Immutable
 data class Expedition(
     val id: String,
     val version: Int,

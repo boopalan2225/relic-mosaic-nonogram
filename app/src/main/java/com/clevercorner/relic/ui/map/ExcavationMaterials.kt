@@ -9,6 +9,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.imageResource
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.data.art.rememberChromeImage
 import com.clevercorner.relic.ui.art.ArtPlacement
 import com.clevercorner.relic.ui.theme.RelicColors
 
@@ -97,10 +98,10 @@ internal class MapArt(
 /** Decoded once per resource by `imageResource`; this only gathers them. */
 @Composable
 internal fun rememberMapArt(): MapArt = MapArt(
-    frame = ImageBitmap.imageResource(R.drawable.map_frame),
-    tile = ImageBitmap.imageResource(R.drawable.map_tile_locked),
-    badge = ImageBitmap.imageResource(R.drawable.map_badge_check),
-    connector = ImageBitmap.imageResource(R.drawable.map_connector),
+    frame = rememberChromeImage(R.drawable.map_frame),
+    tile = rememberChromeImage(R.drawable.map_tile_locked),
+    badge = rememberChromeImage(R.drawable.map_badge_check),
+    connector = rememberChromeImage(R.drawable.map_connector),
 )
 
 private const val SlabCornerOfKerb = 0.6f

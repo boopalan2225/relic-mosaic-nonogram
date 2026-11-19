@@ -1,7 +1,7 @@
 package com.clevercorner.relic.ui.common
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.theme.RelicColors
@@ -22,14 +22,15 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * direction for every frame on the screen, so they all agree where it is.
  */
 @Composable
-@ReadOnlyComposable
 internal fun goldFrame(): Brush {
     val colors = RelicTheme.colors
-    return Brush.linearGradient(
+    return remember(colors) {
+        Brush.linearGradient(
         0f to colors.heroFrameHighlight,
         0.5f to colors.heroFrame,
         1f to colors.heroFrameDeep,
     )
+    }
 }
 
 /**
@@ -40,13 +41,14 @@ internal fun goldFrame(): Brush {
  * a highlight, not a second border.
  */
 @Composable
-@ReadOnlyComposable
 internal fun innerHighlight(): Brush {
     val colors = RelicTheme.colors
-    return Brush.linearGradient(
+    return remember(colors) {
+        Brush.linearGradient(
         0f to colors.heroFrameHighlight.copy(alpha = InnerRuleAlpha),
         1f to colors.heroFrameDeep.copy(alpha = InnerRuleAlpha * 0.6f),
     )
+    }
 }
 
 /**
@@ -78,15 +80,16 @@ internal fun innerHighlight(): Brush {
  *   so the gold rule and the label stay put while only the fill retreats.
  */
 @Composable
-@ReadOnlyComposable
 internal fun heroSurfaceGradient(enabled: Boolean = true): Brush {
     val colors = RelicTheme.colors
-    val alpha = if (enabled) 1f else DisabledFillAlpha
-    return Brush.verticalGradient(
-        0f to colors.heroSurfaceHighlight.copy(alpha = alpha),
-        0.45f to colors.heroSurface.copy(alpha = alpha),
-        1f to colors.heroSurfaceDeep.copy(alpha = alpha),
-    )
+    return remember(colors, enabled) {
+        val alpha = if (enabled) 1f else DisabledFillAlpha
+        Brush.verticalGradient(
+            0f to colors.heroSurfaceHighlight.copy(alpha = alpha),
+            0.45f to colors.heroSurface.copy(alpha = alpha),
+            1f to colors.heroSurfaceDeep.copy(alpha = alpha),
+        )
+    }
 }
 
 /**
@@ -102,14 +105,15 @@ internal fun heroSurfaceGradient(enabled: Boolean = true): Brush {
  * [RelicColors.heroCta], the stop carrying the 4.5:1 guarantee.
  */
 @Composable
-@ReadOnlyComposable
 internal fun heroAccentGradient(): Brush {
     val colors = RelicTheme.colors
-    return Brush.verticalGradient(
+    return remember(colors) {
+        Brush.verticalGradient(
         0f to colors.heroCtaHighlight,
         0.18f to colors.heroCta,
         1f to colors.heroCtaDeep,
     )
+    }
 }
 
 /**
@@ -128,14 +132,15 @@ internal fun heroAccentGradient(): Brush {
  * actually shows up where the CTA gradient disappears.
  */
 @Composable
-@ReadOnlyComposable
 internal fun heroFrameGradient(): Brush {
     val colors = RelicTheme.colors
-    return Brush.verticalGradient(
+    return remember(colors) {
+        Brush.verticalGradient(
         0f to colors.heroFrameHighlight,
         0.18f to colors.heroFrame,
         1f to colors.heroFrameDeep,
     )
+    }
 }
 
 /** How far a fill recedes when its action is unavailable. */

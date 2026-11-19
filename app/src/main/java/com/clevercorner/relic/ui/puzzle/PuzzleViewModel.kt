@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.puzzle
 
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -53,6 +55,7 @@ enum class PuzzlePhase {
     FAILED_TO_LOAD,
 }
 
+@Immutable
 data class PuzzleUiState(
     val phase: PuzzlePhase = PuzzlePhase.LOADING,
     val expedition: Expedition? = null,
@@ -199,6 +202,14 @@ private const val BLUNDER_FLASH_MS = 850L
  * cells is one update rather than twelve. The committed session is the only
  * thing ever saved; the in-flight stroke is display state.
  */
+/**
+ * `@Stable` rather than `@Immutable`: this object holds mutable internals,
+ * but the *reference* handed to composables never changes for the life of
+ * the screen, and every piece of state it exposes is observable. That is
+ * exactly the contract `@Stable` describes, and it is what lets composables
+ * taking one as a parameter skip recomposition.
+ */
+@Stable
 class PuzzleViewModel(
     private val expeditionId: String,
     private val plotIndex: Int,
@@ -219,6 +230,18 @@ class PuzzleViewModel(
     private var strokeOrigin: CellCoord? = null
     private var strokeOriginMark: CellMark? = null
     private var strokeAxis: StrokeAxis? = null
+
+    /**
+     * Set the moment a stroke lays down a mark the answer disagrees with.
+     *
+     * A halted stroke accepts no further cells until the finger lifts. This
+     * is what keeps "one stroke, one heart" honest: without it, one drag
+     * across a row could place four wrong marks, let the board auto-correct
+     * them into crosses, and teach the player the whole row for a single
+     * life -- a brute-force reveal with a flat fee. Now a wrong mark costs
+     * a heart *and* ends the gesture, so it is one mistake for one heart.
+     */
+    private var strokeHalted = false
 
     /** The countdown that takes the red off the last blunder. */
     private var blunderFade: Job? = null
@@ -358,6 +381,7 @@ class PuzzleViewModel(
         strokeOrigin = cell
         strokeOriginMark = session.marks[cell]
         strokeAxis = null
+        strokeHalted = false
         strokeChanges = mutableListOf()
         extendStroke(cell)
     }
@@ -398,6 +422,7 @@ class PuzzleViewModel(
         val session = committed ?: return
         val target = strokeTarget ?: return
         val origin = strokeOrigin ?: return
+        if (strokeHalted) return
 
         if (strokeAxis == null && cell != origin) {
             val dx = abs(cell.x - origin.x)
@@ -423,6 +448,8 @@ class PuzzleViewModel(
         if (painted != origin && from != strokeOriginMark) return
 
         strokeChanges.add(MarkChange(painted, from, target))
+        // A wrong mark ends the gesture. See [strokeHalted].
+        if (session.disagrees(painted, target)) strokeHalted = true
         _state.value = _state.value.copy(
             session = session.applying(strokeChanges),
             markTicks = _state.value.markTicks + 1,
@@ -442,6 +469,7 @@ class PuzzleViewModel(
         strokeOrigin = null
         strokeOriginMark = null
         strokeAxis = null
+        strokeHalted = false
         if (changes.isEmpty()) return
 
         val next = base.applying(changes).withMistakesCorrected()

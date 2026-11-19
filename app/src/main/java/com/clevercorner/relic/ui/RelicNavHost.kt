@@ -1,23 +1,37 @@
 package com.clevercorner.relic.ui
 
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.displayCutout
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -34,7 +48,9 @@ import com.clevercorner.relic.ui.catalog.DailyDigScreen
 import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
+import com.clevercorner.relic.data.art.LocalChromeCache
 import com.clevercorner.relic.ui.common.AdBanner
+import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.coins.CoinsScreen
 import com.clevercorner.relic.ui.coins.CoinsViewModel
 import com.clevercorner.relic.ui.home.HomeScreen
@@ -112,6 +128,20 @@ fun RelicNavHost(
     themeMode: ThemeMode,
     modifier: Modifier = Modifier,
 ) {
+    // Provided at the root so the chrome cache outlives every screen in the
+    // graph. Anything scoped lower would be thrown away on navigation,
+    // which is the exact behaviour `ChromeImageCache` exists to replace.
+    CompositionLocalProvider(LocalChromeCache provides container.chrome) {
+        RelicNavGraph(container, themeMode, modifier)
+    }
+}
+
+@Composable
+private fun RelicNavGraph(
+    container: AppContainer,
+    themeMode: ThemeMode,
+    modifier: Modifier = Modifier,
+) {
     val navController = rememberNavController()
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
@@ -123,32 +153,32 @@ fun RelicNavHost(
     // bars, not a hard-edged stop where this screen's own padding used to
     // start. All three inset their own controls and everything else gets
     // the insets applied for it here.
-    val bleedsPastSystemBars =
-        currentRoute == Routes.HOME || currentRoute == Routes.MAP || currentRoute == Routes.PUZZLE
-
-    // What the screen above the banner ends on.
     //
-    // The ad rail is a strip of this scope's own colour sitting under
-    // somebody else's screen, and an empty banner -- no fill, or a slow
-    // one -- leaves that strip visible as a band of flat colour across the
-    // foot of the app. On most routes nobody notices, because those screens
-    // also end on `background`. The map ends on parchment, so the same
-    // strip read as a navy gap under a teal sheet: the "weird gap at the
-    // bottom" that was first blamed on the map's own layout and is in fact
-    // entirely this Box.
+    // ### Why this is now a property of the *destination* and not of state
     //
-    // The slot keeps its reserved height either way -- space is reserved on
-    // purpose so an arriving ad never shoves the page -- it just stops
-    // announcing itself when it is empty.
-    val adRail = when (currentRoute) {
-        Routes.MAP -> RelicTheme.colors.heroSurfaceDeep
-        else -> RelicTheme.colors.background
+    // This used to be read from `currentRoute`, which flips the moment
+    // `navigate()` is called -- i.e. at the *start* of the transition, not
+    // the end. Toggling `safeDrawingPadding()` on the shared Column below
+    // therefore shifted **both** the outgoing and incoming screens down by
+    // the status bar height while they were still animating. That was the
+    // "glitch" half of the reported symptom, and it was entirely this.
+    //
+    // Reading it from the route *inside* each destination's own scope means
+    // the padding belongs to the screen rather than to the host, so it
+    // cannot change underneath a screen that is still on its way out.
+    val bleedsPastSystemBars: (String?) -> Boolean = { route ->
+        route == Routes.HOME || route == Routes.MAP || route == Routes.PUZZLE
     }
 
     // Collected once up here rather than inside the Settings-only block
     // below: the one ad slot at the bottom of this same composable needs it
     // on every route, not just when Settings happens to be open.
     val adsEnabled by container.saves.adsEnabled.collectAsStateWithLifecycle(initialValue = true)
+
+    // Navigation is motion too. Everything decorative in this app already
+    // honours the system "remove animations" switch (see `Motion.kt`); the
+    // transitions between screens were the one place still ignoring it.
+    val animate = rememberMotionEnabled()
 
     // Pop everything back to the start destination rather than pushing a
     // second Home on top of the stack -- otherwise "Home" would grow the back
@@ -176,17 +206,19 @@ fun RelicNavHost(
     // Painted *before* the insets are applied, so the strip behind the
     // status bar is the app's own paper rather than the bare window. Going
     // edge to edge means nothing fills that strip for you.
-    Column(
-        modifier
-            .background(RelicTheme.colors.background)
-            .then(if (bleedsPastSystemBars) Modifier else Modifier.safeDrawingPadding())
-    ) {
+    Column(modifier.background(RelicTheme.colors.background)) {
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
             modifier = Modifier.weight(1f),
+            enterTransition = if (animate) ScreenTransitions.enter else ScreenTransitions.None.enter,
+            exitTransition = if (animate) ScreenTransitions.exit else ScreenTransitions.None.exit,
+            popEnterTransition =
+                if (animate) ScreenTransitions.popEnter else ScreenTransitions.None.enter,
+            popExitTransition =
+                if (animate) ScreenTransitions.popExit else ScreenTransitions.None.exit,
         ) {
-            composable(Routes.HOME) {
+            screen(Routes.HOME, bleeds = true) {
                 HomeScreen(
                     viewModel = catalogViewModel(container),
                     onOpenExpedition = { navController.navigate(Routes.map(it)) },
@@ -198,7 +230,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.CATEGORIES) {
+            screen(Routes.CATEGORIES) {
                 CategoriesScreen(
                     viewModel = catalogViewModel(container),
                     onOpenCategory = { navController.navigate(Routes.category(it.id)) },
@@ -207,7 +239,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(
+            screen(
                 route = Routes.CATEGORY,
                 arguments = listOf(navArgument(ARG_CATEGORY) { type = NavType.StringType }),
             ) { entry ->
@@ -222,7 +254,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.MUSEUM) {
+            screen(Routes.MUSEUM) {
                 MuseumScreen(
                     viewModel = catalogViewModel(container),
                     onOpenExhibit = { navController.navigate(Routes.exhibit(it)) },
@@ -234,7 +266,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.DAILY_DIG) {
+            screen(Routes.DAILY_DIG) {
                 DailyDigScreen(
                     viewModel = viewModel(factory = CoinsViewModel.factory(container)),
                     onOpenFeaturedPlot = { expeditionId, plotIndex ->
@@ -247,7 +279,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.ARCHIVE) {
+            screen(Routes.ARCHIVE) {
                 ArchiveScreen(
                     viewModel = catalogViewModel(container),
                     onBack = goBack,
@@ -256,7 +288,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.SETTINGS) {
+            screen(Routes.SETTINGS) {
                 val solidFill by container.saves.solidFillMode
                     .collectAsStateWithLifecycle(initialValue = false)
                 val soundEnabled by container.saves.soundEnabled
@@ -343,7 +375,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.COINS) {
+            screen(Routes.COINS) {
                 CoinsScreen(
                     viewModel = viewModel(factory = CoinsViewModel.factory(container)),
                     onOpenDailyFeature = { expeditionId, plotIndex ->
@@ -354,11 +386,11 @@ fun RelicNavHost(
                 )
             }
 
-            composable(Routes.ABOUT) {
+            screen(Routes.ABOUT) {
                 AboutScreen(onBack = goBack, onHome = homeAction())
             }
 
-            composable(
+            screen(
                 route = Routes.EXHIBIT,
                 arguments = listOf(navArgument(ARG_EXPEDITION) { type = NavType.StringType }),
             ) { entry ->
@@ -370,8 +402,9 @@ fun RelicNavHost(
                 )
             }
 
-            composable(
+            screen(
                 route = Routes.MAP,
+                bleeds = true,
                 arguments = listOf(navArgument(ARG_EXPEDITION) { type = NavType.StringType }),
             ) { entry ->
                 val expeditionId = entry.expeditionId()
@@ -425,8 +458,9 @@ fun RelicNavHost(
                 )
             }
 
-            composable(
+            screen(
                 route = Routes.PUZZLE,
+                bleeds = true,
                 arguments = listOf(
                     navArgument(ARG_EXPEDITION) { type = NavType.StringType },
                     navArgument(ARG_PLOT) { type = NavType.IntType },
@@ -458,7 +492,7 @@ fun RelicNavHost(
                 )
             }
 
-            composable(
+            screen(
                 route = Routes.COMPLETE,
                 arguments = listOf(navArgument(ARG_EXPEDITION) { type = NavType.StringType }),
             ) { entry ->
@@ -498,28 +532,134 @@ fun RelicNavHost(
         // behind. The column above reclaims that space the same way it does
         // on Home already, rather than the toggle swapping one placeholder
         // for another.
-        if (currentRoute != Routes.HOME && adsEnabled) {
+        //
+        // ### Why Home no longer removes the Box, only empties it
+        //
+        // The slot used to be gated on `currentRoute != Routes.HOME`, so
+        // every Home -> anywhere navigation *constructed* an `AdView` and
+        // fired a `loadAd`, and every anywhere -> Home navigation destroyed
+        // it again. `AdView` is a heavyweight interop node; building and
+        // tearing one down on the main thread in the same frame window as a
+        // screen transition was a large part of why navigation stuttered.
+        //
+        // It is also why the page jumped: adding or removing a ~62dp row
+        // changes the `weight(1f)` above it, so *both* screens re-measured
+        // mid-animation.
+        //
+        // Now the Box is composed for the whole life of the app whenever
+        // ads are on, keeping one `AdView` alive across every navigation,
+        // and Home simply collapses it to zero height. Same pixels on
+        // screen, none of the churn.
+        if (adsEnabled) {
+            val onHome = currentRoute == Routes.HOME
+            // The rail's colour follows the screen above it, and it is
+            // animated rather than switched: `currentRoute` flips at the
+            // start of a navigation, so a hard swap repainted the strip a
+            // frame before the screen that justifies it had arrived.
+            val adRail by animateColorAsState(
+                targetValue = when (currentRoute) {
+                    Routes.MAP -> RelicTheme.colors.heroSurfaceDeep
+                    else -> RelicTheme.colors.background
+                },
+                label = "adRail",
+            )
             Box(
                 Modifier
                     .fillMaxWidth()
                     // Before the inset, so the colour reaches behind the
-                    // gesture bar as well. See [adRail].
+                    // gesture bar as well.
                     .background(adRail)
-                    // Map paints past the system bars, so the column above
-                    // has had no inset applied and the banner would sit
-                    // under the gesture bar. Applied here rather than
-                    // widening the screen's own padding, because the banner
-                    // is this scope's object, not the screen's.
+                    // The painted screens have had no inset applied, so the
+                    // banner would sit under the gesture bar. Applied here
+                    // rather than widening a screen's own padding, because
+                    // the banner is this scope's object, not the screen's.
                     .then(
-                        if (bleedsPastSystemBars) Modifier.navigationBarsPadding() else Modifier
+                        if (bleedsPastSystemBars(currentRoute)) {
+                            Modifier.navigationBarsPadding()
+                        } else {
+                            Modifier
+                        }
                     )
-                    .padding(horizontal = 16.dp, vertical = 6.dp)
+                    // Zero on Home. The AdView inside keeps its instance and
+                    // its loaded fill; it is simply given no room to draw in,
+                    // which costs nothing and survives the trip back.
+                    .height(if (onHome) 0.dp else AdSlotHeight)
+                    .clipToBounds()
             ) {
                 AdBanner(Modifier.align(Alignment.Center))
             }
         }
     }
 }
+
+/**
+ * The ad rail's height: the 50dp banner plus the 6dp of breathing room it
+ * used to get from vertical padding.
+ *
+ * A fixed height rather than padding around an intrinsic one, because the
+ * slot has to be able to collapse to zero on Home without the AdView inside
+ * it being removed from the composition. See the call site.
+ */
+private val AdSlotHeight = 62.dp
+
+/**
+ * One destination, with its window insets applied as a property of the
+ * screen rather than of whatever happens to be on top of the back stack.
+ *
+ * ### Why this exists
+ *
+ * The host used to apply `safeDrawingPadding()` to the Column *containing*
+ * the `NavHost`, toggled by the current route. `currentRoute` changes at the
+ * start of a navigation, so the padding appeared or vanished while the old
+ * and new screens were still animating -- a 24-48dp jump on both of them,
+ * mid-transition. It read as a glitch because it was one.
+ *
+ * Whether a screen paints under the system bars is a fact about that screen,
+ * known before it is ever shown. So it is declared here, once, per
+ * destination -- and nothing a *different* screen does can move it.
+ *
+ * @param bleeds true for the three painted screens -- Home's sky behind the
+ *   clock, the Map's parchment and the Puzzle's gradient ground behind the
+ *   gesture bar. They inset their own controls; everything else is inset
+ *   wholesale here.
+ */
+private fun NavGraphBuilder.screen(
+    route: String,
+    arguments: List<NamedNavArgument> = emptyList(),
+    bleeds: Boolean = false,
+    content: @Composable (NavBackStackEntry) -> Unit,
+) = composable(route = route, arguments = arguments) { entry ->
+    // One width cap for every screen, applied here so no screen carries its
+    // own copy. Without it a 1200dp tablet got a ~1170dp text column, a
+    // ~1300dp-tall Home scenery (`FillWidth` on a 1199x1312 image -- taller
+    // than the screen) and a map that claimed the whole viewport.
+    // Capping the *column* rather than any one image keeps every
+    // width-derived proportion intact: Home's content offsets are computed
+    // from the scenery's natural height, so cropping that would misalign
+    // them. Top-centre; on a phone narrower than the cap this is a no-op.
+    val inset = if (bleeds) {
+        // Paints under the bars, but must not put *content* under a side
+        // cutout. Horizontal only, so portrait Home keeps its sky behind
+        // the status bar.
+        Modifier.windowInsetsPadding(
+            WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal)
+        )
+    } else {
+        Modifier.safeDrawingPadding()
+    }
+    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+        Box(
+            Modifier
+                .fillMaxHeight()
+                .widthIn(max = ContentMaxWidth)
+                .fillMaxWidth()
+                .then(inset)
+        ) { content(entry) }
+    }
+}
+
+/** Widest any screen gets before line lengths and artwork stop being sensible. */
+private val ContentMaxWidth = 640.dp
 
 /**
  * One catalog ViewModel per destination that needs one.

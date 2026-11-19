@@ -1,5 +1,6 @@
 package com.clevercorner.relic.domain.model
 
+import androidx.compose.runtime.Immutable
 import com.clevercorner.relic.domain.art.PlotCoord
 
 /** What the map shows for a plot. Exactly one of these applies at a time. */
@@ -25,6 +26,7 @@ enum class PlotState {
  * principle, be re-authored. Indices survive that; raw coordinates in a save
  * file quietly would not.
  */
+@Immutable
 data class ExpeditionProgress(
     val expeditionId: String,
     val restoredPlotIndices: Set<Int> = emptySet(),

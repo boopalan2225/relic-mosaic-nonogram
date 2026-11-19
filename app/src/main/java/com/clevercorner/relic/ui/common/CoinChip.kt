@@ -2,10 +2,7 @@ package com.clevercorner.relic.ui.common
 
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateIntAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -21,7 +18,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -161,34 +158,48 @@ fun CoinPurse(
  */
 @Composable
 private fun Modifier.purseShimmer(): Modifier {
-    if (!rememberMotionEnabled()) return this
-    val transition = rememberInfiniteTransition(label = "purse-shimmer")
-    val sweep by transition.animateFloat(
-        initialValue = -0.6f,
-        targetValue = 1.6f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(ShimmerCycleMillis, easing = LinearEasing),
-            repeatMode = RepeatMode.Restart,
-        ),
-        label = "purse-shimmer-sweep",
+    val sweep = rememberAmbientPulse(
+        periodMillis = ShimmerCycleMillis,
+        label = "purse-shimmer",
+        from = -0.6f,
+        to = 1.6f,
+        easing = LinearEasing,
+        repeatMode = RepeatMode.Restart,
+        rest = Float.NEGATIVE_INFINITY,
     )
-    return this.drawWithContent {
-        drawContent()
+    // `drawWithCache` rather than `drawWithContent`: the colour stops never
+    // change, so the gradient's shader is built once per size instead of
+    // once per frame. Only the band's position moves, and `sweep.value` is
+    // read inside the draw block, so a frame of the glint costs a redraw of
+    // this one node -- not a recomposition of the chip and everything in it.
+    return this.drawWithCache {
         val bandHalfWidth = size.width * 0.18f
-        val centerX = size.width * sweep
-        drawRect(
-            brush = Brush.linearGradient(
-                colorStops = arrayOf(
-                    0f to Color.Transparent,
-                    0.5f to Color.White.copy(alpha = ShimmerAlpha),
-                    1f to Color.Transparent,
+        onDrawWithContent {
+            drawContent()
+            val centerX = size.width * sweep.value
+            if (!centerX.isFinite()) return@onDrawWithContent
+            drawRect(
+                brush = Brush.linearGradient(
+                    colorStops = ShimmerStops,
+                    start = Offset(centerX - bandHalfWidth, 0f),
+                    end = Offset(centerX + bandHalfWidth, size.height),
                 ),
-                start = Offset(centerX - bandHalfWidth, 0f),
-                end = Offset(centerX + bandHalfWidth, size.height),
-            ),
-        )
+            )
+        }
     }
 }
+
+/**
+ * The glint's colour ramp. Hoisted to a constant because it never varies:
+ * rebuilding the array per frame was allocating a fresh `ShaderBrush`, and
+ * a fresh `ShaderBrush` has an empty shader cache, so it was also building
+ * a new `android.graphics.LinearGradient` every single frame.
+ */
+private val ShimmerStops = arrayOf(
+    0f to Color.Transparent,
+    0.5f to Color.White.copy(alpha = ShimmerAlpha),
+    1f to Color.Transparent,
+)
 
 /** How long one shimmer sweep takes to cross the purse and start over. */
 private const val ShimmerCycleMillis = 2800

@@ -1,5 +1,10 @@
 package com.clevercorner.relic.ui.puzzle
 
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -162,18 +167,42 @@ private fun PuzzleContent(
             onBack = onBackToMap,
         )
 
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .padding(vertical = BoardGutter),
-            verticalArrangement = Arrangement.spacedBy(BoardGutter),
-        ) {
+        // The board's own region: takes whatever the header, hint, controls
+        // and footer leave, and scrolls only if that is less than the board
+        // can be played in.
+        //
+        // An earlier version put the hint and the controls *inside* this
+        // scroll area. In a bounded column that made the board claim the
+        // whole viewport, which pushed the controls below the fold and
+        // under the footer scenery -- clipped, and reachable only by
+        // dragging on the board, which paints instead of scrolling. They
+        // are pinned below now, exactly as before; only the board scrolls.
+        BoxWithConstraints(Modifier.weight(1f)) {
+            // Read *here*, outside the scroll modifier below: inside
+            // `verticalScroll` the max height is infinite.
+            val boardHeight = (maxHeight - BoardGutter * 2).coerceAtLeast(MinBoardHeight)
+            Box(
+                Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
+                    .padding(vertical = BoardGutter)
+            ) {
+            // The viewport, or the least the board will accept, whichever is
+            // larger. Normally the viewport: the board fits and nothing
+            // scrolls. In landscape the viewport is shorter than
+            // [MinBoardHeight] and the page scrolls instead of squeezing the
+            // cells to one pixel, which is what `cellSizeFor`'s guard used
+            // to be quietly doing.
             // The board gets a thinner side margin than the controls below
-            // it. The board is the one thing on this screen that is
-            // *width-bound*, so every dp of margin here is a slice of every
-            // cell the finger has to hit; the toolbar is not, and sitting
-            // 4dp from the screen edge would just look cramped.
-            Box(Modifier.weight(1f).padding(horizontal = BoardInset)) {
+            // it. It is the one thing on this screen that is *width-bound*,
+            // so every dp of margin here is a slice of every cell the
+            // finger has to hit.
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .height(boardHeight)
+                    .padding(horizontal = BoardInset)
+            ) {
                 BoardSlot(
                     boardSize = session.size,
                     gutters = gutters,
@@ -190,41 +219,39 @@ private fun PuzzleContent(
                     )
                 }
             }
+            }
+        }
 
-            // The hardware end of the page: the hint, when there is one,
-            // and the controls. Grouped in their own column so the gutter
-            // between them exists only when the hint does -- a `spacedBy`
-            // in the outer column would hold a gap open for a card that
-            // is not there.
-            //
-            // The hint used to float over the foot of the board, which
-            // kept the board a constant size at the price of *covering
-            // the bottom two rows of the puzzle it was explaining*. It
-            // takes real height again, and [animateContentSize] is what
-            // makes that affordable: the board eases into its new size
-            // instead of snapping, so the cost is a moment of motion
-            // rather than the thing you are reading about disappearing.
-            Column(
-                modifier = Modifier
-                    .padding(horizontal = PageInset)
-                    .animateContentSize(),
-                verticalArrangement = Arrangement.spacedBy(ColumnGutter),
-            ) {
-                state.hint?.let { hint ->
-                    HintCard(hint = hint, onDismiss = viewModel::dismissHint)
-                }
+        // The hardware end of the page: the hint, when there is one, and the
+        // controls. Pinned, so they are always on screen and never under the
+        // footer. Grouped in their own column so the gutter between them
+        // exists only when the hint does.
+        //
+        // The hint takes real height ([animateContentSize] eases the board
+        // into its new size) rather than floating over the foot of the
+        // board, which used to cover the bottom two rows of the puzzle it
+        // was explaining.
+        Column(
+            modifier = Modifier
+                .padding(horizontal = PageInset)
+                .padding(bottom = BoardGutter)
+                .animateContentSize(),
+            verticalArrangement = Arrangement.spacedBy(ColumnGutter),
+        ) {
+            state.hint?.let { hint ->
+                HintCard(hint = hint, onDismiss = viewModel::dismissHint)
+            }
 
-                if (state.isComplete) {
-                    RestoredActions(
-                        tiles = session.targetCount,
-                        coinsAwarded = state.coinsAwarded,
-                        dailyBonusAwarded = state.dailyBonusAwarded,
-                        dailyStreakAfterClaim = state.dailyStreakAfterClaim,
-                        onBackToMap = onBackToMap,
-                    )
-                } else {
-                    SolvingControls(state, viewModel, onSettings)
-                }
+            if (state.isComplete) {
+                RestoredActions(
+                    tiles = session.targetCount,
+                    coinsAwarded = state.coinsAwarded,
+                    dailyBonusAwarded = state.dailyBonusAwarded,
+                    dailyStreakAfterClaim = state.dailyStreakAfterClaim,
+                    onBackToMap = onBackToMap,
+                )
+            } else {
+                SolvingControls(state, viewModel, onSettings)
             }
         }
 
@@ -319,8 +346,18 @@ private fun BoardViewport(
     val session = state.session ?: return
     val plaque = puzzleBoardPlaque()
 
-    var scale by remember(session.puzzleId) { mutableFloatStateOf(1f) }
-    var offset by remember(session.puzzleId) { mutableStateOf(Offset.Zero) }
+    // `rememberSaveable`, so a rotation does not throw away the zoom the
+    // player set up to tap a 12x12 grid accurately. Still keyed on the
+    // puzzle id: a *different* puzzle should start at 1x.
+    //
+    // Offset needs an explicit Saver because `Offset` is a value class over
+    // a packed Long and is not one of the types the default bundle Saver
+    // knows. Stored as two floats rather than the raw packed bits, which
+    // are an implementation detail nobody should persist.
+    var scale by rememberSaveable(session.puzzleId) { mutableFloatStateOf(1f) }
+    var offset by rememberSaveable(session.puzzleId, stateSaver = OffsetSaver) {
+        mutableStateOf(Offset.Zero)
+    }
     var viewport by remember { mutableStateOf(Size.Zero) }
 
     val interactive = state.canPlay
@@ -334,9 +371,13 @@ private fun BoardViewport(
     // model clears them when the flash is over, and a set that vanishes
     // mid-animation would cut the fade off at whatever alpha it had
     // reached.
+    //
+    // Left wrapped and unwrapped inside the `Canvas` lambda: the board is
+    // the most expensive thing this app draws, and reading the fade here
+    // would redraw *and* recompose it on all 450ms of every mistake.
     var flashing by remember(session.puzzleId) { mutableStateOf(emptySet<CellCoord>()) }
     if (state.blunderCells.isNotEmpty()) flashing = state.blunderCells
-    val blunderFade by animateFloatAsState(
+    val blunderFade = animateFloatAsState(
         targetValue = if (state.blunderCells.isEmpty()) 0f else 1f,
         animationSpec = tween(if (state.blunderCells.isEmpty()) BlunderFadeMs else 0),
         label = "blunderFade",
@@ -404,7 +445,7 @@ private fun BoardViewport(
                 solidFill = state.solidFillMode,
                 hintCells = state.hintCells,
                 blunderCells = flashing,
-                blunderFade = blunderFade,
+                blunderFade = blunderFade.value,
                 focus = state.focusedCell,
             )
             drawClues(session, layout, measurer, clueStyle, clueDoneStyle)
@@ -449,6 +490,28 @@ private val BoardInset = 0.dp
 
 /** Space between the hint card and the toolbar, when there is a hint. */
 private val ColumnGutter = 14.dp
+
+/**
+ * The least vertical room the board will accept before the page starts
+ * scrolling instead of squeezing it.
+ *
+ * 280dp is about where a 10x10 grid stops being tappable: below that the
+ * cells fall under the ~48dp minimum touch target that WCAG 2.2 SC 2.5.8
+ * asks for, and a nonogram you cannot reliably tap is not a nonogram.
+ */
+private val MinBoardHeight = 280.dp
+
+/**
+ * Persists an [Offset] as the two floats it actually is.
+ *
+ * `Offset` packs x and y into a single `Long`, which a bundle cannot store
+ * and which would be a poor thing to persist even if it could -- it is an
+ * internal representation, not a format.
+ */
+private val OffsetSaver = listSaver<Offset, Float>(
+    save = { listOf(it.x, it.y) },
+    restore = { Offset(it[0], it[1]) },
+)
 
 /**
  * Space above the plaque, below it, and between it and the controls.

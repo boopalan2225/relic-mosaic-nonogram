@@ -19,6 +19,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -26,6 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -88,7 +91,7 @@ fun LivesRow(livesRemaining: Int, modifier: Modifier = Modifier) {
             val lit = index < livesRemaining
             // The newest casualty is the one worth looking at, so the
             // heart shrinks into its outline rather than cutting to it.
-            val settle by animateFloatAsState(
+            val settle = animateFloatAsState(
                 targetValue = if (lit) 1f else SpentScale,
                 label = "life$index",
             )
@@ -96,10 +99,23 @@ fun LivesRow(livesRemaining: Int, modifier: Modifier = Modifier) {
                 tint = if (lit) colors.mistake else colors.heroOnSurfaceMuted,
                 lit = lit,
                 size = HeartSize,
+                // The lambda form of `graphicsLayer`, not `Modifier.scale`.
+                // `scale` takes its factor eagerly, so all three of these
+                // animations would have to be unwrapped in the composable
+                // body -- and the last-life pulse never stops, so that is
+                // this entire row recomposing at sixty frames a second for
+                // as long as the player is on one heart. Read inside the
+                // block, a frame costs a layer update.
+                //
                 // A spent heart takes no part in either animation. It is
                 // a record of something that already happened, and a
                 // hollow outline throbbing for attention is a lie.
-                modifier = Modifier.scale(if (lit) settle * loss * pulse else settle),
+                modifier = Modifier.graphicsLayer {
+                    val factor =
+                        if (lit) settle.value * loss.value * pulse.value else settle.value
+                    scaleX = factor
+                    scaleY = factor
+                },
             )
         }
     }
@@ -118,7 +134,7 @@ fun LivesRow(livesRemaining: Int, modifier: Modifier = Modifier) {
  * about. It is the same category as the board's red flash.
  */
 @Composable
-private fun rememberLossBeat(livesRemaining: Int): Float {
+private fun rememberLossBeat(livesRemaining: Int): State<Float> {
     val beat = remember { Animatable(1f) }
     var previous by remember { mutableIntStateOf(livesRemaining) }
 
@@ -135,7 +151,10 @@ private fun rememberLossBeat(livesRemaining: Int): Float {
             ),
         )
     }
-    return beat.value
+    // `asState()`, not `.value`: the caller unwraps it inside its
+    // `graphicsLayer` block so the thump is a layer update rather than a
+    // recomposition of the row.
+    return beat.asState()
 }
 
 /**
@@ -154,12 +173,16 @@ private fun rememberLossBeat(livesRemaining: Int): Float {
  * description.
  */
 @Composable
-private fun rememberLastLifePulse(active: Boolean): Float {
+private fun rememberLastLifePulse(active: Boolean): State<Float> {
     val motion = rememberMotionEnabled()
-    if (!active || !motion) return 1f
+    if (!active || !motion) return remember { mutableFloatStateOf(1f) }
 
     val transition = rememberInfiniteTransition(label = "lastLife")
-    val pulse by transition.animateFloat(
+    // Returned unwrapped, for the caller's `graphicsLayer` block to read at
+    // draw time. Not `by`: see [rememberAmbientPulse]. This one keeps its
+    // own `keyframes` spec rather than using that helper, because a
+    // heartbeat is two beats and a rest, which a tween cannot express.
+    return transition.animateFloat(
         initialValue = 1f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -174,7 +197,6 @@ private fun rememberLastLifePulse(active: Boolean): Float {
         ),
         label = "lastLifeBeat",
     )
-    return pulse
 }
 
 /**

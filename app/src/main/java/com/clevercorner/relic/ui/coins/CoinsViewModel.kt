@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.coins
 
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
@@ -26,6 +28,7 @@ import kotlinx.coroutines.launch
 data class DailyFeature(val expeditionId: String, val expeditionTitle: String, val plotIndex: Int)
 
 /** Everything the wallet screen shows. */
+@Immutable
 data class CoinsUiState(
     val isLoading: Boolean = true,
     val coins: Int = 0,
@@ -54,6 +57,14 @@ data class CoinsUiState(
  * have meant every catalogue screen recomposing on an ad-cap tick it does
  * not care about.
  */
+/**
+ * `@Stable` rather than `@Immutable`: this object holds mutable internals,
+ * but the *reference* handed to composables never changes for the life of
+ * the screen, and every piece of state it exposes is observable. That is
+ * exactly the contract `@Stable` describes, and it is what lets composables
+ * taking one as a parameter skip recomposition.
+ */
+@Stable
 class CoinsViewModel(
     private val content: ContentRepository,
     private val saves: SaveRepository,

@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui.settings
 
+import androidx.compose.runtime.Immutable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * [com.clevercorner.relic.ui.catalog.CatalogUiState] rather than importing
  * the catalogue's own domain types directly.
  */
+@Immutable
 data class DebugExpeditionState(
     val expeditionId: String,
     val title: String,

@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.map
 
+import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -85,9 +87,16 @@ fun ExpeditionMapScreen(
     // the thing it met. Ending on the sheet's own last stop means the
     // sheet simply runs to the bottom of the screen, at any height.
     Box(modifier.fillMaxSize().background(colors.heroSurfaceDeep)) {
+        // Hoisted to a local rather than re-read as `state.error!!` inside
+        // the branch. `state` is a `by`-delegated property, so every
+        // mention of it is a fresh read of the State; the `!!` was safe
+        // only because snapshot isolation happens to freeze the value for
+        // the duration of one composition. That is a guarantee about the
+        // runtime, not about this code, and it is not one worth leaning on.
+        val error = state.error
         when {
-            state.error != null -> MapMessage { Text(
-                text = state.error!!,
+            error != null -> MapMessage { Text(
+                text = error,
                 style = RelicTheme.type.body,
                 color = colors.textPrimary,
                 textAlign = TextAlign.Center,
@@ -134,7 +143,7 @@ private fun MapContent(
         // the composition on one screen.
         modifier = Modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState()),
+            .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
     ) {
         MapHeaderBand(
             category = expedition.category,

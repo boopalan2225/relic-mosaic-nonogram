@@ -86,7 +86,14 @@ fun CategoriesScreen(
                     CategoryRow(
                         category = category,
                         count = items.size,
-                        thumbnail = items.first().expedition.art,
+                        // `firstOrNull`, not `first`. An empty category is
+                        // not a content bug -- `ContentRepository` checks
+                        // that every id a category *lists* resolves, but a
+                        // category listing nothing at all passes validation
+                        // and arrived here as a `NoSuchElementException`.
+                        // A row with no cover art is a far better outcome
+                        // than a crash on the browse screen.
+                        thumbnail = items.firstOrNull()?.expedition?.art,
                         cache = viewModel.artwork,
                         isActive = category == activeCategory,
                         onClick = { onOpenCategory(category) },
@@ -106,7 +113,8 @@ fun CategoriesScreen(
 private fun CategoryRow(
     category: ArtCategory,
     count: Int,
-    thumbnail: ArtAsset,
+    /** Null for a category that lists no expeditions. See the call site. */
+    thumbnail: ArtAsset?,
     cache: ArtImageCache,
     isActive: Boolean,
     onClick: () -> Unit,
@@ -132,13 +140,24 @@ private fun CategoryRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        ArtworkFitted(
-            image = image,
-            asset = thumbnail,
-            placeholder = colors.plotCover,
-            shape = RoundedCornerShape(12.dp),
-            modifier = Modifier.size(96.dp),
-        )
+        if (thumbnail != null) {
+            ArtworkFitted(
+                image = image,
+                asset = thumbnail,
+                placeholder = colors.plotCover,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.size(96.dp),
+            )
+        } else {
+            // An empty category still gets its 96dp block, so the row's
+            // height and the text's left edge line up with every other row.
+            Box(
+                Modifier
+                    .size(96.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(colors.plotCover)
+            )
+        }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
                 text = stringResource(category.labelRes()),

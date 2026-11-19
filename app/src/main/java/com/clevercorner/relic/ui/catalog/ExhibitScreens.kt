@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.catalog
 
+import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -79,7 +81,7 @@ fun ExhibitScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
                 .padding(20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -156,7 +158,7 @@ fun ExpeditionCompleteScreen(
         modifier = modifier
             .fillMaxSize()
             .background(colors.background)
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {

@@ -3,6 +3,7 @@ package com.clevercorner.relic
 import android.app.Application
 import android.content.ComponentCallbacks2
 import com.google.android.gms.ads.MobileAds
+import kotlinx.coroutines.launch
 
 /**
  * Owns the object graph and responds to memory pressure.
@@ -18,16 +19,27 @@ class RelicApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
-        // Fire-and-forget: the callback only matters for diagnostics, and an
-        // ad slot that initialises a moment after first paint is normal --
-        // AdBanner's own loadAd call does not wait on this finishing.
-        MobileAds.initialize(this)
+        // Off the main thread, explicitly.
+        //
+        // `MobileAds.initialize` is documented as asynchronous, and it is --
+        // for the network round trip. The call itself still does a
+        // meaningful amount of synchronous work before returning: reading
+        // the manifest's app id, loading the ads dynamite module, and
+        // touching `WebView`'s own init. That is tens to low hundreds of
+        // milliseconds of `Application.onCreate`, which the system counts
+        // against cold start, with no first frame drawn for any of it.
+        //
+        // There is nothing to wait for: `AdBanner`'s `loadAd` queues
+        // correctly against an SDK that is still coming up, which is why
+        // the result was already being ignored.
+        container.background.launch { MobileAds.initialize(this@RelicApplication) }
     }
 
     @Deprecated("Superseded by onTrimMemory levels, still called on older APIs")
     override fun onLowMemory() {
         super.onLowMemory()
         container.artwork.releaseAll()
+        container.chrome.releaseAll()
     }
 
     override fun onTrimMemory(level: Int) {
@@ -36,6 +48,11 @@ class RelicApplication : Application() {
         // player cannot see the artwork, so holding 6 MiB of it is pure cost.
         // The finer-grained levels are deprecated and no longer delivered
         // reliably, and onLowMemory already covers genuine pressure.
+        //
+        // The chrome cache is *not* dropped here, only in onLowMemory. It
+        // is the thing that makes coming back from the home screen cheap,
+        // and re-decoding 11 MiB of frames to reclaim it at UI_HIDDEN would
+        // trade a background saving for a visible stall on resume.
         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
             container.artwork.releaseFullArtwork()
         }

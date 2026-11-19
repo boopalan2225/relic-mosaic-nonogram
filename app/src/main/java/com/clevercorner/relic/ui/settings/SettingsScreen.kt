@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.settings
 
+import androidx.compose.foundation.ScrollState
+import androidx.compose.runtime.saveable.rememberSaveable
 import android.content.Context
 import android.media.AudioManager
 import androidx.compose.foundation.background
@@ -180,7 +182,7 @@ fun SettingsScreen(
 
         Column(
             modifier = Modifier
-                .verticalScroll(rememberScrollState())
+                .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
