@@ -53,8 +53,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *
  * ### The artwork is the artwork now
  *
- * The left pane used to be [com.clevercorner.relic.ui.map.ExpeditionMapPreview]
- * -- the Map screen's real renderer, fed the cheap thumbnail, showing live
+ * The left pane used to be a live preview of the Map screen's real renderer,
+ * fed the cheap thumbnail, showing live
  * excavation state with every unrestored plot still buried. The argument
  * for it was a good one: printing the finished mosaic on Home hands the
  * player the picture they are spending thirty-six puzzles uncovering.
