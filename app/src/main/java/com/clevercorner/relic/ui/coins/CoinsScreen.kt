@@ -1,5 +1,12 @@
 package com.clevercorner.relic.ui.coins
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearOutSlowInEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -9,16 +16,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -78,6 +91,7 @@ fun CoinsScreen(
             title = stringResource(R.string.coins_title),
             onBack = onBack,
             onHome = onHome,
+            titleAlignment = Alignment.CenterHorizontally,
         )
 
         Column(
@@ -129,15 +143,32 @@ fun CoinsScreen(
 }
 
 /**
- * The hero of the screen: a glowing medallion, the balance in its biggest
- * type anywhere in the app, and lifetime earned/spent as a pair of small
- * gold-rimmed pills rather than plain stacked text -- the same move
- * [com.clevercorner.relic.ui.catalog.ExpeditionCard] makes with its ribbon
- * badge, here applied to a number instead of a word.
+ * The hero of the screen: a glowing, twinkling medallion, the balance in
+ * its biggest type anywhere in the app, and lifetime earned/spent as a
+ * pair of small gold-rimmed pills rather than plain stacked text -- the
+ * same move [com.clevercorner.relic.ui.catalog.ExpeditionCard] makes with
+ * its ribbon badge, here applied to a number instead of a word.
+ *
+ * The balance itself never jumps straight to a new value: it rolls there
+ * ([animateIntAsState]), and the medallion gives one quick punch exactly
+ * when the roll is upward ([rememberCoinGainBeat]) -- the two together are
+ * the whole difference between "a label that states a number" and "coins
+ * landing in the purse". Neither is gated on reduced motion: both are
+ * one-shot reactions to something that just happened, not ambient
+ * decoration, which is exactly the distinction WCAG 2.2.2 draws and the
+ * same one [com.clevercorner.relic.ui.puzzle.PuzzleLives] already makes
+ * for a lost heart. [GoldGlow] and [CoinSparkles] *are* ambient, so they
+ * stay on [rememberMotionEnabled]'s leash, same as always.
  */
 @Composable
 private fun TreasuryCard(coins: Int, lifetimeEarned: Int, lifetimeSpent: Int) {
     val colors = RelicTheme.colors
+    val displayedCoins by animateIntAsState(
+        targetValue = coins,
+        animationSpec = tween(durationMillis = BalanceRollMillis, easing = LinearOutSlowInEasing),
+        label = "wallet-balance-roll",
+    )
+    val gainBeat = rememberCoinGainBeat(coins)
 
     WalletCard {
         Row(
@@ -155,12 +186,22 @@ private fun TreasuryCard(coins: Int, lifetimeEarned: Int, lifetimeSpent: Int) {
             LaurelSprigGlyph(colors.heroOnSurfaceMuted, mirrored = true)
         }
 
-        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 6.dp)
+                .graphicsLayer {
+                    scaleX = gainBeat
+                    scaleY = gainBeat
+                },
+        ) {
             GoldGlow(size = 84.dp)
+            CoinSparkles(size = 84.dp)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 CoinGlyph(colors.heroOnSurface, size = 22.dp)
                 Text(
-                    text = coins.toString(),
+                    text = displayedCoins.toString(),
                     style = MaterialTheme.typography.displaySmall,
                     fontWeight = FontWeight.Bold,
                     color = colors.heroOnSurface,
@@ -185,6 +226,43 @@ private fun TreasuryCard(coins: Int, lifetimeEarned: Int, lifetimeSpent: Int) {
         }
     }
 }
+
+/**
+ * One quick punch on the medallion, exactly when the balance just moved
+ * upward -- never on a spend, and never merely on arriving at the screen.
+ *
+ * Keyed on the *direction* of the change, the same convention
+ * [com.clevercorner.relic.ui.puzzle.PuzzleLives]' loss beat uses for
+ * exactly the same reason: a medallion that punched on every recomposition
+ * would mean nothing by the tenth time, and one that punched on a spend
+ * would be celebrating the wrong half of the ledger.
+ */
+@Composable
+private fun rememberCoinGainBeat(coins: Int): Float {
+    val beat = remember { Animatable(1f) }
+    var previous by remember { mutableIntStateOf(coins) }
+
+    LaunchedEffect(coins) {
+        val gained = coins > previous
+        previous = coins
+        if (!gained) return@LaunchedEffect
+        beat.animateTo(GainPunch, tween(durationMillis = 140, easing = FastOutSlowInEasing))
+        beat.animateTo(
+            targetValue = 1f,
+            animationSpec = spring(
+                dampingRatio = Spring.DampingRatioMediumBouncy,
+                stiffness = Spring.StiffnessLow,
+            ),
+        )
+    }
+    return beat.value
+}
+
+/** How long the balance takes to roll from one value to the next. */
+private const val BalanceRollMillis = 650
+
+/** How far the medallion punches outward on a gain, before it settles back to 1f. */
+private const val GainPunch = 1.14f
 
 /** One lifetime stat, as a small gold-rimmed capsule rather than bare text. */
 @Composable
@@ -227,23 +305,39 @@ private fun ActivityLog(transactions: List<TransactionDto>) {
     }
 }
 
+/**
+ * One line of the ledger: a small coin-medallion badge (gold for an earn,
+ * muted for a spend -- the same colour the amount itself takes), the
+ * source and when, and the amount.
+ *
+ * Was a flat, unbadged card -- fine as a table row, but a wallet's ledger
+ * is not a table, it is a record of coins actually moving. The medallion
+ * is the same [CoinGlyph] the Treasury's own balance and lifetime pills
+ * wear, so an earn in this list reads as "a small coin arrived" rather
+ * than "a line of text was logged."
+ */
 @Composable
 private fun TransactionRow(transaction: TransactionDto) {
     val colors = RelicTheme.colors
     val source = runCatching { CoinSource.valueOf(transaction.source) }.getOrNull()
     val earned = transaction.type == "EARN"
     val amountColor = if (earned) colors.gold else colors.textSecondary
+    val shape = RoundedCornerShape(14.dp)
 
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(colors.surface, RoundedCornerShape(12.dp))
-            .border(1.dp, colors.outline, RoundedCornerShape(12.dp))
-            .padding(horizontal = 14.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+            .background(colors.surface, shape)
+            // A gold-tinted edge on an earn, same neutral hairline on a
+            // spend -- the direction is legible from the frame alone
+            // before a reader even reaches the +/- sign.
+            .border(1.dp, if (earned) colors.gold.copy(alpha = 0.4f) else colors.outline, shape)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column {
+        TransactionBadge(earned)
+        Column(Modifier.weight(1f)) {
             Text(
                 text = source?.let { stringResource(it.labelRes()) } ?: transaction.source,
                 style = MaterialTheme.typography.bodyMedium,
@@ -257,10 +351,33 @@ private fun TransactionRow(transaction: TransactionDto) {
         }
         Text(
             text = "${if (earned) "+" else "\u2212"}${transaction.amount}",
-            style = MaterialTheme.typography.bodyLarge,
+            style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = amountColor,
         )
+    }
+}
+
+/**
+ * The ledger row's coin medallion. Cut from the same tonal-wash recipe
+ * [com.clevercorner.relic.ui.settings.IconChip] uses -- calibrated for this
+ * row's flat `colors.surface`, not the wallet hero card's gradient -- so it
+ * carries the same contrast guarantee rather than borrowing
+ * [WalletIconBadge]'s hero-surface-only one.
+ */
+@Composable
+private fun TransactionBadge(earned: Boolean) {
+    val colors = RelicTheme.colors
+    val tint = if (earned) colors.gold else colors.textSecondary
+    val wash = tint.copy(alpha = if (RelicTheme.isDark) 0.22f else 0.15f)
+    Box(
+        modifier = Modifier
+            .size(34.dp)
+            .clip(RoundedCornerShape(50))
+            .background(wash),
+        contentAlignment = Alignment.Center,
+    ) {
+        CoinGlyph(tint, size = 16.dp)
     }
 }
 

@@ -4,16 +4,20 @@ import android.content.Context
 import android.media.AudioManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -32,6 +36,7 @@ import com.clevercorner.relic.ui.common.HapticGlyph
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.SpeakerGlyph
 import com.clevercorner.relic.ui.common.StarGlyph
+import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.theme.RelicTheme
 import com.clevercorner.relic.ui.theme.ThemeMode
 
@@ -63,36 +68,36 @@ data class SettingsProgress(
  * one file under a readable size -- there is no package boundary between
  * them, and none is meant to be reused outside Settings.
  *
- * ### Why this screen got more colour, and where it went
+ * ### One colour, not four -- and why that changed twice
  *
- * The first pass read the spec's "do not make every icon gold" as "every
- * icon chip should be the same neutral grey," which left the whole screen
- * one shade of plain. That line is better read as "do not wash the screen
- * in one colour" -- so this pass gives each *section* one identity colour,
- * drawn from the three accent tokens [RelicTheme] already defines
- * (`action` teal, `gold`, and `accent` -- Terracotta, previously declared
- * but never actually used anywhere in the app):
+ * An earlier pass gave each section its own identity colour -- gold for
+ * Appearance, `accent` (Terracotta) for Accessibility, `action` (teal) for
+ * Sound & Touch, gold again for Ads, error-red for Debug -- on the theory
+ * that "do not wash the screen in one colour" meant each *section* should
+ * pick a different one. In practice five sections in five hues read as a
+ * colour-picker demo, not a settings screen, and it fought the one thing
+ * every other screen in this app agrees on: Home's hero card, its two
+ * doors and its CTA pill are deliberately *the same material at different
+ * sizes* -- see [com.clevercorner.relic.ui.coins.WalletCard]'s own doc for
+ * that rule stated outright. A different accent per card was Settings
+ * inventing a colour system the rest of the app has never used.
  *
- * - **Appearance** -- gold, matching the selected theme chip it already had.
- * - **Accessibility** -- `accent` (Terracotta). Its first real use anywhere.
- * - **Sound & Touch** -- `action` (teal), the same colour its switches
- *   already turned on with.
- * - **Ads** -- gold, reused from Appearance rather than a fourth token: a
- *   single toggle doesn't earn a colour of its own, and gold already reads
- *   as "a plain preference switch" from the theme chips above it.
- * - **Progress** and **About** stay uncoloured at the section level: their
- *   rows already carry their own colour individually (Progress's two stat
- *   numbers; About's Rate/How to Play/About Relic rows), and giving the
- *   *card* a fourth identity on top of that would be noise, not signal.
- * - **Debug** -- the error colour throughout, because the whole section
- *   exists to reach one destructive action.
+ * So every section below now shares one identity colour: `gold`, the one
+ * every framed object on Home is already cut from. **Debug is the one
+ * exception**, and deliberately so -- its error-red is not decoration
+ * competing for attention, it is the same universal "this is destructive"
+ * signal every platform uses, carrying real information a second gold
+ * section would not.
  *
- * Each colour shows up in exactly three places: a small dot by the section
- * label, a tint on the card's own hairline border, and a wash behind the
- * row's icon (see [IconChip]). The card fill itself stays flat `surface` in
- * every section -- a tinted background behind a page of body text is where
- * "fancy" tips into "illegible," so that part of the original restraint
- * stayed exactly where it was.
+ * Each section still gets a small dot by its label, a tint on the card's
+ * two-layer frame (see [goldFrame]/[innerHighlight]), and a wash behind its
+ * rows' icons (see [IconChip]) -- the *mechanism* from the four-colour pass
+ * survived, only the palette collapsed to one. `Progress` and `About` stay
+ * uncoloured at the section level, as before: their rows already carry
+ * colour individually, and a card-level tint on top would be noise. The
+ * card fill itself stays flat `surface` in every section -- a tinted
+ * background behind a page of body text is where "fancy" tips into
+ * "illegible."
  *
  * ### Three theme options, not the spec's two
  *
@@ -132,6 +137,12 @@ fun SettingsScreen(
     onResetProgress: () -> Unit,
     /** Debug-only: tops the purse up so the unlock till can be tested. */
     onGrantCoins: () -> Unit,
+    /** Debug-only: one row per installed expedition, for the progress/lock panel. */
+    debugExpeditions: List<DebugExpeditionState> = emptyList(),
+    onDebugStepProgress: (String, Int) -> Unit = { _, _ -> },
+    onDebugSetComplete: (String) -> Unit = {},
+    onDebugSetPurchased: (String, Boolean) -> Unit = { _, _ -> },
+    onDebugClearExpedition: (String) -> Unit = {},
     onBack: () -> Unit,
     onHome: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
@@ -148,7 +159,24 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(colors.background),
     ) {
-        ScreenHeader(title = stringResource(R.string.settings_title), onBack = onBack, onHome = onHome)
+        ScreenHeader(
+            title = stringResource(R.string.settings_title),
+            onBack = onBack,
+            titleAlignment = Alignment.CenterHorizontally,
+        )
+
+        // A hairline of the same gold every framed object on Home is cut
+        // from -- Settings' one touch of that identity that costs no
+        // vertical space to speak of, unlike the full painted band this
+        // screen tried and dropped (too tall, and a title inside a pill
+        // read as a dead button). A thread, not a banner.
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 20.dp)
+                .height(2.dp)
+                .background(goldFrame(), RoundedCornerShape(50)),
+        )
 
         Column(
             modifier = Modifier
@@ -162,18 +190,17 @@ fun SettingsScreen(
                 ThemeChipRow(themeMode, onThemeModeChange)
             }
 
-            SettingsSection(stringResource(R.string.settings_accessibility), accent = colors.accent) {
+            SettingsSection(stringResource(R.string.settings_accessibility), accent = colors.gold) {
                 ToggleRow(
                     icon = { tint -> OverlapSquaresGlyph(tint) },
                     title = stringResource(R.string.settings_solid_fill),
                     body = stringResource(R.string.settings_solid_fill_body),
                     checked = solidFillMode,
                     onCheckedChange = onSolidFillModeChange,
-                    accentColor = colors.accent,
                 )
             }
 
-            SettingsSection(stringResource(R.string.settings_sound_touch), accent = colors.action) {
+            SettingsSection(stringResource(R.string.settings_sound_touch), accent = colors.gold) {
                 ToggleRow(
                     icon = { tint -> SpeakerGlyph(tint) },
                     title = stringResource(R.string.settings_sound_effects),
@@ -204,7 +231,6 @@ fun SettingsScreen(
                     body = stringResource(R.string.settings_show_ads_body),
                     checked = adsEnabled,
                     onCheckedChange = onAdsEnabledChange,
-                    accentColor = colors.gold,
                 )
             }
 
@@ -240,7 +266,7 @@ fun SettingsScreen(
                     title = stringResource(R.string.settings_about_relic),
                     body = stringResource(R.string.settings_about_relic_body),
                     onClick = onAbout,
-                    accentColor = colors.accent,
+                    accentColor = colors.gold,
                 )
             }
 
@@ -250,9 +276,14 @@ fun SettingsScreen(
                     accent = MaterialTheme.colorScheme.error,
                 ) {
                     DeveloperToolsRow(
-                    onResetProgress = onResetProgress,
-                    onGrantCoins = onGrantCoins,
-                )
+                        onResetProgress = onResetProgress,
+                        onGrantCoins = onGrantCoins,
+                        debugExpeditions = debugExpeditions,
+                        onDebugStepProgress = onDebugStepProgress,
+                        onDebugSetComplete = onDebugSetComplete,
+                        onDebugSetPurchased = onDebugSetPurchased,
+                        onDebugClearExpedition = onDebugClearExpedition,
+                    )
                 }
             }
 

@@ -112,6 +112,32 @@ internal fun heroAccentGradient(): Brush {
     )
 }
 
+/**
+ * The gold rule family, as a vertical fill instead of [goldFrame]'s diagonal
+ * rule.
+ *
+ * Exists for one job: [com.clevercorner.relic.ui.common.ProgressTrack]'s
+ * fill, wherever it sits on top of [heroSurfaceGradient] rather than a flat
+ * page background. [heroAccentGradient] (the CTA teal) is the right fill on
+ * parchment or a flat surface, where it is the one note of colour in the
+ * room -- but on the hero card itself the two gradients share almost the
+ * same dark-teal luminance range in dark mode (`DarkHeroCta` 0x0E626D on
+ * `DarkHeroSurface` 0x10404A measures under 1.3:1), so a teal bar on a teal
+ * card reads as no bar at all. Gold already carries the hero card's own
+ * frame and ribbon at 6.8:1+ in both themes, so it is the fill that
+ * actually shows up where the CTA gradient disappears.
+ */
+@Composable
+@ReadOnlyComposable
+internal fun heroFrameGradient(): Brush {
+    val colors = RelicTheme.colors
+    return Brush.verticalGradient(
+        0f to colors.heroFrameHighlight,
+        0.18f to colors.heroFrame,
+        1f to colors.heroFrameDeep,
+    )
+}
+
 /** How far a fill recedes when its action is unavailable. */
 private const val DisabledFillAlpha = 0.35f
 

@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -35,9 +36,19 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * "progress bar, thirty-one percent" straight after "11 of 36 plots".
  * A bar that is the *only* statement of its own progress should not use
  * this; it should say so out loud.
+ *
+ * @param fillBrush the filled portion's paint. Defaults to
+ *   [heroAccentGradient] (the CTA teal), which is the right call on
+ *   parchment or any other flat page background. A caller drawing this
+ *   directly on top of [heroSurfaceGradient] -- the hero card itself --
+ *   should pass [heroFrameGradient] instead: the CTA teal and the hero
+ *   card's own dark-teal fill sit too close in luminance in dark mode
+ *   (measuring under 1.3:1), so the "filled" half of the bar all but
+ *   vanishes into the card behind it. See [CurrentExpeditionCard] for the
+ *   one caller that needs this.
  */
 @Composable
-fun ProgressTrack(fraction: Float, modifier: Modifier = Modifier) {
+fun ProgressTrack(fraction: Float, modifier: Modifier = Modifier, fillBrush: Brush = heroAccentGradient()) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(50)
 
@@ -55,9 +66,7 @@ fun ProgressTrack(fraction: Float, modifier: Modifier = Modifier) {
                 .fillMaxWidth(fraction.coerceIn(0f, 1f))
                 .height(ProgressHeight)
                 .clip(shape)
-                // The accent teal, so the bar reporting progress keeps the
-                // one affirmative colour wherever it lands.
-                .background(heroAccentGradient()),
+                .background(fillBrush),
         )
     }
 }

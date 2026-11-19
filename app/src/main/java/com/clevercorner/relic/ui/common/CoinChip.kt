@@ -1,5 +1,12 @@
 package com.clevercorner.relic.ui.common
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateIntAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -10,9 +17,13 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -37,6 +48,16 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * The glyph is marked decorative by folding both parts into a single
  * spoken label: "12 coins" is one fact, and a screen reader announcing an
  * unlabelled image followed by a bare numeral is two-thirds of one.
+ *
+ * The figure itself rolls to a new value rather than snapping to it --
+ * every coin display in the app is built from this one composable, so
+ * that is one change that makes every purse, price and reward in Relic
+ * feel like coins landing rather than a label updating. Not gated on
+ * reduced motion: a brief, one-shot roll to a new value is the same
+ * category [com.clevercorner.relic.ui.puzzle.PuzzleLives]' loss beat is,
+ * not the ambient, never-ending kind WCAG 2.2.2 is actually about. A
+ * caller whose [amount] never changes across its own lifetime (a locked
+ * card's price tag, say) never sees it animate at all.
  */
 @Composable
 fun CoinAmount(
@@ -47,6 +68,11 @@ fun CoinAmount(
     style: TextStyle = MaterialTheme.typography.labelLarge,
 ) {
     val spoken = stringResource(R.string.coins_amount, amount)
+    val displayedAmount by animateIntAsState(
+        targetValue = amount,
+        animationSpec = tween(durationMillis = CoinRollMillis),
+        label = "coin-amount-roll",
+    )
     Row(
         modifier = modifier.clearAndSetSemantics { contentDescription = spoken },
         horizontalArrangement = Arrangement.spacedBy(5.dp),
@@ -54,13 +80,16 @@ fun CoinAmount(
     ) {
         CoinGlyph(tint, size = glyphSize)
         Text(
-            text = amount.toString(),
+            text = displayedAmount.toString(),
             style = style,
             fontWeight = FontWeight.Bold,
             color = tint,
         )
     }
 }
+
+/** How long [CoinAmount] takes to roll from one value to the next. */
+private const val CoinRollMillis = 500
 
 /**
  * The purse, as a gold-framed chip.
@@ -75,9 +104,22 @@ fun CoinAmount(
  *   to be the door into the wallet (recent activity, the earning methods,
  *   the referral code). Null where it is purely informational -- today,
  *   nowhere; kept for a screen that wants the number without the door.
+ * @param shimmer a slow diagonal glint that sweeps the chip, as if light
+ *   were catching a struck coin. Off by default -- a chip that sits in
+ *   every header (Museum, the category browser) does not need to twinkle
+ *   everywhere it appears, and a constant shimmer on a small, frequently-
+ *   visible control would stop reading as treasure and start reading as a
+ *   loading spinner. [HomeHeader] turns it on for the one purse a player
+ *   actually lands on. Gated on [rememberMotionEnabled]: this is ambient,
+ *   looping decoration, the same category as [com.clevercorner.relic.ui.coins.GoldGlow].
  */
 @Composable
-fun CoinPurse(coins: Int, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null) {
+fun CoinPurse(
+    coins: Int,
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    shimmer: Boolean = false,
+) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(percent = 50)
 
@@ -85,6 +127,7 @@ fun CoinPurse(coins: Int, modifier: Modifier = Modifier, onClick: (() -> Unit)? 
         modifier = modifier
             .clip(shape)
             .background(heroSurfaceGradient())
+            .then(if (shimmer) Modifier.purseShimmer() else Modifier)
             .border(FrameWidth, goldFrame(), shape)
             .then(
                 if (onClick != null) {
@@ -104,3 +147,51 @@ fun CoinPurse(coins: Int, modifier: Modifier = Modifier, onClick: (() -> Unit)? 
         CoinAmount(amount = coins, tint = colors.heroOnSurface)
     }
 }
+
+/**
+ * A soft diagonal highlight sweeping left to right across whatever it is
+ * attached to, on an endless loop -- the light-catching-metal read
+ * [CoinPurse]'s `shimmer` parameter asks for.
+ *
+ * Drawn as an extra pass in [drawWithContent] rather than a sibling
+ * overlay `Box`: the sweep must land *inside* the chip's own clip and
+ * *under* its gold border (added to the modifier chain after this one), or
+ * it either bleeds past the pill's rounded corners or washes out the rule
+ * that is supposed to stay crisp.
+ */
+@Composable
+private fun Modifier.purseShimmer(): Modifier {
+    if (!rememberMotionEnabled()) return this
+    val transition = rememberInfiniteTransition(label = "purse-shimmer")
+    val sweep by transition.animateFloat(
+        initialValue = -0.6f,
+        targetValue = 1.6f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(ShimmerCycleMillis, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart,
+        ),
+        label = "purse-shimmer-sweep",
+    )
+    return this.drawWithContent {
+        drawContent()
+        val bandHalfWidth = size.width * 0.18f
+        val centerX = size.width * sweep
+        drawRect(
+            brush = Brush.linearGradient(
+                colorStops = arrayOf(
+                    0f to Color.Transparent,
+                    0.5f to Color.White.copy(alpha = ShimmerAlpha),
+                    1f to Color.Transparent,
+                ),
+                start = Offset(centerX - bandHalfWidth, 0f),
+                end = Offset(centerX + bandHalfWidth, size.height),
+            ),
+        )
+    }
+}
+
+/** How long one shimmer sweep takes to cross the purse and start over. */
+private const val ShimmerCycleMillis = 2800
+
+/** Brightest point of the shimmer band. Low -- a glint, not a flashbulb. */
+private const val ShimmerAlpha = 0.32f

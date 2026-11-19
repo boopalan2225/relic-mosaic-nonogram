@@ -31,6 +31,9 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CheckGlyph
 import com.clevercorner.relic.ui.common.ChevronRightGlyph
+import com.clevercorner.relic.ui.common.FrameInset
+import com.clevercorner.relic.ui.common.FrameWidth
+import com.clevercorner.relic.ui.common.InnerRuleWidth
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -43,16 +46,21 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  */
 
 /**
- * A section label plus the plain, subtly-outlined card every settings group
- * lives in -- now with an optional identity colour.
+ * A section label plus the card every settings group lives in -- with an
+ * optional identity colour.
  *
  * [accent], when given, draws a small dot next to the label and tints the
- * card's own hairline border with it. That is the entire colour budget
- * spent on the card itself: the fill stays flat `surface`, because a tinted
- * background behind a page of body text is what turns "fancy" into
- * "illegible," and the spec's "modern, not gaudy" instinct was right about
- * that much. The rows inside carry the rest of the colour via their own
- * [IconChip] tint.
+ * card's own frame with it, now as the same two-rule "tooled edge" every
+ * framed object on Home is cut from (see [goldFrame]/[innerHighlight]): an
+ * outer rule, a sliver of gap, then a fainter inner highlight, rather than
+ * the single flat hairline this card used to have. The fill stays flat
+ * [RelicColors.surface] regardless -- a tinted background behind a page of
+ * body text is what turns "fancy" into "illegible," and every row's text
+ * colour in this file is calibrated against that flat fill, not against a
+ * gradient. Accent-less sections ([accent] null -- Progress, About) keep
+ * the plain single hairline exactly as before: they were deliberately left
+ * uncoloured at the section level, and a borrowed gold glow would undo
+ * that on the one pair of cards it was never meant for.
  */
 @Composable
 fun SettingsSection(title: String, accent: Color? = null, content: @Composable ColumnScope.() -> Unit) {
@@ -74,13 +82,21 @@ fun SettingsSection(title: String, accent: Color? = null, content: @Composable C
             )
         }
         val shape = RoundedCornerShape(18.dp)
-        val borderColor = accent?.copy(alpha = if (RelicTheme.isDark) 0.45f else 0.4f) ?: colors.outline
+        var frame = Modifier
+            .fillMaxWidth()
+            .background(colors.surface, shape)
+        frame = if (accent != null) {
+            val outerBorder = accent.copy(alpha = if (RelicTheme.isDark) 0.55f else 0.5f)
+            val innerGlow = accent.copy(alpha = if (RelicTheme.isDark) 0.4f else 0.3f)
+            frame
+                .border(FrameWidth, outerBorder, shape)
+                .padding(FrameInset)
+                .border(InnerRuleWidth, innerGlow, shape)
+        } else {
+            frame.border(1.dp, colors.outline, shape)
+        }
         Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(colors.surface, shape)
-                .border(1.dp, borderColor, shape)
-                .padding(horizontal = 16.dp),
+            modifier = frame.padding(horizontal = 16.dp),
             content = content,
         )
     }
@@ -101,6 +117,11 @@ fun SettingsDivider() {
  * A tiny check rides the thumb when on, in that same colour, which is the
  * one bit of `thumbContent` M3's [Switch] already supports natively; it's
  * free polish, not a custom-drawn switch.
+ *
+ * Defaults to `gold` -- every toggle on this screen shares that one
+ * identity colour now (see [SettingsScreen]'s "One colour, not four" note),
+ * so a caller only needs to override this for a row that genuinely wants
+ * to stand apart, which today is none of them.
  */
 @Composable
 fun ToggleRow(
@@ -109,7 +130,7 @@ fun ToggleRow(
     body: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    accentColor: Color = RelicTheme.colors.action,
+    accentColor: Color = RelicTheme.colors.gold,
 ) {
     val colors = RelicTheme.colors
     Row(

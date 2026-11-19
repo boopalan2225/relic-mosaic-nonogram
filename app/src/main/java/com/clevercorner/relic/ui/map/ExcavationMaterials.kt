@@ -42,7 +42,7 @@ import com.clevercorner.relic.ui.theme.RelicColors
  * its own: a 4x6 grid has tiles half as wide again as a 6x6's, and a fixed
  * 10dp corner that looks right on one looks like a bevel on the other.
  * Fractions scale; constants do not. The clamps exist so that a very dense
- * future grid still gets a tappable, visible lock rather than lint.
+ * future grid still gets a visible bevel and a tappable seal rather than lint.
  */
 internal class TileMetrics(
     val gutter: Float,
@@ -51,7 +51,6 @@ internal class TileMetrics(
     val bevel: Float,
     /** How far a block's contact shadow falls. Light is upper-left, so down-right. */
     val drop: Float,
-    val lock: Float,
     val badge: Float,
     val ring: Float,
     val pip: Float,
@@ -80,10 +79,6 @@ internal class TileMetrics(
                 hairline = dp(1f),
                 bevel = (tile * 0.022f).coerceIn(dp(1f), dp(2.5f)),
                 drop = (tile * 0.035f).coerceIn(dp(1f), dp(4f)),
-                // Smaller than it was. A lock is a caption on a stone, not the
-                // subject of it, and thirty-five loud ones drown the one plot
-                // the player is allowed to touch.
-                lock = (tile * 0.22f).coerceAtLeast(dp(6f)),
                 // A seal in the corner of a restored patch, not a stamp
                 // across the middle of it. At the old 20% of a tile, twelve
                 // of these stood on the Muse's face -- a checkbox covering
@@ -213,10 +208,17 @@ internal fun TileMetrics.beddingFor(plot: PlotCoord): Float =
  * The ramp runs the way light does: the earth is shadowed where it rises
  * behind a block and plain where it runs out in front of one.
  */
-internal fun DrawScope.drawSoilPatch(patch: Rect, materials: DigMaterials, plot: PlotCoord) {
+internal fun DrawScope.drawSoilPatch(
+    patch: Rect,
+    materials: DigMaterials,
+    plot: PlotCoord,
+    chroma: PlotChroma?,
+) {
+    val soil = chroma.dust(materials.soil, plot)
+    val soilDeep = chroma.dust(materials.soilDeep, plot)
     drawRect(
         brush = Brush.verticalGradient(
-            listOf(materials.soilDeep, materials.soil),
+            listOf(soilDeep, soil),
             startY = patch.top,
             endY = patch.bottom,
         ),
@@ -226,10 +228,11 @@ internal fun DrawScope.drawSoilPatch(patch: Rect, materials: DigMaterials, plot:
     // Loose spoil: a few grains of lighter dirt kicked across the gutter.
     // Drawn on the soil rather than the stone so the two materials do not
     // share a texture and quietly become one material.
+    val spoil = chroma.dust(materials.soilDust, plot)
     for (i in 0 until SoilDustCount) {
         val at = speckle(patch, plot, salt = DustSalt + i * 2, inset = 0f)
         drawCircle(
-            color = materials.soilDust.copy(alpha = SoilDustAlpha),
+            color = spoil.copy(alpha = SoilDustAlpha),
             radius = patch.minDimension * SoilDustScale * (0.5f + plotNoise(plot, DustSalt + 40 + i)),
             center = at,
         )
@@ -258,6 +261,7 @@ internal fun DrawScope.drawStoneBlock(
     materials: DigMaterials,
     metrics: TileMetrics,
     plot: PlotCoord,
+    chroma: PlotChroma?,
     lift: Float = 0f,
 ) {
     drawRoundRect(
@@ -268,8 +272,19 @@ internal fun DrawScope.drawStoneBlock(
     )
 
     val bias = plotBias(plot, TonesSalt)
-    val crown = lerp(materials.vary(materials.stoneCrown, bias), materials.edgeLight, lift)
-    val foot = lerp(materials.vary(materials.stoneFoot, bias), materials.stone, lift)
+    // Tone jitter first, then the dust's hue, then the lift. Order matters
+    // only in that the hue has to land on the varied colour rather than the
+    // quarry average, or every block in a row would lean the same way.
+    val crown = lerp(
+        chroma.dust(materials.vary(materials.stoneCrown, bias), plot),
+        materials.edgeLight,
+        lift,
+    )
+    val foot = lerp(
+        chroma.dust(materials.vary(materials.stoneFoot, bias), plot),
+        materials.stone,
+        lift,
+    )
     drawRoundRect(
         brush = Brush.linearGradient(
             listOf(crown, foot),
@@ -295,6 +310,62 @@ internal fun DrawScope.drawStoneBlock(
 
     clipPath(Path().apply { addRoundRect(RoundRect(block, corner)) }) {
         drawWear(block, materials, metrics, plot)
+    }
+}
+
+/**
+ * The mosaic's courses, scored faintly into the dust lying over them.
+ *
+ * ### Why the covers needed this
+ *
+ * A cover with nothing on it is a rounded rectangle, and thirty-five of them
+ * are a form. The padlocks used to fill that silence, badly -- an icon
+ * repeated thirty-five times is not texture, it is a sentence shouted
+ * thirty-five times. What a buried plot actually wants to say is *there is a
+ * mosaic under here*, and the way to say it is to let the thing underneath
+ * push its own shape up through the dirt.
+ *
+ * ### Why it is measured from the patch and not the block
+ *
+ * The lattice has to run **continuously across the whole dig**, or it is
+ * thirty-five separate little grids and we are back where we started. Every
+ * line is therefore placed from [patch] -- the plot's true, ungapped share
+ * of the artwork, which tiles the slab exactly -- and merely *clipped* to
+ * [block], which is inset by a jittered bedding and would knock each cover's
+ * lattice out of step with its neighbours by a pixel or two.
+ *
+ * Two lines per course, a hair apart: dark, then light below-right of it.
+ * That is what a groove looks like under a lamp in the upper left, and it is
+ * the whole difference between scored mortar and a drawn grid.
+ */
+internal fun DrawScope.drawTesserae(
+    patch: Rect,
+    block: Rect,
+    corner: CornerRadius,
+    materials: DigMaterials,
+    metrics: TileMetrics,
+) {
+    val stepX = patch.width / ChipsPerPatch
+    val stepY = patch.height / ChipsPerPatch
+    // Below about three hairlines a course is two touching lines and the
+    // cover turns into grey mush. A very dense future grid gets plain dust
+    // rather than a smear.
+    if (minOf(stepX, stepY) < metrics.hairline * ChipLegibleRatio) return
+
+    val groove = materials.edgeDark.copy(alpha = TesseraGrooveAlpha)
+    val lip = materials.edgeLight.copy(alpha = TesseraLipAlpha)
+    val relief = metrics.hairline
+
+    clipPath(Path().apply { addRoundRect(RoundRect(block, corner)) }) {
+        for (course in 1 until ChipsPerPatch) {
+            val x = patch.left + stepX * course
+            drawLine(groove, Offset(x, block.top), Offset(x, block.bottom), relief)
+            drawLine(lip, Offset(x + relief, block.top), Offset(x + relief, block.bottom), relief)
+
+            val y = patch.top + stepY * course
+            drawLine(groove, Offset(block.left, y), Offset(block.right, y), relief)
+            drawLine(lip, Offset(block.left, y + relief), Offset(block.right, y + relief), relief)
+        }
     }
 }
 
@@ -348,25 +419,6 @@ private fun DrawScope.drawWear(
     )
 }
 
-/**
- * Draws [glyph] as if it were cut into stone rather than printed on it.
- *
- * Two passes, offset by a hair: shadow first, light below-right of it. With
- * the light upper-left, that is exactly what an incision looks like -- dark on
- * the near wall of the groove, lit on the far one. A single flat glyph on a
- * stone is a sticker, and thirty-five stickers is the wall of buttons this
- * screen used to be.
- */
-internal fun DrawScope.drawEngraved(
-    center: Offset,
-    materials: DigMaterials,
-    depth: Float,
-    glyph: DrawScope.(Offset, Color) -> Unit,
-) {
-    glyph(center, materials.edgeDark.copy(alpha = EngraveShadowAlpha))
-    glyph(center + Offset(depth, depth), materials.edgeLight.copy(alpha = EngraveLightAlpha))
-}
-
 /** A deterministic point inside [rect], kept [inset] away from its edges.
  *
  * Consumes two salts -- [salt] and `salt + 1` -- so callers must step by two,
@@ -417,6 +469,13 @@ private const val KerbMortarShade = 0.25f
 /** The shadow falls slightly more down than across: the lamp is high. */
 private const val ShadowFallRatio = 1.25f
 
+/** Courses of buried mosaic scored across one plot. Stylised, not literal:
+ * the real tesserae are forty to a patch and would rasterise to a grey wash. */
+private const val ChipsPerPatch = 7
+private const val ChipLegibleRatio = 3f
+private const val TesseraGrooveAlpha = 0.13f
+private const val TesseraLipAlpha = 0.09f
+
 private const val GrainCount = 5
 private const val GrainInset = 0.18f
 private const val GrainLightAlpha = 0.30f
@@ -434,8 +493,6 @@ private const val ChipAlpha = 0.4f
 /** Pushes the chip's third point outside the block, so the clip makes the cut. */
 private const val ChipOverdraw = 0.5f
 
-private const val EngraveShadowAlpha = 0.55f
-private const val EngraveLightAlpha = 0.5f
 
 // Salts. Distinct and arbitrary; only their difference matters.
 private const val TonesSalt = 3

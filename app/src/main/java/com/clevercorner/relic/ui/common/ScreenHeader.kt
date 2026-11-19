@@ -33,9 +33,13 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * compass chrome has been removed app-wide, see [BackButton].
  *
  * [titleAlignment] defaults to left -- the house style everywhere else --
- * but a screen with a leading [onBack] and a same-width trailing slot (the
- * Museum's gear, say) can centre it instead and have the title land
- * genuinely centred in the row, since the two reserved slots cancel out.
+ * but a screen can centre it instead. When centred with no explicit
+ * [trailing] chrome, this header reserves a spacer the same width as the
+ * leading slot on the other side automatically, so the two reserved slots
+ * cancel out and the title lands genuinely centred in the row rather than
+ * centred only in the space to the right of Back. A caller that *does* pass
+ * real trailing chrome (the Museum's gear, say) gets the same cancelling-out
+ * effect for free as long as that chrome is the same [CircleIconButtonSize].
  */
 @Composable
 fun ScreenHeader(
@@ -81,6 +85,9 @@ fun ScreenHeader(
             }
         }
 
-        trailing?.invoke()
+        when {
+            trailing != null -> trailing()
+            titleAlignment == Alignment.CenterHorizontally -> Spacer(Modifier.size(CircleIconButtonSize))
+        }
     }
 }

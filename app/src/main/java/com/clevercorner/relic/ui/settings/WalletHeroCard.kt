@@ -16,6 +16,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.coins.CoinSparkles
 import com.clevercorner.relic.ui.coins.GoldGlow
 import com.clevercorner.relic.ui.coins.WalletCard
 import com.clevercorner.relic.ui.coins.WalletIconBadge
@@ -59,6 +60,7 @@ fun WalletHeroCard(coins: Int, onClick: () -> Unit, modifier: Modifier = Modifie
         ) {
             Box(contentAlignment = Alignment.Center) {
                 GoldGlow(size = 54.dp)
+                CoinSparkles(size = 54.dp)
                 WalletIconBadge(size = 44.dp) { tint -> CoinGlyph(tint, size = 20.dp) }
             }
             Column(modifier = Modifier.weight(1f)) {

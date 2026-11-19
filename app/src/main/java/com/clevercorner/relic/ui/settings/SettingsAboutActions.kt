@@ -51,7 +51,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * itself is still unimplemented, so there is nothing to replay yet.
  */
 @Composable
-fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTheme.colors.action) {
+fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTheme.colors.gold) {
     val colors = RelicTheme.colors
     var expanded by remember { mutableStateOf(false) }
 
@@ -96,16 +96,26 @@ fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTh
 }
 
 /**
- * Developer Tools, expanded in place. Two tools: a destructive reset
+ * Developer Tools, expanded in place. A destructive whole-catalogue reset
  * behind a confirmation dialog -- see `SaveRepository.resetProgress()` --
- * and a coin grant, which exists because testing the unlock till
- * otherwise means restoring twenty patches by hand every install.
+ * a coin grant, because testing the unlock till otherwise means restoring
+ * twenty patches by hand every install, and a per-expedition progress panel
+ * (see [DebugExpeditionList]) for walking any one expedition to any valid
+ * state without touching the rest of the catalogue.
  * Gated by [BuildConfig.DEBUG] at the call site in [SettingsScreen]. Tinted
  * with the error colour throughout, not just on the reset label itself --
  * this whole row only exists to get at something destructive.
  */
 @Composable
-fun DeveloperToolsRow(onResetProgress: () -> Unit, onGrantCoins: () -> Unit) {
+fun DeveloperToolsRow(
+    onResetProgress: () -> Unit,
+    onGrantCoins: () -> Unit,
+    debugExpeditions: List<DebugExpeditionState>,
+    onDebugStepProgress: (String, Int) -> Unit,
+    onDebugSetComplete: (String) -> Unit,
+    onDebugSetPurchased: (String, Boolean) -> Unit,
+    onDebugClearExpedition: (String) -> Unit,
+) {
     val colors = RelicTheme.colors
     val errorColor = MaterialTheme.colorScheme.error
     var expanded by remember { mutableStateOf(false) }
@@ -153,6 +163,28 @@ fun DeveloperToolsRow(onResetProgress: () -> Unit, onGrantCoins: () -> Unit) {
                 titleColor = colors.textPrimary,
                 onClick = onGrantCoins,
             )
+            if (debugExpeditions.isNotEmpty()) {
+                Column(Modifier.padding(start = 48.dp, end = 4.dp, bottom = 12.dp)) {
+                    Text(
+                        text = stringResource(R.string.settings_debug_progress_header),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = colors.textPrimary,
+                    )
+                    Text(
+                        text = stringResource(R.string.settings_debug_progress_body),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colors.textSecondary,
+                        modifier = Modifier.padding(bottom = 12.dp),
+                    )
+                    DebugExpeditionList(
+                        expeditions = debugExpeditions,
+                        onStepProgress = onDebugStepProgress,
+                        onSetComplete = onDebugSetComplete,
+                        onSetPurchased = onDebugSetPurchased,
+                        onClearExpedition = onDebugClearExpedition,
+                    )
+                }
+            }
         }
     }
 

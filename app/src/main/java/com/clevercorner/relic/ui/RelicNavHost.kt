@@ -43,6 +43,7 @@ import com.clevercorner.relic.ui.map.ExpeditionMapViewModel
 import com.clevercorner.relic.ui.puzzle.PuzzleScreen
 import com.clevercorner.relic.ui.puzzle.PuzzleViewModel
 import com.clevercorner.relic.ui.settings.AboutScreen
+import com.clevercorner.relic.ui.settings.DebugExpeditionState
 import com.clevercorner.relic.ui.settings.SettingsProgress
 import com.clevercorner.relic.ui.settings.SettingsScreen
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -301,6 +302,41 @@ fun RelicNavHost(
                     },
                     onGrantCoins = {
                         scope.launch { container.saves.grantCoins(DebugCoinGrant) }
+                    },
+                    debugExpeditions = catalogState.summaries.map { summary ->
+                        DebugExpeditionState(
+                            expeditionId = summary.expedition.id,
+                            title = summary.expedition.title,
+                            restored = summary.restored,
+                            total = summary.total,
+                            isUnlocked = summary.isUnlocked,
+                            isComplete = summary.isComplete,
+                        )
+                    },
+                    onDebugStepProgress = { expeditionId, delta ->
+                        val summary = catalogState.summaries.firstOrNull { it.expedition.id == expeditionId }
+                        if (summary != null) {
+                            scope.launch {
+                                container.saves.debugSetRestoredPlotCount(
+                                    summary.expedition,
+                                    summary.restored + delta,
+                                )
+                            }
+                        }
+                    },
+                    onDebugSetComplete = { expeditionId ->
+                        val summary = catalogState.summaries.firstOrNull { it.expedition.id == expeditionId }
+                        if (summary != null) {
+                            scope.launch {
+                                container.saves.debugSetRestoredPlotCount(summary.expedition, summary.total)
+                            }
+                        }
+                    },
+                    onDebugSetPurchased = { expeditionId, purchased ->
+                        scope.launch { container.saves.debugSetPurchased(expeditionId, purchased) }
+                    },
+                    onDebugClearExpedition = { expeditionId ->
+                        scope.launch { container.saves.debugClearExpedition(expeditionId) }
                     },
                     onBack = goBack,
                     onHome = homeAction(),

@@ -240,6 +240,18 @@
     <string name="settings_reset_progress_confirm">Reset</string>
     <string name="settings_reset_progress_cancel">Cancel</string>
 
+    <string name="settings_debug_progress_header">Per-expedition progress</string>
+    <string name="settings_debug_progress_body">Walk any expedition to any valid state: step its dig, jump it to complete, or force it open or shut.</string>
+    <string name="settings_debug_plots_restored">%1$d / %2$d plots restored</string>
+    <string name="settings_debug_status_locked">Locked</string>
+    <string name="settings_debug_status_unlocked">Unlocked</string>
+    <string name="settings_debug_status_complete">Complete</string>
+    <string name="settings_debug_minus_plot">\u22121 plot</string>
+    <string name="settings_debug_plus_plot">+1 plot</string>
+    <string name="settings_debug_complete_button">Complete</string>
+    <string name="settings_debug_unlock_button">Unlock</string>
+    <string name="settings_debug_lock_button">Lock</string>
+
     <!-- About screen -->
     <string name="about_title">About</string>
     <string name="about_tagline">A beautiful ancient world hiding underneath a puzzle.</string>

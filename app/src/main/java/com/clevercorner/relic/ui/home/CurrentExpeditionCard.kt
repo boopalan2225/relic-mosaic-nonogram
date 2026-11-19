@@ -41,6 +41,7 @@ import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.ProgressTrack
 import com.clevercorner.relic.ui.common.SquareCorner
 import com.clevercorner.relic.ui.common.goldFrame
+import com.clevercorner.relic.ui.common.heroFrameGradient
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.innerHighlight
 import com.clevercorner.relic.ui.common.rememberThumbnail
@@ -209,7 +210,7 @@ private fun ExpeditionDetails(summary: ExpeditionSummary, modifier: Modifier = M
                 style = RelicTheme.type.progressLabel,
                 color = colors.heroOnSurface,
             )
-            ProgressTrack(summary.fraction)
+            ProgressTrack(summary.fraction, fillBrush = heroFrameGradient())
         }
     }
 }

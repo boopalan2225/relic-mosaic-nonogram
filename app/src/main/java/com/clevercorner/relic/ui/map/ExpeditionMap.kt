@@ -38,7 +38,6 @@ import com.clevercorner.relic.domain.model.plotState
 import com.clevercorner.relic.ui.art.ArtPlacement
 import com.clevercorner.relic.ui.art.drawArtwork
 import com.clevercorner.relic.ui.common.drawCheckGlyph
-import com.clevercorner.relic.ui.common.drawLockGlyph
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.theme.RelicColors
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -73,6 +72,7 @@ fun ExpeditionMap(
 ) {
     val colors = RelicTheme.colors
     val lampPhase = rememberLampPhase()
+    val chroma = rememberPlotChroma(artwork, expedition.grid)
 
     Box(modifier = modifier) {
         Canvas(
@@ -93,6 +93,7 @@ fun ExpeditionMap(
                 expedition = expedition,
                 progress = progress,
                 artwork = artwork,
+                chroma = chroma,
                 colors = colors,
                 staged = true,
                 lampPhase = lampPhase,
@@ -147,9 +148,10 @@ fun ExpeditionMapPreview(
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
+    val chroma = rememberPlotChroma(artwork, expedition.grid)
 
     Canvas(modifier = modifier) {
-        drawExcavation(expedition, progress, artwork, colors, staged = false)
+        drawExcavation(expedition, progress, artwork, chroma, colors, staged = false)
     }
 }
 
@@ -172,6 +174,7 @@ private fun DrawScope.drawExcavation(
     expedition: Expedition,
     progress: ExpeditionProgress,
     artwork: ImageBitmap?,
+    chroma: PlotChroma?,
     colors: RelicColors,
     staged: Boolean,
     lampPhase: Float = LampRest,
@@ -201,7 +204,7 @@ private fun DrawScope.drawExcavation(
             drawArtwork(artwork, placement)
         }
 
-        drawPlotCovers(expedition, progress, placement, metrics, materials, colors, staged, lampPhase)
+        drawPlotCovers(expedition, progress, placement, metrics, materials, chroma, colors, staged, lampPhase)
         drawRestoredSeams(expedition, progress, placement, colors)
         drawTrenchShade(placement, materials)
     }
@@ -227,6 +230,7 @@ private fun DrawScope.drawPlotCovers(
     placement: ArtPlacement,
     metrics: TileMetrics,
     materials: DigMaterials,
+    chroma: PlotChroma?,
     colors: RelicColors,
     staged: Boolean,
     lampPhase: Float,
@@ -236,7 +240,7 @@ private fun DrawScope.drawPlotCovers(
         if (state == PlotState.RESTORED) continue
 
         val patch = placement.uvToRect(expedition.grid.plotUv(plot)).inflate(0.5f)
-        drawSoilPatch(patch, materials, plot)
+        drawSoilPatch(patch, materials, plot, chroma)
 
         val open = staged && state != PlotState.LOCKED
         // The open plot's block is loosened and standing a touch proud of
@@ -250,13 +254,24 @@ private fun DrawScope.drawPlotCovers(
         val bedding = metrics.beddingFor(plot)
         val block = patch.deflate(if (open) bedding * OpenBlockProud else bedding)
         val corner = CornerRadius(metrics.corner)
-        drawStoneBlock(block, corner, materials, metrics, plot, lift = if (open) OpenBlockLift else 0f)
+        drawStoneBlock(
+            block = block,
+            corner = corner,
+            materials = materials,
+            metrics = metrics,
+            plot = plot,
+            chroma = chroma,
+            lift = if (open) OpenBlockLift else 0f,
+        )
+        drawTesserae(patch, block, corner, materials, metrics)
 
         if (!staged) continue
         when (state) {
-            PlotState.LOCKED -> drawEngraved(block.center, materials, metrics.bevel) { at, color ->
-                drawLockGlyph(at, metrics.lock, color)
-            }
+            // Nothing. Thirty-five padlocks were thirty-five captions saying
+            // the same word, and the word was already being said by the one
+            // plot that *does* wear a mark. A buried plot is buried; the
+            // honest picture of that is undisturbed ground.
+            PlotState.LOCKED -> Unit
             PlotState.AVAILABLE -> drawOpenDig(block, corner, metrics, colors, lampPhase, started = false)
             PlotState.IN_PROGRESS -> drawOpenDig(block, corner, metrics, colors, lampPhase, started = true)
             PlotState.RESTORED -> Unit // unreachable: skipped above

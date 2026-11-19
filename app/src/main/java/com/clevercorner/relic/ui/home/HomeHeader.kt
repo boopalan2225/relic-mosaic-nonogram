@@ -55,6 +55,7 @@ internal fun HomeHeader(height: Dp, coins: Int, onOpenCoins: () -> Unit, modifie
         CoinPurse(
             coins = coins,
             onClick = onOpenCoins,
+            shimmer = true,
             modifier = Modifier
                 .align(Alignment.TopEnd)
                 .statusBarsPadding()

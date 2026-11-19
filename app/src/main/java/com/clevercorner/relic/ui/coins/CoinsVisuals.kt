@@ -1,9 +1,12 @@
 package com.clevercorner.relic.ui.coins
 
 import androidx.compose.animation.core.EaseInOutSine
+import androidx.compose.animation.core.InfiniteTransition
 import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.StartOffset
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.keyframes
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -14,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -33,6 +37,7 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.common.FrameInset
 import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.InnerRuleWidth
+import com.clevercorner.relic.ui.common.StarGlyph
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.innerHighlight
@@ -152,3 +157,66 @@ fun GoldGlow(size: Dp, modifier: Modifier = Modifier) {
             ),
     )
 }
+
+/**
+ * Three small stars, twinkling in and out around a medallion on their own
+ * staggered clocks -- the difference between "a coin" and "treasure".
+ *
+ * Purely decorative and looping, so unlike [GoldGlow]'s always-on pulse
+ * this one returns nothing at all when motion is reduced, rather than
+ * freezing mid-twinkle: a star frozen at half-brightness reads as a
+ * rendering bug, where simply not being there reads as intentional.
+ *
+ * Sized off the medallion it decorates, so the same call works for the
+ * wallet's 84dp Treasury coin and Settings' smaller 44dp wallet badge --
+ * one effect, not two hand-tuned copies.
+ */
+@Composable
+fun CoinSparkles(size: Dp, modifier: Modifier = Modifier) {
+    if (!rememberMotionEnabled()) return
+    val colors = RelicTheme.colors
+    val transition = rememberInfiniteTransition(label = "wallet-sparkle")
+    val twinkleA by sparkleAlpha(transition, delayMillis = 0)
+    val twinkleB by sparkleAlpha(transition, delayMillis = 700)
+    val twinkleC by sparkleAlpha(transition, delayMillis = 1400)
+
+    Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
+        Sparkle(twinkleA, size, xFraction = -0.40f, yFraction = -0.36f, tint = colors.gold)
+        Sparkle(twinkleB, size, xFraction = 0.38f, yFraction = -0.06f, tint = colors.gold)
+        Sparkle(twinkleC, size, xFraction = -0.08f, yFraction = 0.40f, tint = colors.gold)
+    }
+}
+
+@Composable
+private fun sparkleAlpha(transition: InfiniteTransition, delayMillis: Int) = transition.animateFloat(
+    initialValue = 0f,
+    targetValue = 0f,
+    animationSpec = infiniteRepeatable(
+        animation = keyframes {
+            durationMillis = SparkleCycleMillis
+            0f at 0
+            1f at SparkleCycleMillis / 3
+            0f at (SparkleCycleMillis * 2) / 3
+        },
+        initialStartOffset = StartOffset(delayMillis),
+    ),
+    label = "sparkle",
+)
+
+@Composable
+private fun Sparkle(alpha: Float, parentSize: Dp, xFraction: Float, yFraction: Float, tint: Color) {
+    Box(
+        modifier = Modifier
+            .offset(x = parentSize * xFraction, y = parentSize * yFraction)
+            .graphicsLayer {
+                this.alpha = alpha
+                val scale = 0.5f + alpha * 0.5f
+                scaleX = scale
+                scaleY = scale
+            },
+    ) {
+        StarGlyph(tint = tint, size = parentSize * 0.16f)
+    }
+}
+
+private const val SparkleCycleMillis = 2200

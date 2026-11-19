@@ -393,6 +393,85 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
     }
 
     /**
+     * Developer Tools only. Jumps one expedition straight to [count]
+     * restored plots, so a tester can see any point on the progress bar --
+     * the starter plot, the halfway point, the last one before completion
+     * -- without clicking through real puzzles to get there.
+     *
+     * Restored plots are taken as indices `0 until count`, which is the
+     * same order [com.clevercorner.relic.domain.model.plotState] would fill
+     * them in on a freshly authored map, not a guarantee that every one of
+     * them is currently *reachable* from the starter plot -- this is a
+     * preview of the progress bar and the unlock rule, not a simulation of
+     * the dig path itself.
+     *
+     * Deliberately touches no coins (see [grantCoins] for that) and drops
+     * the saved board of any plot the new count now covers, so stepping
+     * progress back down again never leaves a restored-looking plot with a
+     * stale in-progress board underneath it.
+     */
+    suspend fun debugSetRestoredPlotCount(expedition: Expedition, count: Int) {
+        val target = count.coerceIn(0, expedition.plotCount)
+        store.updateData { save ->
+            val restored = (0 until target).toList()
+            val restoredSet = restored.toSet()
+            val keptBoards = save.expeditions[expedition.id]?.boards.orEmpty()
+                .filterKeys { puzzleId -> expedition.puzzleIds.indexOf(puzzleId) !in restoredSet }
+            save.withExpedition(expedition.id) { it.copy(restoredPlots = restored, boards = keptBoards) }
+        }
+    }
+
+    /**
+     * Developer Tools only. Grants or revokes the "bought their way in"
+     * flag directly -- the same field [purchaseExpedition] writes, but for
+     * free and with no ledger entry, because a developer flipping this is
+     * not a purchase and a fake "spent 0 coins" line in the wallet would be
+     * exactly the kind of dishonest stand-in this save format avoids
+     * everywhere else.
+     *
+     * Revoking it does **not** guarantee the expedition goes locked again:
+     * see [com.clevercorner.relic.domain.model.unlockedExpeditionIds] --
+     * an expedition that is complete, whose predecessor is complete, or
+     * that the player has ever touched stays open on its own merits
+     * regardless of this flag. That is the real rule in production too, so
+     * a debug tool pretending otherwise would be testing a lie. Use
+     * [debugClearExpedition] to force an expedition locked.
+     */
+    suspend fun debugSetPurchased(expeditionId: String, purchased: Boolean) {
+        store.updateData { save ->
+            val next = if (purchased) {
+                save.purchasedExpeditions + expeditionId
+            } else {
+                save.purchasedExpeditions - expeditionId
+            }
+            save.copy(purchasedExpeditions = next.distinct())
+        }
+    }
+
+    /**
+     * Developer Tools only. Wipes one expedition back to untouched ground
+     * -- its restored plots, saved boards and purchased flag -- without
+     * touching the purse or any other expedition.
+     *
+     * [resetProgress] already does this for the whole catalogue at once;
+     * this is the scalpel version, removing every road
+     * [com.clevercorner.relic.domain.model.unlockedExpeditionIds] could
+     * have opened this one expedition through, which is the only honest
+     * way to force a single expedition locked again. The always-free first
+     * expedition in the catalogue stays unlocked regardless -- clearing it
+     * only clears its dig, which is correct: it was never locked to begin
+     * with.
+     */
+    suspend fun debugClearExpedition(expeditionId: String) {
+        store.updateData { save ->
+            save.copy(
+                expeditions = save.expeditions - expeditionId,
+                purchasedExpeditions = save.purchasedExpeditions - expeditionId,
+            )
+        }
+    }
+
+    /**
      * Developer Tools only (`SettingsScreen.kt`, gated behind
      * `BuildConfig.DEBUG`). Wipes every expedition's progress and the active
      * selection while leaving preferences -- theme, sound, haptics,
