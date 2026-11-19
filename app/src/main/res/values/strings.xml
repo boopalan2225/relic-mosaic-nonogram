@@ -116,6 +116,8 @@
     <string name="museum_title">Museum</string>
     <string name="museum_empty">No expeditions installed yet.</string>
     <string name="museum_provenance">Provenance</string>
+    <string name="museum_coming_soon_title">More expeditions coming soon</string>
+    <string name="museum_coming_soon_body">New digs are being uncovered right now. Keep an eye out, there is more to restore.</string>
 
     <!-- Daily Dig -->
     <string name="daily_dig_title">Daily Dig</string>
