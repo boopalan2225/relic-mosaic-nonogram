@@ -10,14 +10,7 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableFloatStateOf
@@ -34,14 +27,11 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.HeartGlyph
-import com.clevercorner.relic.ui.common.RewardedAdState
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
-import com.clevercorner.relic.ui.common.rememberRewardedAdController
+import com.clevercorner.relic.ui.common.RewardedRefillDialog
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -216,15 +206,18 @@ private fun rememberLastLifePulse(active: Boolean): State<Float> {
 fun OutOfLivesDialog(
     onRestart: () -> Unit,
     onLivesRefilled: () -> Unit,
+    body: String = stringResource(R.string.puzzle_lives_out_body),
+    restartLabel: String = stringResource(R.string.puzzle_lives_out_restart),
 ) {
     val colors = RelicTheme.colors
-    val controller = rememberRewardedAdController()
 
-    AlertDialog(
-        onDismissRequest = {},
-        containerColor = colors.surface,
-        titleContentColor = colors.textPrimary,
-        textContentColor = colors.textSecondary,
+    RewardedRefillDialog(
+        title = stringResource(R.string.puzzle_lives_out_title),
+        body = body,
+        watchLabel = stringResource(R.string.puzzle_lives_out_watch),
+        secondaryLabel = restartLabel,
+        onSecondary = onRestart,
+        onEarned = onLivesRefilled,
         icon = {
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 repeat(LIFE_BUDGET) {
@@ -232,55 +225,6 @@ fun OutOfLivesDialog(
                 }
             }
         },
-        title = {
-            Text(
-                text = stringResource(R.string.puzzle_lives_out_title),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(
-                    text = stringResource(R.string.puzzle_lives_out_body),
-                    style = MaterialTheme.typography.bodyMedium,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth(),
-                )
-                if (controller.state == RewardedAdState.UNAVAILABLE) {
-                    Text(
-                        text = stringResource(R.string.coins_ad_unavailable),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = colors.textSecondary,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { controller.show(onLivesRefilled) },
-                enabled = controller.state == RewardedAdState.READY,
-            ) {
-                Text(
-                    text = stringResource(R.string.puzzle_lives_out_watch),
-                    color = colors.gold,
-                    fontWeight = FontWeight.Bold,
-                )
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onRestart) {
-                Text(
-                    text = stringResource(R.string.puzzle_lives_out_restart),
-                    color = colors.textSecondary,
-                )
-            }
-        },
-        modifier = Modifier.padding(horizontal = 8.dp),
     )
 }
 

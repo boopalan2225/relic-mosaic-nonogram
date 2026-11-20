@@ -3,6 +3,7 @@ package com.clevercorner.relic.ui.common
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -17,6 +18,7 @@ import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
+import kotlinx.coroutines.delay
 
 /** Where a rewarded ad is in its own lifecycle, for the button that offers it. */
 enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
@@ -48,6 +50,10 @@ class RewardedAdController(private val context: Context) {
     var state by mutableStateOf(RewardedAdState.IDLE)
         private set
 
+    /** The SDK's reason for the last failed load, for debug builds to show. */
+    var lastError by mutableStateOf<String?>(null)
+        private set
+
     private var loadedAd: RewardedAd? = null
 
     /** Fetches an ad to have ready. Safe to call repeatedly; a load in flight is not duplicated. */
@@ -61,15 +67,27 @@ class RewardedAdController(private val context: Context) {
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
                     loadedAd = ad
+                    lastError = null
                     state = RewardedAdState.READY
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
+                    // Never silent: "no ad shows" has several causes (no
+                    // network, an emulator image without Play services, a
+                    // wrong unit id, no fill) and the error code is the only
+                    // thing that tells them apart.
+                    Log.w(TAG, "Rewarded ad failed to load: code=${error.code} ${error.message}")
+                    lastError = "code ${error.code}: ${error.message}"
                     loadedAd = null
                     state = RewardedAdState.UNAVAILABLE
                 }
             },
         )
+    }
+
+    /** Lets a failed load be tried again; a no-op in every other state. */
+    fun retry() {
+        if (state == RewardedAdState.UNAVAILABLE) state = RewardedAdState.IDLE
     }
 
     /**
@@ -90,6 +108,7 @@ class RewardedAdController(private val context: Context) {
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
+                Log.w(TAG, "Rewarded ad failed to show: code=${error.code} ${error.message}")
                 loadedAd = null
                 state = RewardedAdState.UNAVAILABLE
             }
@@ -111,10 +130,25 @@ fun rememberRewardedAdController(): RewardedAdController {
     // and re-enter the screen. `load()`'s own guard against an in-flight or
     // already-held ad keeps this from double-fetching.
     LaunchedEffect(controller.state) {
-        if (controller.state == RewardedAdState.IDLE) controller.load()
+        when (controller.state) {
+            RewardedAdState.IDLE -> controller.load()
+            // A failed load used to stay failed for the life of the screen,
+            // so one early miss (network not up yet, SDK still starting)
+            // meant no ad until the player left and came back.
+            RewardedAdState.UNAVAILABLE -> {
+                delay(RETRY_DELAY_MS)
+                controller.retry()
+            }
+            else -> Unit
+        }
     }
     return controller
 }
+
+private const val TAG = "RewardedAd"
+
+/** Long enough not to hammer the ad server, short enough that a dialog left open recovers. */
+private const val RETRY_DELAY_MS = 10_000L
 
 /** Compose's [LocalContext] is routinely a wrapper; the SDK needs the real Activity. */
 private tailrec fun Context.findActivity(): Activity? = when (this) {

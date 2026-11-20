@@ -24,6 +24,11 @@ import androidx.compose.ui.input.pointer.PointerInputScope
  * cost of pinch support: committing a mark the instant a finger lands would
  * leave a stray cell painted every time a second finger arrives a few
  * milliseconds later.
+ *
+ * [onPaintCancel] is what a second finger does to a stroke in progress. It
+ * defaults to [onPaintFinish] -- the expedition's long-standing behaviour --
+ * while the Daily Dig passes a real cancel, because a stroke its player was
+ * abandoning for a pinch must not be committed (section 19).
  */
 suspend fun PointerInputScope.detectBoardGestures(
     onPaintStart: (Offset) -> Unit,
@@ -31,6 +36,7 @@ suspend fun PointerInputScope.detectBoardGestures(
     onPaintFinish: () -> Unit,
     onTap: (Offset) -> Unit,
     onTransform: (pan: Offset, zoom: Float) -> Unit,
+    onPaintCancel: () -> Unit = onPaintFinish,
 ) {
     awaitEachGesture {
         val first = awaitFirstDown(requireUnconsumed = false)
@@ -47,7 +53,7 @@ suspend fun PointerInputScope.detectBoardGestures(
                 // A second finger arrived. Abandon any stroke in progress --
                 // the player is reaching for zoom, not drawing.
                 if (painting) {
-                    onPaintFinish()
+                    onPaintCancel()
                     painting = false
                 }
                 transforming = true

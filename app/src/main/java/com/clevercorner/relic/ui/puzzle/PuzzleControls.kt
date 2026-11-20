@@ -42,10 +42,7 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CrossGlyph
 import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.LampGlyph
-import com.clevercorner.relic.ui.common.PillFill
-import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.RewardedAdState
-import com.clevercorner.relic.ui.common.WreathGlyph
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.rememberRewardedAdController
@@ -128,17 +125,7 @@ private fun HintButton(state: PuzzleUiState, viewModel: PuzzleViewModel) {
         semanticLabel = stringResource(
             if (exhausted) R.string.puzzle_hint_watch else R.string.puzzle_hint,
         ),
-        badge = {
-            HintBadge(
-                count = state.hintsRemaining,
-                modifier = Modifier
-                    .align(Alignment.TopEnd)
-                    // Hung off the icon's corner rather than parked on it.
-                    // At 22dp an 18dp badge sharing the same box is not a
-                    // badge, it is a lid.
-                    .offset(x = BadgeOffsetX, y = BadgeOffsetY),
-            )
-        },
+        badge = { HintCornerBadge(state.hintsRemaining) },
     ) {
         LampGlyph(
             tint = if (exhausted) colors.heroOnSurfaceMuted else colors.gold,
@@ -221,6 +208,21 @@ internal fun IconLabelButton(
             maxLines = 1,
         )
     }
+}
+
+/**
+ * The hint count, hung off the icon's corner rather than parked on it. At
+ * 22dp an 18dp badge sharing the same box is not a badge, it is a lid.
+ * Shared by the expedition and Daily Dig toolbars.
+ */
+@Composable
+internal fun BoxScope.HintCornerBadge(count: Int) {
+    HintBadge(
+        count = count,
+        modifier = Modifier
+            .align(Alignment.TopEnd)
+            .offset(x = BadgeOffsetX, y = BadgeOffsetY),
+    )
 }
 
 /**
@@ -343,86 +345,6 @@ private fun FilledSquareGlyph(tint: Color) {
 }
 
 /**
- * The reward screen, such as it is: solved, saved, and the patch is already
- * on the map.
- *
- * A laurel wreath and a count, then one way onward. There is no score and
- * no stars -- section 1 is firm that nothing here grades the player -- so
- * the celebration is the *picture*, which is sitting uncovered in the tray
- * directly above this card. The card's job is to say "that is yours now"
- * and get out of the way.
- */
-@Composable
-fun RestoredActions(
-    tiles: Int,
-    coinsAwarded: Int,
-    dailyBonusAwarded: Int,
-    dailyStreakAfterClaim: Int?,
-    onBackToMap: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(NoteCorner)
-
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .toolbarSurface(shape)
-            .padding(horizontal = 14.dp, vertical = 12.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            WreathGlyph(colors.gold)
-            Text(
-                text = stringResource(R.string.puzzle_restored),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = colors.heroOnSurface,
-            )
-        }
-        Text(
-            text = stringResource(R.string.puzzle_restored_body, tiles),
-            style = MaterialTheme.typography.bodySmall,
-            color = colors.heroOnSurfaceMuted,
-        )
-        // The pay packet. Shown only when there is one: re-entering a plot
-        // that was already restored pays nothing, and a "+0 coins" would be
-        // a worse lie than silence.
-        if (coinsAwarded > 0) {
-            Text(
-                text = stringResource(R.string.coins_earned, coinsAwarded),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                color = colors.gold,
-            )
-        }
-        // A second line, not folded into the one above: this plot paid
-        // twice today for two different reasons, and the player should be
-        // able to tell "that was the dig" from "that was today's feature"
-        // rather than wonder why the usual reward looked unusually large.
-        if (dailyBonusAwarded > 0) {
-            Text(
-                text = dailyStreakAfterClaim?.let {
-                    stringResource(R.string.daily_bonus_earned_with_streak, dailyBonusAwarded, it)
-                } ?: stringResource(R.string.daily_bonus_earned, dailyBonusAwarded),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.heroOnSurfaceMuted,
-            )
-        }
-        PrimaryActionPill(
-            label = stringResource(R.string.puzzle_back_to_map),
-            onClick = onBackToMap,
-            fill = PillFill.ACTION,
-            laurels = false,
-        )
-    }
-}
-
-/**
  * Section 7's comfortable target, applied to every control on the row.
  *
  * Bumped from the ringed design's 48dp: the icon buttons are no longer
@@ -433,7 +355,7 @@ fun RestoredActions(
  * the taller target. Not more -- the plaque above is height-bound, so every
  * dp here is a dp off the card.
  */
-private val ControlHeight = 60.dp
+internal val ControlHeight = 60.dp
 private val FrameWidth = 1.5.dp
 
 /**

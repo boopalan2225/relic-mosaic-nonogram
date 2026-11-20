@@ -10,7 +10,6 @@ import com.clevercorner.relic.domain.art.MapGrid
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.art.SourceSize
 import com.clevercorner.relic.domain.art.UvRect
-import com.clevercorner.relic.domain.art.patchSidePx
 import com.clevercorner.relic.domain.art.plotUv
 
 /**
@@ -108,14 +107,24 @@ fun plotArtwork(
     grid: MapGrid,
     plot: PlotCoord,
     boardRect: Rect,
-): ArtPlacement {
-    val patchSide = grid.patchSidePx(source)
-    val scale = boardRect.width / patchSide
-    val uv = grid.plotUv(plot)
+): ArtPlacement = cropArtwork(source, grid.plotUv(plot), boardRect)
+
+/**
+ * Places the artwork so that the normalised [crop] exactly covers [target].
+ *
+ * The general form of [plotArtwork]: a plot's patch is just one crop. The
+ * Daily Dig uses it for an authored composition, so a detail of a painting
+ * sits under its board through the same continuous transform -- adjacent
+ * cells show adjacent picture, with nothing per-cell to round or misalign.
+ * The crop is expected to be square in source pixels; scale comes from its
+ * width, so a non-square crop would overflow rather than stretch.
+ */
+fun cropArtwork(source: SourceSize, crop: UvRect, target: Rect): ArtPlacement {
+    val scale = target.width / (crop.width * source.width)
     return ArtPlacement(
         origin = Offset(
-            x = boardRect.left - uv.left * source.width * scale,
-            y = boardRect.top - uv.top * source.height * scale,
+            x = target.left - crop.left * source.width * scale,
+            y = target.top - crop.top * source.height * scale,
         ),
         scale = scale,
         source = source,

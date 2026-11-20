@@ -1,0 +1,204 @@
+package com.clevercorner.relic.domain.daily
+
+import androidx.compose.runtime.Immutable
+import com.clevercorner.relic.domain.art.CellCoord
+import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.LineOrientation
+import com.clevercorner.relic.domain.puzzle.MarkChange
+import com.clevercorner.relic.domain.puzzle.PuzzleMarks
+import com.clevercorner.relic.domain.puzzle.columnRuns
+import com.clevercorner.relic.domain.puzzle.disagrees
+import com.clevercorner.relic.domain.puzzle.rowRuns
+import com.clevercorner.relic.domain.puzzle.withdrawn
+
+/**
+ * The outcome of the player laying marks: the board afterwards (wrong marks
+ * already corrected) and the cells that were wrong, for the heart and flash.
+ */
+data class Placement(val session: DailySession, val mistakes: Set<CellCoord>)
+
+/**
+ * A Daily Dig in progress.
+ *
+ * Plays by the same rule as an expedition board: a mark the answer
+ * disagrees with costs a heart (charged by the caller, once per action) and
+ * is corrected on the spot -- a wrong fill becomes a cross, a wrong cross is
+ * cleared. See [placing]. The answer is therefore read in three places only:
+ * [isSolved], [disagrees] and the correction it drives.
+ *
+ * Immutable: every action returns a new session.
+ */
+@Immutable
+data class DailySession(
+    val challenge: DailyChallenge,
+    val marks: PuzzleMarks,
+    /** Cells still holding an authored provisional mark (Restoration only). */
+    val sketch: Set<CellCoord>,
+    /** Opened Sealed Discovery regions. Monotonic until an explicit restart. */
+    val openRegions: Set<String>,
+    /** Neutral record of assistance. Never a penalty, never a broken badge. */
+    val hintsUsed: Int = 0,
+    /**
+     * Hints earned beyond [HintBudget] (by watching an ad). Part of the
+     * session, and saved with it, so a hint a player earned is still theirs
+     * after leaving the dig -- unlike hearts, which are per visit.
+     */
+    val hintsGranted: Int = 0,
+) {
+    val size: Int get() = challenge.size
+
+    val hintsRemaining: Int get() = (HintBudget + hintsGranted - hintsUsed).coerceAtLeast(0)
+
+    fun withExtraHint(): DailySession = copy(hintsGranted = hintsGranted + 1)
+
+    private val sealed get() = challenge.rules as? ChallengeRules.SealedDiscovery
+
+    fun isAccessible(cell: CellCoord): Boolean =
+        sealed?.let { it.regionAt(cell) in openRegions } ?: true
+
+    fun isSketch(cell: CellCoord): Boolean = cell in sketch
+
+    /**
+     * Filled squares against what the visible clues add up to, `0f..1f`.
+     * Counts marks, right or wrong, so it says how much is down, never how
+     * much is correct.
+     */
+    val fillProgress: Float
+        get() {
+            val total = challenge.visibleFillTotal.coerceAtLeast(1)
+            return (marks.countOf(CellMark.FILLED).toFloat() / total).coerceIn(0f, 1f)
+        }
+
+    /** Whether [mark] on [cell] contradicts the answer. */
+    fun disagrees(cell: CellCoord, mark: CellMark): Boolean = challenge.solution.disagrees(cell, mark)
+
+    /** Every region open and the filled marks exactly the answer's. */
+    val isSolved: Boolean
+        get() {
+            if (sealed?.regions?.toSet()?.let(openRegions::containsAll) == false) return false
+            for (y in 0 until size) {
+                for (x in 0 until size) {
+                    if ((marks[x, y] == CellMark.FILLED) != challenge.solution.isFilled(x, y)) return false
+                }
+            }
+            return true
+        }
+
+    /**
+     * Visible lines whose filled marks match their visible clue.
+     *
+     * A local, clue-only comparison: a satisfied line can still be wrong for
+     * the board, so this says nothing about the answer. Hidden lines are
+     * never reported -- their satisfaction would be a correctness oracle.
+     */
+    val satisfiedRows: Set<Int>
+        get() = (0 until size).filterTo(mutableSetOf()) { y ->
+            challenge.isClueVisible(LineOrientation.ROW, y) && marks.rowRuns(y) == challenge.clues.rows[y]
+        }
+
+    val satisfiedColumns: Set<Int>
+        get() = (0 until size).filterTo(mutableSetOf()) { x ->
+            challenge.isClueVisible(LineOrientation.COLUMN, x) &&
+                marks.columnRuns(x) == challenge.clues.columns[x]
+        }
+
+    /** The next covering the player can work towards, for the status line and marker. */
+    val nextRelease: Release?
+        get() = sealed?.releases?.firstOrNull { release ->
+            release.region !in openRegions && release.line.cells(size).all(::isAccessible)
+        }
+
+    /**
+     * Writes marks the caller vouches for (a hint). Inaccessible cells and
+     * no-ops are dropped; an action that changes nothing returns this
+     * session untouched, so it triggers no save. Writing a sketch cell's own
+     * mark is not a no-op: it adopts the claim as the player's.
+     */
+    fun applying(changes: List<MarkChange>, asHint: Boolean = false): DailySession {
+        val written = write(changes)
+        if (written === this) return this
+        return written.copy(hintsUsed = hintsUsed + if (asHint) 1 else 0).withReleases()
+    }
+
+    /**
+     * Writes the player's own marks, then corrects the wrong ones.
+     *
+     * Order matters: corrections land **before** releases are checked, so a
+     * wrong mark can never be what lifts a covering.
+     */
+    fun placing(changes: List<MarkChange>): Placement {
+        val written = write(changes)
+        val mistakes = changes
+            .filter { isAccessible(it.cell) && disagrees(it.cell, it.to) }
+            .mapTo(mutableSetOf()) { it.cell }
+        if (written === this && mistakes.isEmpty()) return Placement(this, emptySet())
+        val corrections = mistakes.map { MarkChange(it, written.marks[it], written.marks[it].withdrawn()) }
+        val corrected = written.copy(marks = written.marks.with(corrections))
+        return Placement(corrected.withReleases(), mistakes)
+    }
+
+    private fun write(changes: List<MarkChange>): DailySession {
+        val effective = changes
+            .filter { isAccessible(it.cell) && (marks[it.cell] != it.to || isSketch(it.cell)) }
+            .distinctBy { it.cell }
+        if (effective.isEmpty()) return this
+        return copy(
+            marks = marks.with(effective.map { MarkChange(it.cell, marks[it.cell], it.to) }),
+            // Any cell the player or a hint writes stops being a pencilled claim.
+            sketch = sketch - effective.mapTo(mutableSetOf()) { it.cell },
+        )
+    }
+
+    /** Back to the authored starting state. Assistance history is kept. */
+    fun restarted(): DailySession =
+        start(challenge).copy(hintsUsed = hintsUsed, hintsGranted = hintsGranted)
+
+    /**
+     * Opens every region whose release line is fully accessible, fully
+     * resolved (each cell explicitly filled or crossed) and matches its
+     * visible clue. Clue-local, never answer-based. Repeats so a chain of
+     * releases resolves in one action.
+     */
+    private fun withReleases(): DailySession {
+        val rules = sealed ?: return this
+        var opened = openRegions
+        var progressed = true
+        while (progressed) {
+            progressed = false
+            for (release in rules.releases) {
+                if (release.region in opened) continue
+                val cells = release.line.cells(size)
+                if (!cells.all { rules.regionAt(it) in opened }) continue
+                if (cells.any { marks[it] == CellMark.UNKNOWN }) continue
+                val (runs, clue) = when (release.line.orientation) {
+                    LineOrientation.ROW -> marks.rowRuns(release.line.index) to challenge.clues.rows[release.line.index]
+                    LineOrientation.COLUMN ->
+                        marks.columnRuns(release.line.index) to challenge.clues.columns[release.line.index]
+                }
+                if (runs != clue) continue
+                opened = opened + release.region
+                progressed = true
+            }
+        }
+        return if (opened == openRegions) this else copy(openRegions = opened)
+    }
+
+    companion object {
+        /** Hints every dig starts with. Two, matching the expedition board. */
+        const val HintBudget = 2
+
+        fun start(challenge: DailyChallenge): DailySession {
+            val restoration = challenge.rules as? ChallengeRules.Restoration
+            val marks = restoration?.sketch ?: PuzzleMarks.empty(challenge.size)
+            val sketch = buildSet {
+                if (restoration != null) {
+                    for (y in 0 until challenge.size) for (x in 0 until challenge.size) {
+                        if (marks[x, y] != CellMark.UNKNOWN) add(CellCoord(x, y))
+                    }
+                }
+            }
+            val open = (challenge.rules as? ChallengeRules.SealedDiscovery)?.initiallyOpen.orEmpty()
+            return DailySession(challenge, marks, sketch, open)
+        }
+    }
+}

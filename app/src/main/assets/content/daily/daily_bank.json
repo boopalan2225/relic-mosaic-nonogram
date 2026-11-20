@@ -1,0 +1,484 @@
+{
+ "schemaVersion": 1,
+ "boardSize": 10,
+ "compositions": [
+  {
+   "id": "olive_harvest",
+   "artId": "amphora_olive",
+   "crop": [
+    0.186,
+    0.26,
+    0.85,
+    0.7027
+   ],
+   "subject": "The olive harvest",
+   "note": "Two figures gather olives beneath a painted tree."
+  },
+  {
+   "id": "amphora_neck",
+   "artId": "amphora_olive",
+   "crop": [
+    0.117,
+    0.078,
+    0.879,
+    0.586
+   ],
+   "subject": "Neck and handles",
+   "note": "Lotus buds and a running scroll crown the vessel."
+  },
+  {
+   "id": "galley_sail",
+   "artId": "galley_harbor",
+   "crop": [
+    0.088,
+    0.047,
+    0.83,
+    0.9374
+   ],
+   "subject": "The galley under sail",
+   "note": "Oars out and sail full, bound for the harbour."
+  },
+  {
+   "id": "harbour_temple",
+   "artId": "galley_harbor",
+   "crop": [
+    0.625,
+    0.141,
+    0.996,
+    0.5862
+   ],
+   "subject": "The harbour temple",
+   "note": "Columns and cypress above the harbour wall."
+  },
+  {
+   "id": "two_dolphins",
+   "artId": "dolphins_courtyard",
+   "crop": [
+    0.117,
+    0.078,
+    0.898,
+    0.859
+   ],
+   "subject": "Two dolphins",
+   "note": "A pair of dolphins leaping through curling waves."
+  },
+  {
+   "id": "lotus_offering",
+   "artId": "lotus_nile",
+   "crop": [
+    0.508,
+    0.374,
+    0.918,
+    0.7157
+   ],
+   "subject": "The lotus offering",
+   "note": "A blue lotus raised above the river."
+  },
+  {
+   "id": "queen_profile",
+   "artId": "lotus_nile",
+   "crop": [
+    0.117,
+    0.13,
+    0.664,
+    0.5858
+   ],
+   "subject": "A royal profile",
+   "note": "A queen in a striped headdress, crowned by a cobra."
+  },
+  {
+   "id": "leaping_stags",
+   "artId": "bowl_stags",
+   "crop": [
+    0.129,
+    0.078,
+    0.871,
+    0.82
+   ],
+   "subject": "Leaping stags",
+   "note": "Two stags in full stride around a painted bowl."
+  },
+  {
+   "id": "laurel_crown",
+   "artId": "muse_laurel",
+   "crop": [
+    0.176,
+    0.117,
+    0.781,
+    0.722
+   ],
+   "subject": "The laurel crown",
+   "note": "Golden laurel leaves set in a muse's hair."
+  }
+ ],
+ "challenges": [
+  {
+   "id": "restoration-001",
+   "contentVersion": 1,
+   "kind": "restoration",
+   "compositionId": "olive_harvest",
+   "title": "An Uncertain Sketch",
+   "narrative": "The first survey misplaced a few marks. The surviving clues can set it right.",
+   "completionNote": "The harvest scene, restored from a careless first survey.",
+   "rows": [
+    "1011101101",
+    "0100100011",
+    "0100111100",
+    "0010100100",
+    "0001111011",
+    "0001000111",
+    "1110100001",
+    "0111001111",
+    "0110001000",
+    "1110110001"
+   ],
+   "rounds": 5,
+   "restoration": {
+    "sketchRows": [
+     ".........x",
+     "..#.......",
+     ".......#..",
+     "x...x..#x.",
+     "..........",
+     "..........",
+     "....#..#..",
+     "..........",
+     "..#.......",
+     ".........."
+    ]
+   }
+  },
+  {
+   "id": "sealed-001",
+   "contentVersion": 1,
+   "kind": "sealed_discovery",
+   "compositionId": "galley_sail",
+   "title": "Beneath the Harbour Floor",
+   "narrative": "Hardened sediment covers the lower trench. Record the exposed edge to loosen it.",
+   "completionNote": "Sail and oars, freed from the harbour silt.",
+   "rows": [
+    "1100101010",
+    "1000011111",
+    "1110011111",
+    "1111101001",
+    "1100010001",
+    "1010000011",
+    "0110011001",
+    "1001010001",
+    "1011000001",
+    "1100000010"
+   ],
+   "rounds": 5,
+   "sealed": {
+    "regionRows": [
+     "aaaaaaaaaa",
+     "aaaaaaaaaa",
+     "aaaaaaaaaa",
+     "bbbbbbbbbb",
+     "bbbbbbbbbb",
+     "bbbbbbbbbb",
+     "bbbbbbbbbb",
+     "cccccccccc",
+     "cccccccccc",
+     "cccccccccc"
+    ],
+    "initialOpen": [
+     "a"
+    ],
+    "releases": [
+     {
+      "axis": "row",
+      "index": 2,
+      "region": "b"
+     },
+     {
+      "axis": "row",
+      "index": 3,
+      "region": "c"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lost-001",
+   "contentVersion": 1,
+   "kind": "lost_records",
+   "compositionId": "two_dolphins",
+   "title": "The Salt-Worn Tablet",
+   "narrative": "Salt has erased part of the inscription. The surviving records still tell the whole story.",
+   "completionNote": "The courtyard dolphins, recovered from a damaged record.",
+   "rows": [
+    "0010011000",
+    "1011010011",
+    "0111110001",
+    "1011110110",
+    "1010100001",
+    "1101011010",
+    "0111101100",
+    "1100010110",
+    "0001010010",
+    "1101010001"
+   ],
+   "rounds": 5,
+   "lost": {
+    "hiddenRows": [],
+    "hiddenColumns": [
+     2,
+     5
+    ]
+   }
+  },
+  {
+   "id": "restoration-002",
+   "contentVersion": 1,
+   "kind": "restoration",
+   "compositionId": "leaping_stags",
+   "title": "The Apprentice's Tracing",
+   "narrative": "An apprentice traced this frieze in a hurry. Some strokes are true; some are not.",
+   "completionNote": "The stags run again, their tracing corrected.",
+   "rows": [
+    "1111001110",
+    "0001101000",
+    "0101010100",
+    "0100101110",
+    "0101010011",
+    "1111011011",
+    "0111011000",
+    "1011110010",
+    "1011011101",
+    "1010110011"
+   ],
+   "rounds": 3,
+   "restoration": {
+    "sketchRows": [
+     "#.........",
+     "......#..#",
+     "..........",
+     ".##.......",
+     "..........",
+     "..#.......",
+     "..........",
+     "#.........",
+     "........#.",
+     ".....x..#."
+    ]
+   }
+  },
+  {
+   "id": "sealed-002",
+   "contentVersion": 1,
+   "kind": "sealed_discovery",
+   "compositionId": "queen_profile",
+   "title": "The Buried Chamber",
+   "narrative": "Packed earth hides the far side of the chamber. Clear the exposed edge to open the way.",
+   "completionNote": "A royal profile, brought out of the dark.",
+   "rows": [
+    "1110111111",
+    "0001010011",
+    "1100101101",
+    "1010000011",
+    "1001110100",
+    "1110010011",
+    "1110010101",
+    "0100100101",
+    "0100011001",
+    "1000110100"
+   ],
+   "rounds": 4,
+   "sealed": {
+    "regionRows": [
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc",
+     "aaabbbbccc"
+    ],
+    "initialOpen": [
+     "a"
+    ],
+    "releases": [
+     {
+      "axis": "column",
+      "index": 2,
+      "region": "b"
+     },
+     {
+      "axis": "column",
+      "index": 6,
+      "region": "c"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lost-002",
+   "contentVersion": 1,
+   "kind": "lost_records",
+   "compositionId": "laurel_crown",
+   "title": "A Weathered Ledger",
+   "narrative": "Rain wore away several lines of the record. What survives is enough.",
+   "completionNote": "The laurel crown, its ledger made whole.",
+   "rows": [
+    "0111001011",
+    "1100010011",
+    "1011110101",
+    "1111010111",
+    "1000000011",
+    "0100110010",
+    "1011101110",
+    "1011000010",
+    "1110111100",
+    "1100001011"
+   ],
+   "rounds": 3,
+   "lost": {
+    "hiddenRows": [],
+    "hiddenColumns": [
+     1,
+     6,
+     7
+    ]
+   }
+  },
+  {
+   "id": "restoration-003",
+   "contentVersion": 1,
+   "kind": "restoration",
+   "compositionId": "amphora_neck",
+   "title": "Second Opinions",
+   "narrative": "Two surveyors disagreed about this vessel. Their pencilled marks still sit on the grid.",
+   "completionNote": "The vessel's crown, settled at last.",
+   "rows": [
+    "1010011101",
+    "1010110000",
+    "1000011100",
+    "1111101110",
+    "0011001111",
+    "1010101110",
+    "0001100100",
+    "0011001101",
+    "1001100011",
+    "1100001011"
+   ],
+   "rounds": 3,
+   "restoration": {
+    "sketchRows": [
+     ".........#",
+     "..........",
+     ".#..#.....",
+     ".......x.x",
+     "....x.x...",
+     "......#...",
+     ".....x....",
+     "x.........",
+     "..........",
+     ".........."
+    ]
+   }
+  },
+  {
+   "id": "sealed-003",
+   "contentVersion": 1,
+   "kind": "sealed_discovery",
+   "compositionId": "harbour_temple",
+   "title": "Under the Temple Steps",
+   "narrative": "Fallen stone covers the lower steps. Each recorded course loosens the next.",
+   "completionNote": "The harbour temple, standing clear of the rubble.",
+   "rows": [
+    "1010010100",
+    "0000011100",
+    "1010111111",
+    "0111100010",
+    "1011101111",
+    "1001011010",
+    "1111001010",
+    "0111111110",
+    "0110110001",
+    "0010011010"
+   ],
+   "rounds": 3,
+   "sealed": {
+    "regionRows": [
+     "aaaaaaaaaa",
+     "aaaaaaaaaa",
+     "aaaaaaaaaa",
+     "bbbbbbbbbb",
+     "bbbbbbbbbb",
+     "bbbbbbbbbb",
+     "bbbbbbbbbb",
+     "cccccccccc",
+     "cccccccccc",
+     "cccccccccc"
+    ],
+    "initialOpen": [
+     "a"
+    ],
+    "releases": [
+     {
+      "axis": "row",
+      "index": 2,
+      "region": "b"
+     },
+     {
+      "axis": "row",
+      "index": 4,
+      "region": "c"
+     }
+    ]
+   }
+  },
+  {
+   "id": "lost-003",
+   "contentVersion": 1,
+   "kind": "lost_records",
+   "compositionId": "lotus_offering",
+   "title": "Fragments of the Lotus Hymn",
+   "narrative": "Only parts of the hymn's tally survive. Follow the crossings to recover the rest.",
+   "completionNote": "The lotus offering, its hymn recovered.",
+   "rows": [
+    "0000101011",
+    "0001010110",
+    "0010100110",
+    "0101011111",
+    "0001110111",
+    "0101011100",
+    "0100111001",
+    "1001100111",
+    "0100101001",
+    "0011110111"
+   ],
+   "rounds": 5,
+   "lost": {
+    "hiddenRows": [
+     5,
+     6
+    ],
+    "hiddenColumns": []
+   }
+  }
+ ],
+ "schedule": {
+  "version": 1,
+  "epochs": [
+   {
+    "start": "2026-11-16",
+    "challengeIds": [
+     "restoration-001",
+     "sealed-001",
+     "lost-001",
+     "restoration-002",
+     "sealed-002",
+     "lost-002",
+     "restoration-003",
+     "sealed-003",
+     "lost-003"
+    ]
+   }
+  ]
+ }
+}

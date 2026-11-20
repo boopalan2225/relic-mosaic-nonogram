@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui.common
 
+import android.util.Log
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
@@ -7,9 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import com.google.android.gms.ads.AdListener
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
+import com.google.android.gms.ads.LoadAdError
 
 /**
  * The one ad slot for the whole app -- a real AdMob banner, not a reserved
@@ -46,6 +49,11 @@ fun AdBanner(modifier: Modifier = Modifier) {
             AdView(context).apply {
                 setAdSize(AdSize.BANNER)
                 adUnitId = TEST_AD_UNIT_ID
+                adListener = object : AdListener() {
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        Log.w(TAG, "Banner failed to load: code=${error.code} ${error.message}")
+                    }
+                }
                 loadAd(AdRequest.Builder().build())
             }
         },
@@ -59,4 +67,6 @@ fun AdBanner(modifier: Modifier = Modifier) {
  * TODO(RELEASE-KEYS): replace with Relic's real banner ad unit id, together
  * with the AdMob App ID in AndroidManifest.xml.
  */
+private const val TAG = "AdBanner"
+
 private const val TEST_AD_UNIT_ID = "ca-app-pub-3940256099942544/6300978111"

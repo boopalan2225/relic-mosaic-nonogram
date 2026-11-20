@@ -46,6 +46,8 @@ import com.clevercorner.relic.ui.catalog.CategoriesScreen
 import com.clevercorner.relic.ui.catalog.CategoryExpeditionsScreen
 import com.clevercorner.relic.ui.daily.DailyDigScreen
 import com.clevercorner.relic.ui.daily.DailyDigViewModel
+import com.clevercorner.relic.ui.daily.DailyJournalScreen
+import com.clevercorner.relic.ui.daily.DailyJournalViewModel
 import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
@@ -74,6 +76,7 @@ private object Routes {
     const val MUSEUM = "museum"
     const val COINS = "coins"
     const val DAILY_DIG = "daily_dig"
+    const val DAILY_JOURNAL = "daily_journal"
     const val ARCHIVE = "archive"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
@@ -173,7 +176,7 @@ private fun RelicNavGraph(
     // ad rail below uses to decide whether to apply the gesture-bar inset,
     // and those two never carry an ad and clear the bar themselves.
     val bleedsPastSystemBars: (String?) -> Boolean = { route ->
-        route == Routes.HOME || route == Routes.MAP || route == Routes.PUZZLE
+        route == Routes.HOME || route == Routes.MAP || route == Routes.PUZZLE || route == Routes.DAILY_DIG
     }
 
     // Collected once up here rather than inside the Settings-only block
@@ -272,11 +275,24 @@ private fun RelicNavGraph(
                 )
             }
 
-            screen(Routes.DAILY_DIG) {
+            screen(Routes.DAILY_DIG, bleeds = true) {
                 DailyDigScreen(
                     viewModel = viewModel(factory = DailyDigViewModel.factory(container)),
+                    artwork = container.artwork,
+                    // Same contract as the puzzle screen: the ad rail below
+                    // carries the gesture-bar clearance when it is there.
+                    reservesNavigationBarSpace = !adsEnabled,
                     onBack = goBack,
                     onSettings = { navController.navigate(Routes.SETTINGS) },
+                    onJournal = { navController.navigate(Routes.DAILY_JOURNAL) },
+                )
+            }
+
+            screen(Routes.DAILY_JOURNAL) {
+                DailyJournalScreen(
+                    viewModel = viewModel(factory = DailyJournalViewModel.factory(container)),
+                    artwork = container.artwork,
+                    onBack = goBack,
                 )
             }
 
@@ -593,15 +609,15 @@ private fun RelicNavGraph(
 }
 
 /**
- * The only screens that carry the banner: a dig in progress (the map) and a
- * puzzle being solved. Everywhere else -- Home, Settings, the Wallet, the
+ * The only screens that carry the banner: a dig in progress (the map), a
+ * puzzle being solved and the Daily Dig board. Everywhere else -- Home, Settings, the Wallet, the
  * Museum -- is somewhere the player is choosing or reading, and an ad there
  * costs goodwill for no attention worth selling.
  *
  * Both are painted screens that already inset their own controls, which is
  * what lets the rail apply the gesture-bar inset itself.
  */
-private val AdRoutes = setOf(Routes.MAP, Routes.PUZZLE)
+private val AdRoutes = setOf(Routes.MAP, Routes.PUZZLE, Routes.DAILY_DIG)
 
 /**
  * The ad rail's height: the 50dp banner plus the 6dp of breathing room it

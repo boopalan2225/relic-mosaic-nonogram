@@ -88,13 +88,27 @@ fun measureClueGutters(
     session: PuzzleSession,
     measurer: TextMeasurer,
     style: TextStyle,
+): ClueGutters = measureClueGutters(
+    rowTexts = session.clues.rows.map { it.asRowText() },
+    columnTexts = session.clues.columns.map { it.asColumnText() },
+    measurer = measurer,
+    style = style,
+)
+
+/**
+ * The same measurement over already-formatted clue text, for boards whose
+ * gutters show something other than the full clues -- a Lost Records slot
+ * has to reserve the room its *placeholder* needs, never the room its
+ * hidden runs would have needed, or the gutter would leak the answer.
+ */
+fun measureClueGutters(
+    rowTexts: List<String>,
+    columnTexts: List<String>,
+    measurer: TextMeasurer,
+    style: TextStyle,
 ): ClueGutters = ClueGutters(
-    rowWidth = session.clues.rows
-        .maxOf { measurer.measure(it.asRowText(), style).size.width }
-        .toFloat(),
-    columnHeight = session.clues.columns
-        .maxOf { measurer.measure(it.asColumnText(), style).size.height }
-        .toFloat(),
+    rowWidth = rowTexts.maxOf { measurer.measure(it, style).size.width }.toFloat(),
+    columnHeight = columnTexts.maxOf { measurer.measure(it, style).size.height }.toFloat(),
 )
 
 /**
@@ -593,15 +607,37 @@ fun DrawScope.drawClues(
     style: TextStyle,
     doneStyle: TextStyle,
 ) {
-    val cluePad = layout.cellSize * CluePadCells
     val satisfiedRows = session.satisfiedRows
     val satisfiedColumns = session.satisfiedColumns
+    drawClueTexts(
+        layout = layout,
+        measurer = measurer,
+        rowTexts = session.clues.rows.map { it.asRowText() },
+        columnTexts = session.clues.columns.map { it.asColumnText() },
+        rowStyle = { y -> if (y in satisfiedRows) doneStyle else style },
+        columnStyle = { x -> if (x in satisfiedColumns) doneStyle else style },
+    )
+}
 
-    session.clues.rows.forEachIndexed { y, clue ->
-        val measured = measurer.measure(
-            text = clue.asRowText(),
-            style = if (y in satisfiedRows) doneStyle else style,
-        )
+/**
+ * Positions already-formatted clue text in the gutters, one style per line.
+ *
+ * The layout half of [drawClues], shared so a board with its own idea of
+ * what each gutter says (the Daily Dig's missing inscriptions) still lines
+ * its numbers up with exactly the same arithmetic.
+ */
+fun DrawScope.drawClueTexts(
+    layout: BoardLayout,
+    measurer: TextMeasurer,
+    rowTexts: List<String>,
+    columnTexts: List<String>,
+    rowStyle: (Int) -> TextStyle,
+    columnStyle: (Int) -> TextStyle,
+) {
+    val cluePad = layout.cellSize * CluePadCells
+
+    rowTexts.forEachIndexed { y, text ->
+        val measured = measurer.measure(text = text, style = rowStyle(y))
         val top = layout.boardRect.top + y * layout.cellSize +
             (layout.cellSize - measured.size.height) / 2f
         val left = layout.boardRect.left - cluePad - measured.size.width
@@ -613,11 +649,10 @@ fun DrawScope.drawClues(
         drawText(textLayoutResult = measured, topLeft = Offset(left, top))
     }
 
-    session.clues.columns.forEachIndexed { x, clue ->
-        val lineStyle = if (x in satisfiedColumns) doneStyle else style
+    columnTexts.forEachIndexed { x, text ->
         val measured = measurer.measure(
-            text = clue.asColumnText(),
-            style = lineStyle.copy(textAlign = TextAlign.Center),
+            text = text,
+            style = columnStyle(x).copy(textAlign = TextAlign.Center),
             constraints = Constraints(maxWidth = layout.cellSize.toInt().coerceAtLeast(1)),
         )
         val left = layout.boardRect.left + x * layout.cellSize +
@@ -628,8 +663,8 @@ fun DrawScope.drawClues(
     }
 }
 
-private fun LineClue.asRowText(): String =
+internal fun LineClue.asRowText(): String =
     if (isEmpty) "0" else runs.joinToString(" ")
 
-private fun LineClue.asColumnText(): String =
+internal fun LineClue.asColumnText(): String =
     if (isEmpty) "0" else runs.joinToString("\n")

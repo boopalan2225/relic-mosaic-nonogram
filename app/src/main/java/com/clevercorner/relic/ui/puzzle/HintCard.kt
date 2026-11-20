@@ -57,6 +57,12 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  */
 @Composable
 fun HintCard(hint: HintResult, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    HintCard(message = hint.explain(), onDismiss = onDismiss, modifier = modifier)
+}
+
+/** The same card around any explanation, for boards with their own hint vocabulary. */
+@Composable
+fun HintCard(message: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(12.dp)
 
@@ -75,7 +81,7 @@ fun HintCard(hint: HintResult, onDismiss: () -> Unit, modifier: Modifier = Modif
         LampGlyph(colors.gold, Modifier.padding(top = 2.dp))
 
         Text(
-            text = hint.explain(),
+            text = message,
             style = MaterialTheme.typography.bodySmall,
             color = colors.heroOnSurface,
             modifier = Modifier.weight(1f),
@@ -98,7 +104,7 @@ private fun HintResult.explain(): String = when (this) {
 }
 
 @Composable
-private fun Deduction.explain(): String {
+internal fun Deduction.explain(): String {
     val line = when (orientation) {
         LineOrientation.ROW -> stringResource(R.string.hint_line_row, lineIndex + 1)
         LineOrientation.COLUMN -> stringResource(R.string.hint_line_column, lineIndex + 1)

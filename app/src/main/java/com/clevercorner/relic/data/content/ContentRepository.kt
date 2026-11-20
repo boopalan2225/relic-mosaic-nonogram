@@ -7,8 +7,7 @@ import com.clevercorner.relic.domain.art.SourceSize
 import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.domain.model.CategoryGroup
-import com.clevercorner.relic.domain.model.DailyArtifact
-import com.clevercorner.relic.domain.model.DailyAssemblage
+import com.clevercorner.relic.domain.daily.DailyBank
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.puzzle.PuzzleSolution
 import kotlinx.coroutines.CoroutineDispatcher
@@ -77,8 +76,8 @@ class ContentRepository(
     private val bankLock = Mutex()
     private val banks = mutableMapOf<String, Map<String, PuzzleSolution>>()
 
-    private val assemblageLock = Mutex()
-    private var assemblage: DailyAssemblage? = null
+    private val dailyLock = Mutex()
+    private var dailyBank: DailyBank? = null
 
     suspend fun catalog(): Catalog = catalogLock.withLock {
         catalog ?: loadCatalog().also { catalog = it }
@@ -132,41 +131,22 @@ class ContentRepository(
         }
 
     /**
-     * The Daily Dig assemblage, or `null` if none is installed.
+     * The Daily Dig bank, or a failure explaining why it is unavailable.
      *
-     * **`null` is a first-class answer, not an error.** The same rule the
-     * monthly mural will live under: a build with no daily content must
-     * degrade to a screen that says so, never to a crash. A missing
-     * assemblage is the normal state of a build that has not shipped one
-     * yet, and the caller is expected to cope rather than the loader to
-     * pretend otherwise.
-     *
-     * One assemblage for now, because one is what exists. When there are
-     * twelve this grows a month parameter and every caller keeps working,
-     * precisely because they already handle the absent case.
+     * A failure is a first-class answer, not a crash (section 23): a build
+     * without a bank, or with one this version cannot read, degrades to a
+     * calm unavailable screen with Retry. Only a successful load is cached,
+     * so Retry genuinely retries.
      */
-    suspend fun dailyAssemblage(): DailyAssemblage? = assemblageLock.withLock {
-        assemblage ?: loadAssemblage()?.also { assemblage = it }
+    suspend fun dailyBank(): Result<DailyBank> = dailyLock.withLock {
+        dailyBank?.let { return@withLock Result.success(it) }
+        runCatching { loadDailyBank() }.onSuccess { dailyBank = it }
     }
 
-    private suspend fun loadAssemblage(): DailyAssemblage? = withContext(io) {
-        val raw = runCatching { readAsset(DAILY_PATH) }.getOrNull() ?: return@withContext null
-        val dto = json.decodeFromString<DailyAssemblageDto>(raw)
-        DailyAssemblage(
-            site = dto.site,
-            artifacts = dto.artifacts.map { artifact ->
-                DailyArtifact(
-                    id = artifact.id,
-                    name = artifact.name,
-                    note = artifact.note,
-                    // Throws on a malformed grid, deliberately. A missing
-                    // file is a shipping decision; a corrupt one is a bug,
-                    // and it should be loud at load rather than drawn as a
-                    // subtly wrong silhouette.
-                    solution = PuzzleSolution.fromRowStrings(artifact.rows),
-                )
-            },
-        )
+    private suspend fun loadDailyBank(): DailyBank {
+        val artById = catalog().expeditions.associate { it.art.id to it.art }
+        val raw = withContext(io) { readAsset(DAILY_PATH) }
+        return json.decodeFromString<DailyBankDto>(raw).toDomain(artById)
     }
 
     private fun readAsset(path: String): String =
@@ -175,7 +155,7 @@ class ContentRepository(
     private companion object {
         const val MANIFEST_PATH = "content/manifest.json"
         const val PUZZLE_DIR = "content/puzzles"
-        const val DAILY_PATH = "content/daily_harbour.json"
+        const val DAILY_PATH = "content/daily/daily_bank.json"
     }
 }
 

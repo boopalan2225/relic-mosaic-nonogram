@@ -53,11 +53,7 @@ data class PuzzleSession(
      * [CellMark.UNKNOWN] is never wrong: clearing a cell withdraws a
      * claim, and withdrawing a claim cannot be a mistake.
      */
-    fun disagrees(cell: CellCoord, mark: CellMark): Boolean = when (mark) {
-        CellMark.FILLED -> !solution.isFilled(cell)
-        CellMark.CROSSED -> solution.isFilled(cell)
-        CellMark.UNKNOWN -> false
-    }
+    fun disagrees(cell: CellCoord, mark: CellMark): Boolean = solution.disagrees(cell, mark)
 
     /**
      * A mark the answer disagrees with.
@@ -110,8 +106,7 @@ data class PuzzleSession(
     fun withMistakesCorrected(): PuzzleSession {
         val corrections = mistakes.map { cell ->
             val from = marks[cell]
-            val to = if (from == CellMark.FILLED) CellMark.CROSSED else CellMark.UNKNOWN
-            MarkChange(cell, from, to)
+            MarkChange(cell, from, from.withdrawn())
         }
         if (corrections.isEmpty()) return this
         return copy(marks = marks.with(corrections))

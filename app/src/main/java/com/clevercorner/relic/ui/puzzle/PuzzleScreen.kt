@@ -32,9 +32,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -83,6 +85,8 @@ fun PuzzleScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
+    // Where the patch sits on the board, so the finish can lift it from there.
+    var artBounds by remember { mutableStateOf<Rect?>(null) }
 
     Box(
         modifier = modifier
@@ -101,8 +105,12 @@ fun PuzzleScreen(
                     .padding(32.dp),
             )
 
-            else -> PuzzleContent(state, viewModel, onBackToMap, onSettings, reservesNavigationBarSpace)
+            else -> PuzzleContent(
+                state, viewModel, onBackToMap, onSettings, reservesNavigationBarSpace, { artBounds = it },
+            )
         }
+
+        if (state.isComplete) PuzzleCelebration(state, artBounds, onBackToMap)
 
         if (state.isOutOfLives) {
             OutOfLivesDialog(
@@ -120,6 +128,7 @@ private fun PuzzleContent(
     onBackToMap: () -> Unit,
     onSettings: () -> Unit,
     reservesNavigationBarSpace: Boolean,
+    onArtBounds: (Rect) -> Unit,
 ) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
@@ -216,6 +225,7 @@ private fun PuzzleContent(
                         measurer = measurer,
                         clueStyle = clueStyle,
                         clueDoneStyle = clueDoneStyle,
+                        onArtBounds = onArtBounds,
                     )
                 }
             }
@@ -242,17 +252,8 @@ private fun PuzzleContent(
                 HintCard(hint = hint, onDismiss = viewModel::dismissHint)
             }
 
-            if (state.isComplete) {
-                RestoredActions(
-                    tiles = session.targetCount,
-                    coinsAwarded = state.coinsAwarded,
-                    dailyBonusAwarded = state.dailyBonusAwarded,
-                    dailyStreakAfterClaim = state.dailyStreakAfterClaim,
-                    onBackToMap = onBackToMap,
-                )
-            } else {
-                SolvingControls(state, viewModel, onSettings)
-            }
+            // The finish is an overlay (see PuzzleCelebration); under it there is nothing to play.
+            if (!state.isComplete) SolvingControls(state, viewModel, onSettings)
         }
 
         // Last row, so whatever the nav host puts below -- the ad banner,
@@ -340,6 +341,7 @@ private fun BoardViewport(
     measurer: TextMeasurer,
     clueStyle: TextStyle,
     clueDoneStyle: TextStyle,
+    onArtBounds: (Rect) -> Unit,
 ) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
@@ -423,7 +425,15 @@ private fun BoardViewport(
                 )
             }
     ) {
-        Canvas(Modifier.fillMaxSize()) {
+        Canvas(
+            Modifier
+                .fillMaxSize()
+                .onGloballyPositioned { coordinates ->
+                    // In root coordinates, zoom included, so the finish lifts the patch from where it is.
+                    val board = layoutBoard(coordinates.size.toSize(), session.size, gutters).boardRect
+                    onArtBounds(Rect(coordinates.localToRoot(board.topLeft), coordinates.localToRoot(board.bottomRight)))
+                },
+        ) {
             val layout = layoutBoard(size, session.size, gutters)
             val placement = plotArtwork(
                 source = expedition.art.size,

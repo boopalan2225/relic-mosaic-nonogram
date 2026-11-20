@@ -80,34 +80,88 @@ data class PuzzleDto(
 )
 
 /**
- * One Daily Dig assemblage, in `assets/content/daily_<site>.json`.
+ * The Daily Dig bank, in `assets/content/daily/daily_bank.json`.
  *
- * Written by `tools/puzzlegen/pictogram.py`, which refuses to emit the file
- * at all unless every pictogram in it is uniquely solvable by deduction and
- * visibly distinct from its neighbours. The app therefore does not re-check
- * any of that: a shipped assemblage has already been proved, and proving it
- * again on a phone would cost a solver run per launch to learn something
- * the build already knows.
+ * Written by `tools/puzzlegen/daily.py`, which refuses to emit the file
+ * unless every challenge is admitted: line-solvable from exactly what the
+ * player can see, with its twist verified (see that tool's header). The app
+ * re-checks structure on load, not solvability -- the build already knows.
  */
 @Serializable
-data class DailyAssemblageDto(
-    val site: String,
-    val artifacts: List<DailyArtifactDto>,
+data class DailyBankDto(
+    val schemaVersion: Int,
+    val boardSize: Int,
+    val compositions: List<DailyCompositionDto>,
+    val challenges: List<DailyChallengeDto>,
+    val schedule: DailyScheduleDto,
 )
 
 @Serializable
-data class DailyArtifactDto(
+data class DailyCompositionDto(
     val id: String,
-    /** The museum label, e.g. "Wine amphora, intact". */
-    val name: String,
-    /** One line of prose for the catalogue entry. */
+    /** An expedition artwork id: compositions reuse art, never duplicate it. */
+    val artId: String,
+    /** Normalised `[left, top, right, bottom]`, square in source pixels. */
+    val crop: List<Float>,
+    val subject: String,
     val note: String,
-    /** Row-major, `'1'` filled and `'0'` empty. The silhouette *is* the artifact. */
+)
+
+@Serializable
+data class DailyChallengeDto(
+    val id: String,
+    val contentVersion: Int,
+    /** `restoration`, `sealed_discovery` or `lost_records`. */
+    val kind: String,
+    val compositionId: String,
+    val title: String,
+    val narrative: String,
+    val completionNote: String,
+    /** Row-major, `'1'` filled and `'0'` empty. */
     val rows: List<String>,
-    /**
-     * Deduction passes the validator needed. Carried for content triage --
-     * "which of these is the grind?" -- and deliberately not shown to the
-     * player, who is not solving a difficulty rating.
-     */
-    val rounds: Int = 0,
+    /** Exactly one of the three payloads below is present, matching [kind]. */
+    val restoration: RestorationDto? = null,
+    val sealed: SealedDto? = null,
+    val lost: LostDto? = null,
+)
+
+@Serializable
+data class RestorationDto(
+    /** One string per row: `'#'` sketched fill, `'x'` sketched cross, `'.'` no claim. */
+    val sketchRows: List<String>,
+)
+
+@Serializable
+data class SealedDto(
+    /** One string per row, one region key per cell. */
+    val regionRows: List<String>,
+    val initialOpen: List<String>,
+    val releases: List<ReleaseDto>,
+)
+
+@Serializable
+data class ReleaseDto(
+    /** `row` or `column`. */
+    val axis: String,
+    val index: Int,
+    val region: String,
+)
+
+@Serializable
+data class LostDto(
+    val hiddenRows: List<Int> = emptyList(),
+    val hiddenColumns: List<Int> = emptyList(),
+)
+
+@Serializable
+data class DailyScheduleDto(
+    val version: Int,
+    val epochs: List<ScheduleEpochDto>,
+)
+
+@Serializable
+data class ScheduleEpochDto(
+    /** ISO local date, e.g. `2026-11-16`. */
+    val start: String,
+    val challengeIds: List<String>,
 )

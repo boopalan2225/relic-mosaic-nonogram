@@ -84,8 +84,8 @@ data class BoardStroke(
     fun extendedTo(base: PuzzleSession, cell: CellCoord): BoardStroke {
         if (halted) return this
 
-        val lockedAxis = axis ?: axisTowards(cell)
-        val painted = project(cell, lockedAxis)
+        val lockedAxis = axis ?: strokeAxisBetween(origin, cell)
+        val painted = cell.projectedOnto(origin, lockedAxis)
 
         // Before the no-op guards below, deliberately: dragging across a
         // cell that already holds the target mark still moves the cursor.
@@ -108,20 +108,6 @@ data class BoardStroke(
         changes.filterTo(mutableSetOf()) { base.disagrees(it.cell, it.to) }
             .mapTo(mutableSetOf()) { it.cell }
 
-    private fun axisTowards(cell: CellCoord): StrokeAxis? {
-        if (cell == origin) return null
-        val dx = abs(cell.x - origin.x)
-        val dy = abs(cell.y - origin.y)
-        return if (dx >= dy) StrokeAxis.ROW else StrokeAxis.COLUMN
-    }
-
-    private fun project(cell: CellCoord, lockedAxis: StrokeAxis?): CellCoord =
-        when (lockedAxis) {
-            StrokeAxis.ROW -> CellCoord(cell.x, origin.y)
-            StrokeAxis.COLUMN -> CellCoord(origin.x, cell.y)
-            null -> cell
-        }
-
     companion object {
         /**
          * Starts a stroke at [cell], writing [target].
@@ -140,3 +126,24 @@ data class BoardStroke(
         }
     }
 }
+
+/**
+ * Which axis a drag from [origin] has committed to once it reaches [cell]:
+ * the larger delta wins, horizontal on a tie, `null` while it has not left
+ * the origin. Shared by every board's stroke so they cannot disagree about
+ * what a finger means.
+ */
+internal fun strokeAxisBetween(origin: CellCoord, cell: CellCoord): StrokeAxis? {
+    if (cell == origin) return null
+    val dx = abs(cell.x - origin.x)
+    val dy = abs(cell.y - origin.y)
+    return if (dx >= dy) StrokeAxis.ROW else StrokeAxis.COLUMN
+}
+
+/** This cell projected onto [origin]'s line along [axis]; unchanged before a lock. */
+internal fun CellCoord.projectedOnto(origin: CellCoord, axis: StrokeAxis?): CellCoord =
+    when (axis) {
+        StrokeAxis.ROW -> CellCoord(x, origin.y)
+        StrokeAxis.COLUMN -> CellCoord(origin.x, y)
+        null -> this
+    }

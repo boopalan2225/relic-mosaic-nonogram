@@ -36,19 +36,10 @@ import androidx.compose.ui.platform.LocalView
 @Composable
 fun BoardFeedback(state: PuzzleUiState) {
     val haptics = LocalHapticFeedback.current
-    val view = LocalView.current
     val session = state.session
 
-    // Read through `rememberUpdatedState` so the effects below always see
-    // the current preference without restarting on a toggle.
-    val soundOn by rememberUpdatedState(state.soundEnabled)
+    MarkTickFeedback(state.markTicks, state.soundEnabled, state.hapticsEnabled)
     val hapticsOn by rememberUpdatedState(state.hapticsEnabled)
-
-    LaunchedEffect(state.markTicks) {
-        if (state.markTicks == 0) return@LaunchedEffect
-        if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        if (soundOn) view.playSoundEffect(SoundEffectConstants.CLICK)
-    }
 
     val linesDone = (session?.satisfiedRows?.size ?: 0) + (session?.satisfiedColumns?.size ?: 0)
     // Only *gaining* a line is an event. Losing one (a cleared cross, say)
@@ -59,5 +50,25 @@ fun BoardFeedback(state: PuzzleUiState) {
         previousLines.intValue = linesDone
         if (!gained) return@LaunchedEffect
         if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+    }
+}
+
+/**
+ * One neutral tick per landed mark. Never correctness-coded: the same click
+ * for a right mark and a wrong one, which is what lets the Daily Dig share it.
+ */
+@Composable
+fun MarkTickFeedback(markTicks: Int, soundEnabled: Boolean, hapticsEnabled: Boolean) {
+    val haptics = LocalHapticFeedback.current
+    val view = LocalView.current
+    // Read through `rememberUpdatedState` so the effect always sees the
+    // current preference without restarting on a toggle.
+    val soundOn by rememberUpdatedState(soundEnabled)
+    val hapticsOn by rememberUpdatedState(hapticsEnabled)
+
+    LaunchedEffect(markTicks) {
+        if (markTicks == 0) return@LaunchedEffect
+        if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        if (soundOn) view.playSoundEffect(SoundEffectConstants.CLICK)
     }
 }

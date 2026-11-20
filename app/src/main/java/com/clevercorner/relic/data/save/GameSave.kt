@@ -96,6 +96,8 @@ data class GameSaveDto(
      */
     val purchasedExpeditions: List<String> = emptyList(),
     val expeditions: Map<String, ExpeditionSaveDto> = emptyMap(),
+    /** Daily Dig sessions and records. Additive: an older save reads as empty. */
+    val daily: DailySaveDto = DailySaveDto(),
 )
 
 /**

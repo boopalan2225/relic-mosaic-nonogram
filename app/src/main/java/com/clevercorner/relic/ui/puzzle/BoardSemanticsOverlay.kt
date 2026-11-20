@@ -42,15 +42,32 @@ fun BoardSemanticsOverlay(
     onCellActivated: (CellCoord) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    BoardSemanticsLayout(session.size, layout, modifier) { cell ->
+        CellSemanticsNode(session, cell, onCellActivated)
+    }
+}
+
+/**
+ * One semantics node per cell, placed from [layout]. The geometry half of
+ * [BoardSemanticsOverlay], shared with boards that describe and act on
+ * their cells differently (the Daily Dig's sketch, seals and explicit
+ * Fill / Cross / Clear actions).
+ */
+@Composable
+internal fun BoardSemanticsLayout(
+    size: Int,
+    layout: BoardLayout,
+    modifier: Modifier = Modifier,
+    node: @Composable (CellCoord) -> Unit,
+) {
     val cellPx = layout.cellSize.toInt().coerceAtLeast(1)
 
     Layout(
         modifier = modifier.fillMaxSize(),
         content = {
-            for (y in 0 until session.size) {
-                for (x in 0 until session.size) {
-                    val cell = CellCoord(x, y)
-                    CellSemanticsNode(session, cell, onCellActivated)
+            for (y in 0 until size) {
+                for (x in 0 until size) {
+                    node(CellCoord(x, y))
                 }
             }
         },
@@ -60,8 +77,8 @@ fun BoardSemanticsOverlay(
 
         layout(constraints.maxWidth, constraints.maxHeight) {
             placeables.forEachIndexed { index, placeable ->
-                val x = index % session.size
-                val y = index / session.size
+                val x = index % size
+                val y = index / size
                 placeable.place(
                     x = (layout.boardRect.left + x * layout.cellSize).toInt(),
                     y = (layout.boardRect.top + y * layout.cellSize).toInt(),
@@ -103,4 +120,4 @@ private fun CellSemanticsNode(
 }
 
 /** Clue runs as something a screen reader can read aloud. */
-private fun LineClue.spoken(): String = if (isEmpty) "0" else runs.joinToString(" ")
+internal fun LineClue.spoken(): String = if (isEmpty) "0" else runs.joinToString(" ")

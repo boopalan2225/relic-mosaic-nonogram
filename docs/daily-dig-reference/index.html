@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relic · Daily Dig design reference</title>
+  <link rel="stylesheet" href="reference.css">
+  <script src="reference.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">RELIC<span>MUSEUM OF ANCIENT PUZZLES</span></a>
+    <a class="doc-link" href="../DAILY-DIG-CHALLENGES.md">Implementation brief ↗</a>
+  </header>
+  <main id="top">
+    <section class="intro">
+      <p class="eyebrow">DAILY DIG / DESIGN PROPOSAL 01</p>
+      <h1>A familiar art.<br><em>A different discovery.</em></h1>
+      <p class="lede">Not another daily reward to collect. A small archaeological problem you actually want to solve.</p>
+      <div class="reference-notice"><strong>Interactive visual reference, not a playable puzzle.</strong> Switch excavations and preview scripted stages. Crops, clues and marks are illustrative; they are not approved puzzle content.</div>
+    </section>
+    <section class="workbench" aria-label="Interactive daily experience reference">
+      <aside class="direction">
+        <p class="eyebrow">01 / CHOOSE A REFERENCE</p>
+        <h2>Three ways to<br>think differently.</h2>
+        <div class="challenge-list" role="group" aria-label="Reference challenge">
+          <button class="challenge active" data-kind="restoration" aria-pressed="true"><span class="number">I</span><span><strong>Restoration Day</strong><small>Question the existing evidence.</small></span><span aria-hidden="true">↗</span></button>
+          <button class="challenge" data-kind="sealed" aria-pressed="false"><span class="number">II</span><span><strong>Sealed Discovery</strong><small>Open a path through the board.</small></span><span aria-hidden="true">↗</span></button>
+          <button class="challenge" data-kind="lost" aria-pressed="false"><span class="number">III</span><span><strong>Lost Records</strong><small>Reason beyond the missing clues.</small></span><span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="design-note"><p class="eyebrow">THE THINKING MOMENT</p><h3 id="thinking-title"></h3><p id="thinking-copy"></p></div>
+        <dl class="principles"><div><dt>3–7 min</dt><dd>Target, never a countdown</dd></div><div><dt>No streak</dt><dd>Nothing lost by missing a day</dd></div><div><dt>Real colour</dt><dd>Existing paintings, new framing</dd></div></dl>
+      </aside>
+      <div class="phone-column">
+        <div class="view-switch" role="group" aria-label="Reference screen">
+          <button data-view="home" aria-pressed="false">Entry</button><button data-view="board" class="active" aria-pressed="true">Excavation</button><button data-view="record" aria-pressed="false">Record</button>
+        </div>
+        <article class="phone" aria-label="Illustrative Relic mobile screen">
+          <div class="phone-top"><span>9:41</span><span aria-label="Full battery">▰</span></div>
+          <div class="mosaic-band" aria-hidden="true"></div>
+          <header class="app-header"><button id="back" class="icon-button" aria-label="Show entry reference">‹</button><span class="nameplate">DAILY DIG</span><button id="help" class="icon-button" aria-label="Explain current challenge">?</button></header>
+          <section id="home-view" class="app-view" hidden>
+            <p class="eyebrow">A NEW EXCAVATION AWAITS</p><h2>What will you<br>uncover today?</h2>
+            <div class="home-art" id="home-art"><span class="art-tag">TODAY'S EXCAVATION</span></div>
+            <div class="home-caption"><p class="eyebrow" id="home-kind"></p><h3 id="home-title"></h3><p id="home-story"></p></div>
+            <button class="primary" id="begin">Explore today's dig <span aria-hidden="true">→</span></button>
+            <p class="calm-note">A few quiet minutes. Leave and return whenever you like.</p>
+          </section>
+          <section id="board-view" class="app-view">
+            <div class="excavation-heading"><p class="eyebrow" id="board-kind"></p><h2 id="board-title"></h2><p id="board-story"></p></div>
+            <div class="board-wrap" id="board-wrap"><div id="board" class="nonogram" role="img" aria-label="Illustrative nonogram board"></div><div class="finished-art" id="finished-art" hidden><span>RESTORATION COMPLETE</span></div></div>
+            <div class="board-caption" id="board-caption" aria-live="polite"></div>
+            <div class="solving-controls" id="solving-controls"><div class="paint-switch"><span class="selected">▧ Fill</span><span>× Cross</span></div><div class="tool-row"><span>↶ Undo</span><span>↷ Redo</span><span> Hint</span></div><p>Control placement reference · use preview buttons below</p></div>
+            <div class="completion-panel" id="completion-panel" hidden><p class="eyebrow">A DETAIL, REDISCOVERED</p><h3 id="discovery-name"></h3><p id="discovery-note"></p><button class="primary" id="see-record">View discovery record →</button></div>
+          </section>
+          <section id="record-view" class="app-view" hidden><p class="eyebrow">DISCOVERY JOURNAL / SAMPLE RECORD</p><h2>A little more<br>of the story.</h2><div class="record-art" id="record-art"></div><p class="eyebrow" id="record-kind"></p><h3 id="record-title"></h3><p id="record-note"></p><div class="record-line"><span>Discovered</span><strong>Today · illustrative</strong></div><div class="record-line"><span>Excavation</span><strong id="record-type"></strong></div><p class="journal-note">A record of what you explored.<br>No missed-day gaps. No broken streak.</p><button class="secondary" id="return-entry">Return to daily entry</button></section>
+          <div class="phone-bottom" aria-hidden="true"></div>
+        </article>
+        <div class="stage-controls" role="group" aria-label="Scripted board preview stage"><button data-stage="0" class="active" aria-pressed="true">01 Opening</button><button data-stage="1" aria-pressed="false">02 Progress</button><button data-stage="2" aria-pressed="false">03 Reveal</button></div>
+        <p class="preview-caption">Reference controls above are not part of the game.</p>
+      </div>
+      <aside class="annotations">
+        <p class="eyebrow">02 / WHAT TO NOTICE</p><h2 id="stage-title"></h2><p id="stage-copy" aria-live="polite"></p>
+        <div class="material-sample"><span class="material-icon" id="material-icon" aria-hidden="true"></span><div><strong id="material-name"></strong><p id="material-copy"></p></div></div>
+        <div class="small-note"><strong>No answer-checking colours.</strong><p>Filled cells expose colour whether right or wrong. The painting is not a clue to the binary solution.</p></div>
+        <div class="small-note"><strong>One shared visual language.</strong><p>Warm stone, cream paper, teal tools and restrained gold. Let the paintings supply the colour.</p></div>
+      </aside>
+    </section>
+    <section class="reuse-section" aria-labelledby="reuse-title">
+      <div><p class="eyebrow">03 / ART DIRECTION</p><h2 id="reuse-title">One painting.<br><em>More than one perspective.</em></h2><p>Compose a detail, don't duplicate an asset. A source image and a crop rectangle can support a different excavation without adding another full-resolution painting.</p><p class="muted">Provisional framing below. Every daily composition needs an art review at phone scale.</p></div>
+      <div class="source-frame"><img id="source-image" alt="Source painting used for the current reference" src="../../app/src/main/assets/art/amphora_olive.webp"><div id="crop-outline"><span>DAILY COMPOSITION</span></div></div>
+      <div class="crop-detail"><div id="crop-image"></div><p class="eyebrow">SAME SOURCE / NEW FRAME</p><h3 id="crop-title"></h3><p>No new painting required.<br>New puzzle content still required.</p></div>
+    </section>
+    <section class="scope-section"><div><p class="eyebrow">04 / RELEASE PROJECTION</p><h2>Start with three great digs.<br>Then build the rotation.</h2></div><div class="scope-grid"><div><b>6 → 10</b><h3>Shared paintings</h3><p>Six exist now. Four planned additions should support beautiful whole scenes and readable details.</p></div><div><b>3</b><h3>Authored vertical slices</h3><p>One convincing example per mechanic before scaling the content bank.</p></div><div><b>~1 month</b><h3>Proposed launch bank</h3><p>A curated rotation, subject to authoring effort. Not random modifiers on ordinary puzzles.</p></div></div></section>
+    <footer>RELIC · PROPOSED DAILY DIG DIRECTION <span>Visual concept only · no Android changes</span></footer>
+  </main>
+  <dialog id="help-dialog"><button class="icon-button" id="close-help" aria-label="Close explanation">×</button><p class="eyebrow">EXCAVATION GUIDANCE</p><h2 id="help-title"></h2><p id="help-copy"></p><p class="muted">This reference uses scripted stages. It does not implement a puzzle solver.</p></dialog>
+</body>
+</html>

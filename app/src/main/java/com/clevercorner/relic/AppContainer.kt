@@ -12,6 +12,7 @@ import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.games.PlayGamesSignIn
 import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
+import com.clevercorner.relic.data.save.DailySaveRepository
 import com.clevercorner.relic.data.save.SaveRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -61,6 +62,8 @@ class AppContainer(context: Context) {
     val chrome = ChromeImageCache(applicationContext.resources)
 
     val saves = SaveRepository(saveStore)
+
+    val dailySaves = DailySaveRepository(saveStore)
 
     val playGames = PlayGamesSignIn()
 

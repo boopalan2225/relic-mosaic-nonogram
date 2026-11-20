@@ -202,3 +202,28 @@ class PuzzleMarks private constructor(
 
 /** One cell changing from one mark to another. */
 data class MarkChange(val cell: CellCoord, val from: CellMark, val to: CellMark)
+
+/**
+ * Whether [mark] on [cell] contradicts this answer.
+ *
+ * Both directions count: a fill where the answer is empty is wrong, and so
+ * is a cross where it is filled. [CellMark.UNKNOWN] is never wrong --
+ * clearing a cell withdraws a claim, and withdrawing a claim cannot be a
+ * mistake. The one definition every board shares (expedition and Daily Dig).
+ */
+fun PuzzleSolution.disagrees(cell: CellCoord, mark: CellMark): Boolean = when (mark) {
+    CellMark.FILLED -> !isFilled(cell)
+    CellMark.CROSSED -> isFilled(cell)
+    CellMark.UNKNOWN -> false
+}
+
+/**
+ * What a wrong mark is corrected to: a wrong fill becomes a cross (it
+ * proves the cell is empty), a wrong cross is simply cleared.
+ *
+ * The asymmetry is deliberate. Turning a wrong cross into a fill would pay
+ * the player for being wrong: the tile would be revealed and progress would
+ * advance, so sloppy Cross-mode strokes would uncover the picture.
+ */
+fun CellMark.withdrawn(): CellMark =
+    if (this == CellMark.FILLED) CellMark.CROSSED else CellMark.UNKNOWN

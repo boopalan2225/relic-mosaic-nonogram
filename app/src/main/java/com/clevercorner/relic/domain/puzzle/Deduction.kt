@@ -107,14 +107,37 @@ private fun PuzzleSession.deductionInLine(
         }
     }
     val known = (0 until size).map { marks[cellAt(it)] }
+    return deduceLine(orientation, index, clue, known, cellAt) { true }
+}
+
+/**
+ * The single-line deduction available in one line, given what is [known].
+ *
+ * The engine both boards share. [known] is whatever the caller is prepared
+ * to *reason from* -- the expedition passes the marks as they stand, the
+ * Daily Dig passes only the player's own marks, never a provisional sketch.
+ * [actionable] filters cells the caller cannot mark (a sealed region), so a
+ * hint never points somewhere the player is not allowed to touch.
+ *
+ * `null` when the line yields nothing new -- or contradicts its clue; tell
+ * the two apart with [lineIsConsistent].
+ */
+internal fun deduceLine(
+    orientation: LineOrientation,
+    index: Int,
+    clue: LineClue,
+    known: List<CellMark>,
+    cellAt: (Int) -> CellCoord,
+    actionable: (Int) -> Boolean,
+): Deduction? {
     if (known.none { it == CellMark.UNKNOWN }) return null
 
-    val analysis = analyseLine(size, clue.runs, known) ?: return null
+    val analysis = analyseLine(known.size, clue.runs, known) ?: return null
 
     val forcedFilled = mutableListOf<CellCoord>()
     val forcedEmpty = mutableListOf<CellCoord>()
-    for (position in 0 until size) {
-        if (known[position] != CellMark.UNKNOWN) continue
+    for (position in known.indices) {
+        if (known[position] != CellMark.UNKNOWN || !actionable(position)) continue
         if (!analysis.canBeEmpty[position]) forcedFilled += cellAt(position)
         if (!analysis.canBeFilled[position]) forcedEmpty += cellAt(position)
     }
@@ -148,6 +171,10 @@ private fun PuzzleSession.deductionInLine(
         else -> null
     }
 }
+
+/** Whether any arrangement of [clue] fits what is [known] in one line. */
+internal fun lineIsConsistent(clue: LineClue, known: List<CellMark>): Boolean =
+    analyseLine(known.size, clue.runs, known) != null
 
 private class LineAnalysis(val canBeFilled: BooleanArray, val canBeEmpty: BooleanArray)
 
