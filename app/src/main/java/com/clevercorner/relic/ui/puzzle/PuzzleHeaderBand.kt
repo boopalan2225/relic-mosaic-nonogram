@@ -1,7 +1,6 @@
 package com.clevercorner.relic.ui.puzzle
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -15,26 +14,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.common.BackButton
 import com.clevercorner.relic.ui.common.HeaderScene
+import com.clevercorner.relic.ui.common.Nameplate
 import com.clevercorner.relic.ui.common.SceneryHeader
-import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.paintedBandHeight
-import com.clevercorner.relic.ui.theme.RelicColors
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -189,59 +181,10 @@ private fun PlotIdentity(
         // `fill = false` so the plate is as wide as its title and no
         // wider: it is a label, and a label stretched to the far edge of
         // the band would cover the face the painting is *of*.
-        Nameplate(title, plotLabel, Modifier.weight(1f, fill = false))
+        Nameplate(title, Modifier.weight(1f, fill = false), subtitle = plotLabel)
     }
 }
 
-/**
- * The museum label: which dig this is, and how far through it you are.
- *
- * Cut from [heroSurfaceGradient] and ruled in [goldFrame], which is the
- * same hardware the toolbar is made of -- so the two ends of the screen
- * are visibly the same workshop. Opaque on purpose: the brief was that
- * the title was not highlighted enough, and a translucent plate over a
- * busy mosaic is exactly the half-measure that produced that complaint.
- *
- * Ink comes from [RelicColors.heroOnSurface] rather than `onScenery`,
- * because the type no longer sits on scenery. That pairing is the one
- * the hero material guarantees contrast against in both themes.
- */
-@Composable
-private fun Nameplate(
-    title: String,
-    plotLabel: String,
-    modifier: Modifier = Modifier,
-) {
-    val colors = RelicTheme.colors
-    val shape = RoundedCornerShape(NameplateCorner)
-
-    Column(
-        modifier = modifier
-            .clip(shape)
-            .background(heroSurfaceGradient(), shape)
-            .border(NameplateRule, goldFrame(), shape)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(1.dp),
-    ) {
-        Text(
-            text = title,
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            color = colors.heroOnSurface,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Text(
-            text = plotLabel,
-            style = MaterialTheme.typography.labelMedium,
-            // Gold, not muted ink: it is the one number in the band that
-            // says where you are in the expedition, and the plate has
-            // room for exactly one accent.
-            color = colors.gold,
-            maxLines = 1,
-        )
-    }
-}
 /**
  * Shape of the painted part of the band, before the plinth is added.
  *
@@ -254,8 +197,6 @@ private const val BandAspect = 3.9f
 private val BandMinHeight = 92.dp
 private val BandMaxHeight: Dp = 124.dp
 
-private val NameplateCorner = 14.dp
-private val NameplateRule = 1.5.dp
 private val ChromeInset = 12.dp
 
 /** Breathing room above and below the course of tesserae. */

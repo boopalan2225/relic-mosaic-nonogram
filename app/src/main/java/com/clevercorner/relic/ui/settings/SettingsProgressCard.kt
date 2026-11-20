@@ -23,6 +23,8 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CompassGlyph
 import com.clevercorner.relic.ui.common.PlotsGlyph
+import com.clevercorner.relic.ui.common.ProgressTrack
+import com.clevercorner.relic.ui.common.heroFrameGradient
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -47,7 +49,8 @@ fun ProgressSummary(progress: SettingsProgress) {
             )
             Text(
                 text = progress.currentExpeditionTitle ?: stringResource(R.string.settings_progress_none),
-                style = MaterialTheme.typography.titleMedium,
+                // Serif, like the same name on Home: a title is an inscription.
+                style = RelicTheme.type.cardTitle,
                 color = colors.textPrimary,
             )
         }
@@ -74,6 +77,12 @@ fun ProgressSummary(progress: SettingsProgress) {
                 modifier = Modifier.weight(1f),
             )
         }
+        // Gold, the same fill as Home's expedition bar: the dig as a whole,
+        // drawn the way one expedition of it already is.
+        ProgressTrack(
+            fraction = progress.plotsRestored.toFloat() / progress.totalPlots.coerceAtLeast(1),
+            fillBrush = heroFrameGradient(),
+        )
     }
 }
 

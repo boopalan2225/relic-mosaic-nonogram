@@ -1,7 +1,18 @@
 # Daily Dig — Feature Options
 
-Status: **exploration only.** Nothing here is implemented. This document exists
-to pick a direction before a line of code is written.
+> # SUPERSEDED — 2026-11-19
+>
+> **Do not build from this document.** `DAILY-DIG-V1.md` is the spec.
+> This is kept as the record of the nine options considered.
+>
+> **Still valid and carried forward:** the Monthly Mural concept (§B), the
+> art-agnostic `muralForMonth()` constraint (§6), and the device-clock
+> honesty note. **Overturned:** calendar-positioned tiles with holes for
+> missed days — v1 fills tiles in discovery order so a missed day leaves no
+> permanent scar. Preservation Kits, Field Grade medals and the five Dig
+> Conditions are all out of v1.
+
+Status: **superseded exploration.** Nothing here is implemented.
 
 Scope: what the Daily Dig *is*, mechanically, and how it stays inside the
 museum/excavation fiction the rest of the app has already committed to.

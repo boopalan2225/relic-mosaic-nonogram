@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.GenericShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -22,10 +21,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
@@ -39,6 +36,8 @@ import com.clevercorner.relic.ui.common.InnerRuleAlpha
 import com.clevercorner.relic.ui.common.InnerRuleWidth
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.ProgressTrack
+import com.clevercorner.relic.ui.common.RelicRibbon
+import com.clevercorner.relic.ui.common.RibbonHeight
 import com.clevercorner.relic.ui.common.SquareCorner
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroFrameGradient
@@ -137,7 +136,7 @@ fun CurrentExpeditionCard(
             )
         }
 
-        ExpeditionRibbon(stringResource(R.string.home_current_expedition))
+        RelicRibbon(stringResource(R.string.home_current_expedition))
     }
 }
 
@@ -215,32 +214,6 @@ private fun ExpeditionDetails(summary: ExpeditionSummary, modifier: Modifier = M
     }
 }
 
-/** "CURRENT EXPEDITION", on a banner straddling the card's top edge. */
-@Composable
-private fun ExpeditionRibbon(label: String) {
-    val colors = RelicTheme.colors
-    Box(
-        modifier = Modifier
-            .height(RibbonHeight)
-            // `background(shape)` rather than `clip().background()`: a clip
-            // would trim the outer half of the gold outline that follows it
-            // and leave a hairline where a 1dp rule was asked for.
-            .background(colors.ribbon, RibbonShape)
-            .border(1.dp, colors.heroFrame, RibbonShape)
-            // Wider than its lettering: a banner is a piece of cloth, and
-            // text-plus-6dp reads as a sticker instead.
-            .padding(horizontal = RibbonTextInset),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = label.uppercase(),
-            style = RelicTheme.type.eyebrow,
-            fontWeight = FontWeight.Bold,
-            color = colors.onRibbon,
-        )
-    }
-}
-
 /**
  * Width the artwork is decoded at.
  *
@@ -255,24 +228,3 @@ private const val ArtworkShare = 0.35f
 
 /** How far the rule under the title runs. Most of the column, not all of it. */
 private const val DividerShare = 0.92f
-
-private val RibbonHeight = 28.dp
-private val RibbonTextInset = 20.dp
-
-/**
- * A banner with slightly pointed ends.
- *
- * The tips were 42% of the ribbon's height and read as a pennant from a
- * medieval joust. The concept's is a flatter, more Roman thing; 22% keeps
- * the shape without the costume drama.
- */
-private val RibbonShape: Shape = GenericShape { size, _ ->
-    val tip = size.height * 0.22f
-    moveTo(tip, 0f)
-    lineTo(size.width - tip, 0f)
-    lineTo(size.width, size.height / 2f)
-    lineTo(size.width - tip, size.height)
-    lineTo(tip, size.height)
-    lineTo(0f, size.height / 2f)
-    close()
-}

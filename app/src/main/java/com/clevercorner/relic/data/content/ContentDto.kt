@@ -78,3 +78,36 @@ data class PuzzleDto(
     val rows: List<String>,
     val difficulty: String,
 )
+
+/**
+ * One Daily Dig assemblage, in `assets/content/daily_<site>.json`.
+ *
+ * Written by `tools/puzzlegen/pictogram.py`, which refuses to emit the file
+ * at all unless every pictogram in it is uniquely solvable by deduction and
+ * visibly distinct from its neighbours. The app therefore does not re-check
+ * any of that: a shipped assemblage has already been proved, and proving it
+ * again on a phone would cost a solver run per launch to learn something
+ * the build already knows.
+ */
+@Serializable
+data class DailyAssemblageDto(
+    val site: String,
+    val artifacts: List<DailyArtifactDto>,
+)
+
+@Serializable
+data class DailyArtifactDto(
+    val id: String,
+    /** The museum label, e.g. "Wine amphora, intact". */
+    val name: String,
+    /** One line of prose for the catalogue entry. */
+    val note: String,
+    /** Row-major, `'1'` filled and `'0'` empty. The silhouette *is* the artifact. */
+    val rows: List<String>,
+    /**
+     * Deduction passes the validator needed. Carried for content triage --
+     * "which of these is the grind?" -- and deliberately not shown to the
+     * player, who is not solving a difficulty rating.
+     */
+    val rounds: Int = 0,
+)

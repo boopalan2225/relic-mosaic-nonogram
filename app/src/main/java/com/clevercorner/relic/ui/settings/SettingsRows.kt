@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -34,6 +36,10 @@ import com.clevercorner.relic.ui.common.ChevronRightGlyph
 import com.clevercorner.relic.ui.common.FrameInset
 import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.InnerRuleWidth
+import com.clevercorner.relic.ui.common.RelicRibbon
+import com.clevercorner.relic.ui.common.RibbonHeight
+import com.clevercorner.relic.ui.common.goldFrame
+import com.clevercorner.relic.ui.common.innerHighlight
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -46,61 +52,56 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  */
 
 /**
- * A section label plus the card every settings group lives in -- with an
- * optional identity colour.
+ * One settings group: a gold-ruled card with its name on a ribbon
+ * straddling the top edge -- Home's "CURRENT EXPEDITION" device, so this
+ * screen is made of the same objects as the one the player arrives from.
  *
- * [accent], when given, draws a small dot next to the label and tints the
- * card's own frame with it, now as the same two-rule "tooled edge" every
- * framed object on Home is cut from (see [goldFrame]/[innerHighlight]): an
- * outer rule, a sliver of gap, then a fainter inner highlight, rather than
- * the single flat hairline this card used to have. The fill stays flat
- * [RelicColors.surface] regardless -- a tinted background behind a page of
- * body text is what turns "fancy" into "illegible," and every row's text
- * colour in this file is calibrated against that flat fill, not against a
- * gradient. Accent-less sections ([accent] null -- Progress, About) keep
- * the plain single hairline exactly as before: they were deliberately left
- * uncoloured at the section level, and a borrowed gold glow would undo
- * that on the one pair of cards it was never meant for.
+ * The frame is the shared two-rule "tooled edge" ([goldFrame] outside,
+ * [innerHighlight] a sliver within). The fill stays flat
+ * `surface` rather than Home's teal gradient: every row's text
+ * colour in this package is calibrated against that flat fill, and a
+ * gradient behind a page of body copy is where "fancy" tips into
+ * "illegible".
+ *
+ * [frameTint] replaces the gold rule with a flat one. It exists for exactly
+ * one caller -- Debug -- whose error-red is not decoration but the
+ * universal "this is destructive" signal.
  */
 @Composable
-fun SettingsSection(title: String, accent: Color? = null, content: @Composable ColumnScope.() -> Unit) {
+fun SettingsSection(title: String, frameTint: Color? = null, content: @Composable ColumnScope.() -> Unit) {
     val colors = RelicTheme.colors
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (accent != null) {
-                Box(
-                    modifier = Modifier
-                        .size(7.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(accent),
-                )
+    val shape = RoundedCornerShape(SectionCorner)
+    val frame = Modifier
+        .fillMaxWidth()
+        // The ribbon overhangs the card, so the card is pushed down by half
+        // of it and the surrounding Box draws outside those bounds.
+        .padding(top = RibbonHeight / 2)
+        .background(colors.surface, shape)
+        .let { base ->
+            if (frameTint == null) {
+                base
+                    .border(FrameWidth, goldFrame(), shape)
+                    .padding(FrameInset)
+                    .border(InnerRuleWidth, innerHighlight(), shape)
+            } else {
+                base
+                    .border(FrameWidth, frameTint.copy(alpha = if (RelicTheme.isDark) 0.55f else 0.5f), shape)
+                    .padding(FrameInset)
+                    .border(InnerRuleWidth, frameTint.copy(alpha = if (RelicTheme.isDark) 0.4f else 0.3f), shape)
             }
-            Text(
-                text = title.uppercase(),
-                style = MaterialTheme.typography.labelLarge,
-                color = colors.textSecondary,
-            )
         }
-        val shape = RoundedCornerShape(18.dp)
-        var frame = Modifier
-            .fillMaxWidth()
-            .background(colors.surface, shape)
-        frame = if (accent != null) {
-            val outerBorder = accent.copy(alpha = if (RelicTheme.isDark) 0.55f else 0.5f)
-            val innerGlow = accent.copy(alpha = if (RelicTheme.isDark) 0.4f else 0.3f)
-            frame
-                .border(FrameWidth, outerBorder, shape)
-                .padding(FrameInset)
-                .border(InnerRuleWidth, innerGlow, shape)
-        } else {
-            frame.border(1.dp, colors.outline, shape)
+
+    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Column(modifier = frame.padding(horizontal = 16.dp)) {
+            // Clears the half of the ribbon that lies inside the card.
+            Spacer(Modifier.height(RibbonHeight / 2))
+            content()
         }
-        Column(
-            modifier = frame.padding(horizontal = 16.dp),
-            content = content,
-        )
+        RelicRibbon(title)
     }
 }
+
+private val SectionCorner = 24.dp
 
 @Composable
 fun SettingsDivider() {

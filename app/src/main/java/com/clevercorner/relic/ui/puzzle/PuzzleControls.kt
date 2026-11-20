@@ -162,7 +162,7 @@ private fun HintButton(state: PuzzleUiState, viewModel: PuzzleViewModel) {
  * exactly what a disabled control looked like in light theme.
  */
 @Composable
-private fun Modifier.toolbarSurface(shape: Shape, enabled: Boolean = true): Modifier =
+internal fun Modifier.toolbarSurface(shape: Shape, enabled: Boolean = true): Modifier =
     clip(shape)
         .background(heroSurfaceGradient(enabled), shape)
         .border(FrameWidth, goldFrame(), shape)
@@ -179,7 +179,7 @@ private fun Modifier.toolbarSurface(shape: Shape, enabled: Boolean = true): Modi
  * sentence a screen reader should say instead of just "Hint".
  */
 @Composable
-private fun IconLabelButton(
+internal fun IconLabelButton(
     onClick: () -> Unit,
     enabled: Boolean,
     label: String,
@@ -266,7 +266,7 @@ private fun HintBadge(count: Int, modifier: Modifier = Modifier) {
  * the input it is supposed to confirm.
  */
 @Composable
-private fun PaintModeToggle(
+internal fun PaintModeToggle(
     mode: PaintMode,
     onModeChange: (PaintMode) -> Unit,
     modifier: Modifier = Modifier,
@@ -453,7 +453,7 @@ private val ToolbarIcon = 22.dp
  * less ink than the gear does and reads as the smallest thing on the row,
  * on the one control the player most wants to find when stuck.
  */
-private val HintIcon = 32.dp
+internal val HintIcon = 32.dp
 
 /** Height of the icon area every toolbar button reserves, sized for the largest icon. */
 private val IconSlotHeight = HintIcon

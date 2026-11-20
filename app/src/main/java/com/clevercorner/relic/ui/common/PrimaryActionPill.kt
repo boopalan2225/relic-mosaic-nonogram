@@ -199,7 +199,8 @@ private fun ctaPulse(active: Boolean): State<Float> = rememberAmbientPulse(
 )
 
 /**
- * One of the two painted sprigs flanking the pill.
+ * One of the two painted sprigs flanking the pill -- and, via
+ * [LaurelFlourish], the end of a long screen.
  *
  * The painted asset rather than `LaurelSprigGlyph`: at [LaurelSize] there is
  * room for the highlights and shading the vector cannot carry, and these are
@@ -207,12 +208,12 @@ private fun ctaPulse(active: Boolean): State<Float> = rememberAmbientPulse(
  * theme. The glyph is still the right answer at 16-20dp.
  */
 @Composable
-private fun LaurelSprig(@DrawableRes art: Int) {
+internal fun LaurelSprig(@DrawableRes art: Int, size: Dp = LaurelSize) {
     Image(
         painter = painterResource(art),
         contentDescription = null,
         contentScale = ContentScale.Fit,
-        modifier = Modifier.size(LaurelSize),
+        modifier = Modifier.size(size),
     )
 }
 

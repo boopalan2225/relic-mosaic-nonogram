@@ -287,7 +287,7 @@ private fun PuzzleContent(
  * with a gap underneath looks like a layout bug rather than a margin.
  */
 @Composable
-private fun BoardSlot(
+internal fun BoardSlot(
     boardSize: Int,
     gutters: ClueGutters,
     modifier: Modifier = Modifier,

@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -16,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -26,13 +24,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
-import com.clevercorner.relic.ui.coins.CoinsViewModel
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.BackButton
-import com.clevercorner.relic.ui.common.PillFill
-import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.SettingsButton
-import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -120,78 +114,6 @@ private fun ArchiveEntry(summary: ExpeditionSummary, viewModel: CatalogViewModel
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.textSecondary,
             )
-        }
-    }
-}
-
-/**
- * The real daily mechanic, not a placeholder: today's featured plot, which
- * pays a bonus on top of its ordinary reward -- see
- * [com.clevercorner.relic.domain.model.dailyFeaturedPlot]. Reuses
- * [com.clevercorner.relic.ui.coins.CoinsViewModel] rather than loading the
- * catalogue a second time; that ViewModel already computes exactly this
- * for the wallet's own daily card, and two screens disagreeing about which
- * plot is featured today would be a bug neither of them could see.
- */
-@Composable
-fun DailyDigScreen(
-    viewModel: CoinsViewModel,
-    onOpenFeaturedPlot: (expeditionId: String, plotIndex: Int) -> Unit,
-    onOpenWallet: () -> Unit,
-    onBack: () -> Unit,
-    onHome: (() -> Unit)?,
-    onSettings: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = RelicTheme.colors
-    val state by viewModel.state.collectAsStateWithLifecycle()
-    val feature = state.dailyFeature
-
-    Column(modifier.fillMaxSize().background(colors.background)) {
-        TabHeader(
-            title = stringResource(R.string.daily_dig_title),
-            onBack = onBack,
-            onHome = onHome,
-            onSettings = onSettings,
-        )
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxSize()
-                .padding(horizontal = 32.dp),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            if (state.streakCount > 0) {
-                Text(
-                    text = stringResource(R.string.coins_daily_streak, state.streakCount),
-                    style = MaterialTheme.typography.titleMedium,
-                    color = colors.gold,
-                )
-                Spacer(Modifier.size(12.dp))
-            }
-            Text(
-                text = when {
-                    feature == null -> stringResource(R.string.coins_daily_body_none)
-                    state.claimedToday -> stringResource(R.string.coins_daily_body_claimed)
-                    else -> stringResource(R.string.coins_daily_body_available, feature.expeditionTitle)
-                },
-                style = MaterialTheme.typography.bodyLarge,
-                color = colors.textSecondary,
-                textAlign = TextAlign.Center,
-            )
-            Spacer(Modifier.size(20.dp))
-            if (feature != null && !state.claimedToday) {
-                PrimaryActionPill(
-                    label = stringResource(R.string.coins_daily_go_dig),
-                    onClick = { onOpenFeaturedPlot(feature.expeditionId, feature.plotIndex) },
-                    fill = PillFill.ACTION,
-                )
-                Spacer(Modifier.size(12.dp))
-            }
-            TextButton(onClick = onOpenWallet) {
-                Text(stringResource(R.string.coins_title), color = colors.action)
-            }
         }
     }
 }

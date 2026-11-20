@@ -283,4 +283,15 @@
     <string name="cd_cell_crossed">Crossed out</string>
     <string name="cd_cell_unknown">Undecided</string>
     <string name="cd_board">Puzzle board, %1$d by %1$d cells</string>
+
+    <!-- Daily Dig (v1). The seal is the only thing at stake; nothing is ever lost. -->
+    <string name="daily_dig_site">Today at %1$s</string>
+    <string name="daily_dig_unavailable">No dig is open today. Come back when the site reopens.</string>
+    <string name="daily_dig_prompt">Something is down there. Read the clues and record its outline.</string>
+    <string name="daily_seal_intact">Seal intact</string>
+    <string name="daily_seal_broken_hint">Seal broken \u2014 hint taken</string>
+    <string name="daily_seal_broken_mistake">Seal broken \u2014 misread</string>
+    <string name="daily_seal_hint_warning">A hint will break today\'s seal.</string>
+    <string name="daily_reveal_recorded">Recorded</string>
+    <string name="daily_dig_done">Done</string>
 </resources>

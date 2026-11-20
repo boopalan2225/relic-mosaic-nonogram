@@ -44,7 +44,8 @@ import com.clevercorner.relic.ui.catalog.ArchiveScreen
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
 import com.clevercorner.relic.ui.catalog.CategoriesScreen
 import com.clevercorner.relic.ui.catalog.CategoryExpeditionsScreen
-import com.clevercorner.relic.ui.catalog.DailyDigScreen
+import com.clevercorner.relic.ui.daily.DailyDigScreen
+import com.clevercorner.relic.ui.daily.DailyDigViewModel
 import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
@@ -166,6 +167,11 @@ private fun RelicNavGraph(
     // Reading it from the route *inside* each destination's own scope means
     // the padding belongs to the screen rather than to the host, so it
     // cannot change underneath a screen that is still on its way out.
+    //
+    // Settings and the Wallet also bleed (their painted header runs behind
+    // the clock) but are deliberately *not* listed here: this set is what the
+    // ad rail below uses to decide whether to apply the gesture-bar inset,
+    // and those two never carry an ad and clear the bar themselves.
     val bleedsPastSystemBars: (String?) -> Boolean = { route ->
         route == Routes.HOME || route == Routes.MAP || route == Routes.PUZZLE
     }
@@ -268,13 +274,8 @@ private fun RelicNavGraph(
 
             screen(Routes.DAILY_DIG) {
                 DailyDigScreen(
-                    viewModel = viewModel(factory = CoinsViewModel.factory(container)),
-                    onOpenFeaturedPlot = { expeditionId, plotIndex ->
-                        navController.navigate(Routes.puzzle(expeditionId, plotIndex))
-                    },
-                    onOpenWallet = { navController.navigate(Routes.COINS) },
+                    viewModel = viewModel(factory = DailyDigViewModel.factory(container)),
                     onBack = goBack,
-                    onHome = homeAction(),
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                 )
             }
@@ -288,7 +289,7 @@ private fun RelicNavGraph(
                 )
             }
 
-            screen(Routes.SETTINGS) {
+            screen(Routes.SETTINGS, bleeds = true) {
                 val solidFill by container.saves.solidFillMode
                     .collectAsStateWithLifecycle(initialValue = false)
                 val soundEnabled by container.saves.soundEnabled
@@ -375,7 +376,7 @@ private fun RelicNavGraph(
                 )
             }
 
-            screen(Routes.COINS) {
+            screen(Routes.COINS, bleeds = true) {
                 CoinsScreen(
                     viewModel = viewModel(factory = CoinsViewModel.factory(container)),
                     onOpenDailyFeature = { expeditionId, plotIndex ->
@@ -523,9 +524,7 @@ private fun RelicNavGraph(
         // chances to drift apart, and §9's "never block a saved reveal" is
         // easier to honour when the slot lives outside the screens entirely.
         //
-        // Home is the one exception: it is the shop window, it is a painting
-        // edge to edge, and a banner across the bottom of it is not a trade
-        // worth making.
+        // Only [AdRoutes] show it -- see there for why.
         //
         // `adsEnabled` off means this whole Box is never composed, not just
         // the AdView inside it -- so there is no empty 50dp+padding gap left
@@ -548,10 +547,10 @@ private fun RelicNavGraph(
         //
         // Now the Box is composed for the whole life of the app whenever
         // ads are on, keeping one `AdView` alive across every navigation,
-        // and Home simply collapses it to zero height. Same pixels on
-        // screen, none of the churn.
+        // and any other screen simply collapses it to zero height. Same
+        // pixels on screen, none of the churn.
         if (adsEnabled) {
-            val onHome = currentRoute == Routes.HOME
+            val showsAd = currentRoute in AdRoutes
             // The rail's colour follows the screen above it, and it is
             // animated rather than switched: `currentRoute` flips at the
             // start of a navigation, so a hard swap repainted the strip a
@@ -580,10 +579,11 @@ private fun RelicNavGraph(
                             Modifier
                         }
                     )
-                    // Zero on Home. The AdView inside keeps its instance and
-                    // its loaded fill; it is simply given no room to draw in,
-                    // which costs nothing and survives the trip back.
-                    .height(if (onHome) 0.dp else AdSlotHeight)
+                    // Zero everywhere but [AdRoutes]. The AdView inside keeps
+                    // its instance and its loaded fill; it is simply given
+                    // no room to draw in, which costs nothing and survives
+                    // the trip back.
+                    .height(if (showsAd) AdSlotHeight else 0.dp)
                     .clipToBounds()
             ) {
                 AdBanner(Modifier.align(Alignment.Center))
@@ -591,6 +591,17 @@ private fun RelicNavGraph(
         }
     }
 }
+
+/**
+ * The only screens that carry the banner: a dig in progress (the map) and a
+ * puzzle being solved. Everywhere else -- Home, Settings, the Wallet, the
+ * Museum -- is somewhere the player is choosing or reading, and an ad there
+ * costs goodwill for no attention worth selling.
+ *
+ * Both are painted screens that already inset their own controls, which is
+ * what lets the rail apply the gesture-bar inset itself.
+ */
+private val AdRoutes = setOf(Routes.MAP, Routes.PUZZLE)
 
 /**
  * The ad rail's height: the 50dp banner plus the 6dp of breathing room it

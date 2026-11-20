@@ -15,15 +15,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
@@ -101,20 +98,6 @@ fun WalletIconBadge(size: Dp = 40.dp, glyph: @Composable (Color) -> Unit) {
         contentAlignment = Alignment.Center,
     ) {
         glyph(colors.heroOnSurface)
-    }
-}
-
-/** An uppercase, gold-dotted section label -- the same device Settings uses for its section headers. */
-@Composable
-fun WalletSectionLabel(text: String, color: Color = RelicTheme.colors.textSecondary, dot: Color = RelicTheme.colors.gold) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Box(
-            modifier = Modifier
-                .size(7.dp)
-                .clip(CircleShape)
-                .background(dot),
-        )
-        Text(text = text.uppercase(), style = MaterialTheme.typography.labelLarge, color = color)
     }
 }
 

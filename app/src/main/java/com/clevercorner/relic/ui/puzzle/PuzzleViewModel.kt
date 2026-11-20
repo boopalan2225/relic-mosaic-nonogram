@@ -18,6 +18,7 @@ import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.model.dailyFeaturedPlot
 import com.clevercorner.relic.domain.model.todayEpochDay
 import com.clevercorner.relic.domain.model.unlockedExpeditionIds
+import com.clevercorner.relic.domain.puzzle.BoardStroke
 import com.clevercorner.relic.domain.puzzle.CellMark
 import com.clevercorner.relic.domain.puzzle.HintResult
 import com.clevercorner.relic.domain.puzzle.MarkChange
@@ -31,13 +32,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
-import kotlin.math.abs
 
 /** Which mark a touch lays down. */
 enum class PaintMode { FILL, CROSS }
-
-/** The line a drag is confined to once it commits to a direction. */
-private enum class StrokeAxis { ROW, COLUMN }
 
 /** Where the player is in the solve-then-reward sequence. */
 enum class PuzzlePhase {
@@ -221,27 +218,18 @@ class PuzzleViewModel(
     private val _state = MutableStateFlow(PuzzleUiState())
     val state: StateFlow<PuzzleUiState> = _state.asStateFlow()
 
-    /** Committed state. The displayed session is this plus [strokeChanges]. */
+    /** Committed state. The displayed session is this plus [stroke]'s changes. */
     private var committed: PuzzleSession? = null
-    private var strokeChanges = mutableListOf<MarkChange>()
-    private var strokeTarget: CellMark? = null
-
-    /** Where the current stroke began, what was there, and the line it was locked to. */
-    private var strokeOrigin: CellCoord? = null
-    private var strokeOriginMark: CellMark? = null
-    private var strokeAxis: StrokeAxis? = null
 
     /**
-     * Set the moment a stroke lays down a mark the answer disagrees with.
+     * The drag in progress, or `null` between gestures.
      *
-     * A halted stroke accepts no further cells until the finger lifts. This
-     * is what keeps "one stroke, one heart" honest: without it, one drag
-     * across a row could place four wrong marks, let the board auto-correct
-     * them into crosses, and teach the player the whole row for a single
-     * life -- a brute-force reveal with a flat fee. Now a wrong mark costs
-     * a heart *and* ends the gesture, so it is one mistake for one heart.
+     * Axis locking, the origin-mark guard and halt-on-mistake all live in
+     * [BoardStroke] rather than here, because the Daily Dig's board obeys
+     * exactly the same three rules and a second copy of them would drift
+     * from this one within a release.
      */
-    private var strokeHalted = false
+    private var stroke: BoardStroke? = null
 
     /** The countdown that takes the red off the last blunder. */
     private var blunderFade: Job? = null
@@ -377,82 +365,33 @@ class PuzzleViewModel(
         // gesture both paints and erases.
         val target = if (session.marks[cell] == wanted) CellMark.UNKNOWN else wanted
 
-        strokeTarget = target
-        strokeOrigin = cell
-        strokeOriginMark = session.marks[cell]
-        strokeAxis = null
-        strokeHalted = false
-        strokeChanges = mutableListOf()
+        stroke = BoardStroke.begin(session, cell, target)
         extendStroke(cell)
     }
 
     /**
-     * Extends the stroke to [cell], **locked to one row or one column**.
+     * Extends the stroke to [cell].
      *
-     * A nonogram is read and played in straight lines, and a finger dragged
-     * across glass is not straight. Free painting turned a quick swipe along
-     * a row into a staircase of crosses through three other rows -- marks
-     * the player never meant to make, on lines they were not even thinking
-     * about, all in a single stroke.
-     *
-     * So the first cell the drag leaves its origin for picks the axis, by
-     * whichever delta is larger, and every later cell is **projected** onto
-     * that line rather than dropped. Projecting, not ignoring: a swipe that
-     * drifts a row downward still paints the row it started on, with no gaps
-     * where the finger wandered.
-     *
-     * ### A drag continues what the first touch started
-     *
-     * Past the origin, a stroke only writes over cells that look like the
-     * one the finger went down on. The origin itself may overwrite
-     * anything -- it was aimed at -- but the cells swept up afterwards
-     * were not, and crossing off the empty remainder of a row by feel is
-     * the single most common gesture in the game. Without this guard that
-     * sweep converts any correct fill it clips into a cross, which now
-     * costs a heart ([PuzzleSession.disagrees]) and deletes work the
-     * player had already earned. One clipped cell, two punishments, for a
-     * gesture the board is designed around.
-     *
-     * It leaks nothing: the test is against the player's own marks, never
-     * against the answer. And it leaves erasing intact -- an erase stroke
-     * starts on a marked cell, so "cells like the origin" is exactly the
-     * run it is there to rub out.
+     * The rules a stroke obeys -- axis locking, the origin-mark guard, and
+     * stopping at the first wrong mark -- are [BoardStroke]'s and are
+     * documented there. This method's only job is to push the result into
+     * UI state.
      */
     fun extendStroke(cell: CellCoord) {
         val session = committed ?: return
-        val target = strokeTarget ?: return
-        val origin = strokeOrigin ?: return
-        if (strokeHalted) return
+        val current = stroke ?: return
 
-        if (strokeAxis == null && cell != origin) {
-            val dx = abs(cell.x - origin.x)
-            val dy = abs(cell.y - origin.y)
-            strokeAxis = if (dx >= dy) StrokeAxis.ROW else StrokeAxis.COLUMN
-        }
-        val painted = when (strokeAxis) {
-            StrokeAxis.ROW -> CellCoord(cell.x, origin.y)
-            StrokeAxis.COLUMN -> CellCoord(origin.x, cell.y)
-            null -> cell
-        }
+        val next = current.extendedTo(session, cell)
+        stroke = next
 
-        // Before the no-op guards below, deliberately: dragging across a cell
-        // that already holds the target mark still moves the cursor.
-        if (_state.value.focusedCell != painted) {
-            _state.value = _state.value.copy(focusedCell = painted)
-        }
+        val focusMoved = _state.value.focusedCell != next.lastPainted
+        val marksChanged = next.changes.size != current.changes.size
+        if (!focusMoved && !marksChanged) return
 
-        if (strokeChanges.any { it.cell == painted }) return
-
-        val from = session.marks.with(strokeChanges)[painted]
-        if (from == target) return
-        if (painted != origin && from != strokeOriginMark) return
-
-        strokeChanges.add(MarkChange(painted, from, target))
-        // A wrong mark ends the gesture. See [strokeHalted].
-        if (session.disagrees(painted, target)) strokeHalted = true
         _state.value = _state.value.copy(
-            session = session.applying(strokeChanges),
-            markTicks = _state.value.markTicks + 1,
+            focusedCell = next.lastPainted,
+            session = if (marksChanged) session.applying(next.changes) else _state.value.session,
+            markTicks = _state.value.markTicks + if (marksChanged) 1 else 0,
         )
     }
 
@@ -463,23 +402,18 @@ class PuzzleViewModel(
      */
     fun endStroke() {
         val base = committed ?: return
-        val changes = strokeChanges.toList()
-        strokeChanges = mutableListOf()
-        strokeTarget = null
-        strokeOrigin = null
-        strokeOriginMark = null
-        strokeAxis = null
-        strokeHalted = false
-        if (changes.isEmpty()) return
+        val finished = stroke ?: return
+        stroke = null
+        if (finished.changes.isEmpty()) return
 
-        val next = base.applying(changes).withMistakesCorrected()
+        val next = base.applying(finished.changes).withMistakesCorrected()
         committed = next
         // Every wrong mark in this stroke, for the flash. The board itself
         // no longer holds them: `withMistakesCorrected` has already turned
         // the bad fills into crosses and cleared the bad crosses, so this
         // is the only record that they happened and it lasts
         // [BLUNDER_FLASH_MS].
-        val blunders = changes.blundersAgainst(base)
+        val blunders = finished.blundersAgainst(base)
         // The player moved, so the previous hint is about a board that no
         // longer exists.
         _state.value = _state.value.copy(
@@ -512,11 +446,6 @@ class PuzzleViewModel(
             _state.value = _state.value.copy(blunderCells = emptySet())
         }
     }
-
-    /** The cells in this stroke that the answer disagrees with. */
-    private fun List<MarkChange>.blundersAgainst(session: PuzzleSession): Set<CellCoord> =
-        filterTo(mutableSetOf()) { session.disagrees(it.cell, it.to) }
-            .mapTo(mutableSetOf()) { it.cell }
 
     /**
      * Refills every heart, leaving the board exactly as it is.

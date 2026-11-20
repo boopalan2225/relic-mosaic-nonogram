@@ -6,20 +6,15 @@ import android.content.Context
 import android.media.AudioManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
@@ -35,10 +30,11 @@ import com.clevercorner.relic.ui.common.OverlapSquaresGlyph
 import com.clevercorner.relic.ui.common.PlayGlyph
 import com.clevercorner.relic.ui.common.AdGlyph
 import com.clevercorner.relic.ui.common.HapticGlyph
-import com.clevercorner.relic.ui.common.ScreenHeader
+import com.clevercorner.relic.ui.common.LaurelFlourish
+import com.clevercorner.relic.ui.common.PaintedScreenHeader
+import com.clevercorner.relic.ui.common.safeBottomPadding
 import com.clevercorner.relic.ui.common.SpeakerGlyph
 import com.clevercorner.relic.ui.common.StarGlyph
-import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.theme.RelicTheme
 import com.clevercorner.relic.ui.theme.ThemeMode
 
@@ -91,15 +87,16 @@ data class SettingsProgress(
  * signal every platform uses, carrying real information a second gold
  * section would not.
  *
- * Each section still gets a small dot by its label, a tint on the card's
- * two-layer frame (see [goldFrame]/[innerHighlight]), and a wash behind its
- * rows' icons (see [IconChip]) -- the *mechanism* from the four-colour pass
- * survived, only the palette collapsed to one. `Progress` and `About` stay
- * uncoloured at the section level, as before: their rows already carry
- * colour individually, and a card-level tint on top would be noise. The
- * card fill itself stays flat `surface` in every section -- a tinted
- * background behind a page of body text is where "fancy" tips into
- * "illegible."
+ * Each section is a card cut from Home's own parts: a ribbon straddling its
+ * top edge (the "CURRENT EXPEDITION" device), a gold two-rule frame (see
+ * [goldFrame]/[innerHighlight]) and a wash behind its rows' icons (see
+ * [IconChip]). The screen opens on the same painted band the Map and Puzzle
+ * wear ([PaintedScreenHeader]) and closes on Home's laurels. The card fill
+ * itself stays flat `surface` in every section -- a tinted background behind
+ * a page of body text is where "fancy" tips into "illegible."
+ *
+ * Settings carries no ad banner: the one ad slot lives in `RelicNavHost` and
+ * is shown on the map and the puzzle only.
  *
  * ### Three theme options, not the spec's two
  *
@@ -161,38 +158,25 @@ fun SettingsScreen(
             .fillMaxSize()
             .background(colors.background),
     ) {
-        ScreenHeader(
+        PaintedScreenHeader(
             title = stringResource(R.string.settings_title),
             onBack = onBack,
-            titleAlignment = Alignment.CenterHorizontally,
-        )
-
-        // A hairline of the same gold every framed object on Home is cut
-        // from -- Settings' one touch of that identity that costs no
-        // vertical space to speak of, unlike the full painted band this
-        // screen tried and dropped (too tall, and a title inside a pill
-        // read as a dead button). A thread, not a banner.
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 20.dp)
-                .height(2.dp)
-                .background(goldFrame(), RoundedCornerShape(50)),
         )
 
         Column(
             modifier = Modifier
+                .safeBottomPadding()
                 .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
                 .padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(22.dp),
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             WalletHeroCard(coins = coins, onClick = onOpenCoins)
 
-            SettingsSection(stringResource(R.string.settings_theme), accent = colors.gold) {
+            SettingsSection(stringResource(R.string.settings_theme)) {
                 ThemeChipRow(themeMode, onThemeModeChange)
             }
 
-            SettingsSection(stringResource(R.string.settings_accessibility), accent = colors.gold) {
+            SettingsSection(stringResource(R.string.settings_accessibility)) {
                 ToggleRow(
                     icon = { tint -> OverlapSquaresGlyph(tint) },
                     title = stringResource(R.string.settings_solid_fill),
@@ -202,7 +186,7 @@ fun SettingsScreen(
                 )
             }
 
-            SettingsSection(stringResource(R.string.settings_sound_touch), accent = colors.gold) {
+            SettingsSection(stringResource(R.string.settings_sound_touch)) {
                 ToggleRow(
                     icon = { tint -> SpeakerGlyph(tint) },
                     title = stringResource(R.string.settings_sound_effects),
@@ -226,7 +210,7 @@ fun SettingsScreen(
                 )
             }
 
-            SettingsSection(stringResource(R.string.settings_ads), accent = colors.gold) {
+            SettingsSection(stringResource(R.string.settings_ads)) {
                 ToggleRow(
                     icon = { tint -> AdGlyph(tint) },
                     title = stringResource(R.string.settings_show_ads),
@@ -275,7 +259,7 @@ fun SettingsScreen(
             if (BuildConfig.DEBUG) {
                 SettingsSection(
                     stringResource(R.string.settings_debug_section),
-                    accent = MaterialTheme.colorScheme.error,
+                    frameTint = MaterialTheme.colorScheme.error,
                 ) {
                     DeveloperToolsRow(
                         onResetProgress = onResetProgress,
@@ -289,13 +273,14 @@ fun SettingsScreen(
                 }
             }
 
-            Text(
-                text = stringResource(R.string.settings_footer),
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.textSecondary,
-                textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 12.dp),
-            )
+            LaurelFlourish(Modifier.padding(top = 4.dp, bottom = 12.dp)) {
+                Text(
+                    text = stringResource(R.string.settings_footer),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = colors.textSecondary,
+                    textAlign = TextAlign.Center,
+                )
+            }
         }
     }
 }

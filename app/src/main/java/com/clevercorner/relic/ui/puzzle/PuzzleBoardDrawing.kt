@@ -313,7 +313,7 @@ fun DrawScope.drawPuzzleBoard(
  * Drawn *above* the grid so the fading wash does not take the rules with
  * it, and below the hint ring and cursor, which are live chrome.
  */
-private fun DrawScope.drawBlunderFlash(
+internal fun DrawScope.drawBlunderFlash(
     session: PuzzleSession,
     cells: Set<CellCoord>,
     fade: Float,
@@ -343,7 +343,7 @@ private fun DrawScope.drawBlunderFlash(
  * rounded corners come from the clip in [drawPuzzleBoard], which has to
  * round the artwork and the cells as well, not just this.
  */
-private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
+internal fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
     drawRect(
         color = palette.cell,
         topLeft = layout.boardRect.topLeft,
@@ -358,7 +358,7 @@ private fun DrawScope.drawSheet(layout: BoardLayout, palette: BoardPalette) {
  * the square corners, so they would poke out past the curve. Same weight
  * and colour as them, so the edge reads as the grid's own.
  */
-private fun DrawScope.drawBoardBorder(layout: BoardLayout, palette: BoardPalette) {
+internal fun DrawScope.drawBoardBorder(layout: BoardLayout, palette: BoardPalette) {
     drawRoundRect(
         color = palette.rule,
         topLeft = layout.boardRect.topLeft,
@@ -398,7 +398,7 @@ private const val MajorRuleWeight = 0.075f
  * Which master arrives here is [puzzleBoardPlaque]'s business, not this
  * function's. It draws whatever bitmap it is handed.
  */
-private fun DrawScope.drawBoardBackground(background: ImageBitmap) {
+internal fun DrawScope.drawBoardBackground(background: ImageBitmap) {
     drawImage(
         image = background,
         dstOffset = IntOffset.Zero,
@@ -414,7 +414,7 @@ private fun DrawScope.drawBoardBackground(background: ImageBitmap) {
  * every finger movement, fought the artwork it was tinting, and pulled the
  * eye away from the only thing that actually needed pointing at.
  */
-private fun DrawScope.drawFocusRing(
+internal fun DrawScope.drawFocusRing(
     focus: CellCoord?,
     layout: BoardLayout,
     palette: BoardPalette,
@@ -439,7 +439,7 @@ private fun DrawScope.drawFocusRing(
  * as an outline rather than a fill so it cannot be mistaken for a mark the
  * player made.
  */
-private fun DrawScope.drawHintHighlight(
+internal fun DrawScope.drawHintHighlight(
     cells: List<CellCoord>,
     layout: BoardLayout,
     palette: BoardPalette,
@@ -529,7 +529,7 @@ private fun DrawScope.drawCellCovers(
  * rectangles, the glyph speaks in centre-and-radius, and this is the one
  * place that translation happens.
  */
-private fun DrawScope.drawCellCross(rect: Rect, color: Color, weight: Float) {
+internal fun DrawScope.drawCellCross(rect: Rect, color: Color, weight: Float) {
     drawCrossGlyph(rect.center, rect.width / 2f, color, weight)
 }
 
@@ -540,7 +540,7 @@ private fun DrawScope.drawCellCross(rect: Rect, color: Color, weight: Float) {
  * unbroken 10-cell grid is genuinely hard, and the guide lines are how players
  * check a count without recounting from the edge each time.
  */
-private fun DrawScope.drawBoardGrid(layout: BoardLayout, palette: BoardPalette) {
+internal fun DrawScope.drawBoardGrid(layout: BoardLayout, palette: BoardPalette) {
     val rect = layout.boardRect
     val thin = layout.cellSize * 0.035f
     val thick = layout.cellSize * MajorRuleWeight

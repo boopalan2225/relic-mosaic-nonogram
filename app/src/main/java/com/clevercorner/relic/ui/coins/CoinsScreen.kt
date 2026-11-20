@@ -44,8 +44,11 @@ import com.clevercorner.relic.data.save.TransactionDto
 import com.clevercorner.relic.domain.model.CoinSource
 import com.clevercorner.relic.ui.common.CoinAmount
 import com.clevercorner.relic.ui.common.CoinGlyph
-import com.clevercorner.relic.ui.common.LaurelSprigGlyph
-import com.clevercorner.relic.ui.common.ScreenHeader
+import com.clevercorner.relic.ui.common.LaurelSprig
+import com.clevercorner.relic.ui.common.LaurelFlourish
+import com.clevercorner.relic.ui.common.PaintedScreenHeader
+import com.clevercorner.relic.ui.common.RibbonHeading
+import com.clevercorner.relic.ui.common.safeBottomPadding
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.theme.RelicTheme
 import java.text.SimpleDateFormat
@@ -89,19 +92,18 @@ fun CoinsScreen(
             .fillMaxSize()
             .background(colors.background),
     ) {
-        ScreenHeader(
+        PaintedScreenHeader(
             title = stringResource(R.string.coins_title),
             onBack = onBack,
-            onHome = onHome,
-            titleAlignment = Alignment.CenterHorizontally,
         )
 
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .safeBottomPadding()
                 .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) })
                 .padding(horizontal = 20.dp)
-                .padding(bottom = 24.dp),
+                .padding(top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp),
         ) {
             TreasuryCard(
@@ -111,7 +113,7 @@ fun CoinsScreen(
             )
 
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                WalletSectionLabel(stringResource(R.string.coins_earn_title))
+                RibbonHeading(stringResource(R.string.coins_earn_title))
 
                 RewardedAdCard(
                     remainingToday = state.adRewardsRemainingToday,
@@ -137,9 +139,13 @@ fun CoinsScreen(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                WalletSectionLabel(stringResource(R.string.coins_activity_title), dot = colors.textSecondary)
+                RibbonHeading(stringResource(R.string.coins_activity_title))
                 ActivityLog(transactions = state.transactions)
             }
+
+            // The treasury's last word: the same laurels that flank Home's
+            // button, around a coin, so the page ends rather than stops.
+            LaurelFlourish { CoinGlyph(colors.gold, size = 18.dp) }
         }
     }
 }
@@ -178,14 +184,14 @@ private fun TreasuryCard(coins: Int, lifetimeEarned: Int, lifetimeSpent: Int) {
             horizontalArrangement = Arrangement.Center,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            LaurelSprigGlyph(colors.heroOnSurfaceMuted)
+            LaurelSprig(R.drawable.laurel_sprig_left, BalanceSprigSize)
             Text(
                 text = stringResource(R.string.coins_balance_label),
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.heroOnSurfaceMuted,
                 modifier = Modifier.padding(horizontal = 10.dp),
             )
-            LaurelSprigGlyph(colors.heroOnSurfaceMuted, mirrored = true)
+            LaurelSprig(R.drawable.laurel_sprig_right, BalanceSprigSize)
         }
 
         Box(
@@ -259,6 +265,9 @@ private fun rememberCoinGainBeat(coins: Int): Float {
     }
     return beat.value
 }
+
+/** Painted, not the vector glyph: at this size the glyph falls apart into dashes. */
+private val BalanceSprigSize = 30.dp
 
 /** How long the balance takes to roll from one value to the next. */
 private const val BalanceRollMillis = 650
