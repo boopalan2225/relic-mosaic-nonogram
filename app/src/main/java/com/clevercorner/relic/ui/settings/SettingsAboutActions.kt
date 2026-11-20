@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -28,7 +26,6 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
-import com.clevercorner.relic.ui.common.ChevronRightGlyph
 import com.clevercorner.relic.ui.common.CodeGlyph
 import com.clevercorner.relic.ui.common.DialogTone
 import com.clevercorner.relic.ui.common.RelicConfirmDialog
@@ -57,40 +54,20 @@ fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTh
     var expanded by remember { mutableStateOf(false) }
 
     Column {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clickable(role = Role.Button) { expanded = !expanded }
-                .semantics(mergeDescendants = true) {}
-                .padding(vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            IconChip(tint = accentColor) { icon(accentColor) }
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_how_to_play),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.textPrimary,
-                )
-                Text(
-                    text = stringResource(R.string.settings_how_to_play_body),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.textSecondary,
-                )
-            }
-            ChevronRightGlyph(
-                tint = colors.textSecondary,
-                modifier = Modifier.rotate(if (expanded) 90f else 0f),
-            )
-        }
+        ExpandableRow(
+            icon = icon,
+            title = stringResource(R.string.settings_how_to_play),
+            body = stringResource(R.string.settings_how_to_play_body),
+            expanded = expanded,
+            onToggle = { expanded = !expanded },
+            accentColor = accentColor,
+        )
         if (expanded) {
             Text(
                 text = stringResource(R.string.settings_how_to_play_detail),
                 style = MaterialTheme.typography.bodySmall,
                 color = colors.textSecondary,
-                modifier = Modifier.padding(start = 48.dp, bottom = 12.dp),
+                modifier = Modifier.padding(start = SettingsRowTextInset, bottom = 12.dp),
             )
         }
     }
@@ -123,34 +100,14 @@ fun DeveloperToolsRow(
     var confirming by remember { mutableStateOf(false) }
 
     Column {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp)
-                .clickable(role = Role.Button) { expanded = !expanded }
-                .semantics(mergeDescendants = true) {}
-                .padding(vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            IconChip(tint = errorColor) { CodeGlyph(errorColor) }
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.settings_developer_tools),
-                    style = MaterialTheme.typography.bodyLarge,
-                    color = colors.textPrimary,
-                )
-                Text(
-                    text = stringResource(R.string.settings_developer_tools_body),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colors.textSecondary,
-                )
-            }
-            ChevronRightGlyph(
-                tint = colors.textSecondary,
-                modifier = Modifier.rotate(if (expanded) 90f else 0f),
-            )
-        }
+        ExpandableRow(
+            icon = { tint -> CodeGlyph(tint) },
+            title = stringResource(R.string.settings_developer_tools),
+            body = stringResource(R.string.settings_developer_tools_body),
+            expanded = expanded,
+            onToggle = { expanded = !expanded },
+            accentColor = errorColor,
+        )
         if (expanded) {
             DeveloperTool(
                 title = stringResource(R.string.settings_reset_progress),
@@ -165,7 +122,7 @@ fun DeveloperToolsRow(
                 onClick = onGrantCoins,
             )
             if (debugExpeditions.isNotEmpty()) {
-                Column(Modifier.padding(start = 48.dp, end = 4.dp, bottom = 12.dp)) {
+                Column(Modifier.padding(start = SettingsRowTextInset, end = 4.dp, bottom = 12.dp)) {
                     Text(
                         text = stringResource(R.string.settings_debug_progress_header),
                         style = MaterialTheme.typography.bodyLarge,
@@ -224,7 +181,7 @@ private fun DeveloperTool(
             .heightIn(min = 48.dp)
             .clickable(role = Role.Button, onClick = onClick)
             .semantics(mergeDescendants = true) {}
-            .padding(start = 48.dp, bottom = 12.dp),
+            .padding(start = SettingsRowTextInset, bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {

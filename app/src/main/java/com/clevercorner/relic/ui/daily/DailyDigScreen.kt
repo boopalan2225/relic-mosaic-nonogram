@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -34,8 +33,6 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -44,9 +41,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
-import com.clevercorner.relic.ui.common.BackButton
-import com.clevercorner.relic.ui.common.CircleIconButton
-import com.clevercorner.relic.ui.common.InfoGlyph
+import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.rememberFullArtwork
@@ -72,7 +67,7 @@ fun DailyDigScreen(
     reservesNavigationBarSpace: Boolean,
     onBack: () -> Unit,
     onSettings: () -> Unit,
-    onJournal: () -> Unit,
+    onCalendar: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -99,23 +94,25 @@ fun DailyDigScreen(
         ) {
             DailyHeader(
                 subtitle = state.dateSubtitle(),
-                showHelp = state.challenge != null,
-                onDevShuffle = if (BuildConfig.DEBUG && state.challenge != null) viewModel::devShuffle else null,
                 onBack = onBack,
-                onHelp = { showHelp = true },
                 onSettings = onSettings,
             )
             when (state.phase) {
                 DailyPhase.LOADING -> Box(Modifier.weight(1f))
                 DailyPhase.UNAVAILABLE -> Unavailable(viewModel::retryLoad, Modifier.weight(1f))
-                else -> DailyContent(state, viewModel, artwork, fullArt, reveal, { artBounds = it }, Modifier.weight(1f))
+                else -> DailyContent(
+                    state, viewModel, artwork, fullArt, reveal, { artBounds = it },
+                    onHelp = { showHelp = true },
+                    modifier = Modifier.weight(1f),
+                )
             }
         }
 
         // Over everything, header included: the finish is the whole screen's moment.
         val record = state.record
         val finished = state.challenge
-        if (state.phase == DailyPhase.COMPLETED && record != null && finished != null && reveal >= 1f) {
+        val celebrating = state.phase == DailyPhase.COMPLETED && record != null && finished != null && reveal >= 1f
+        if (celebrating && record != null && finished != null) {
             DailyCelebration(
                 challenge = finished,
                 record = record,
@@ -125,8 +122,19 @@ fun DailyDigScreen(
                 hapticsEnabled = state.hapticsEnabled,
                 showRecorded = state.devPreview == null,
                 onDone = onBack,
-                onJournal = onJournal,
+                onCalendar = onCalendar,
             )
+            // Debug only: the celebration hides the dev strip, so it is drawn again on top.
+            if (BuildConfig.DEBUG) {
+                DevStrip(
+                    preview = state.devPreview,
+                    challengeId = finished.id,
+                    onReset = viewModel::devReset,
+                    onShuffle = viewModel::devShuffle,
+                    onBackToToday = viewModel::openToday,
+                    modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
+                )
+            }
         }
     }
 
@@ -168,44 +176,15 @@ private fun DailyDigUiState.dateSubtitle(): String? {
 @Composable
 private fun DailyHeader(
     subtitle: String?,
-    showHelp: Boolean,
-    onDevShuffle: (() -> Unit)?,
     onBack: () -> Unit,
-    onHelp: () -> Unit,
     onSettings: () -> Unit,
 ) {
-    val colors = RelicTheme.colors
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BackButton(onClick = onBack)
-        Spacer(Modifier.width(12.dp))
-        Column(Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.daily_dig_title),
-                style = MaterialTheme.typography.titleLarge,
-                color = colors.textPrimary,
-                modifier = Modifier.semantics { heading() },
-            )
-            if (subtitle != null) {
-                Text(subtitle, style = MaterialTheme.typography.labelMedium, color = colors.gold)
-            }
-        }
-        if (onDevShuffle != null) {
-            CircleIconButton(onClick = onDevShuffle, contentDescription = stringResource(R.string.daily_dev_shuffle)) {
-                Text("\u21C4", style = MaterialTheme.typography.titleMedium, color = colors.gold)
-            }
-            Spacer(Modifier.width(8.dp))
-        }
-        if (showHelp) {
-            CircleIconButton(onClick = onHelp, contentDescription = stringResource(R.string.daily_help)) {
-                InfoGlyph(tint = colors.gold)
-            }
-            Spacer(Modifier.width(8.dp))
-        }
-        SettingsButton(onClick = onSettings)
-    }
+    ScreenHeader(
+        title = stringResource(R.string.daily_dig_title),
+        subtitle = subtitle,
+        onBack = onBack,
+        trailing = { SettingsButton(onClick = onSettings) },
+    )
 }
 
 @Composable
@@ -233,6 +212,7 @@ private fun DailyContent(
     fullArt: ImageBitmap?,
     reveal: Float,
     onArtBounds: (Rect) -> Unit,
+    onHelp: () -> Unit,
     modifier: Modifier,
 ) {
     val challenge = state.challenge ?: return
@@ -243,8 +223,18 @@ private fun DailyContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        state.devPreview?.let { DevPreviewBanner(it, challenge.id, viewModel::openToday) }
-        DailyHeroCard(state, challenge, session, artwork)
+        // Under the celebration there is nothing to tap, so the strip is drawn
+        // over it instead once a dig is finished (see DailyDigScreen).
+        if (state.phase != DailyPhase.COMPLETED) {
+            DevStrip(
+                preview = state.devPreview,
+                challengeId = challenge.id,
+                onReset = viewModel::devReset,
+                onShuffle = viewModel::devShuffle,
+                onBackToToday = viewModel::openToday,
+            )
+        }
+        DailyHeroCard(state, challenge, session, artwork, onHelp)
         Offers(state, viewModel)
         DailyBoard(
             state = state,

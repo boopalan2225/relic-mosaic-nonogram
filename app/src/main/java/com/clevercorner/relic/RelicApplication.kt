@@ -3,6 +3,7 @@ package com.clevercorner.relic
 import android.app.Application
 import android.content.ComponentCallbacks2
 import com.google.android.gms.ads.MobileAds
+import com.clevercorner.relic.domain.model.todayEpochDay
 import kotlinx.coroutines.launch
 
 /**
@@ -36,6 +37,8 @@ class RelicApplication : Application() {
         // correctly against an SDK that is still coming up, which is why
         // the result was already being ignored.
         container.background.launch { MobileAds.initialize(this@RelicApplication) }
+        // The Daily Dig calendar starts on the day the player joined.
+        container.background.launch { container.dailySaves.ensureJoined(todayEpochDay()) }
     }
 
     @Deprecated("Superseded by onTrimMemory levels, still called on older APIs")

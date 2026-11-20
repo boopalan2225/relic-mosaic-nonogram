@@ -53,6 +53,22 @@ packs, a plugin registry, or a scripting language. Do not change expedition rule
 > 4. **Lean screen.** A hero card (kind, hearts, title, story, painting, progress
 >    bar), the board, one objective line only where it carries live information
 >    (Sealed Discovery), and Fill/Cross beside a Hint pill.
+> 5. **Calendar replaces the Discovery journal.** Boards will repeat as the bank
+>    cycles, so a list of "discoveries" would show the same panel twice. The
+>    completed state now links to a **Dig calendar** instead: a month grid from the
+>    day the player joined to today, finished days lit gold, with current streak,
+>    best streak and total digs above it. This **reverses** the "no streaks" line in
+>    the scope list for Daily Dig only: the streak is *derived* from the completed
+>    records (`dailyStreak`), never stored, and still pays no coins. The join day is
+>    stamped once at app start (`DailySaveDto.joinedEpochDay`); saves from before it
+>    existed fall back to the earliest completed dig, then to today.
+> 6. **The twist chip is the "i" button.** The header help icon is gone; the hero
+>    card's kind chip carries an info badge (two soft halo pulses on open, none under
+>    reduced motion) and opens the same how-to dialog.
+> 7. **Developer replay.** Debug builds get a dev strip (Replay / Next / Today),
+>    drawn over the completion overlay too. Replay restarts the dig on screen from a
+>    clean board as a *preview*: nothing is written, so records, calendar and streak
+>    are untouched and a second completion cannot count twice.
 
 The player enters today's excavation, not a challenge-type picker. Type switches
 and stage switches in the HTML are **reference tools only**, not production UI.

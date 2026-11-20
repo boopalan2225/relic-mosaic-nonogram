@@ -81,18 +81,14 @@ fun MuseumScreen(
                 state.totalPuzzles,
             ),
             onBack = onBack, onHome = onHome,
-            titleAlignment = Alignment.CenterHorizontally,
             trailing = {
                 SettingsButton(onSettings)
             },
         )
 
         // The purse gets its own line rather than a seat in the header's
-        // trailing slot. That slot already holds the gear, and the Museum's
-        // title is centred on the arithmetic that the leading back button
-        // and the trailing control are the same width -- hanging a second,
-        // wider chip there would quietly shove the title off centre on
-        // every phone narrower than a tablet.
+        // trailing slot, which already holds the gear and would otherwise
+        // crowd the title and subtitle on a narrow phone.
         Row(
             modifier = Modifier
                 .fillMaxWidth()

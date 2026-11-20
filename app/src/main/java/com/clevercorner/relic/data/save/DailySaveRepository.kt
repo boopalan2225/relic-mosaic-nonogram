@@ -12,12 +12,29 @@ import kotlinx.coroutines.flow.map
  * `DataStore.updateData`, which is atomic and serialised -- so completion
  * (drop the session, add the record) cannot half-happen.
  *
- * Deliberately has no coin, streak or plot method: the daily loop pays out
+ * Deliberately has no coin or plot method: the daily loop pays out
  * nothing but the discovery itself.
  */
 class DailySaveRepository(private val store: DataStore<GameSaveDto>) {
 
     val daily: Flow<DailySaveDto> = store.data.map { it.daily }
+
+    /**
+     * Stamps the day this install started, once. Called at app start so the
+     * date is the day the player *joined*, not the day they first opened
+     * Daily Dig.
+     *
+     * A save from before this field existed has no stamp, and the join day
+     * of those players is unknowable; the earliest dig on record is the best
+     * evidence there is, falling back to [today] when there is none.
+     */
+    suspend fun ensureJoined(today: Long) {
+        store.updateData { save ->
+            if (save.daily.joinedEpochDay >= 0) return@updateData save
+            val earliest = save.daily.records.minOfOrNull { it.scheduledEpochDay }
+            save.copy(daily = save.daily.copy(joinedEpochDay = minOf(today, earliest ?: today)))
+        }
+    }
 
     suspend fun saveSession(key: String, session: DailySessionDto) {
         store.updateData { save ->

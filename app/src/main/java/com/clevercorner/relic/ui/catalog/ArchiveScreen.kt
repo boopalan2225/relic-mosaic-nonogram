@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ArtworkFitted
-import com.clevercorner.relic.ui.common.BackButton
+import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -56,11 +56,11 @@ fun ArchiveScreen(
             .fillMaxSize()
             .background(colors.background),
     ) {
-        TabHeader(
+        ScreenHeader(
             title = stringResource(R.string.archive_title),
             onBack = onBack,
             onHome = onHome,
-            onSettings = onSettings,
+            trailing = { SettingsButton(onSettings) },
         )
 
         if (entries.isEmpty()) {
@@ -115,39 +115,5 @@ private fun ArchiveEntry(summary: ExpeditionSummary, viewModel: CatalogViewModel
                 color = colors.textSecondary,
             )
         }
-    }
-}
-
-/**
- * Shared header for the screens behind Home's two doors.
- *
- * They used to be tab roots with nowhere to go but sideways. With the tab bar
- * gone they are drill-downs, reachable only by Back -- the compass "Home"
- * chrome that used to sit beside it is gone app-wide, so Back is the single
- * drawn navigation control here.
- */
-@Composable
-private fun TabHeader(
-    title: String,
-    onBack: () -> Unit,
-    onHome: (() -> Unit)?,
-    onSettings: () -> Unit,
-) {
-    val colors = RelicTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 20.dp, vertical = 16.dp),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        BackButton(onBack)
-        Text(
-            text = title,
-            style = MaterialTheme.typography.headlineSmall,
-            color = colors.textPrimary,
-            modifier = Modifier.weight(1f),
-        )
-        SettingsButton(onSettings)
     }
 }

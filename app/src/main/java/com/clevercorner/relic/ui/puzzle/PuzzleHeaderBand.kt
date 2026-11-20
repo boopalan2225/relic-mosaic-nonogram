@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.common.BackButton
+import com.clevercorner.relic.ui.common.CenteredHeaderRow
+import com.clevercorner.relic.ui.common.HeaderInset
 import com.clevercorner.relic.ui.common.HeaderScene
 import com.clevercorner.relic.ui.common.Nameplate
 import com.clevercorner.relic.ui.common.SceneryHeader
@@ -168,20 +170,18 @@ private fun PlotIdentity(
     plotLabel: String,
     onBack: () -> Unit,
 ) {
-    Row(
+    CenteredHeaderRow(
         modifier = Modifier
-            .fillMaxHeight()
+            .fillMaxSize()
             // The band paints behind the status bar; its controls must not.
             .statusBarsPadding()
-            .padding(horizontal = ChromeInset, vertical = ChromeInset),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+            .padding(HeaderInset),
+        leading = { BackButton(onBack) },
     ) {
-        BackButton(onBack)
-        // `fill = false` so the plate is as wide as its title and no
-        // wider: it is a label, and a label stretched to the far edge of
-        // the band would cover the face the painting is *of*.
-        Nameplate(title, Modifier.weight(1f, fill = false), subtitle = plotLabel)
+        // As wide as its title and no wider: it is a label, and a label
+        // stretched across the band would cover the face the painting is
+        // *of*. Centred, like every other header title.
+        Nameplate(title, subtitle = plotLabel)
     }
 }
 

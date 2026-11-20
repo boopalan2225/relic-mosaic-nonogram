@@ -1,12 +1,10 @@
 package com.clevercorner.relic.ui.common
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -15,7 +13,6 @@ import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
@@ -25,7 +22,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 /**
  * The painted band a utility screen (Settings, the Wallet) opens with: the
  * same half-excavated scene the Map and the Puzzle wear, Back on the left,
- * and the screen's name on a gold [Nameplate].
+ * and the screen's name centred on a gold [Nameplate].
  *
  * It replaces a bare title on flat paper. Those screens were the only ones
  * left that did not look like they belonged to the same game as Home.
@@ -63,18 +60,16 @@ fun PaintedScreenHeader(
             textScrim = true,
             bottomFade = bottomFade,
         ) {
-            Row(
+            CenteredHeaderRow(
                 modifier = Modifier
-                    .fillMaxHeight()
+                    .fillMaxSize()
                     .statusBarsPadding()
-                    .padding(horizontal = ChromeInset, vertical = ChromeInset),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    .padding(HeaderInset),
+                leading = { BackButton(onBack) },
             ) {
-                BackButton(onBack)
-                // `fill = false`: a label as wide as its words, not a bar
-                // across the face the painting is of.
-                Nameplate(title, Modifier.weight(1f, fill = false))
+                // A label as wide as its words, not a bar across the face
+                // the painting is of -- and centred like every other title.
+                Nameplate(title)
             }
         }
     }
@@ -99,4 +94,3 @@ fun Modifier.safeBottomPadding(): Modifier =
 private const val BandAspect = 4.2f
 private val BandMinHeight = 92.dp
 private val BandMaxHeight: Dp = 120.dp
-private val ChromeInset = 14.dp

@@ -227,17 +227,37 @@ class DailyDigViewModel(
      * played without waiting for its date.
      *
      * A preview deliberately bypasses persistence: no session is written,
-     * no record is added to the journal, and the real dig for today is left
+     * no record is added to the calendar, and the real dig for today is left
      * exactly as it was. [openToday] leaves preview.
      */
     fun devShuffle() {
-        if (!BuildConfig.DEBUG) return
-        val loaded = bank ?: return
-        val all = loaded.challenges
+        val all = bank?.challenges.orEmpty()
         if (all.isEmpty()) return
+        val current = all.indexOfFirst { it.id == _state.value.challenge?.id }
+        enterPreview(all, (current + 1) % all.size)
+    }
+
+    /**
+     * **Debug builds only.** Starts the dig on screen over from a clean
+     * board -- hearts, hints and marks all fresh -- as often as wanted, even
+     * when it is already finished.
+     *
+     * It is a preview like [devShuffle], so nothing is written: the saved
+     * record, the calendar and the streak all stay exactly as they were,
+     * which is the point. Replaying and finishing today's dig again is how
+     * to see that a second completion does not count twice.
+     */
+    fun devReset() {
+        val all = bank?.challenges.orEmpty()
+        val current = all.indexOfFirst { it.id == _state.value.challenge?.id }
+        if (current < 0) return
+        enterPreview(all, current)
+    }
+
+    private fun enterPreview(all: List<DailyChallenge>, index: Int) {
+        if (!BuildConfig.DEBUG) return
         cancelStroke()
-        val next = (all.indexOfFirst { it.id == _state.value.challenge?.id } + 1) % all.size
-        val challenge = all[next]
+        val challenge = all[index]
         val session = DailySession.start(challenge)
         committed = session
         _state.update {
@@ -255,7 +275,7 @@ class DailyDigViewModel(
                 otherDigs = emptyList(),
                 saveFailed = false,
                 unreadableSave = false,
-                devPreview = DevPreview(next + 1, all.size),
+                devPreview = DevPreview(index + 1, all.size),
                 livesRemaining = LIFE_BUDGET,
                 blunderCells = emptySet(),
                 hintsExhausted = false,
@@ -486,7 +506,7 @@ class DailyDigViewModel(
         val session = committed ?: return
         val record = recordFor(session)
         if (previewing()) {
-            // Nothing to write: reveal straight away, leave the journal alone.
+            // Nothing to write: reveal straight away, leave the calendar alone.
             _state.update {
                 it.copy(phase = DailyPhase.COMPLETED, record = record, revealThisVisit = true, focusedCell = null)
             }

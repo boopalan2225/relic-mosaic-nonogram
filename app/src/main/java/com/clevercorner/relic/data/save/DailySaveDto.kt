@@ -6,7 +6,8 @@ import kotlinx.serialization.Serializable
  * Daily Dig save shape. Wire format only; see `DailySaveRepository`.
  *
  * Kept apart from the expedition and economy fields on purpose: completing a
- * daily dig awards no coins, touches no streak and restores no plot.
+ * daily dig awards no coins and restores no plot. Its streak is not stored
+ * either -- it is derived from [records] (see `dailyStreak`).
  */
 @Serializable
 data class DailySaveDto(
@@ -14,6 +15,11 @@ data class DailySaveDto(
     val sessions: Map<String, DailySessionDto> = emptyMap(),
     /** Completed digs, newest first. */
     val records: List<DailyRecordDto> = emptyList(),
+    /**
+     * The game-day (`LocalDate.toEpochDay()`) this install started, where the
+     * calendar begins. -1 until stamped; see `DailySaveRepository.ensureJoined`.
+     */
+    val joinedEpochDay: Long = -1,
 )
 
 /**
@@ -40,7 +46,7 @@ data class DailySessionDto(
 )
 
 /**
- * A completed dig. Carries its own copy of everything the journal shows, so
+ * A completed dig. Carries its own copy of everything the calendar shows, so
  * the record still reads correctly after the bank rotates or is re-authored.
  */
 @Serializable

@@ -3,6 +3,7 @@ package com.clevercorner.relic.ui.settings
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -21,10 +22,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -109,36 +113,34 @@ fun SettingsDivider() {
 }
 
 /**
- * One icon/title/body/switch row. The only place [Switch] colours are
- * specified.
+ * The one Settings row: icon chip, title, body, then whatever [trailing]
+ * control the row owns.
  *
- * [accentColor] drives three things at once: the icon's own tint, the
- * [IconChip] wash behind it, and the track colour once the switch is on --
- * one value, so a row's colour never lands out of sync with its own toggle.
- * A tiny check rides the thumb when on, in that same colour, which is the
- * one bit of `thumbContent` M3's [Switch] already supports natively; it's
- * free polish, not a custom-drawn switch.
+ * Every row in this package -- toggle, link, expander, "coming soon" -- is
+ * this layout with a different trailing slot, so height, icon size, text
+ * styles and spacing are declared once instead of copied five times and
+ * drifting. Whether the row as a whole is tappable is the *caller's*
+ * decision, passed in as [modifier] (a `clickable` goes first so its ripple
+ * covers the row's padding): a link or expander is one big button, but a
+ * toggle's only control is its switch (see [ToggleRow]).
  *
- * Defaults to `gold` -- every toggle on this screen shares that one
- * identity colour now (see [SettingsScreen]'s "One colour, not four" note),
- * so a caller only needs to override this for a row that genuinely wants
- * to stand apart, which today is none of them.
+ * Descendants are merged into one accessibility node, so TalkBack reads
+ * "title, body, switch, on" as a single stop whichever part is interactive.
  */
 @Composable
-fun ToggleRow(
+fun SettingsRow(
     icon: @Composable (Color) -> Unit,
     title: String,
     body: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit,
-    accentColor: Color = RelicTheme.colors.gold,
+    modifier: Modifier = Modifier,
+    accentColor: Color = RelicTheme.colors.textSecondary,
+    trailing: @Composable () -> Unit = {},
 ) {
     val colors = RelicTheme.colors
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 56.dp)
-            .toggleable(value = checked, onValueChange = onCheckedChange, role = Role.Switch)
             .semantics(mergeDescendants = true) {}
             .padding(vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -149,6 +151,64 @@ fun ToggleRow(
             Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
             Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
         }
+        trailing()
+    }
+}
+
+/**
+ * Where a row's text starts: the icon chip plus the gap after it. Detail
+ * that expands under a row lines up with this, not with the card edge.
+ */
+val SettingsRowTextInset = 48.dp
+
+/**
+ * A row with an on/off switch. **Only the switch is interactive** -- the
+ * label is just a label, so a stray tap while scrolling past text flips
+ * nothing.
+ *
+ * [accentColor] drives the icon tint, the [IconChip] wash and the switch's
+ * on-track together, so a row's colour never lands out of sync with its own
+ * toggle. Defaults to `gold`, the one identity colour every toggle shares.
+ */
+@Composable
+fun ToggleRow(
+    icon: @Composable (Color) -> Unit,
+    title: String,
+    body: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    accentColor: Color = RelicTheme.colors.gold,
+) {
+    SettingsRow(icon, title, body, accentColor = accentColor) {
+        SettingsSwitch(checked, onCheckedChange, accentColor)
+    }
+}
+
+/**
+ * The switch and its touch target. Material's [Switch] draws no press
+ * feedback of its own, so the target around it is made explicit: a 64x48dp
+ * box (bigger than the 52x32 switch, for the 48dp minimum) carrying an
+ * unbounded ripple in the row's accent colour, which is what tells the
+ * player *this* is the thing they touched.
+ *
+ * The switch itself is passed a null callback and left purely visual:
+ * the box owns the gesture and the `Role.Switch` semantics.
+ */
+@Composable
+private fun SettingsSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, accentColor: Color) {
+    val colors = RelicTheme.colors
+    Box(
+        modifier = Modifier
+            .size(width = SwitchTouchWidth, height = SwitchTouchHeight)
+            .toggleable(
+                value = checked,
+                onValueChange = onCheckedChange,
+                role = Role.Switch,
+                interactionSource = remember { MutableInteractionSource() },
+                indication = ripple(bounded = false, radius = SwitchRippleRadius, color = accentColor),
+            ),
+        contentAlignment = Alignment.Center,
+    ) {
         Switch(
             checked = checked,
             onCheckedChange = null,
@@ -169,12 +229,16 @@ fun ToggleRow(
     }
 }
 
+private val SwitchTouchWidth = 64.dp
+private val SwitchTouchHeight = 48.dp
+private val SwitchRippleRadius = 28.dp
+
 /**
  * A tonal square behind a glyph, tinted with [tint] at low alpha.
  *
  * The spec's rule was "do not make every icon gold" -- read as "do not wash
  * the whole screen in one colour," not "every icon must be the same neutral
- * grey." Each row now carries one of three already-existing accent tokens
+ * grey." Each row carries one of the already-existing accent tokens
  * (`action`, `gold`, `accent`) rather than a colour invented for this
  * screen, so Settings gets variety without a new palette to maintain.
  */
@@ -191,7 +255,7 @@ fun IconChip(tint: Color = RelicTheme.colors.textSecondary, content: @Composable
     )
 }
 
-/** One icon/title/body/chevron row that leaves Settings -- to another screen or another app. */
+/** A row that leaves Settings -- to another screen or another app. The whole row is the button. */
 @Composable
 fun NavRow(
     icon: @Composable (Color) -> Unit,
@@ -200,23 +264,42 @@ fun NavRow(
     onClick: () -> Unit,
     accentColor: Color = RelicTheme.colors.textSecondary,
 ) {
-    val colors = RelicTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .clickable(onClickLabel = title, role = Role.Button, onClick = onClick)
-            .semantics(mergeDescendants = true) {}
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    SettingsRow(
+        icon = icon,
+        title = title,
+        body = body,
+        modifier = Modifier.clickable(onClickLabel = title, role = Role.Button, onClick = onClick),
+        accentColor = accentColor,
     ) {
-        IconChip(tint = accentColor) { icon(accentColor) }
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
-        }
-        ChevronRightGlyph(colors.textSecondary)
+        ChevronRightGlyph(RelicTheme.colors.textSecondary)
+    }
+}
+
+/**
+ * A row that opens in place instead of leaving Settings. The whole row is
+ * the button; the chevron turns to say which way it is facing. What opens
+ * beneath it is the caller's, and lines up with [SettingsRowTextInset].
+ */
+@Composable
+fun ExpandableRow(
+    icon: @Composable (Color) -> Unit,
+    title: String,
+    body: String,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+    accentColor: Color = RelicTheme.colors.textSecondary,
+) {
+    SettingsRow(
+        icon = icon,
+        title = title,
+        body = body,
+        modifier = Modifier.clickable(onClickLabel = title, role = Role.Button, onClick = onToggle),
+        accentColor = accentColor,
+    ) {
+        ChevronRightGlyph(
+            tint = RelicTheme.colors.textSecondary,
+            modifier = Modifier.rotate(if (expanded) 90f else 0f),
+        )
     }
 }
 
@@ -225,31 +308,15 @@ fun NavRow(
  * nothing a disabled button would eventually re-enable to. "Coming soon" is
  * the only cue a sighted user gets, and there is deliberately no chevron:
  * per the spec, "do not show a control that looks interactive if it has no
- * action." Deliberately not given an [accentColor] like its siblings --
- * staying neutral is itself the signal that these two rows are not yet
- * fully alive.
+ * action." Stays neutral on purpose; that is itself the signal.
  */
 @Composable
 fun InactiveRow(icon: @Composable (Color) -> Unit, title: String, body: String) {
-    val colors = RelicTheme.colors
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp)
-            .semantics(mergeDescendants = true) {}
-            .padding(vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        IconChip { icon(colors.textSecondary) }
-        Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
-            Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
-        }
+    SettingsRow(icon = icon, title = title, body = body) {
         Text(
             text = stringResource(R.string.about_coming_soon),
             style = MaterialTheme.typography.bodySmall,
-            color = colors.textSecondary,
+            color = RelicTheme.colors.textSecondary,
         )
     }
 }

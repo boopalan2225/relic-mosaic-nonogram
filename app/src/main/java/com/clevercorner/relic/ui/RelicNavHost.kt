@@ -46,8 +46,8 @@ import com.clevercorner.relic.ui.catalog.CategoriesScreen
 import com.clevercorner.relic.ui.catalog.CategoryExpeditionsScreen
 import com.clevercorner.relic.ui.daily.DailyDigScreen
 import com.clevercorner.relic.ui.daily.DailyDigViewModel
-import com.clevercorner.relic.ui.daily.DailyJournalScreen
-import com.clevercorner.relic.ui.daily.DailyJournalViewModel
+import com.clevercorner.relic.ui.daily.DailyCalendarScreen
+import com.clevercorner.relic.ui.daily.DailyCalendarViewModel
 import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
@@ -76,7 +76,7 @@ private object Routes {
     const val MUSEUM = "museum"
     const val COINS = "coins"
     const val DAILY_DIG = "daily_dig"
-    const val DAILY_JOURNAL = "daily_journal"
+    const val DAILY_CALENDAR = "daily_calendar"
     const val ARCHIVE = "archive"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
@@ -284,13 +284,13 @@ private fun RelicNavGraph(
                     reservesNavigationBarSpace = !adsEnabled,
                     onBack = goBack,
                     onSettings = { navController.navigate(Routes.SETTINGS) },
-                    onJournal = { navController.navigate(Routes.DAILY_JOURNAL) },
+                    onCalendar = { navController.navigate(Routes.DAILY_CALENDAR) },
                 )
             }
 
-            screen(Routes.DAILY_JOURNAL) {
-                DailyJournalScreen(
-                    viewModel = viewModel(factory = DailyJournalViewModel.factory(container)),
+            screen(Routes.DAILY_CALENDAR) {
+                DailyCalendarScreen(
+                    viewModel = viewModel(factory = DailyCalendarViewModel.factory(container)),
                     artwork = container.artwork,
                     onBack = goBack,
                 )

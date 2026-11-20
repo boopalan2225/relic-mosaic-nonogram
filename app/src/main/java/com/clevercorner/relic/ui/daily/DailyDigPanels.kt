@@ -222,7 +222,7 @@ internal fun DailyCelebration(
     hapticsEnabled: Boolean,
     showRecorded: Boolean,
     onDone: () -> Unit,
-    onJournal: () -> Unit,
+    onCalendar: () -> Unit,
 ) {
     val composition = challenge.composition
     CompletionCelebration(
@@ -238,8 +238,8 @@ internal fun DailyCelebration(
         ),
         primaryLabel = stringResource(R.string.daily_dig_done),
         onPrimary = onDone,
-        secondaryLabel = stringResource(R.string.daily_journal),
-        onSecondary = onJournal,
+        secondaryLabel = stringResource(R.string.daily_calendar_button),
+        onSecondary = onCalendar,
         animate = animate,
         hapticsEnabled = hapticsEnabled,
     )
