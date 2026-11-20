@@ -1,11 +1,6 @@
 package com.clevercorner.relic.ui.puzzle
 
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -13,7 +8,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -29,6 +23,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.clevercorner.relic.ui.common.rememberAmbientPulse
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.theme.RelicColors
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -62,12 +57,16 @@ fun ProgressSparkleBar(
     val shown = animateFloatAsState(targetValue = fraction, label = "puzzleProgress")
     val description = stringResource(R.string.puzzle_progress, (fraction * 100).roundToInt())
 
-    val twinkle = rememberInfiniteTransition(label = "sparkle")
-    val shimmer = twinkle.animateFloat(
-        initialValue = 0.6f,
-        targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(SparklePeriodMs), RepeatMode.Reverse),
-        label = "sparkleShimmer",
+    // The thumb's highlight twinkles in bursts, through the shared helper:
+    // it is decoration, so it honours "remove animations" (WCAG 2.2 SC
+    // 2.2.2), and a player thinking over the board is the screen's normal
+    // state -- it must not keep the GPU rendering full frames meanwhile.
+    val shimmer = rememberAmbientPulse(
+        periodMillis = SparklePeriodMs,
+        label = "sparkle",
+        from = SparkleDim,
+        to = 1f,
+        burstCycles = SparkleBurstCycles,
     )
 
     Row(
@@ -192,3 +191,9 @@ private const val TrackShare = 0.45f
 private const val ChannelAlpha = 0.22f
 
 private const val SparklePeriodMs = 850
+
+/** The highlight's resting alpha, and the dim end of each twinkle. */
+private const val SparkleDim = 0.6f
+
+/** Twinkles per ambient beat. */
+private const val SparkleBurstCycles = 2

@@ -166,6 +166,9 @@ private fun Modifier.purseShimmer(): Modifier {
         easing = LinearEasing,
         repeatMode = RepeatMode.Restart,
         rest = Float.NEGATIVE_INFINITY,
+        // One sweep per ambient beat: light catching metal now and then,
+        // rather than the whole window re-rendering forever.
+        burstCycles = 1,
     )
     // `drawWithCache` rather than `drawWithContent`: the colour stops never
     // change, so the gradient's shader is built once per size instead of
@@ -201,7 +204,7 @@ private val ShimmerStops = arrayOf(
     1f to Color.Transparent,
 )
 
-/** How long one shimmer sweep takes to cross the purse and start over. */
+/** How long one shimmer sweep takes to cross the purse. */
 private const val ShimmerCycleMillis = 2800
 
 /** Brightest point of the shimmer band. Low -- a glint, not a flashbulb. */

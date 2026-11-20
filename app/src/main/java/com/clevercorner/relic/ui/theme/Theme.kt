@@ -12,7 +12,23 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /** User-selectable theme. Section 3 settings: System, Light, Dark. That is all. */
-enum class ThemeMode { SYSTEM, LIGHT, DARK }
+enum class ThemeMode {
+    SYSTEM, LIGHT, DARK;
+
+    /**
+     * Whether this mode paints dark, given what the system is doing.
+     *
+     * The one place the question is answered: [RelicTheme] asks it to pick a
+     * palette, and the app's startup asks it to decide which theme's artwork
+     * to decode before the first frame. Two answers could disagree, and the
+     * cost of disagreeing is decoding the wrong 10 MiB of art.
+     */
+    fun resolvesDark(systemDark: Boolean): Boolean = when (this) {
+        SYSTEM -> systemDark
+        LIGHT -> false
+        DARK -> true
+    }
+}
 
 /**
  * Semantic colour tokens.
@@ -348,11 +364,7 @@ fun RelicTheme(
     themeMode: ThemeMode = ThemeMode.SYSTEM,
     content: @Composable () -> Unit,
 ) {
-    val dark = when (themeMode) {
-        ThemeMode.SYSTEM -> isSystemInDarkTheme()
-        ThemeMode.LIGHT -> false
-        ThemeMode.DARK -> true
-    }
+    val dark = themeMode.resolvesDark(systemDark = isSystemInDarkTheme())
     val relicColors = if (dark) DarkRelicColors else LightRelicColors
 
     CompositionLocalProvider(

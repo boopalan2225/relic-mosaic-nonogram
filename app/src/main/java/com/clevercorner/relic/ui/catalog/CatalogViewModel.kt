@@ -9,18 +9,11 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.clevercorner.relic.AppContainer
 import com.clevercorner.relic.data.art.ArtImageCache
-import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.domain.model.ArtCategory
-import com.clevercorner.relic.domain.model.CoinEconomy
 import com.clevercorner.relic.domain.model.Expedition
 import com.clevercorner.relic.domain.model.ExpeditionProgress
-import com.clevercorner.relic.domain.model.unlockedExpeditionIds
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.collectLatest
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /** One expedition plus its progress, ready to render as a card. */
@@ -131,99 +124,26 @@ data class CatalogUiState(
 }
 
 /**
- * The three saved things a catalogue row is built from, carried together.
+ * Backs Home, Categories, Museum, Archive, Settings, Exhibit and Complete.
  *
- * Exists only so [CatalogViewModel]'s `combine` has a name for its tuple
- * instead of a `Triple` whose `first`/`second`/`third` the reader has to
- * keep straight.
- */
-private data class CatalogSnapshot(
-    val progressById: Map<String, ExpeditionProgress>,
-    val coins: Int,
-    val purchasedIds: Set<String>,
-)
-
-/**
- * Backs Home, Collection and Museum.
+ * A thin view over the app-wide [CatalogStore]: the state is the store's, so
+ * a freshly opened screen composes with real data on its first frame instead
+ * of a loading placeholder. What remains here is what genuinely belongs to a
+ * screen -- its actions, launched in its own scope.
  *
- * All three ask the same question — "what is installed and how far along is
- * it?" — and differ only in how they filter and present the answer. Three
- * ViewModels would have been three copies of the same join.
- */
-/**
- * `@Stable` rather than `@Immutable`: this object holds mutable internals,
- * but the *reference* handed to composables never changes for the life of
- * the screen, and every piece of state it exposes is observable. That is
- * exactly the contract `@Stable` describes, and it is what lets composables
- * taking one as a parameter skip recomposition.
+ * `@Stable` rather than `@Immutable`: the *reference* handed to composables
+ * never changes for the life of the screen, and every piece of state it
+ * exposes is observable. That is the contract `@Stable` describes, and it
+ * lets composables taking one as a parameter skip recomposition.
  */
 @Stable
 class CatalogViewModel(
-    private val content: ContentRepository,
+    store: CatalogStore,
     private val saves: SaveRepository,
     val artwork: ArtImageCache,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(CatalogUiState())
-    val state: StateFlow<CatalogUiState> = _state.asStateFlow()
-
-    init {
-        // First thing this app's "app start" equivalent does: there is no
-        // login screen to hang a welcome bonus on, so loading the catalogue
-        // -- which every entry point does before showing anything -- stands
-        // in for it. Idempotent inside the save, so firing this on every
-        // catalogue load (including a config change that recreates this
-        // ViewModel) costs nothing once the flag is already set.
-        viewModelScope.launch { saves.grantWelcomeBonusIfNeeded() }
-
-        viewModelScope.launch {
-            val catalog = runCatching { content.catalog() }.getOrElse { failure ->
-                _state.value = CatalogUiState(
-                    isLoading = false,
-                    error = failure.message ?: "Could not load the collection",
-                )
-                return@launch
-            }
-
-            val expeditions = catalog.expeditions
-            // Collected rather than read once: finishing a plot must update
-            // the Collection count -- and the purse, and what the purse can
-            // afford -- without anyone remembering to refresh them. One
-            // combine rather than three collectors, so a card can never
-            // render a price against last frame's balance.
-            combine(
-                saves.allProgress(expeditions),
-                saves.coins,
-                saves.purchasedExpeditionIds,
-                ::CatalogSnapshot,
-            ).collectLatest { snapshot ->
-                val unlocked = unlockedExpeditionIds(
-                    expeditions = expeditions,
-                    progressById = snapshot.progressById,
-                    purchasedIds = snapshot.purchasedIds,
-                )
-                _state.value = _state.value.copy(
-                    summaries = expeditions.mapIndexed { index, expedition ->
-                        ExpeditionSummary(
-                            expedition = expedition,
-                            progress = snapshot.progressById[expedition.id]
-                                ?: ExpeditionProgress(expedition.id),
-                            isUnlocked = expedition.id in unlocked,
-                            unlockCost = CoinEconomy.unlockCost(index),
-                        )
-                    },
-                    coins = snapshot.coins,
-                    isLoading = false,
-                )
-            }
-        }
-
-        viewModelScope.launch {
-            saves.activeExpeditionId.collectLatest { id ->
-                _state.value = _state.value.copy(activeExpeditionId = id)
-            }
-        }
-    }
+    val state: StateFlow<CatalogUiState> = store.state
 
     /**
      * Buys the way into a locked expedition.
@@ -244,7 +164,7 @@ class CatalogViewModel(
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
             initializer {
                 CatalogViewModel(
-                    content = container.content,
+                    store = container.catalog,
                     saves = container.saves,
                     artwork = container.artwork,
                 )

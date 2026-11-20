@@ -8,6 +8,7 @@ import com.clevercorner.relic.domain.model.ExpeditionProgress
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
 import com.clevercorner.relic.ui.theme.ThemeMode
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import java.util.UUID
@@ -42,9 +43,8 @@ data class DailyClaimResult(
  */
 class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
-    val themeMode: Flow<ThemeMode> = store.data.map { save ->
-        runCatching { ThemeMode.valueOf(save.themeMode) }.getOrDefault(ThemeMode.SYSTEM)
-    }
+    /** Every UI-facing preference, emitted only when one of them changes. */
+    val preferences: Flow<Preferences> = store.data.map { it.toPreferences() }.distinctUntilChanged()
 
     val activeExpeditionId: Flow<String?> = store.data.map { it.activeExpeditionId }
 

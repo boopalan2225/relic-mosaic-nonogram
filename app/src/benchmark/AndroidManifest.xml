@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Lets `adb shell dumpsys gfxinfo`, simpleperf and Perfetto profile a
+             non-debuggable build, so performance is measured on release code.
+             Benchmark variant only; release does not carry it. -->
+        <profileable android:shell="true" />
+    </application>
+</manifest>

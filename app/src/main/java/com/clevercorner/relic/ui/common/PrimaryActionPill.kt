@@ -28,12 +28,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.annotation.DrawableRes
+import com.clevercorner.relic.data.art.rememberChromePainter
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -196,6 +196,9 @@ private fun ctaPulse(active: Boolean): State<Float> = rememberAmbientPulse(
     // which is what makes it read as breathing rather than as something
     // being inflated and let go.
     easing = EaseInOutSine,
+    // One breath per ambient beat. An invitation that never stops moving is
+    // one the eye learns to ignore -- and one that keeps the GPU busy forever.
+    burstCycles = 1,
 )
 
 /**
@@ -210,7 +213,7 @@ private fun ctaPulse(active: Boolean): State<Float> = rememberAmbientPulse(
 @Composable
 internal fun LaurelSprig(@DrawableRes art: Int, size: Dp = LaurelSize) {
     Image(
-        painter = painterResource(art),
+        painter = rememberChromePainter(art),
         contentDescription = null,
         contentScale = ContentScale.Fit,
         modifier = Modifier.size(size),

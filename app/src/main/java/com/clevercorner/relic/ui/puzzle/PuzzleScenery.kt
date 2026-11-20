@@ -9,7 +9,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.imageResource
-import androidx.compose.ui.res.painterResource
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.rememberChromeImage
 import com.clevercorner.relic.data.art.rememberChromePainter

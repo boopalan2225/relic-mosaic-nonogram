@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui
 
+import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -52,8 +53,11 @@ import com.clevercorner.relic.ui.daily.DailyCalendarViewModel
 import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
+import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.LocalChromeCache
+import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.ui.common.AdBanner
+import com.clevercorner.relic.ui.common.LocalAmbientMotionAllowed
 import com.clevercorner.relic.ui.common.findActivity
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.coins.CoinsScreen
@@ -68,7 +72,6 @@ import com.clevercorner.relic.ui.settings.DebugExpeditionState
 import com.clevercorner.relic.ui.settings.SettingsProgress
 import com.clevercorner.relic.ui.settings.SettingsScreen
 import com.clevercorner.relic.ui.theme.RelicTheme
-import com.clevercorner.relic.ui.theme.ThemeMode
 import kotlinx.coroutines.launch
 
 private object Routes {
@@ -131,21 +134,30 @@ private const val ARG_CATEGORY = "categoryId"
 @Composable
 fun RelicNavHost(
     container: AppContainer,
-    themeMode: ThemeMode,
     modifier: Modifier = Modifier,
 ) {
+    // A theme change shows the other theme's artwork, which startup
+    // deliberately did not decode (see `ChromeAssets`). Prewarm it here, off
+    // the main thread, so only the screen on display at the moment of the
+    // switch pays a decode -- not every screen visited after it. On first
+    // composition this is a no-op: every id is already resident.
+    val dark = RelicTheme.isDark
+    LaunchedEffect(dark) {
+        container.chrome.prewarm(ChromeAssets.home(dark))
+        container.chrome.prewarm(ChromeAssets.beyondHome(dark))
+    }
+
     // Provided at the root so the chrome cache outlives every screen in the
     // graph. Anything scoped lower would be thrown away on navigation,
     // which is the exact behaviour `ChromeImageCache` exists to replace.
     CompositionLocalProvider(LocalChromeCache provides container.chrome) {
-        RelicNavGraph(container, themeMode, modifier)
+        RelicNavGraph(container, modifier)
     }
 }
 
 @Composable
 private fun RelicNavGraph(
     container: AppContainer,
-    themeMode: ThemeMode,
     modifier: Modifier = Modifier,
 ) {
     val navController = rememberNavController()
@@ -180,11 +192,6 @@ private fun RelicNavGraph(
     val bleedsPastSystemBars: (String?) -> Boolean = { route ->
         route == Routes.HOME || route == Routes.MAP || route == Routes.PUZZLE || route == Routes.DAILY_DIG
     }
-
-    // Collected once up here rather than inside the Settings-only block
-    // below: the one ad slot at the bottom of this same composable needs it
-    // on every route, not just when Settings happens to be open.
-    val adsEnabled by container.saves.adsEnabled.collectAsStateWithLifecycle(initialValue = true)
 
     // Navigation is motion too. Everything decorative in this app already
     // honours the system "remove animations" switch (see `Motion.kt`); the
@@ -283,7 +290,7 @@ private fun RelicNavGraph(
                     artwork = container.artwork,
                     // Same contract as the puzzle screen: the ad rail below
                     // carries the gesture-bar clearance when it is there.
-                    reservesNavigationBarSpace = !adsEnabled,
+                    reservesNavigationBarSpace = !container.currentPreferences().adsEnabled,
                     onBack = goBack,
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                     onCalendar = { navController.navigate(Routes.DAILY_CALENDAR) },
@@ -308,35 +315,30 @@ private fun RelicNavGraph(
             }
 
             screen(Routes.SETTINGS, bleeds = true) {
-                val solidFill by container.saves.solidFillMode
-                    .collectAsStateWithLifecycle(initialValue = false)
-                val soundEnabled by container.saves.soundEnabled
-                    .collectAsStateWithLifecycle(initialValue = true)
-                val hapticsEnabled by container.saves.hapticsEnabled
-                    .collectAsStateWithLifecycle(initialValue = true)
+                val preferences = container.currentPreferences()
                 val catalogState by catalogViewModel(container).state.collectAsStateWithLifecycle()
                 val playGamesStatus by container.playGames.status.collectAsStateWithLifecycle()
                 val activity = LocalContext.current.findActivity()
                 // Picks up a sign-in that happened outside the app since launch.
                 LaunchedEffect(activity) { activity?.let(container.playGames::checkSignedIn) }
                 SettingsScreen(
-                    themeMode = themeMode,
+                    themeMode = preferences.themeMode,
                     onThemeModeChange = { mode ->
                         scope.launch { container.saves.setThemeMode(mode) }
                     },
-                    solidFillMode = solidFill,
+                    solidFillMode = preferences.solidFillMode,
                     onSolidFillModeChange = { enabled ->
                         scope.launch { container.saves.setSolidFillMode(enabled) }
                     },
-                    soundEnabled = soundEnabled,
+                    soundEnabled = preferences.soundEnabled,
                     onSoundEnabledChange = { enabled ->
                         scope.launch { container.saves.setSoundEnabled(enabled) }
                     },
-                    hapticsEnabled = hapticsEnabled,
+                    hapticsEnabled = preferences.hapticsEnabled,
                     onHapticsEnabledChange = { enabled ->
                         scope.launch { container.saves.setHapticsEnabled(enabled) }
                     },
-                    adsEnabled = adsEnabled,
+                    adsEnabled = preferences.adsEnabled,
                     onAdsEnabledChange = { enabled ->
                         scope.launch { container.saves.setAdsEnabled(enabled) }
                     },
@@ -478,7 +480,7 @@ private fun RelicNavGraph(
                     },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                     onBack = goBack,
-                    adsVisible = adsEnabled,
+                    adsVisible = container.currentPreferences().adsEnabled,
                 )
             }
 
@@ -505,7 +507,7 @@ private fun RelicNavGraph(
                     // itself, and with one, the ad already carries that
                     // clearance and a second helping here would just be a
                     // blank gap sitting above the banner.
-                    reservesNavigationBarSpace = !adsEnabled,
+                    reservesNavigationBarSpace = !container.currentPreferences().adsEnabled,
                     onBackToMap = {
                         navController.previousBackStackEntry
                             ?.savedStateHandle
@@ -572,7 +574,11 @@ private fun RelicNavGraph(
         // ads are on, keeping one `AdView` alive across every navigation,
         // and any other screen simply collapses it to zero height. Same
         // pixels on screen, none of the churn.
-        if (adsEnabled) {
+        //
+        // Read here rather than at the top of this composable, so the
+        // `NavHost` builder above captures no preference values and is not
+        // rebuilt every time one changes.
+        if (container.currentPreferences().adsEnabled) {
             val showsAd = currentRoute in AdRoutes
             // The rail's colour follows the screen above it, and it is
             // animated rather than switched: `currentRoute` flips at the
@@ -681,14 +687,34 @@ private fun NavGraphBuilder.screen(
     } else {
         Modifier.safeDrawingPadding()
     }
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
+    // Opaque edge to edge. The screen's own background sits *inside* the
+    // inset padding and the 640dp cap, so without this the system-bar strips
+    // and the tablet gutters were transparent -- and during a slide the
+    // screen underneath showed through them. `ScreenTransitions` relies on
+    // every destination being fully opaque.
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(RelicTheme.colors.background),
+        contentAlignment = Alignment.TopCenter,
+    ) {
         Box(
             Modifier
                 .fillMaxHeight()
                 .widthIn(max = ContentMaxWidth)
                 .fillMaxWidth()
                 .then(inset)
-        ) { content(entry) }
+        ) {
+            // Ambient decoration parks while this screen is sliding in or
+            // out, so the transition has the GPU to itself. Read at the
+            // enter/exit state level, which changes twice per navigation,
+            // never per frame. See `LocalAmbientMotionAllowed`.
+            val settled = transition.currentState == EnterExitState.Visible &&
+                transition.targetState == EnterExitState.Visible
+            CompositionLocalProvider(LocalAmbientMotionAllowed provides settled) {
+                content(entry)
+            }
+        }
     }
 }
 
@@ -698,13 +724,28 @@ private val ContentMaxWidth = 640.dp
 /**
  * One catalog ViewModel per destination that needs one.
  *
- * Each gets its own instance scoped to its back stack entry. The underlying
- * store is shared and the data is tiny, so this costs a join rather than a
- * reload, and it avoids the lifetime puzzles of hoisting one to the activity.
+ * Each is scoped to its back stack entry, but its state is the app-wide
+ * `CatalogStore`'s, so a new instance composes with real data on its first
+ * frame. The ViewModel itself only carries the screen's actions.
  */
 @Composable
 private fun catalogViewModel(container: AppContainer): CatalogViewModel =
     viewModel(factory = CatalogViewModel.factory(container))
+
+/**
+ * The player's current preferences, read synchronously from the app-wide
+ * `StateFlow`.
+ *
+ * Never null here: `MainActivity` composes nothing until the save has been
+ * read once, and the flow never goes back to null after that. Read inside
+ * each destination rather than once at the top of the graph, so the `NavHost`
+ * builder captures no preference values and is not rebuilt when one changes.
+ */
+@Composable
+private fun AppContainer.currentPreferences(): Preferences =
+    checkNotNull(preferences.collectAsStateWithLifecycle().value) {
+        "Preferences read before the save was loaded; MainActivity must gate composition on them"
+    }
 
 private fun NavBackStackEntry.expeditionId(): String =
     requireNotNull(arguments?.getString(ARG_EXPEDITION)) { "Route is missing $ARG_EXPEDITION" }

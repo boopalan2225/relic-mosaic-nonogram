@@ -2,6 +2,7 @@ package com.clevercorner.relic
 
 import androidx.compose.runtime.Stable
 import android.content.Context
+import android.content.res.Configuration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.dataStoreFile
@@ -13,26 +14,32 @@ import com.clevercorner.relic.data.games.PlayGamesSignIn
 import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
 import com.clevercorner.relic.data.save.DailySaveRepository
+import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.data.save.SaveRepository
+import com.clevercorner.relic.ui.catalog.CatalogStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /**
  * The object graph, assembled by hand.
  *
- * Four singletons and no cycles. A dependency-injection framework would add a
- * compiler plugin and a layer of indirection to solve a problem this app does
- * not have yet. If the graph ever grows teeth, revisit — until then, you can
- * read the whole thing in one screen.
- */
-/**
+ * A handful of singletons and no cycles. A dependency-injection framework
+ * would add a compiler plugin and a layer of indirection to solve a problem
+ * this app does not have yet. If the graph ever grows teeth, revisit --
+ * until then, you can read the whole thing in one screen.
+ *
  * `@Stable` rather than `@Immutable`: this object holds mutable internals,
- * but the *reference* handed to composables never changes for the life of
- * the screen, and every piece of state it exposes is observable. That is
- * exactly the contract `@Stable` describes, and it is what lets composables
- * taking one as a parameter skip recomposition.
+ * but the *reference* handed to composables never changes, and every piece
+ * of state it exposes is observable.
  */
 @Stable
 class AppContainer(context: Context) {
@@ -67,17 +74,47 @@ class AppContainer(context: Context) {
 
     val playGames = PlayGamesSignIn()
 
+    /**
+     * Every UI-facing preference, `null` only until the save file has been
+     * read once. Hot for the life of the process, so any screen reads the
+     * current value synchronously -- see [Preferences].
+     */
+    val preferences: StateFlow<Preferences?> =
+        saves.preferences.stateIn(scope, SharingStarted.Eagerly, initialValue = null)
+
+    /** The catalogue and the player's standing in it, joined once for every screen. */
+    val catalog = CatalogStore(content, saves, scope)
+
+    private val _homeReady = MutableStateFlow(false)
+
+    /**
+     * True once Home can draw its first frame *complete*: preferences read,
+     * catalogue joined, and Home's own artwork decoded. `MainActivity` holds
+     * the splash until then, so the player goes from the splash straight to
+     * a finished Home -- never to a spinner or a page assembling itself.
+     */
+    val homeReady: StateFlow<Boolean> = _homeReady.asStateFlow()
+
     init {
-        // Decode the frames, headers and plaques now, on the IO scope,
-        // rather than on the main thread during the first frame of the
-        // first navigation that needs them. See [ChromeImageCache].
-        //
-        // Fire-and-forget: nothing waits on it, and a `get` that overtakes
-        // the prewarm simply decodes that one asset itself.
-        scope.launch { chrome.prewarm(ChromeAssets.PREWARM) }
+        scope.launch {
+            val dark = preferences.filterNotNull().first().themeMode
+                .resolvesDark(systemDark = applicationContext.isSystemInDarkMode())
+            // Home's art first, for the theme actually being shown. The
+            // catalogue joins concurrently (it is already running eagerly),
+            // so this only waits for whichever finishes last.
+            chrome.prewarm(ChromeAssets.home(dark))
+            catalog.state.first { !it.isLoading }
+            _homeReady.value = true
+            // Then the rest, while the player reads Home.
+            chrome.prewarm(ChromeAssets.beyondHome(dark))
+        }
     }
 
     private companion object {
         const val SAVE_FILE = "relic_save.json"
     }
 }
+
+private fun Context.isSystemInDarkMode(): Boolean =
+    (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
+        Configuration.UI_MODE_NIGHT_YES

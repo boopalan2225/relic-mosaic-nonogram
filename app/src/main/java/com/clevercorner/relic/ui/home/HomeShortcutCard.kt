@@ -26,12 +26,12 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.clevercorner.relic.data.art.rememberChromePainter
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.SquareCorner
@@ -216,7 +216,7 @@ private fun ShortcutArt(
         contentAlignment = Alignment.Center,
     ) {
         Image(
-            painter = painterResource(art),
+            painter = rememberChromePainter(art),
             // Decorative: the title underneath already names the
             // destination, and "painting of a trowel" would make a screen
             // reader say the same thing twice.

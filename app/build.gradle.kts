@@ -47,6 +47,18 @@ android {
                 "proguard-rules.pro",
             )
         }
+        // Release code, measurable. Judge performance here, never on debug:
+        // a debuggable build runs Compose noticeably slower and makes every
+        // frame-time number pessimistic. Same R8 pipeline as release, debug
+        // signing so it installs locally, `profileable` (src/benchmark) so
+        // `dumpsys gfxinfo` and Perfetto can still read it. Installs side by
+        // side with both other variants.
+        create("benchmark") {
+            initWith(getByName("release"))
+            signingConfig = signingConfigs.getByName("debug")
+            matchingFallbacks += listOf("release")
+            applicationIdSuffix = ".benchmark"
+        }
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -100,6 +112,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)

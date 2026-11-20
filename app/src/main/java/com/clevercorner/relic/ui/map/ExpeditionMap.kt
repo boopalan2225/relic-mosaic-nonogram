@@ -133,9 +133,17 @@ fun ExpeditionMap(
 private fun rememberLampPhase(): State<Float> = rememberAmbientPulse(
     periodMillis = LampPeriodMillis,
     label = "dig-lamp",
+    // Bright to dim and back: with linear easing the same lamp as dim to
+    // bright, but each burst now starts and ends exactly at [LampRest], so
+    // the rest between bursts never jumps.
+    from = LampRest,
+    to = 0f,
     easing = LinearEasing,
     // The bright end, not the mean: a lamp parked dark reads as broken.
     rest = LampRest,
+    // Every lamp frame redraws the whole excavation canvas, so it breathes
+    // once per ambient beat. See `rememberAmbientPulse`.
+    burstCycles = 1,
 )
 
 /**

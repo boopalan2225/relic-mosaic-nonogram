@@ -5,4 +5,17 @@
         <!-- Cream, not the platform's white: see values/colors.xml. -->
         <item name="android:windowBackground">@color/window_background</item>
     </style>
+
+    <!--
+      The launch theme. The same icon on the same cream / navy ground the
+      platform splash already showed, now under the app's control so it can
+      be held until Home is ready (MainActivity.keepOnScreenUntil) and so API
+      26-30 get a splash at all. installSplashScreen() swaps to
+      postSplashScreenTheme before the first Compose frame.
+    -->
+    <style name="Theme.RelicMosaicNonograms.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/window_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="postSplashScreenTheme">@style/Theme.RelicMosaicNonograms</item>
+    </style>
 </resources>

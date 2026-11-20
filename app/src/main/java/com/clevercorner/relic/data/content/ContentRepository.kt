@@ -90,13 +90,25 @@ class ContentRepository(
      * and the player is about to work through all of it, so per-puzzle file
      * reads would be churn for no benefit.
      */
-    suspend fun solution(expeditionId: String, puzzleId: String): PuzzleSolution {
-        val bank = bankLock.withLock {
+    suspend fun solution(expeditionId: String, puzzleId: String): PuzzleSolution =
+        bank(expeditionId)[puzzleId]
+            ?: throw IllegalArgumentException("No puzzle '$puzzleId' in '$expeditionId'")
+
+    /**
+     * Loads [expeditionId]'s puzzle bank ahead of need.
+     *
+     * The map calls this on arrival, so the puzzle the player opens from it
+     * finds its solution already parsed instead of showing a loading state
+     * for the parse.
+     */
+    suspend fun warmBank(expeditionId: String) {
+        bank(expeditionId)
+    }
+
+    private suspend fun bank(expeditionId: String): Map<String, PuzzleSolution> =
+        bankLock.withLock {
             banks[expeditionId] ?: loadBank(expeditionId).also { banks[expeditionId] = it }
         }
-        return bank[puzzleId]
-            ?: throw IllegalArgumentException("No puzzle '$puzzleId' in '$expeditionId'")
-    }
 
     private suspend fun loadCatalog(): Catalog = withContext(io) {
         val dto = json.decodeFromString<ManifestDto>(readAsset(MANIFEST_PATH))

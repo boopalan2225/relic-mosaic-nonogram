@@ -104,8 +104,8 @@ class ArtImageCache(
     }
 
     /**
-     * Releases the resident artwork. Call when leaving an expedition, and from
-     * `onTrimMemory`.
+     * Releases the resident artwork, whoever it belongs to. For memory
+     * pressure: `onTrimMemory` and [releaseAll].
      *
      * Thumbnails survive: they are small, and they are exactly what the user
      * sees first when they come back.
@@ -113,6 +113,25 @@ class ArtImageCache(
     fun releaseFullArtwork() {
         residentId = null
         residentArt = null
+    }
+
+    /**
+     * Releases the resident artwork only if it is still [assetId]'s. For a
+     * screen that is going away.
+     *
+     * Keyed, because screens are cleared *after* the next one has loaded: a
+     * map leaving for a sibling map would otherwise throw away the sibling's
+     * freshly decoded artwork. And skipped outright while a decode holds the
+     * lock -- that decode is about to replace the resident image anyway, and
+     * if it is decoding [assetId] again then somebody still wants it.
+     */
+    fun releaseFullArtwork(assetId: String) {
+        if (!fullArtLock.tryLock()) return
+        try {
+            if (residentId == assetId) releaseFullArtwork()
+        } finally {
+            fullArtLock.unlock()
+        }
     }
 
     /** Hard reset for serious memory pressure. */

@@ -1,23 +1,29 @@
 package com.clevercorner.relic
 
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalView
+import androidx.core.splashscreen.SplashScreen
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.ui.RelicNavHost
 import com.clevercorner.relic.ui.common.ProvideRewardedAds
 import com.clevercorner.relic.ui.theme.RelicTheme
-import com.clevercorner.relic.ui.theme.ThemeMode
+import kotlinx.coroutines.flow.StateFlow
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Before super.onCreate, as the splash library requires.
+        val splash = installSplashScreen()
         super.onCreate(savedInstanceState)
         // Transparent system bars. Home paints a sky behind the status bar
         // and a stone pathway behind the gesture bar; a scrim at either end
@@ -25,33 +31,53 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
 
         val container = (application as RelicApplication).container
+        splash.keepOnScreenUntil(container.homeReady)
         container.playGames.checkSignedIn(this)
 
         setContent {
-            val themeMode by container.saves.themeMode
-                .collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
-            val adsEnabled by container.saves.adsEnabled
-                .collectAsStateWithLifecycle(initialValue = true)
+            // Null only until the save file has been read once -- time the
+            // splash is still covering. Composing nothing until then is what
+            // lets every screen below trust its preferences on frame one,
+            // instead of rendering a guessed theme or ad slot and flipping.
+            val preferences by container.preferences.collectAsStateWithLifecycle()
+            val current = preferences
+            if (current != null) {
+                RelicTheme(themeMode = current.themeMode) {
+                    SystemBarIcons(dark = RelicTheme.isDark)
 
-            RelicTheme(themeMode = themeMode) {
-                SystemBarIcons(dark = RelicTheme.isDark)
-
-                // One rewarded-ad controller for the whole app, stocked in
-                // the background, so a dialog opens with its ad already
-                // in hand instead of fetching it in front of the player.
-                ProvideRewardedAds(enabled = adsEnabled) {
-                    // No Scaffold. Every screen below either insets itself or
-                    // deliberately bleeds past the bars -- see RelicNavHost.
-                    RelicNavHost(
-                        container = container,
-                        themeMode = themeMode,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    // One rewarded-ad controller for the whole app, stocked in
+                    // the background, so a dialog opens with its ad already
+                    // in hand instead of fetching it in front of the player.
+                    ProvideRewardedAds(enabled = current.adsEnabled) {
+                        // No Scaffold. Every screen below either insets itself or
+                        // deliberately bleeds past the bars -- see RelicNavHost.
+                        RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                    }
                 }
             }
         }
     }
 }
+
+/**
+ * Holds the splash until [ready], so the player goes from the splash straight
+ * to a finished Home rather than to a spinner and a page assembling itself.
+ *
+ * The condition is re-evaluated before every frame the system would draw.
+ * [SplashCeilingMillis] guarantees it can never hang: if startup is somehow
+ * slow or failing, Home's own loading and error states take over, exactly as
+ * they did before there was a gate at all. On a configuration change [ready]
+ * is already true, so a rotation never shows the splash again.
+ */
+private fun SplashScreen.keepOnScreenUntil(ready: StateFlow<Boolean>) {
+    val shownAt = SystemClock.uptimeMillis()
+    setKeepOnScreenCondition {
+        !ready.value && SystemClock.uptimeMillis() - shownAt < SplashCeilingMillis
+    }
+}
+
+/** The longest the splash may wait for Home. Generous for a cold start; never a hang. */
+private const val SplashCeilingMillis = 1_500L
 
 /**
  * Tints the status and gesture bar glyphs to suit the resolved theme.
@@ -60,7 +86,7 @@ class MainActivity : ComponentActivity() {
  * force Light while the phone is in Dark. Both bars sit on the app's own
  * painting, so the clock follows the paint, not the OS.
  */
-@androidx.compose.runtime.Composable
+@Composable
 private fun SystemBarIcons(dark: Boolean) {
     val view = LocalView.current
     if (view.isInEditMode) return

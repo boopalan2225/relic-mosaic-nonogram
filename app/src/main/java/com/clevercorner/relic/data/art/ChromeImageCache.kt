@@ -37,9 +37,9 @@ import java.util.concurrent.ConcurrentHashMap
  *
  * | Asset | Pixels | ARGB_8888 |
  * | --- | --- | --- |
- * | `header_home_dark` | 1199x1312 | 6.3 MB |
- * | `puzzle_board_frame_*` | 1011x1346 | 5.4 MB each |
- * | `map_frame` | 1060x1085 | 4.6 MB |
+ * | `header_home_dark` | 1199x1312 | 6.0 MiB |
+ * | `puzzle_board_frame_*` | 1011x1346 | 5.2 MiB each |
+ * | `map_frame` | 1060x1085 | 4.4 MiB |
  *
  * Those decodes were happening **synchronously, on the main thread, inside
  * composition** -- which is to say on the first frame of a screen
@@ -54,7 +54,7 @@ import java.util.concurrent.ConcurrentHashMap
  * by every screen, so this one is built to **keep all of it**, and to have
  * decoded it before anybody asks.
  *
- * - [prewarm] decodes the whole set once at startup, on [Dispatchers.IO].
+ * - [prewarm] decodes a tier of [ChromeAssets] off the main thread.
  * - [get] is then a hash lookup on the main thread, not a decode.
  * - [releaseAll] drops the lot on real memory pressure; the next [get]
  *   simply decodes again.
@@ -78,25 +78,27 @@ class ChromeImageCache(
 
     private val decoded = ConcurrentHashMap<Int, ImageBitmap>()
 
+    /** One monitor per resource id, so a decode of one asset never blocks another. */
+    private val decodeLocks = ConcurrentHashMap<Int, Any>()
+
     /**
      * The decoded bitmap for [id], decoding it now if [prewarm] has not
      * already.
      *
-     * `ConcurrentHashMap` rather than a lock: a duplicate decode on a cold
-     * miss is wasteful but harmless, where blocking the main thread behind
-     * another thread's 6 MB decode is the exact stall this class exists to
-     * remove.
+     * A hit is a lock-free map read, which is the case the startup gate and
+     * the tiered prewarm exist to guarantee. On a miss the caller decodes
+     * under [id]'s monitor -- and if the prewarm is *already* decoding [id]
+     * on IO, the caller waits for that decode instead of starting a second
+     * one. Waiting for work already in flight is always shorter than doing
+     * all of it again, and it stops two threads holding two copies of the
+     * same 6 MiB bitmap.
      */
     fun get(resources: Resources, @DrawableRes id: Int): ImageBitmap =
-        decoded.getOrPut(id) { ImageBitmap.imageResource(resources, id) }
+        decoded[id] ?: decodeOnce(resources, id)
 
     /**
-     * Decodes [ids] off the main thread.
-     *
-     * Called once from `RelicApplication`, so that by the time the player
-     * has read the Home screen the Map's frame and the Puzzle's plaque are
-     * already in memory and arriving there costs a blit rather than a
-     * 4-6 MB libwebp decode.
+     * Decodes [ids] off the main thread, in order, skipping anything already
+     * resident.
      *
      * Failures are swallowed on purpose: a prewarm is an optimisation, and
      * a missing resource should surface at the call site that actually
@@ -105,10 +107,14 @@ class ChromeImageCache(
     suspend fun prewarm(ids: IntArray) = withContext(io) {
         for (id in ids) {
             if (decoded.containsKey(id)) continue
-            runCatching { ImageBitmap.imageResource(resources, id) }
-                .onSuccess { decoded[id] = it }
+            runCatching { decodeOnce(resources, id) }
         }
     }
+
+    private fun decodeOnce(resources: Resources, @DrawableRes id: Int): ImageBitmap =
+        synchronized(decodeLocks.getOrPut(id) { Any() }) {
+            decoded[id] ?: ImageBitmap.imageResource(resources, id).also { decoded[id] = it }
+        }
 
     /** Resident bytes, for the memory gate and for logging. */
     fun residentBytes(): Int = decoded.values.sumOf { it.width * it.height * 4 }

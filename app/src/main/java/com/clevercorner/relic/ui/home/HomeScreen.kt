@@ -34,12 +34,12 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.activity.compose.ReportDrawnWhen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.rememberChromePainter
@@ -94,6 +94,10 @@ fun HomeScreen(
     modifier: Modifier = Modifier,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    // Tells the system when Home is genuinely usable, not merely drawn:
+    // logcat's "Fully drawn" line (time to full display) is the startup
+    // metric that matters here, next to "Displayed" (time to first frame).
+    ReportDrawnWhen { !state.isLoading }
     val summary = state.current
 
     BoxWithConstraints(modifier.fillMaxSize()) {

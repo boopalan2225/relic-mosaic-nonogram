@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Overrides main's app_name in benchmark builds only, so a measurement
+         install is never mistaken for the real app on the launcher. -->
+    <string name="app_name" translatable="false">[Bench] Relic: Mosaic Nonograms</string>
+</resources>

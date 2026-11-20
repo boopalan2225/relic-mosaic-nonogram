@@ -39,6 +39,11 @@ class RelicApplication : Application() {
         container.background.launch { MobileAds.initialize(this@RelicApplication) }
         // The Daily Dig calendar starts on the day the player joined.
         container.background.launch { container.dailySaves.ensureJoined(todayEpochDay()) }
+        // There is no login screen to hang a welcome bonus on, so app start
+        // stands in for it. Idempotent inside the save; once per process
+        // rather than once per catalogue screen opened, which is where it
+        // used to run.
+        container.background.launch { container.saves.grantWelcomeBonusIfNeeded() }
     }
 
     @Deprecated("Superseded by onTrimMemory levels, still called on older APIs")
@@ -57,7 +62,7 @@ class RelicApplication : Application() {
         //
         // The chrome cache is *not* dropped here, only in onLowMemory. It
         // is the thing that makes coming back from the home screen cheap,
-        // and re-decoding 11 MiB of frames to reclaim it at UI_HIDDEN would
+        // and re-decoding ~24 MiB of frames to reclaim it at UI_HIDDEN would
         // trade a background saving for a visible stall on resume.
         if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) {
             container.artwork.releaseFullArtwork()

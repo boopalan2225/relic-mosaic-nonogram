@@ -19,7 +19,8 @@ import com.clevercorner.relic.domain.model.ExpeditionProgress
 import com.clevercorner.relic.domain.model.PlotState
 import com.clevercorner.relic.domain.model.plotState
 import com.clevercorner.relic.domain.model.suggestedNextPlot
-import com.clevercorner.relic.domain.model.unlockedExpeditionIds
+import com.clevercorner.relic.ui.catalog.CatalogStore
+import com.clevercorner.relic.ui.catalog.CatalogUiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -106,6 +107,7 @@ data class MapUiState(
 @Stable
 class ExpeditionMapViewModel(
     private val expeditionId: String,
+    private val catalog: CatalogStore,
     private val content: ContentRepository,
     private val saves: SaveRepository,
     /**
@@ -118,7 +120,15 @@ class ExpeditionMapViewModel(
     val artwork: ArtImageCache,
 ) : ViewModel() {
 
-    private val _state = MutableStateFlow(MapUiState())
+    /**
+     * Built synchronously from the app-wide catalogue whenever it is already
+     * joined -- which it is for every visit after app start -- so the map's
+     * first frame, drawn *during* the screen transition, is the map itself
+     * rather than a spinner that is swapped out mid-slide.
+     */
+    private val _state = MutableStateFlow(
+        catalog.state.value.takeUnless { it.isLoading }?.toMapState() ?: MapUiState()
+    )
     val state: StateFlow<MapUiState> = _state.asStateFlow()
 
     init {
@@ -126,51 +136,55 @@ class ExpeditionMapViewModel(
     }
 
     private suspend fun load() {
-        val catalog = runCatching { content.catalog() }
-            .getOrElse { failure ->
-                _state.value = MapUiState(error = failure.message ?: "Could not load expedition")
-                return
-            }
-        val expedition = runCatching { catalog.expedition(expeditionId) }
-            .getOrElse { failure ->
-                _state.value = MapUiState(error = failure.message ?: "Could not load expedition")
-                return
-            }
+        if (_state.value.isLoading) {
+            _state.value = catalog.state.first { !it.isLoading }.toMapState()
+        }
+        val expedition = _state.value.expedition ?: return
 
-        val progress = saves.progress(expedition).first()
-        val shelf = catalog.shelfFor(expeditionId, ShelfLimit)
-        // The shelf shows locks, so it has to know the unlock rule -- and
-        // it has to be the *same* rule the Museum uses, which is why both
-        // ask the domain rather than each keeping a notion of its own.
-        val unlocked = unlockedExpeditionIds(
-            expeditions = catalog.expeditions,
-            progressById = saves.allProgress(catalog.expeditions).first(),
-            purchasedIds = saves.purchasedExpeditionIds.first(),
-        )
-        _state.value = MapUiState(
-            expedition = expedition,
-            progress = progress,
-            selectedPlot = expedition.suggestedNextPlot(progress),
-            shelf = shelf.map { entry ->
-                SiblingExpedition(
-                    id = entry.id,
-                    title = entry.title,
-                    art = entry.art,
-                    isPlayable = entry.isPlayable,
-                    isUnlocked = entry.id in unlocked,
-                    isCurrent = entry.id == expeditionId,
-                )
-            },
-            moreInMuseum = (catalog.expeditions.size - shelf.size).coerceAtLeast(0),
-        )
+        // The next screen is a puzzle on this map. Parse its solution bank
+        // now, while the player is choosing a plot, so opening one costs a
+        // cached lookup instead of a JSON parse behind a spinner.
+        viewModelScope.launch { runCatching { content.warmBank(expedition.id) } }
 
         // Artwork last and separately. The map is interactive the moment the
-        // manifest is in; waiting on a 6 MiB decode to show anything at all
+        // catalogue is in; waiting on a 6 MiB decode to show anything at all
         // would make a fast screen feel slow.
         val image = runCatching { artwork.fullArtwork(expedition.art) }.getOrNull()
         _state.value = _state.value.copy(artwork = image)
 
         saves.setActiveExpedition(expedition.id)
+    }
+
+    /**
+     * This map's state, from a catalogue that has finished joining.
+     *
+     * Everything the map shows is already in the catalogue's summaries --
+     * the expedition, its progress, and whether each sibling on the shelf is
+     * unlocked, decided by the same domain rule the Museum uses. Reading it
+     * from there means the shelf and the Museum cannot disagree about a lock.
+     */
+    private fun CatalogUiState.toMapState(): MapUiState {
+        error?.let { return MapUiState(error = it) }
+        val current = summaries.firstOrNull { it.expedition.id == expeditionId }
+            ?: return MapUiState(error = "No installed expedition '$expeditionId'")
+        // The current dig first, then the rest in catalogue order.
+        val shelf = (listOf(current) + summaries.filter { it !== current }).take(ShelfLimit)
+        return MapUiState(
+            expedition = current.expedition,
+            progress = current.progress,
+            selectedPlot = current.expedition.suggestedNextPlot(current.progress),
+            shelf = shelf.map { entry ->
+                SiblingExpedition(
+                    id = entry.expedition.id,
+                    title = entry.expedition.title,
+                    art = entry.expedition.art,
+                    isPlayable = entry.expedition.isPlayable,
+                    isUnlocked = entry.isUnlocked,
+                    isCurrent = entry === current,
+                )
+            },
+            moreInMuseum = (summaries.size - shelf.size).coerceAtLeast(0),
+        )
     }
 
     /**
@@ -205,9 +219,14 @@ class ExpeditionMapViewModel(
      * Artwork is the single largest allocation in the app, so it is dropped as
      * soon as the screen holding it goes away rather than waiting for memory
      * pressure to ask nicely.
+     *
+     * Only *this* map's artwork. Opening a sibling map clears this ViewModel
+     * after the sibling has already loaded its own; an unconditional release
+     * here used to throw the sibling's artwork away, so its next puzzle
+     * decoded the full image all over again.
      */
     override fun onCleared() {
-        artwork.releaseFullArtwork()
+        _state.value.expedition?.let { artwork.releaseFullArtwork(it.art.id) }
     }
 
     companion object {
@@ -226,6 +245,7 @@ class ExpeditionMapViewModel(
                 initializer {
                     ExpeditionMapViewModel(
                         expeditionId = expeditionId,
+                        catalog = container.catalog,
                         content = container.content,
                         saves = container.saves,
                         artwork = container.artwork,

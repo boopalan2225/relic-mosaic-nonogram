@@ -1,14 +1,6 @@
 package com.clevercorner.relic.ui.coins
 
 import androidx.compose.animation.core.EaseInOutSine
-import androidx.compose.animation.core.InfiniteTransition
-import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.StartOffset
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.keyframes
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -23,7 +15,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
@@ -40,6 +31,7 @@ import com.clevercorner.relic.ui.common.StarGlyph
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.innerHighlight
+import com.clevercorner.relic.ui.common.rememberAmbientPulse
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -112,19 +104,15 @@ fun WalletIconBadge(size: Dp = 40.dp, glyph: @Composable (Color) -> Unit) {
 @Composable
 fun GoldGlow(size: Dp, modifier: Modifier = Modifier) {
     val colors = RelicTheme.colors
-    val motionEnabled = rememberMotionEnabled()
-    val transition = rememberInfiniteTransition(label = "wallet-glow")
     // Not `by`. Both readers below are draw-phase blocks, so unwrapping it
     // here would recompose this whole composable every frame of a glow that
-    // changes nothing but pixels. See `rememberAmbientPulse`.
-    val pulse = transition.animateFloat(
-        initialValue = 0f,
-        targetValue = if (motionEnabled) 1f else 0f,
-        animationSpec = infiniteRepeatable(
-            animation = tween(2600, easing = EaseInOutSine),
-            repeatMode = RepeatMode.Reverse,
-        ),
-        label = "wallet-glow-pulse",
+    // changes nothing but pixels. See `rememberAmbientPulse`, which also
+    // parks it at rest when motion is reduced.
+    val pulse = rememberAmbientPulse(
+        periodMillis = GlowSwellMillis,
+        label = "wallet-glow",
+        easing = EaseInOutSine,
+        burstCycles = 1,
     )
     Box(
         modifier = modifier
@@ -175,11 +163,10 @@ fun GoldGlow(size: Dp, modifier: Modifier = Modifier) {
 fun CoinSparkles(size: Dp, modifier: Modifier = Modifier) {
     if (!rememberMotionEnabled()) return
     val colors = RelicTheme.colors
-    val transition = rememberInfiniteTransition(label = "wallet-sparkle")
     // State, not value: each `Sparkle` reads its own inside a `graphicsLayer`.
-    val twinkleA = sparkleAlpha(transition, delayMillis = 0)
-    val twinkleB = sparkleAlpha(transition, delayMillis = 700)
-    val twinkleC = sparkleAlpha(transition, delayMillis = 1400)
+    val twinkleA = sparkleAlpha(delayMillis = 0)
+    val twinkleB = sparkleAlpha(delayMillis = SparkleStaggerMillis)
+    val twinkleC = sparkleAlpha(delayMillis = SparkleStaggerMillis * 2)
 
     Box(modifier = modifier.size(size), contentAlignment = Alignment.Center) {
         Sparkle(twinkleA, size, xFraction = -0.40f, yFraction = -0.36f, tint = colors.gold)
@@ -188,20 +175,16 @@ fun CoinSparkles(size: Dp, modifier: Modifier = Modifier) {
     }
 }
 
+/**
+ * One star's brightness: up and back down once per ambient beat, offset by
+ * [delayMillis] so the three stars take turns.
+ */
 @Composable
-private fun sparkleAlpha(transition: InfiniteTransition, delayMillis: Int) = transition.animateFloat(
-    initialValue = 0f,
-    targetValue = 0f,
-    animationSpec = infiniteRepeatable(
-        animation = keyframes {
-            durationMillis = SparkleCycleMillis
-            0f at 0
-            1f at SparkleCycleMillis / 3
-            0f at (SparkleCycleMillis * 2) / 3
-        },
-        initialStartOffset = StartOffset(delayMillis),
-    ),
-    label = "sparkle",
+private fun sparkleAlpha(delayMillis: Int): State<Float> = rememberAmbientPulse(
+    periodMillis = SparkleLegMillis,
+    label = "wallet-sparkle",
+    burstCycles = 1,
+    initialDelayMillis = delayMillis,
 )
 
 @Composable
@@ -227,4 +210,11 @@ private fun Sparkle(
     }
 }
 
-private const val SparkleCycleMillis = 2200
+/** One leg of a twinkle, dark to bright or back. */
+private const val SparkleLegMillis = 733
+
+/** How far apart the three stars start, so they take turns. */
+private const val SparkleStaggerMillis = 700
+
+/** One leg of the glow's swell, in or out. */
+private const val GlowSwellMillis = 1800
