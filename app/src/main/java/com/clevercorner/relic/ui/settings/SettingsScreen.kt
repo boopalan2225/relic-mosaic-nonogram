@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.BuildConfig
+import com.clevercorner.relic.data.games.PlayGamesStatus
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LockGlyph
@@ -131,6 +132,8 @@ fun SettingsScreen(
     onAdsEnabledChange: (Boolean) -> Unit,
     coins: Int,
     onOpenCoins: () -> Unit,
+    playGamesStatus: PlayGamesStatus,
+    onPlayGamesSignIn: () -> Unit,
     progress: SettingsProgress,
     onAbout: () -> Unit,
     onResetProgress: () -> Unit,
@@ -171,6 +174,10 @@ fun SettingsScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
             WalletHeroCard(coins = coins, onClick = onOpenCoins)
+
+            SettingsSection(stringResource(R.string.settings_account)) {
+                PlayGamesRow(status = playGamesStatus, onSignIn = onPlayGamesSignIn)
+            }
 
             SettingsSection(stringResource(R.string.settings_theme)) {
                 ThemeChipRow(themeMode, onThemeModeChange)

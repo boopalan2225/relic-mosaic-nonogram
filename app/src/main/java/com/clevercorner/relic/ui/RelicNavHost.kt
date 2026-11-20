@@ -25,6 +25,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -53,6 +54,7 @@ import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
 import com.clevercorner.relic.data.art.LocalChromeCache
 import com.clevercorner.relic.ui.common.AdBanner
+import com.clevercorner.relic.ui.common.findActivity
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.coins.CoinsScreen
 import com.clevercorner.relic.ui.coins.CoinsViewModel
@@ -313,6 +315,10 @@ private fun RelicNavGraph(
                 val hapticsEnabled by container.saves.hapticsEnabled
                     .collectAsStateWithLifecycle(initialValue = true)
                 val catalogState by catalogViewModel(container).state.collectAsStateWithLifecycle()
+                val playGamesStatus by container.playGames.status.collectAsStateWithLifecycle()
+                val activity = LocalContext.current.findActivity()
+                // Picks up a sign-in that happened outside the app since launch.
+                LaunchedEffect(activity) { activity?.let(container.playGames::checkSignedIn) }
                 SettingsScreen(
                     themeMode = themeMode,
                     onThemeModeChange = { mode ->
@@ -336,6 +342,8 @@ private fun RelicNavGraph(
                     },
                     coins = catalogState.coins,
                     onOpenCoins = { navController.navigate(Routes.COINS) },
+                    playGamesStatus = playGamesStatus,
+                    onPlayGamesSignIn = { activity?.let(container.playGames::signIn) },
                     progress = SettingsProgress(
                         expeditionsCompleted = catalogState.recovered.size,
                         totalExpeditions = catalogState.summaries.size,

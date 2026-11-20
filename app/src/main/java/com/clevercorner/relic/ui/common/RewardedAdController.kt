@@ -235,7 +235,7 @@ private const val RETRY_DELAY_MS = 15_000L
 private const val OFFLINE_ANSWER_DELAY_MS = 600L
 
 /** Compose's [LocalContext] is routinely a wrapper; the SDK needs the real Activity. */
-private tailrec fun Context.findActivity(): Activity? = when (this) {
+internal tailrec fun Context.findActivity(): Activity? = when (this) {
     is Activity -> this
     is ContextWrapper -> baseContext.findActivity()
     else -> null

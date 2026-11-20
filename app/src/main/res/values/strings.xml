@@ -188,6 +188,14 @@
     <!-- Section label for the theme picker. The spec calls this section
          "Appearance"; the string key stays settings_theme since nothing
          about what it labels changed, just the word. -->
+    <string name="settings_account">Account</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Connected</string>
+    <string name="settings_play_games_connected_body">Signed in with Google Play Games</string>
+    <string name="settings_play_games_sign_in">Sign in</string>
+    <string name="settings_play_games_signed_out_body">Sign in to save your progress</string>
+    <string name="settings_play_games_checking">Checking…</string>
+    <string name="settings_play_games_checking_body">Checking your Google Play Games account</string>
     <string name="settings_theme">Appearance</string>
     <string name="settings_theme_system">System</string>
     <string name="settings_theme_light">Light</string>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Overrides main's app_name in debug builds only, so a debug install is
+         never mistaken for the real app on the launcher or in Recents. -->
+    <string name="app_name" translatable="false">[Debug] Relic: Mosaic Nonograms</string>
+</resources>

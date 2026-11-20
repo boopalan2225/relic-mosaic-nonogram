@@ -23,6 +23,16 @@ android {
     }
 
     buildTypes {
+        debug {
+            // Debug installs side by side with the Play Store build instead of
+            // overwriting it. The launcher label gets its "[Debug]" tag from
+            // src/debug/res/values/strings.xml, which overrides main's app_name.
+            //
+            // Heads-up: Play Games and AdMob IDs are tied to the package name,
+            // so the .debug variant needs its own Play Games credential to sign
+            // in. Release keeps the plain com.clevercorner.relic id.
+            applicationIdSuffix = ".debug"
+        }
         release {
             // R8 was entirely off. `optimization { enable = false }`
             // disables the whole pipeline -- shrinking, obfuscation, the
