@@ -163,6 +163,7 @@
     <string name="puzzle_lives_out_free">Refill hearts</string>
     <string name="puzzle_lives_out_note">A short ad, then your hearts are back.</string>
     <string name="puzzle_lives_out_restart">Restart plot</string>
+    <string name="puzzle_lives_out_dev">DEV \u00B7 Refill hearts (no ad)</string>
     <string name="puzzle_hint_watch">Watch an ad for one more hint</string>
 
     <!-- Hints. The deduction engine supplies the facts; these phrase them. -->
@@ -347,6 +348,8 @@
     <string name="daily_dev_idle">DEV \u00B7 %1$s</string>
     <string name="daily_dev_banner">DEV %1$d/%2$d \u00B7 %3$s \u00B7 not saved</string>
     <string name="daily_dev_back_to_today">Today</string>
+    <string name="daily_dev_label">DEV</string>
+    <string name="daily_dev_close">Close</string>
     <string name="daily_restart">Restart dig</string>
     <string name="daily_restart_title">Restart this dig?</string>
     <string name="daily_restart_confirm">Every mark you have made on this dig is cleared and your hearts are restored.</string>

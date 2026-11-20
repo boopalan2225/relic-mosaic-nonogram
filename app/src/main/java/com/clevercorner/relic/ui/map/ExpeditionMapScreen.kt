@@ -145,6 +145,7 @@ private fun MapContent(
             title = stringResource(expedition.category.labelRes()),
             onBack = onBack,
             bottomFade = RelicTheme.colors.heroSurfaceHighlight,
+            onSettings = onSettings,
         )
 
         // Only this part scrolls. Overflow scrolls rather than being cut
@@ -165,7 +166,6 @@ private fun MapContent(
                 ExpeditionTitleBlock(
                     title = expedition.title,
                     note = expedition.note,
-                    onSettings = onSettings,
                     modifier = gutter,
                 )
 

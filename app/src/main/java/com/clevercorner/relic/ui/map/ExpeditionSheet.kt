@@ -4,17 +4,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -55,7 +52,7 @@ fun ParchmentSheet(
 }
 
 /**
- * Expedition name, its field note, and the way out to Settings.
+ * Expedition name and its field note.
  *
  * The note used to live behind an info button on the band. It is one
  * sentence; a dialog to read one sentence is a tap charged for nothing, and
@@ -66,49 +63,36 @@ fun ParchmentSheet(
  * next to what finishing it pays -- a fraction belongs beside the thing it
  * is a fraction *of*, not beside the title.
  *
- * The gear is here rather than on the band for the rule the puzzle screen
- * already settled: a gear is chrome, the painting is the subject, and
- * chrome does not get to sit on the subject. This band is cropped hard
- * right onto the mosaic arch and the face, so trailing chrome up there
- * lands on exactly the thing worth looking at. Down here it is on flat
- * parchment, where the worst it can cover is its own material.
+ * Settings is not here: the gear sits in the header band's right corner,
+ * where every screen keeps it (see `PaintedScreenHeader`).
  */
 @Composable
 fun ExpeditionTitleBlock(
     title: String,
     note: String,
-    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
 
-    Row(
+    Column(
         modifier = modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.Top,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
-        Column(
-            modifier = Modifier.weight(1f),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-        ) {
-            Text(
-                text = title,
-                style = RelicTheme.type.cardTitle,
-                fontWeight = FontWeight.Bold,
-                color = colors.heroOnSurface,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = note,
-                style = RelicTheme.type.body,
-                color = colors.heroOnSurfaceMuted,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        SettingsButton(onSettings)
+        Text(
+            text = title,
+            style = RelicTheme.type.cardTitle,
+            fontWeight = FontWeight.Bold,
+            color = colors.heroOnSurface,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            text = note,
+            style = RelicTheme.type.body,
+            color = colors.heroOnSurfaceMuted,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

@@ -12,16 +12,12 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * emblem material -- same ring as [BackButton], same reasoning for why its
  * on-colour is `heroOnSurface` rather than `textPrimary`.
  *
- * Pulled out of three near-identical inline `CircleIconButton(onSettings,
- * ...) { GearGlyph(...) }` calls (Museum, Archive, the puzzle header) into
- * one declaration -- the usual story when the same six lines show up a
- * third time.
+ * One declaration shared by every screen that offers Settings, and always in
+ * the header's right corner: Museum, Archive, Daily Dig, the expedition map
+ * and the puzzle all put it in the same place.
  *
  * Deliberately absent from Home, which draws its own gear as part of its
- * hero card rather than as header chrome. On the Expedition map it sits on
- * the parchment sheet beside the expedition's name rather than on the
- * painted band: that band is cropped onto the mosaic arch and the face, and
- * chrome does not get to sit on the subject.
+ * hero card rather than as header chrome, and from Settings itself.
  */
 @Composable
 fun SettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {

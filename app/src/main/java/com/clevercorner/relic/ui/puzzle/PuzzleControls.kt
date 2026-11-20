@@ -44,7 +44,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CrossGlyph
-import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.LampGlyph
 import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.goldFrame
@@ -62,20 +61,15 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * carries its own caption, which explains itself by construction -- no
  * glyph, however well drawn, loses to a word.
  *
- * Settings is here too, and emphatically *not* in the header any more. A
- * gear is chrome; the band above is a painting; the painting wins. This
- * row is where the screen keeps its hardware, so this is where the gear
- * belongs.
+ * Settings is not here: it sits in the header's right corner, where every
+ * screen keeps it (see [PuzzleHeaderBand]).
  */
 @Composable
 fun SolvingControls(
     state: PuzzleUiState,
     viewModel: PuzzleViewModel,
-    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val colors = RelicTheme.colors
-
     Row(
         modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(4.dp),
@@ -87,14 +81,6 @@ fun SolvingControls(
         PaintModeToggle(state.paintMode, viewModel::setPaintMode, Modifier.weight(1f))
 
         HintButton(state, viewModel)
-
-        IconLabelButton(
-            onClick = onSettings,
-            enabled = true,
-            label = stringResource(R.string.cd_settings),
-        ) {
-            GearGlyph(colors.heroOnSurface, size = ToolbarIcon)
-        }
     }
 }
 

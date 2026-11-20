@@ -7,6 +7,7 @@ import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
 import com.clevercorner.relic.domain.puzzle.columnRuns
+import com.clevercorner.relic.domain.puzzle.crossesForCompletedLines
 import com.clevercorner.relic.domain.puzzle.disagrees
 import com.clevercorner.relic.domain.puzzle.rowRuns
 import com.clevercorner.relic.domain.puzzle.withdrawn
@@ -117,7 +118,7 @@ data class DailySession(
     fun applying(changes: List<MarkChange>, asHint: Boolean = false): DailySession {
         val written = write(changes)
         if (written === this) return this
-        return written.copy(hintsUsed = hintsUsed + if (asHint) 1 else 0).withReleases()
+        return written.copy(hintsUsed = hintsUsed + if (asHint) 1 else 0).settled()
     }
 
     /**
@@ -134,7 +135,45 @@ data class DailySession(
         if (written === this && mistakes.isEmpty()) return Placement(this, emptySet())
         val corrections = mistakes.map { MarkChange(it, written.marks[it], written.marks[it].withdrawn()) }
         val corrected = written.copy(marks = written.marks.with(corrections))
-        return Placement(corrected.withReleases(), mistakes)
+        return Placement(corrected.settled(), mistakes)
+    }
+
+    /**
+     * Crosses the blanks of every finished line, then lifts whatever coverings
+     * that unlocks, and repeats until nothing more happens.
+     *
+     * The crosses come first because a release needs its line *fully
+     * resolved* -- every square filled or crossed -- and "cross the rest for
+     * the sake of it" is exactly the chore this removes. A release can open
+     * ground that completes another line, so one pass is not enough; each
+     * round either crosses something new or opens a region, so it ends.
+     * Called after the wrong marks are corrected, never before.
+     */
+    private fun settled(): DailySession {
+        var current = this
+        while (true) {
+            val crossed = current.withCompletedLinesCrossed()
+            val released = crossed.withReleases()
+            if (crossed === current && released.openRegions == current.openRegions) return released
+            current = released
+        }
+    }
+
+    /**
+     * The same board with the blanks of every finished, visible line crossed
+     * -- see [crossesForCompletedLines].
+     *
+     * Lines holding a pencilled [sketch] square are left alone: that mark is
+     * the puzzle's claim, not the player's, so "the player filled this line
+     * correctly" is not yet true of it. Covered squares are skipped, and
+     * hidden clues are never consulted (see [satisfiedRows]).
+     */
+    private fun withCompletedLinesCrossed(): DailySession {
+        val rows = satisfiedRows.filterTo(mutableSetOf()) { y -> (0 until size).none { x -> CellCoord(x, y) in sketch } }
+        val columns = satisfiedColumns.filterTo(mutableSetOf()) { x -> (0 until size).none { y -> CellCoord(x, y) in sketch } }
+        val crosses = challenge.solution.crossesForCompletedLines(marks, rows, columns, ::isAccessible)
+        if (crosses.isEmpty()) return this
+        return copy(marks = marks.with(crosses))
     }
 
     private fun write(changes: List<MarkChange>): DailySession {

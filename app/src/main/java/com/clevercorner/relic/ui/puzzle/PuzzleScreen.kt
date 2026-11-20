@@ -53,7 +53,7 @@ import com.clevercorner.relic.ui.art.plotArtwork
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * The plot: a painted nameplate, a framed board, the few controls a calm
+ * The plot: a painted header, a framed board, the few controls a calm
  * puzzle needs, and ruins along the foot of the page.
  *
  * No timer and no fail state -- section 1 is firm about that, and it is
@@ -174,6 +174,7 @@ private fun PuzzleContent(
             // action the finished state's button has always offered, now
             // reachable before you solve it too.
             onBack = onBackToMap,
+            onSettings = onSettings,
         )
 
         // The board's own region: takes whatever the header, hint, controls
@@ -253,7 +254,7 @@ private fun PuzzleContent(
             }
 
             // The finish is an overlay (see PuzzleCelebration); under it there is nothing to play.
-            if (!state.isComplete) SolvingControls(state, viewModel, onSettings)
+            if (!state.isComplete) SolvingControls(state, viewModel)
         }
 
         // Last row, so whatever the nav host puts below -- the ad banner,
@@ -488,15 +489,17 @@ private val PageInset = 14.dp
 /**
  * Margin either side of the board.
  *
- * Was [PageInset] (14dp), then 4dp, now none. The board is the one thing on
- * this screen that is *width-bound*, so every dp of margin here comes
- * straight out of every cell the finger has to hit: 14dp to 0 is worth
- * roughly 9% on a 10x10 at 360dp. The plaque's own gold rule is the
- * margin now -- the art is cropped to its alpha bounds, so the frame
- * itself is the outermost thing drawn. If a device with curved glass clips
- * that rule, this is the one constant to raise.
+ * Was [PageInset] (14dp), then 4dp, then none, now 2dp. The board is the one
+ * thing on this screen that is *width-bound*, so every dp of margin here
+ * comes straight out of every cell the finger has to hit -- which is why it
+ * is only 2dp. At none, the plaque's gold rule sat flush against the glass on
+ * width-bound phones while height-bound ones floated it free, so the gap to
+ * the screen edge differed from device to device. 2dp is a floor that every
+ * device now shares: it costs under half a percent of the board and keeps the
+ * rule off the bezel and off curved glass. If a device still clips it, this
+ * is the one constant to raise.
  */
-private val BoardInset = 0.dp
+private val BoardInset = 2.dp
 
 /** Space between the hint card and the toolbar, when there is a hint. */
 private val ColumnGutter = 14.dp

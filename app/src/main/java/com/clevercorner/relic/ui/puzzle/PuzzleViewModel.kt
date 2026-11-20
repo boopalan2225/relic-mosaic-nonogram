@@ -406,7 +406,7 @@ class PuzzleViewModel(
         stroke = null
         if (finished.changes.isEmpty()) return
 
-        val next = base.applying(finished.changes).withMistakesCorrected()
+        val next = base.applying(finished.changes).withMistakesCorrected().withCompletedLinesCrossed()
         committed = next
         // Every wrong mark in this stroke, for the flash. The board itself
         // no longer holds them: `withMistakesCorrected` has already turned
@@ -512,7 +512,7 @@ class PuzzleViewModel(
             }
 
             is HintResult.Explained -> {
-                val next = session.hinted(hint.deduction.cells, hint.deduction.mark)
+                val next = session.hinted(hint.deduction.cells, hint.deduction.mark).withCompletedLinesCrossed()
                 committed = next
                 _state.value = _state.value.copy(session = next, hint = hint)
                 if (next.isSolved) completePlot(next) else persist(next)

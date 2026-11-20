@@ -20,9 +20,10 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * The painted band a utility screen (Settings, the Wallet) opens with: the
- * same half-excavated scene the Map and the Puzzle wear, Back on the left,
- * and the screen's name centred on a gold [Nameplate].
+ * The painted band a utility screen (Settings, the Wallet) or an expedition's
+ * map opens with: the same half-excavated scene the Puzzle wears, Back on the
+ * left, optionally Settings on the right, and the screen's name centred
+ * between them on a gold [Nameplate].
  *
  * It replaces a bare title on flat paper. Those screens were the only ones
  * left that did not look like they belonged to the same game as Home.
@@ -38,6 +39,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * it, so the way back never scrolls out of reach. Pass the colour the body
  * opens with as [bottomFade] when that is not the page colour (the
  * expedition map's parchment).
+ *
+ * [onSettings] is null on Settings itself, where a gear would lead nowhere.
  */
 @Composable
 fun PaintedScreenHeader(
@@ -45,6 +48,7 @@ fun PaintedScreenHeader(
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
     bottomFade: Color = RelicTheme.colors.background,
+    onSettings: (() -> Unit)? = null,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // Decided here because this is the only scope that knows the width.
@@ -66,6 +70,7 @@ fun PaintedScreenHeader(
                     .statusBarsPadding()
                     .padding(HeaderInset),
                 leading = { BackButton(onBack) },
+                trailing = { if (onSettings != null) SettingsButton(onSettings) },
             ) {
                 // A label as wide as its words, not a bar across the face
                 // the painting is of -- and centred like every other title.

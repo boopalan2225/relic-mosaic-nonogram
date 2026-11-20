@@ -11,6 +11,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -44,6 +45,7 @@ import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.ui.common.CelebrationArt
 import com.clevercorner.relic.ui.common.CompletionCelebration
 import com.clevercorner.relic.ui.common.DialogTone
+import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LampGlyph
 import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
@@ -58,15 +60,25 @@ import com.clevercorner.relic.ui.puzzle.toolbarSurface
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * Fill/Cross and Hint. No Undo or Redo: a wrong mark is corrected for the
- * player (as on an expedition board) and touching a marked square clears it,
- * so there is nothing left for them to undo.
+ * Fill/Cross, Hint and the "i", all on **one** row. No Undo or Redo: a wrong
+ * mark is corrected for the player (as on an expedition board) and touching a
+ * marked square clears it, so there is nothing left for them to undo.
+ *
+ * One row on purpose. The board is what the player's finger has to hit and
+ * it takes whatever height the rest of the screen leaves, so every extra row
+ * here shrinks every cell. (A labelled "How to play" pill on a row of its own
+ * was tried; it cost the board about 48dp of height.)
  *
  * The toggle sizes itself with `weight`, so it must be handed a weight in a
- * full-width row; the Hint pill takes only what its label needs.
+ * full-width row; Hint and the "i" take only what they need.
  */
 @Composable
-internal fun DailyControls(state: DailyDigUiState, session: DailySession, viewModel: DailyDigViewModel) {
+internal fun DailyControls(
+    state: DailyDigUiState,
+    session: DailySession,
+    viewModel: DailyDigViewModel,
+    onHelp: () -> Unit,
+) {
     Row(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -74,8 +86,34 @@ internal fun DailyControls(state: DailyDigUiState, session: DailySession, viewMo
     ) {
         PaintModeToggle(state.paintMode, viewModel::setPaintMode, Modifier.weight(1f))
         HintButton(enabled = state.canPlay, hintsLeft = session.hintsRemaining, onClick = viewModel::useHint)
+        HowToPlayButton(onHelp)
     }
 }
+
+/**
+ * The way to the rules: a round "i" on the same material as Hint, beside it.
+ * It is read aloud as "How to play".
+ */
+@Composable
+private fun HowToPlayButton(onClick: () -> Unit) {
+    val label = stringResource(R.string.daily_help_title)
+    Box(
+        modifier = Modifier
+            .size(HowToPlaySize)
+            .toolbarSurface(CircleShape)
+            .clickable(onClick = onClick)
+            .clearAndSetSemantics {
+                contentDescription = label
+                role = Role.Button
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        InfoGlyph(tint = RelicTheme.colors.gold, size = HowToPlayGlyph)
+    }
+}
+
+private val HowToPlaySize = 48.dp
+private val HowToPlayGlyph = 26.dp
 
 /**
  * Hint, with what is left written out ("2 left") rather than hidden in a

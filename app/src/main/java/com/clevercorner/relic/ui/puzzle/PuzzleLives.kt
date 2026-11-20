@@ -202,6 +202,10 @@ private fun rememberLastLifePulse(active: Boolean): State<Float> {
  * Dismissal is deliberately not wired to tap-outside or Back: there is no
  * sensible third state where the board is live with no hearts left.
  * Leaving the plot entirely is still one tap away behind the dialog.
+ *
+ * Debug builds add a third button that refills with no ad and no restart
+ * (see [RewardedRefillDialog]'s `devGrantLabel`). It is the same callback an
+ * ad's verified completion triggers, so it exercises the real refill path.
  */
 @Composable
 fun OutOfLivesDialog(
@@ -225,6 +229,7 @@ fun OutOfLivesDialog(
         secondaryLabel = restartLabel,
         onSecondary = onRestart,
         onGranted = onLivesRefilled,
+        devGrantLabel = stringResource(R.string.puzzle_lives_out_dev),
     )
 }
 

@@ -38,9 +38,9 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
+import com.clevercorner.relic.ui.common.HeaderInset
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.SettingsButton
@@ -96,6 +96,7 @@ fun DailyDigScreen(
                 subtitle = state.dateSubtitle(),
                 onBack = onBack,
                 onSettings = onSettings,
+                devButton = { DevMenu(state, viewModel) },
             )
             when (state.phase) {
                 DailyPhase.LOADING -> Box(Modifier.weight(1f))
@@ -124,17 +125,15 @@ fun DailyDigScreen(
                 onDone = onBack,
                 onCalendar = onCalendar,
             )
-            // Debug only: the celebration hides the dev strip, so it is drawn again on top.
-            if (BuildConfig.DEBUG) {
-                DevStrip(
-                    preview = state.devPreview,
-                    challengeId = finished.id,
-                    onReset = viewModel::devReset,
-                    onShuffle = viewModel::devShuffle,
-                    onBackToToday = viewModel::openToday,
-                    modifier = Modifier.align(Alignment.BottomCenter).padding(16.dp),
-                )
-            }
+            // Debug only: the celebration hides the header, so the DEV button is drawn again on top.
+            DevMenu(
+                state = state,
+                viewModel = viewModel,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .statusBarsPadding()
+                    .padding(end = HeaderInset, top = 8.dp),
+            )
         }
     }
 
@@ -178,12 +177,32 @@ private fun DailyHeader(
     subtitle: String?,
     onBack: () -> Unit,
     onSettings: () -> Unit,
+    devButton: @Composable () -> Unit,
 ) {
     ScreenHeader(
         title = stringResource(R.string.daily_dig_title),
         subtitle = subtitle,
         onBack = onBack,
-        trailing = { SettingsButton(onClick = onSettings) },
+        trailing = {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                devButton()
+                SettingsButton(onClick = onSettings)
+            }
+        },
+    )
+}
+
+/** The debug-only developer menu for whichever dig is open; nothing before one is. */
+@Composable
+private fun DevMenu(state: DailyDigUiState, viewModel: DailyDigViewModel, modifier: Modifier = Modifier) {
+    val challenge = state.challenge ?: return
+    DevButton(
+        preview = state.devPreview,
+        challengeId = challenge.id,
+        onReset = viewModel::devReset,
+        onShuffle = viewModel::devShuffle,
+        onBackToToday = viewModel::openToday,
+        modifier = modifier,
     )
 }
 
@@ -223,18 +242,7 @@ private fun DailyContent(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        // Under the celebration there is nothing to tap, so the strip is drawn
-        // over it instead once a dig is finished (see DailyDigScreen).
-        if (state.phase != DailyPhase.COMPLETED) {
-            DevStrip(
-                preview = state.devPreview,
-                challengeId = challenge.id,
-                onReset = viewModel::devReset,
-                onShuffle = viewModel::devShuffle,
-                onBackToToday = viewModel::openToday,
-            )
-        }
-        DailyHeroCard(state, challenge, session, artwork, onHelp)
+        DailyHeroCard(state, challenge, session, artwork)
         Offers(state, viewModel)
         DailyBoard(
             state = state,
@@ -248,7 +256,7 @@ private fun DailyContent(
         // The finish is an overlay (see DailyCelebration); under it there is nothing to play.
         if (state.phase != DailyPhase.COMPLETED) {
             DailyMessage(state, session, viewModel)
-            DailyControls(state, session, viewModel)
+            DailyControls(state, session, viewModel, onHelp)
         }
         Spacer(Modifier.padding(bottom = 4.dp))
     }

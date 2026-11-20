@@ -113,6 +113,23 @@ data class PuzzleSession(
     }
 
     /**
+     * The same board with the blanks of every finished line crossed.
+     *
+     * Fill a row or column correctly and its leftover squares are known to be
+     * empty, so the board writes the crosses itself -- see
+     * [crossesForCompletedLines]. Called after the player's own marks land
+     * (a stroke or a hint), and after [withMistakesCorrected] so a line is
+     * judged on the board as it stands once the wrong marks are gone. Never
+     * called while a drag is in flight: the crosses belong to the stroke's
+     * result, not to the finger's path.
+     */
+    fun withCompletedLinesCrossed(): PuzzleSession {
+        val crosses = solution.crossesForCompletedLines(marks, satisfiedRows, satisfiedColumns)
+        if (crosses.isEmpty()) return this
+        return copy(marks = marks.with(crosses))
+    }
+
+    /**
      * Whether this cell's image window is currently uncovered.
      *
      * Section 5 state 2: correct fills expose their exact window, crosses stay

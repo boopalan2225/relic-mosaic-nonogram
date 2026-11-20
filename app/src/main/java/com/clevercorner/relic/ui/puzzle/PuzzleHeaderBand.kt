@@ -26,6 +26,7 @@ import com.clevercorner.relic.ui.common.CenteredHeaderRow
 import com.clevercorner.relic.ui.common.HeaderInset
 import com.clevercorner.relic.ui.common.HeaderScene
 import com.clevercorner.relic.ui.common.Nameplate
+import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.SceneryHeader
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.paintedBandHeight
@@ -34,37 +35,37 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 /**
  * The plot's nameplate: who you are digging, how far in, and the way out.
  *
- * ### Why the medallion is gone
+ * ### The band
  *
- * This used to be a flat panel with the expedition's painting squeezed into
- * a 104dp arched medallion at the right -- and the settings button parked
- * directly on top of that medallion, covering most of the only picture in
- * the band. Shrinking the button would not have fixed it: a 44dp control
- * over a 104dp picture is always going to be *on the picture*.
+ * The same [SceneryHeader] the map and Settings wear, full bleed. Back sits
+ * on the left and Settings on the right, exactly where every other screen
+ * keeps them, with the plot's name on a [Nameplate] between them and the
+ * plot's number as its subtitle.
  *
- * So the picture got bigger instead. The band is now the same
- * [SceneryHeader] the map wears, full bleed, and the one control left on
- * it is Back. Settings went down to the toolbar with the other controls,
- * for the same reason the medallion went: a gear is chrome, the painting
- * is the subject, and chrome does not get to sit on the subject when
- * there is a perfectly good row of hardware at the bottom of the screen.
+ * The gear used to live in the toolbar, on the argument that a gear is
+ * chrome and the painting is the subject. B decided consistency matters more:
+ * a player who learned where Settings is on Daily Dig and the Museum should
+ * find it in the same corner here. The trade-off is real and accepted -- this
+ * band leans right onto the mosaic arch and the face (see
+ * [HeaderScene.focusFor]), so the gear's corner is on the subject.
+ *
+ * ### The nameplate
+ *
+ * The title used to be cream type laid straight onto the painting, held
+ * up by a scrim. That was legible only some of the time -- measured, it is
+ * about 2.6:1 against the brighter pixels in dark theme and 1.3:1 in light,
+ * where AA wants 4.5:1 -- and it was the softest mark in the band. It sits
+ * on [Nameplate]: the same hero material and gold rule as the toolbar at the
+ * other end of the screen, so it reads as a museum label screwed onto the
+ * scene. The token pair carries the contrast outright instead of the scrim
+ * negotiating it against whatever the painting is doing. (A translucent fill
+ * was tried so the painting would show through, and B preferred it solid.)
  *
  * ### The plinth
  *
  * Progress and lives do not go on the painting either. They run along a
  * strip of plaque material under it, where gold reads clearly instead of
  * competing with a gold mosaic. See [ProgressSparkleBar] and [LivesRow].
- *
- * ### The nameplate
- *
- * The title used to be cream type laid straight onto the painting, held
- * up by a scrim. That is legible and entirely forgettable: the one thing
- * on the screen that says *which dig this is* was the softest mark in the
- * band. It now sits on [Nameplate] -- the same hero material and gold
- * rule as the toolbar at the other end of the screen -- so it reads as a
- * museum label screwed onto the scene rather than a caption floating over
- * it. The token pair carries the contrast outright, instead of the scrim
- * negotiating it against whatever the painting happens to be doing.
  *
  * ### No rule, no corners: the band *ends*, it does not stop
  *
@@ -97,6 +98,7 @@ fun PuzzleHeaderBand(
     target: Int,
     livesRemaining: Int,
     onBack: () -> Unit,
+    onSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
@@ -123,7 +125,7 @@ fun PuzzleHeaderBand(
                 // two meet as one object rather than at a seam.
                 bottomFade = colors.heroSurfaceHighlight,
             ) {
-                PlotIdentity(title, plotLabel, onBack)
+                PlotIdentity(title, plotLabel, onBack, onSettings)
             }
 
             Row(
@@ -162,13 +164,14 @@ fun PuzzleHeaderBand(
 }
 
 /**
- * Back and the nameplate. The rest of the painting is painting.
+ * Back, the plot's name, and Settings. The rest of the painting is painting.
  */
 @Composable
 private fun PlotIdentity(
     title: String,
     plotLabel: String,
     onBack: () -> Unit,
+    onSettings: () -> Unit,
 ) {
     CenteredHeaderRow(
         modifier = Modifier
@@ -177,6 +180,7 @@ private fun PlotIdentity(
             .statusBarsPadding()
             .padding(HeaderInset),
         leading = { BackButton(onBack) },
+        trailing = { SettingsButton(onSettings) },
     ) {
         // As wide as its title and no wider: it is a label, and a label
         // stretched across the band would cover the face the painting is

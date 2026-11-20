@@ -227,3 +227,43 @@ fun PuzzleSolution.disagrees(cell: CellCoord, mark: CellMark): Boolean = when (m
  */
 fun CellMark.withdrawn(): CellMark =
     if (this == CellMark.FILLED) CellMark.CROSSED else CellMark.UNKNOWN
+
+/**
+ * The crosses a finished line is owed: every still-blank square in a row of
+ * [rows] or a column of [columns], as changes ready to apply.
+ *
+ * A player who has filled a line correctly has said everything the line has
+ * to say; the blanks left in it are empty by definition, and making them
+ * tap each one to prove it is busywork. Crosses never gate completion
+ * (`isSolved` ignores them), so this is purely the board writing down what
+ * is already known -- the same thing [withdrawn] does for a wrong fill.
+ *
+ * **It cannot be wrong, whatever it is handed.** Only squares the answer
+ * says are empty are ever crossed, so a caller passing a line that is
+ * "satisfied" by a wrong mark gets nothing for the squares that are really
+ * filled. Marked squares are never touched, and nor are lines with nothing
+ * to fill: a blank line is satisfied by its `0` clue from the first move,
+ * and crossing it unasked would hand over the opening for free.
+ *
+ * [canMark] is for boards where some squares cannot be written to (a Daily
+ * Dig's covered ground).
+ */
+fun PuzzleSolution.crossesForCompletedLines(
+    marks: PuzzleMarks,
+    rows: Set<Int>,
+    columns: Set<Int>,
+    canMark: (CellCoord) -> Boolean = { true },
+): List<MarkChange> {
+    val owed = LinkedHashSet<CellCoord>()
+    for (y in rows) {
+        if ((0 until size).none { x -> isFilled(x, y) }) continue
+        for (x in 0 until size) owed += CellCoord(x, y)
+    }
+    for (x in columns) {
+        if ((0 until size).none { y -> isFilled(x, y) }) continue
+        for (y in 0 until size) owed += CellCoord(x, y)
+    }
+    return owed
+        .filter { marks[it] == CellMark.UNKNOWN && !isFilled(it) && canMark(it) }
+        .map { MarkChange(it, CellMark.UNKNOWN, CellMark.CROSSED) }
+}

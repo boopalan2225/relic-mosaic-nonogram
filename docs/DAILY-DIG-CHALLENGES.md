@@ -62,13 +62,25 @@ packs, a plugin registry, or a scripting language. Do not change expedition rule
 >    records (`dailyStreak`), never stored, and still pays no coins. The join day is
 >    stamped once at app start (`DailySaveDto.joinedEpochDay`); saves from before it
 >    existed fall back to the earliest completed dig, then to today.
-> 6. **The twist chip is the "i" button.** The header help icon is gone; the hero
->    card's kind chip carries an info badge (two soft halo pulses on open, none under
->    reduced motion) and opens the same how-to dialog.
-> 7. **Developer replay.** Debug builds get a dev strip (Replay / Next / Today),
->    drawn over the completion overlay too. Replay restarts the dig on screen from a
+> 6. **"How to play" is an "i" button beside Hint.** The header help icon is gone,
+>    and so is the short-lived info badge on the kind chip. A round "i" sits on the
+>    same toolbar row as Fill / Cross / Hint and opens the how-to dialog. It shares
+>    that row on purpose: the board is height-bound, so any extra row (a labelled
+>    pill on its own row was tried) shrinks every cell.
+> 7. **Developer replay.** Debug builds get a small DEV button beside Settings in the
+>    header (Replay / Next / Today in a dialog), drawn over the completion overlay
+>    too. Replay restarts the dig on screen from a
 >    clean board as a *preview*: nothing is written, so records, calendar and streak
 >    are untouched and a second completion cannot count twice.
+> 8. **Finished lines cross themselves.** When a visible line's filled squares match its
+>    clue (after wrong marks are corrected), its remaining blank squares are crossed
+>    automatically, on expeditions too. Crosses never gate completion, so this only
+>    removes busywork -- except in Sealed Discovery, where a covering lifts only once
+>    its release line is fully resolved (every square filled or crossed): the
+>    auto-cross runs *before* that check, and repeats after a release opens new
+>    ground. It only ever crosses squares the answer says are empty, skips covered
+>    squares, hidden-clue lines and lines with a pencilled Restoration sketch mark,
+>    and ignores lines with nothing to fill (so a `0` line is not crossed unasked).
 
 The player enters today's excavation, not a challenge-type picker. Type switches
 and stage switches in the HTML are **reference tools only**, not production UI.

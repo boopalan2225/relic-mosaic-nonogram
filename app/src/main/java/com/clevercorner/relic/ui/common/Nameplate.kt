@@ -30,6 +30,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * Cut from [heroSurfaceGradient] and ruled in [goldFrame]. Opaque on
  * purpose: a translucent plate over a busy painting is the half-measure
  * that produced the original "title is not highlighted enough" complaint.
+ * (A translucent "glass" fill at 60% was tried and rejected by B.)
  *
  * Ink comes from [RelicColors.heroOnSurface] rather than `onScenery`,
  * because the type does not sit on scenery. That pairing is the one the

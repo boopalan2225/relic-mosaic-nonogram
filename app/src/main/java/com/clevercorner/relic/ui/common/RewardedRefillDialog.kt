@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -65,6 +66,7 @@ fun RewardedRefillDialog(
     onSecondary: () -> Unit,
     onGranted: () -> Unit,
     onDismiss: (() -> Unit)? = null,
+    devGrantLabel: String? = null,
 ) {
     val adsEnabled = LocalAdsEnabled.current
     val controller = LocalRewardedAdController.current
@@ -89,6 +91,12 @@ fun RewardedRefillDialog(
                 onClick = { controller.show(onGranted) },
                 enabled = offer == AdOffer.READY,
             )
+        }
+        // Debug builds only, and only for dialogs that opt in: the reward
+        // with no ad and no restart, so a developer can keep playing a board
+        // without sitting through an ad each time the hearts run out.
+        if (BuildConfig.DEBUG && devGrantLabel != null) {
+            DialogSecondaryButton(label = devGrantLabel, onClick = onGranted)
         }
         DialogSecondaryButton(label = secondaryLabel, onClick = onSecondary)
     }
