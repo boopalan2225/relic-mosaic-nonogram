@@ -11,10 +11,8 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +30,9 @@ import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ChevronRightGlyph
 import com.clevercorner.relic.ui.common.CodeGlyph
+import com.clevercorner.relic.ui.common.DialogTone
+import com.clevercorner.relic.ui.common.RelicConfirmDialog
+import com.clevercorner.relic.ui.common.WarningGlyph
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -189,23 +190,15 @@ fun DeveloperToolsRow(
     }
 
     if (confirming) {
-        AlertDialog(
-            onDismissRequest = { confirming = false },
-            title = { Text(stringResource(R.string.settings_reset_progress_dialog_title)) },
-            text = { Text(stringResource(R.string.settings_reset_progress_dialog_body)) },
-            confirmButton = {
-                TextButton(onClick = { confirming = false; onResetProgress() }) {
-                    Text(
-                        text = stringResource(R.string.settings_reset_progress_confirm),
-                        color = MaterialTheme.colorScheme.error,
-                    )
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { confirming = false }) {
-                    Text(stringResource(R.string.settings_reset_progress_cancel))
-                }
-            },
+        RelicConfirmDialog(
+            title = stringResource(R.string.settings_reset_progress_dialog_title),
+            body = stringResource(R.string.settings_reset_progress_dialog_body),
+            tone = DialogTone.DANGER,
+            emblem = { tint -> WarningGlyph(tint) },
+            keepLabel = stringResource(R.string.settings_reset_progress_cancel),
+            confirmLabel = stringResource(R.string.settings_reset_progress_confirm),
+            onKeep = { confirming = false },
+            onConfirm = { confirming = false; onResetProgress() },
         )
     }
 }

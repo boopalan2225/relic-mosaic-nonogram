@@ -83,7 +83,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *
  * The band bleeds behind the status bar -- see `bleedsPastSystemBars` in
  * `RelicNavHost` -- so its own height absorbs the status bar's the same
- * way [com.clevercorner.relic.ui.map.MapHeaderBand] does, and the chrome
+ * way [com.clevercorner.relic.ui.common.PaintedScreenHeader] does, and the chrome
  * row insets around it rather than the whole band.
  */
 @Composable

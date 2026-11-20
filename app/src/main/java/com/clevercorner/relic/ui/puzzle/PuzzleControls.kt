@@ -23,6 +23,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,10 +46,9 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CrossGlyph
 import com.clevercorner.relic.ui.common.GearGlyph
 import com.clevercorner.relic.ui.common.LampGlyph
-import com.clevercorner.relic.ui.common.RewardedAdState
+import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
-import com.clevercorner.relic.ui.common.rememberRewardedAdController
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -96,31 +99,31 @@ fun SolvingControls(
 }
 
 /**
- * Hint, with its remaining count on it -- and an ad behind it once that
+ * Hint, with its remaining count on it -- and an offer behind it once that
  * count reaches zero.
  *
  * Running out is the designed state, not a dead end: the stock is small
  * ([PuzzleUiState.hintsRemaining]) precisely so that the offer gets made.
- * The caption stays "Hint" either way -- "Watch an ad for one more hint"
- * is too long to live under a 56dp icon -- and the badge carries the
- * state instead, with the fuller phrase kept for the screen reader.
+ * The button stays tappable and opens [OutOfHintsDialog], which says what
+ * is on offer (or why it cannot be -- offline, no ad) instead of leaving a
+ * greyed-out lamp that never explains itself. The caption stays "Hint"
+ * either way -- "Watch an ad for one more hint" is too long to live under
+ * a 56dp icon -- and the badge carries the state, with the fuller phrase
+ * kept for the screen reader.
  *
- * The ad's reward is granted from the controller's verified-completion
- * callback only -- see [RewardedAdController]. A dismissed or failed ad
+ * The reward is granted by the dialog -- from the ad's verified-completion
+ * callback only, see [RewardedAdController]. A dismissed or failed ad
  * grants nothing and leaves the badge exactly as it was.
  */
 @Composable
 private fun HintButton(state: PuzzleUiState, viewModel: PuzzleViewModel) {
     val colors = RelicTheme.colors
-    val controller = rememberRewardedAdController()
     val exhausted = state.hintsRemaining <= 0
-    val adReady = controller.state == RewardedAdState.READY
+    var offering by rememberSaveable { mutableStateOf(false) }
 
     IconLabelButton(
-        onClick = {
-            if (exhausted) controller.show(viewModel::grantHint) else viewModel.useHint()
-        },
-        enabled = state.canPlay && (!exhausted || adReady),
+        onClick = { if (exhausted) offering = true else viewModel.useHint() },
+        enabled = state.canPlay,
         label = stringResource(R.string.puzzle_hint),
         semanticLabel = stringResource(
             if (exhausted) R.string.puzzle_hint_watch else R.string.puzzle_hint,
@@ -130,6 +133,13 @@ private fun HintButton(state: PuzzleUiState, viewModel: PuzzleViewModel) {
         LampGlyph(
             tint = if (exhausted) colors.heroOnSurfaceMuted else colors.gold,
             size = HintIcon,
+        )
+    }
+
+    if (offering) {
+        OutOfHintsDialog(
+            onGranted = { viewModel.grantHint(); offering = false },
+            onDismiss = { offering = false },
         )
     }
 }

@@ -72,11 +72,14 @@
     <string name="coins_ad_body">%1$d coins for one completed view.</string>
     <string name="coins_ad_remaining">%1$d of %2$d left today</string>
     <string name="coins_ad_exhausted">Today\'s ad coins are claimed. More tomorrow.</string>
-    <string name="coins_ad_loading">Fetching an ad\u2026</string>
-    <string name="coins_ad_unavailable">No ad to show right now. Try again shortly.</string>
     <string name="coins_ad_watch">Watch now</string>
+    <string name="coins_ad_off">Ads are switched off in Settings. Switch them on to earn coins this way.</string>
     <string name="ad_try_again">Try again</string>
-    <string name="dev_skip_ad">Dev: skip ad, grant reward</string>
+    <string name="ad_status_preparing">Getting an ad ready\u2026</string>
+    <string name="ad_status_playing">Ad playing\u2026</string>
+    <string name="ad_status_offline">You\'re offline. Connect to the internet to watch an ad.</string>
+    <string name="ad_status_no_fill">No ad is available right now. Try again in a moment.</string>
+    <string name="ad_status_unreachable">Can\'t reach the ad service. Check your connection.</string>
 
     <string name="coins_daily_title">Today\'s featured dig</string>
     <string name="coins_daily_body_available">Solve a plot in %1$s today for a bonus, on top of its usual reward.</string>
@@ -154,9 +157,11 @@
         <item quantity="one">%1$d life left</item>
         <item quantity="other">%1$d lives left</item>
     </plurals>
-    <string name="puzzle_lives_out_title">You\'re out of lives</string>
+    <string name="puzzle_lives_out_title">Out of hearts</string>
     <string name="puzzle_lives_out_body">Three wrong tesserae and the hearts are spent. Refill them and keep the work you have done, or clear the plot and start the dig again.</string>
     <string name="puzzle_lives_out_watch">Watch an ad to refill</string>
+    <string name="puzzle_lives_out_free">Refill hearts</string>
+    <string name="puzzle_lives_out_note">A short ad, then your hearts are back.</string>
     <string name="puzzle_lives_out_restart">Restart plot</string>
     <string name="puzzle_hint_watch">Watch an ad for one more hint</string>
 
@@ -204,7 +209,7 @@
          (RelicNavHost's AdBanner); off hides it everywhere, not per-screen. -->
     <string name="settings_ads">Ads</string>
     <string name="settings_show_ads">Show ads</string>
-    <string name="settings_show_ads_body">Banner ads help keep Relic free. Turn them off any time -- the layout closes up the space, nothing else changes.</string>
+    <string name="settings_show_ads_body">Ads help keep Relic free. Turn them off and the banner goes away, and hearts and hints refill without watching one.</string>
 
     <!-- Progress. Mirrors the counts already shown on Home and the Museum,
          gathered into one place for a player checking in on everything. -->
@@ -240,8 +245,8 @@
     <string name="settings_grant_coins_body">Debug builds only. Tops up the purse so the unlock prices can be tried out.</string>
     <string name="settings_reset_progress_dialog_title">Reset all progress?</string>
     <string name="settings_reset_progress_dialog_body">Every expedition goes back to untouched ground. This cannot be undone.</string>
-    <string name="settings_reset_progress_confirm">Reset</string>
-    <string name="settings_reset_progress_cancel">Cancel</string>
+    <string name="settings_reset_progress_confirm">Reset everything</string>
+    <string name="settings_reset_progress_cancel">Keep my progress</string>
 
     <string name="settings_debug_progress_header">Per-expedition progress</string>
     <string name="settings_debug_progress_body">Walk any expedition to any valid state: step its dig, jump it to complete, or force it open or shut.</string>
@@ -331,16 +336,19 @@
     <string name="daily_lives_out_body">A mark broke a clue you can see, and your last heart is spent. Refill the hearts and keep your work, or start this dig again.</string>
     <string name="daily_hints_left">%1$d left</string>
     <string name="daily_hints_get_more">Get more</string>
-    <string name="daily_hints_out_title">You\'re out of hints</string>
-    <string name="daily_hints_out_body">Watch a short ad to earn one more hint, or keep digging on your own.</string>
-    <string name="daily_hints_out_watch">Watch an ad for a hint</string>
-    <string name="daily_hints_out_dismiss">Not now</string>
+    <string name="hints_out_title">Out of hints</string>
+    <string name="hints_out_body">A hint explains one step of the logic. Earn another, or keep digging on your own.</string>
+    <string name="hints_out_watch">Watch an ad for a hint</string>
+    <string name="hints_out_free">Get a hint</string>
+    <string name="hints_out_note">A short ad, then one more hint.</string>
+    <string name="hints_out_dismiss">Keep digging</string>
     <string name="daily_dev_shuffle">Developer: next challenge</string>
     <string name="daily_dev_banner">DEV preview %1$d of %2$d \u00B7 %3$s \u00B7 not saved</string>
     <string name="daily_dev_back_to_today">Back to today\'s dig</string>
     <string name="daily_restart">Restart dig</string>
-    <string name="daily_restart_confirm">Start this dig again from its original state? Your marks and undo history for it will be cleared.</string>
-    <string name="daily_cancel">Cancel</string>
+    <string name="daily_restart_title">Restart this dig?</string>
+    <string name="daily_restart_confirm">Every mark you have made on this dig is cleared and your hearts are restored.</string>
+    <string name="daily_restart_keep">Keep digging</string>
     <string name="daily_close">Close</string>
     <string name="daily_save_failed">Your latest move couldn\'t be saved yet.</string>
     <string name="daily_save_retry">Retry save</string>

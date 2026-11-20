@@ -30,8 +30,10 @@ import com.clevercorner.relic.ui.common.AdGlyph
 import com.clevercorner.relic.ui.common.CalendarGlyph
 import com.clevercorner.relic.ui.common.CodeGlyph
 import com.clevercorner.relic.ui.common.PrimaryActionPill
-import com.clevercorner.relic.ui.common.RewardedAdState
-import com.clevercorner.relic.ui.common.rememberRewardedAdController
+import com.clevercorner.relic.ui.common.AdOffer
+import com.clevercorner.relic.ui.common.LocalAdsEnabled
+import com.clevercorner.relic.ui.common.LocalRewardedAdController
+import com.clevercorner.relic.ui.common.adStatusText
 import com.clevercorner.relic.ui.theme.RelicTheme
 import kotlinx.coroutines.delay
 
@@ -64,7 +66,9 @@ internal fun RewardedAdCard(
     onEarned: () -> Unit,
     onMessageShown: () -> Unit,
 ) {
-    val controller = rememberRewardedAdController()
+    val controller = LocalRewardedAdController.current
+    val adsEnabled = LocalAdsEnabled.current
+    val offer = controller.offer
     val colors = RelicTheme.colors
 
     LaunchedEffect(message) {
@@ -104,22 +108,22 @@ internal fun RewardedAdCard(
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.heroOnSurfaceMuted,
             )
-            controller.state == RewardedAdState.LOADING -> Text(
-                text = stringResource(R.string.coins_ad_loading),
+            !adsEnabled -> Text(
+                text = stringResource(R.string.coins_ad_off),
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.heroOnSurfaceMuted,
             )
-            controller.state == RewardedAdState.UNAVAILABLE -> Text(
-                text = stringResource(R.string.coins_ad_unavailable),
+            offer != AdOffer.READY -> Text(
+                text = adStatusText(offer),
                 style = MaterialTheme.typography.labelMedium,
                 color = colors.heroOnSurfaceMuted,
             )
         }
 
         PrimaryActionPill(
-            label = stringResource(R.string.coins_ad_watch),
-            onClick = { controller.show(onEarned = onEarned) },
-            enabled = !exhausted && controller.state == RewardedAdState.READY,
+            label = if (offer.isFailure) stringResource(R.string.ad_try_again) else stringResource(R.string.coins_ad_watch),
+            onClick = { if (offer.isFailure) controller.retry() else controller.show(onEarned = onEarned) },
+            enabled = !exhausted && adsEnabled && (offer == AdOffer.READY || offer.isFailure),
             pulsing = false,
             laurels = false,
         )

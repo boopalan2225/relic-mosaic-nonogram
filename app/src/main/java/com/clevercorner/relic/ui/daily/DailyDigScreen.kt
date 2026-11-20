@@ -47,6 +47,7 @@ import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.ui.common.BackButton
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.InfoGlyph
+import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.SettingsButton
 import com.clevercorner.relic.ui.common.rememberFullArtwork
 import com.clevercorner.relic.ui.common.rememberMotionEnabled

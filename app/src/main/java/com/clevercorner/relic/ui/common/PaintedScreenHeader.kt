@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -31,16 +32,22 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *
  * The band bleeds behind the status bar, so a screen using it must be
  * declared `bleeds = true` in `RelicNavHost`, and must clear the bottom bars
- * itself -- see [safeBottomPadding]. The painting dissolves into the page
- * colour at its foot rather than ending on an edge, for the reason recorded
+ * itself -- see [safeBottomPadding]. The painting dissolves into [bottomFade]
+ * at its foot rather than ending on an edge, for the reason recorded
  * on [PuzzleHeaderBand][com.clevercorner.relic.ui.puzzle.PuzzleHeaderBand]:
  * the band and the page are one space, not two objects.
+ *
+ * It is meant to be **pinned**: put it above the scrolling body, not inside
+ * it, so the way back never scrolls out of reach. Pass the colour the body
+ * opens with as [bottomFade] when that is not the page colour (the
+ * expedition map's parchment).
  */
 @Composable
 fun PaintedScreenHeader(
     title: String,
     onBack: () -> Unit,
     modifier: Modifier = Modifier,
+    bottomFade: Color = RelicTheme.colors.background,
 ) {
     BoxWithConstraints(modifier.fillMaxWidth()) {
         // Decided here because this is the only scope that knows the width.
@@ -54,7 +61,7 @@ fun PaintedScreenHeader(
             height = height,
             // The clock sits on the painting; this keeps it readable.
             textScrim = true,
-            bottomFade = RelicTheme.colors.background,
+            bottomFade = bottomFade,
         ) {
             Row(
                 modifier = Modifier

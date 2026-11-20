@@ -30,7 +30,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * own name. A cut shape is the wrong tool for joining two surfaces.
  *
  * The join is now a *fade*: the band dissolves into this sheet's opening
- * colour (see `MapHeaderBand`), and the sheet simply begins where the band
+ * colour (see `PaintedScreenHeader`'s `bottomFade`), and the sheet simply begins where the band
  * stops. Nothing is clipped, nothing is tucked under anything, and the two
  * read as one surface because they end and begin on the same colour.
  *

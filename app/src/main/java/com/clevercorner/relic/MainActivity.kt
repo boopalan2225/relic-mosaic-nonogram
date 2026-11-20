@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.ui.RelicNavHost
+import com.clevercorner.relic.ui.common.ProvideRewardedAds
 import com.clevercorner.relic.ui.theme.RelicTheme
 import com.clevercorner.relic.ui.theme.ThemeMode
 
@@ -29,17 +30,24 @@ class MainActivity : ComponentActivity() {
         setContent {
             val themeMode by container.saves.themeMode
                 .collectAsStateWithLifecycle(initialValue = ThemeMode.SYSTEM)
+            val adsEnabled by container.saves.adsEnabled
+                .collectAsStateWithLifecycle(initialValue = true)
 
             RelicTheme(themeMode = themeMode) {
                 SystemBarIcons(dark = RelicTheme.isDark)
 
-                // No Scaffold. Every screen below either insets itself or
-                // deliberately bleeds past the bars -- see RelicNavHost.
-                RelicNavHost(
-                    container = container,
-                    themeMode = themeMode,
-                    modifier = Modifier.fillMaxSize(),
-                )
+                // One rewarded-ad controller for the whole app, stocked in
+                // the background, so a dialog opens with its ad already
+                // in hand instead of fetching it in front of the player.
+                ProvideRewardedAds(enabled = adsEnabled) {
+                    // No Scaffold. Every screen below either insets itself or
+                    // deliberately bleeds past the bars -- see RelicNavHost.
+                    RelicNavHost(
+                        container = container,
+                        themeMode = themeMode,
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                }
             }
         }
     }

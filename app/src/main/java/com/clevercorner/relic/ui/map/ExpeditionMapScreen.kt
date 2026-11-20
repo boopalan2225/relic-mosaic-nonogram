@@ -25,8 +25,10 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.model.CoinEconomy
+import com.clevercorner.relic.ui.common.PaintedScreenHeader
 import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
+import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -41,7 +43,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * concept stages it as a single scene instead, and the composition here is
  * that scene in four parts, in reading order:
  *
- * 1. [MapHeaderBand] -- which collection this dig belongs to.
+ * 1. [PaintedScreenHeader] -- which collection this dig belongs to. Pinned:
+ *    only the parchment below it scrolls, exactly as on Settings.
  * 2. [ExpeditionTitleBlock] -- which dig this is, and what it is of.
  * 3. [ExpeditionMap] -- the dig itself, and the only thing that matters.
  * 4. [DigProgressRail] -- how far out of the ground it is, and the bonus
@@ -67,7 +70,6 @@ fun ExpeditionMapScreen(
     onOpenMuseum: () -> Unit,
     onSettings: () -> Unit,
     onBack: () -> Unit,
-    onHome: (() -> Unit)?,
     /** Whether `RelicNavHost`'s ad banner is showing under this screen. */
     adsVisible: Boolean,
     modifier: Modifier = Modifier,
@@ -113,7 +115,6 @@ fun ExpeditionMapScreen(
                 onOpenMuseum = onOpenMuseum,
                 onSettings = onSettings,
                 onBack = onBack,
-                onHome = onHome,
                 adsVisible = adsVisible,
             )
         }
@@ -130,94 +131,97 @@ private fun MapContent(
     onOpenMuseum: () -> Unit,
     onSettings: () -> Unit,
     onBack: () -> Unit,
-    onHome: (() -> Unit)?,
     adsVisible: Boolean,
 ) {
     val expedition = state.expedition ?: return
     val progress = state.progress ?: return
 
-    Column(
-        // Overflow scrolls rather than being cut off. At the reference
-        // viewport nothing moves; at a 2.0 font scale the sheet grows and
-        // the page becomes scrollable, which is worth more than keeping
-        // the composition on one screen.
-        modifier = Modifier
-            .fillMaxSize()
-            .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
-    ) {
-        MapHeaderBand(
-            category = expedition.category,
+    Column(Modifier.fillMaxSize()) {
+        // Pinned, like Settings: the way back never scrolls out of reach,
+        // and the painting stays put as the dig moves under it. The foot
+        // fades into the sheet's own opening colour, so the band and the
+        // parchment read as one surface rather than a band and an object.
+        PaintedScreenHeader(
+            title = stringResource(expedition.category.labelRes()),
             onBack = onBack,
-            onHome = onHome,
+            bottomFade = RelicTheme.colors.heroSurfaceHighlight,
         )
 
-        // The band does not stop, it dissolves: its foot fades into this
-        // sheet's opening colour, so the paper reads as the painting
-        // continuing rather than as a second object beginning.
-        ParchmentSheet {
-            // One gutter, declared once. The filmstrip is the single child
-            // that does not take it, because it has to reach both edges.
-            val gutter = Modifier.padding(horizontal = SheetGutter)
+        // Only this part scrolls. Overflow scrolls rather than being cut
+        // off: at the reference viewport nothing moves; at a 2.0 font scale
+        // the sheet grows and the page becomes scrollable, which is worth
+        // more than keeping the composition on one screen.
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
+        ) {
+            ParchmentSheet {
+                // One gutter, declared once. The filmstrip is the single child
+                // that does not take it, because it has to reach both edges.
+                val gutter = Modifier.padding(horizontal = SheetGutter)
 
-            ExpeditionTitleBlock(
-                title = expedition.title,
-                note = expedition.note,
-                onSettings = onSettings,
-                modifier = gutter,
-            )
-
-            ExpeditionMap(
-                expedition = expedition,
-                progress = progress,
-                artwork = state.artwork,
-                onPlotTap = onPlotTap,
-                modifier = gutter
-                    .fillMaxWidth()
-                    // The slab gets the artwork's own shape rather than a
-                    // share of the screen: expeditions range from 2:3 to
-                    // 6:5, and a fixed box would letterbox most of them.
-                    // [fitArtwork] still centres inside whatever it is
-                    // given, so an odd ratio costs margin, never a crop.
-                    .aspectRatio(expedition.grid.columns.toFloat() / expedition.grid.rows),
-            )
-
-            DigProgressRail(
-                restored = state.restoredCount,
-                total = state.plotCount,
-                bonus = CoinEconomy.ExpeditionBonus,
-                modifier = gutter,
-            )
-
-            PrimaryActionPill(
-                label = stringResource(
-                    when {
-                        state.isExpeditionComplete -> R.string.map_expedition_complete
-                        state.restoredCount == 0 -> R.string.map_start_digging
-                        else -> R.string.map_continue_digging
-                    }
-                ),
-                onClick = { state.selectedPlot?.let(onDig) },
-                enabled = state.canDig,
-                modifier = gutter,
-                // The action teal, not the card material: on Home this pill
-                // sits on the page and borrows the doors' parchment, but
-                // here it sits *on* that parchment and needs to be the one
-                // thing on the sheet that is obviously a control.
-                fill = PillFill.ACTION,
-            )
-
-            // Hidden, not just skipped visually: with the ad banner already
-            // claiming this same real estate below the fold, a composed-but-
-            // invisible filmstrip would still eat the scroll and talkback
-            // order for a shelf nobody can see.
-            if (!adsVisible) {
-                ExpeditionFilmstrip(
-                    shelf = state.shelf,
-                    moreInMuseum = state.moreInMuseum,
-                    cache = cache,
-                    onOpen = onOpenExpedition,
-                    onOpenMuseum = onOpenMuseum,
+                ExpeditionTitleBlock(
+                    title = expedition.title,
+                    note = expedition.note,
+                    onSettings = onSettings,
+                    modifier = gutter,
                 )
+
+                ExpeditionMap(
+                    expedition = expedition,
+                    progress = progress,
+                    artwork = state.artwork,
+                    onPlotTap = onPlotTap,
+                    modifier = gutter
+                        .fillMaxWidth()
+                        // The slab gets the artwork's own shape rather than a
+                        // share of the screen: expeditions range from 2:3 to
+                        // 6:5, and a fixed box would letterbox most of them.
+                        // [fitArtwork] still centres inside whatever it is
+                        // given, so an odd ratio costs margin, never a crop.
+                        .aspectRatio(expedition.grid.columns.toFloat() / expedition.grid.rows),
+                )
+
+                DigProgressRail(
+                    restored = state.restoredCount,
+                    total = state.plotCount,
+                    bonus = CoinEconomy.ExpeditionBonus,
+                    modifier = gutter,
+                )
+
+                PrimaryActionPill(
+                    label = stringResource(
+                        when {
+                            state.isExpeditionComplete -> R.string.map_expedition_complete
+                            state.restoredCount == 0 -> R.string.map_start_digging
+                            else -> R.string.map_continue_digging
+                        }
+                    ),
+                    onClick = { state.selectedPlot?.let(onDig) },
+                    enabled = state.canDig,
+                    modifier = gutter,
+                    // The action teal, not the card material: on Home this pill
+                    // sits on the page and borrows the doors' parchment, but
+                    // here it sits *on* that parchment and needs to be the one
+                    // thing on the sheet that is obviously a control.
+                    fill = PillFill.ACTION,
+                )
+
+                // Hidden, not just skipped visually: with the ad banner already
+                // claiming this same real estate below the fold, a composed-but-
+                // invisible filmstrip would still eat the scroll and talkback
+                // order for a shelf nobody can see.
+                if (!adsVisible) {
+                    ExpeditionFilmstrip(
+                        shelf = state.shelf,
+                        moreInMuseum = state.moreInMuseum,
+                        cache = cache,
+                        onOpen = onOpenExpedition,
+                        onOpenMuseum = onOpenMuseum,
+                    )
+                }
             }
         }
     }

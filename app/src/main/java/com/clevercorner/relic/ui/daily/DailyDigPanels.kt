@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -44,10 +43,12 @@ import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.ui.common.CelebrationArt
 import com.clevercorner.relic.ui.common.CompletionCelebration
+import com.clevercorner.relic.ui.common.DialogTone
 import com.clevercorner.relic.ui.common.LampGlyph
 import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
-import com.clevercorner.relic.ui.common.RewardedRefillDialog
+import com.clevercorner.relic.ui.common.RelicConfirmDialog
+import com.clevercorner.relic.ui.common.RestartGlyph
 import com.clevercorner.relic.ui.puzzle.HintCard
 import com.clevercorner.relic.ui.puzzle.ControlHeight
 import com.clevercorner.relic.ui.puzzle.HintIcon
@@ -246,25 +247,14 @@ internal fun DailyCelebration(
 
 @Composable
 internal fun RestartDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        text = { Text(stringResource(R.string.daily_restart_confirm)) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(stringResource(R.string.daily_restart)) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.daily_cancel)) } },
-    )
-}
-
-/** Hint pressed with none left: an ad earns one more, or carry on unaided. */
-@Composable
-internal fun OutOfHintsDialog(onGranted: () -> Unit, onDismiss: () -> Unit) {
-    RewardedRefillDialog(
-        title = stringResource(R.string.daily_hints_out_title),
-        body = stringResource(R.string.daily_hints_out_body),
-        watchLabel = stringResource(R.string.daily_hints_out_watch),
-        secondaryLabel = stringResource(R.string.daily_hints_out_dismiss),
-        onSecondary = onDismiss,
-        onEarned = onGranted,
-        onDismiss = onDismiss,
-        icon = { LampGlyph(RelicTheme.colors.gold, size = HintIcon) },
+    RelicConfirmDialog(
+        title = stringResource(R.string.daily_restart_title),
+        body = stringResource(R.string.daily_restart_confirm),
+        tone = DialogTone.GOLD,
+        emblem = { tint -> RestartGlyph(tint) },
+        keepLabel = stringResource(R.string.daily_restart_keep),
+        confirmLabel = stringResource(R.string.daily_restart),
+        onKeep = onDismiss,
+        onConfirm = onConfirm,
     )
 }

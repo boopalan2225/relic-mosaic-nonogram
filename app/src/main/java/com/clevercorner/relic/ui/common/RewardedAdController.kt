@@ -3,14 +3,19 @@ package com.clevercorner.relic.ui.common
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import android.os.Handler
+import android.os.Looper
 import android.util.Log
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
@@ -25,7 +30,7 @@ enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
 
 /**
  * A rewarded ad, end to end: load it quietly, show it on request, and say
- * exactly once whether the player actually earned the coin for it.
+ * exactly once whether the player actually earned the reward for it.
  *
  * This is a **different ad format** from [AdBanner], not the same banner
  * wearing a bigger hat. A banner is a passive rectangle; a rewarded ad is a
@@ -38,11 +43,27 @@ enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
  * always serves a clearly-labelled test creative. Going live means buying a
  * real ad unit and swapping this one constant.
  *
- * The coin is granted from exactly one place: [onEarned], which this class
+ * The reward is granted from exactly one place: [onEarned], which this class
  * only calls from the SDK's own `OnUserEarnedRewardListener` -- never from a
  * tap, a dismiss, or a failed show. "Verified completion" in the reference
  * economy's rules means precisely this: the ad provider says so, not the
  * player.
+ *
+ * ### One instance for the whole app
+ *
+ * It is created once by [ProvideRewardedAds] and read through
+ * [LocalRewardedAdController]. It used to be one per composable that wanted
+ * an ad, which meant every dialog opened with an empty hand ("Fetching an
+ * ad...") and the puzzle screen asked the ad server twice. Now the next ad
+ * is fetched while the player is still digging, so the dialog usually
+ * opens with it ready.
+ *
+ * ### Why the UI reads [offer], not [state]
+ *
+ * [state] is the machine; [offer] is what the player is told. After a
+ * failure the machine cycles through IDLE and LOADING on every background
+ * retry, and a UI wired to it blinks "fetching" over "offline" every few
+ * seconds. [offer] holds the last failure until an ad is actually in hand.
  */
 @Stable
 class RewardedAdController(private val context: Context) {
@@ -50,16 +71,38 @@ class RewardedAdController(private val context: Context) {
     var state by mutableStateOf(RewardedAdState.IDLE)
         private set
 
-    /** The SDK's reason for the last failed load, for debug builds to show. */
-    var lastError by mutableStateOf<String?>(null)
+    /** Why the last load failed; held until an ad loads, so retries stay quiet. */
+    var failure by mutableStateOf<AdFailure?>(null)
         private set
 
+    /** True from a tap on "Try again" until that attempt resolves. */
+    private var playerRetrying by mutableStateOf(false)
+
     private var loadedAd: RewardedAd? = null
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    /** What to tell the player. Stable across silent background retries. */
+    val offer: AdOffer
+        get() {
+            if (state == RewardedAdState.READY) return AdOffer.READY
+            if (state == RewardedAdState.SHOWING) return AdOffer.SHOWING
+            val held = failure
+            return if (held == null || playerRetrying) AdOffer.PREPARING else held.toOffer()
+        }
 
     /** Fetches an ad to have ready. Safe to call repeatedly; a load in flight is not duplicated. */
     fun load() {
         if (state == RewardedAdState.LOADING || loadedAd != null) return
         state = RewardedAdState.LOADING
+
+        // No signal: say so without bothering the SDK. Answered after a
+        // beat, not instantly -- a "Try again" that changes nothing on
+        // screen reads as a dead button.
+        if (!context.isOnline()) {
+            mainHandler.postDelayed({ fail(AdFailure.OFFLINE) }, OFFLINE_ANSWER_DELAY_MS)
+            return
+        }
+
         RewardedAd.load(
             context,
             TEST_REWARDED_AD_UNIT_ID,
@@ -67,26 +110,40 @@ class RewardedAdController(private val context: Context) {
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
                     loadedAd = ad
-                    lastError = null
+                    failure = null
+                    playerRetrying = false
                     state = RewardedAdState.READY
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
                     // Never silent: "no ad shows" has several causes (no
                     // network, an emulator image without Play services, a
-                    // wrong unit id, no fill) and the error code is the only
-                    // thing that tells them apart.
+                    // DNS filter, no fill) and the code is the only thing
+                    // that tells them apart. Logged, not shown: the player
+                    // gets [AdFailure], the developer gets the log.
                     Log.w(TAG, "Rewarded ad failed to load: code=${error.code} ${error.message}")
-                    lastError = "code ${error.code}: ${error.message}"
-                    loadedAd = null
-                    state = RewardedAdState.UNAVAILABLE
+                    fail(adFailureFor(error.code, context.isOnline()))
                 }
             },
         )
     }
 
-    /** Lets a failed load be tried again; a no-op in every other state. */
+    private fun fail(reason: AdFailure) {
+        loadedAd = null
+        failure = reason
+        playerRetrying = false
+        state = RewardedAdState.UNAVAILABLE
+    }
+
+    /** The player asked again. Shows progress, unlike [retryQuietly]. */
     fun retry() {
+        if (state != RewardedAdState.UNAVAILABLE) return
+        playerRetrying = true
+        state = RewardedAdState.IDLE
+    }
+
+    /** A timed or reconnect-triggered retry: the player is not told. */
+    internal fun retryQuietly() {
         if (state == RewardedAdState.UNAVAILABLE) state = RewardedAdState.IDLE
     }
 
@@ -109,8 +166,7 @@ class RewardedAdController(private val context: Context) {
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
                 Log.w(TAG, "Rewarded ad failed to show: code=${error.code} ${error.message}")
-                loadedAd = null
-                state = RewardedAdState.UNAVAILABLE
+                fail(AdFailure.UNREACHABLE)
             }
         }
 
@@ -119,36 +175,64 @@ class RewardedAdController(private val context: Context) {
     }
 }
 
-/** One controller per composition, keeping an ad ready whenever it has none. */
+/** The app's one rewarded-ad controller. See the class doc. */
+val LocalRewardedAdController = staticCompositionLocalOf<RewardedAdController> {
+    error("No RewardedAdController provided; wrap the app in ProvideRewardedAds")
+}
+
+/**
+ * Whether ads are on. When they are off -- today the Settings switch,
+ * tomorrow an ad-free purchase -- nothing is loaded and every place that
+ * would have offered an ad grants its reward directly instead. Read by the
+ * UI so it can drop the ad wording; enforced here so nothing fetches.
+ */
+val LocalAdsEnabled = staticCompositionLocalOf { true }
+
+/**
+ * Owns the app's ad controller and keeps it stocked.
+ *
+ * Fetches whenever the controller drops back to IDLE (first run, and after
+ * every watched or dismissed ad) so a second view needs no trip off-screen;
+ * `load()`'s own guard stops that double-fetching. A failed load is retried
+ * on a slow timer *and* the instant the network comes back, so a player who
+ * walks out of a tunnel is not waiting on a clock.
+ */
 @Composable
-fun rememberRewardedAdController(): RewardedAdController {
+fun ProvideRewardedAds(enabled: Boolean, content: @Composable () -> Unit) {
     val context = LocalContext.current
     val controller = remember { RewardedAdController(context) }
-    // Re-fetches every time state drops back to IDLE -- the first time this
-    // composes, and again after every watched or dismissed ad -- so the
-    // button is ready for a second view without the player having to leave
-    // and re-enter the screen. `load()`'s own guard against an in-flight or
-    // already-held ad keeps this from double-fetching.
-    LaunchedEffect(controller.state) {
+
+    LaunchedEffect(enabled, controller.state) {
+        if (!enabled) return@LaunchedEffect
         when (controller.state) {
             RewardedAdState.IDLE -> controller.load()
-            // A failed load used to stay failed for the life of the screen,
-            // so one early miss (network not up yet, SDK still starting)
-            // meant no ad until the player left and came back.
             RewardedAdState.UNAVAILABLE -> {
                 delay(RETRY_DELAY_MS)
-                controller.retry()
+                controller.retryQuietly()
             }
             else -> Unit
         }
     }
-    return controller
+
+    DisposableEffect(enabled, context) {
+        val stopListening = if (enabled) context.onNetworkAvailable(controller::retryQuietly) else ({})
+        onDispose(stopListening)
+    }
+
+    CompositionLocalProvider(
+        LocalRewardedAdController provides controller,
+        LocalAdsEnabled provides enabled,
+        content = content,
+    )
 }
 
 private const val TAG = "RewardedAd"
 
 /** Long enough not to hammer the ad server, short enough that a dialog left open recovers. */
-private const val RETRY_DELAY_MS = 10_000L
+private const val RETRY_DELAY_MS = 15_000L
+
+/** Just long enough that "Try again" visibly does something when the answer is "still offline". */
+private const val OFFLINE_ANSWER_DELAY_MS = 600L
 
 /** Compose's [LocalContext] is routinely a wrapper; the SDK needs the real Activity. */
 private tailrec fun Context.findActivity(): Activity? = when (this) {

@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.common.DialogTone
 import com.clevercorner.relic.ui.common.HeartGlyph
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.common.RewardedRefillDialog
@@ -193,10 +194,10 @@ private fun rememberLastLifePulse(active: Boolean): State<Float> {
  * The dig has stalled: every heart is spent.
  *
  * Two ways on, and the one that costs nothing is the one in the default
- * position. Restarting clears the plot; an ad refills the hearts and
- * leaves the board alone -- so the paid option is "keep your work", which
- * is a thing worth watching an ad for, rather than "continue at all",
- * which would make lives a toll gate.
+ * position. Restarting clears the plot; refilling (an ad, or straight away
+ * with ads off) leaves the board alone -- so the offer is "keep your
+ * work", which is a thing worth watching an ad for, rather than "continue
+ * at all", which would make lives a toll gate.
  *
  * Dismissal is deliberately not wired to tap-outside or Back: there is no
  * sensible third state where the board is live with no hearts left.
@@ -209,22 +210,21 @@ fun OutOfLivesDialog(
     body: String = stringResource(R.string.puzzle_lives_out_body),
     restartLabel: String = stringResource(R.string.puzzle_lives_out_restart),
 ) {
-    val colors = RelicTheme.colors
-
     RewardedRefillDialog(
         title = stringResource(R.string.puzzle_lives_out_title),
         body = body,
-        watchLabel = stringResource(R.string.puzzle_lives_out_watch),
-        secondaryLabel = restartLabel,
-        onSecondary = onRestart,
-        onEarned = onLivesRefilled,
-        icon = {
+        tone = DialogTone.DANGER,
+        emblem = { tint ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                repeat(LIFE_BUDGET) {
-                    HeartGlyph(colors.heroOnSurfaceMuted, lit = false, size = HeartSize)
-                }
+                repeat(LIFE_BUDGET) { HeartGlyph(tint, lit = false, size = HeartSize) }
             }
         },
+        watchLabel = stringResource(R.string.puzzle_lives_out_watch),
+        freeLabel = stringResource(R.string.puzzle_lives_out_free),
+        readyNote = stringResource(R.string.puzzle_lives_out_note),
+        secondaryLabel = restartLabel,
+        onSecondary = onRestart,
+        onGranted = onLivesRefilled,
     )
 }
 

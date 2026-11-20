@@ -470,7 +470,6 @@ private fun RelicNavGraph(
                     },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                     onBack = goBack,
-                    onHome = homeAction(),
                     adsVisible = adsEnabled,
                 )
             }
