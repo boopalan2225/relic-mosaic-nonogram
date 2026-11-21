@@ -10,12 +10,12 @@ import com.clevercorner.relic.AppContainer
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.DailyRecordDto
-import com.clevercorner.relic.data.save.DailySaveDto
 import com.clevercorner.relic.data.save.DailySaveRepository
 import com.clevercorner.relic.data.save.DailySessionCodec
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.data.save.dailySessionKey
 import com.clevercorner.relic.domain.art.CellCoord
+import com.clevercorner.relic.domain.daily.ChallengeKind
 import com.clevercorner.relic.domain.daily.DailyBank
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyHint
@@ -64,9 +64,8 @@ data class OtherDig(val key: String, val title: String, val epochDay: Long)
 @Immutable
 data class FlagNotice(val line: LineRef, val found: Boolean)
 
-/** Developer-only: which of the bank's challenges is being previewed. */
-@Immutable
-data class DevPreview(val position: Int, val total: Int)
+/** Developer-only marker: the dig on screen is a preview, so nothing it does is saved. */
+data object DevPreview
 
 @Immutable
 data class DailyDigUiState(
@@ -162,6 +161,7 @@ class DailyDigViewModel(
             return
         }
         bank = loaded
+        if (BuildConfig.DEBUG) devCatalog = DevCatalog(loaded.challenges)
         val today = todayEpochDay()
         open(today, loaded.challengeFor(today), today)
     }
@@ -174,7 +174,8 @@ class DailyDigViewModel(
         val today = todayEpochDay()
         if (bank == null || today == _state.value.todayEpochDay) return
         viewModelScope.launch {
-            _state.update { it.copy(todayEpochDay = today, otherDigs = otherDigs(dailySaves.daily.first(), today)) }
+            val others = dailySaves.daily.first().otherDigs(bank, today, sessionKey)
+            _state.update { it.copy(todayEpochDay = today, otherDigs = others) }
         }
     }
 
@@ -207,101 +208,90 @@ class DailyDigViewModel(
         committed = session
         startedAtMillis = dto?.startedAtMillis ?: System.currentTimeMillis()
         _state.update {
-            it.copy(
+            it.freshVisit(challenge, session, day).copy(
                 phase = if (record != null) DailyPhase.COMPLETED else DailyPhase.PLAYING,
-                challenge = challenge,
-                session = session,
-                scheduledEpochDay = day,
                 todayEpochDay = today,
                 paintMode = if (dto?.paintMode == PaintMode.CROSS.name) PaintMode.CROSS else PaintMode.FILL,
-                focusedCell = null,
-                hint = null,
-                hintCells = emptyList(),
                 record = record,
-                revealThisVisit = false,
-                otherDigs = otherDigs(saved, today, exceptKey = sessionKey),
-                saveFailed = false,
+                otherDigs = saved.otherDigs(bank, today, sessionKey),
                 unreadableSave = dto != null && restored == null,
-                devPreview = null,
-                livesRemaining = LIFE_BUDGET,
-                blunderCells = emptySet(),
-                hintsExhausted = false,
             )
         }
     }
 
-    /**
-     * **Debug builds only.** Steps through every challenge in the bank, in
-     * bank order (which alternates the three types), so each one can be
-     * played without waiting for its date.
-     *
-     * A preview deliberately bypasses persistence: no session is written,
-     * no record is added to the calendar, and the real dig for today is left
-     * exactly as it was. [openToday] leaves preview.
-     */
-    fun devShuffle() {
-        val all = bank?.challenges.orEmpty()
-        if (all.isEmpty()) return
-        val current = all.indexOfFirst { it.id == _state.value.challenge?.id }
-        enterPreview(all, (current + 1) % all.size)
+    // ---- Developer tools (debug builds only) --------------------------------
+    //
+    // Every one of these is a preview: it bypasses persistence, so no session
+    // is written and the calendar and streak are left exactly as they were.
+    // [openToday] leaves preview. The pure parts live in `DailyDevTools.kt`.
+
+    /** The bank by kind, for the dev menu's picker. Null in release builds and until the bank loads. */
+    internal var devCatalog: DevCatalog? = null
+        private set
+
+    fun devJump(id: String) {
+        bank?.challenge(id)?.let(::enterPreview)
+    }
+
+    /** The next (or previous) dig of the same kind. */
+    fun devStep(delta: Int) {
+        val current = _state.value.challenge ?: return
+        devCatalog?.step(current, delta)?.let(::enterPreview)
+    }
+
+    fun devRandom(kind: ChallengeKind) {
+        devCatalog?.random(kind, _state.value.challenge)?.let(::enterPreview)
     }
 
     /**
-     * **Debug builds only.** Starts the dig on screen over from a clean
-     * board -- hearts, hints and marks all fresh -- as often as wanted, even
-     * when it is already finished.
-     *
-     * It is a preview like [devShuffle], so nothing is written: the saved
-     * record, the calendar and the streak all stay exactly as they were,
-     * which is the point. Replaying and finishing today's dig again is how
-     * to see that a second completion does not count twice.
+     * Starts the dig on screen over from a clean board -- hearts, hints and
+     * marks all fresh -- as often as wanted, even when it is already
+     * finished. Replaying and finishing today's dig again is how to see that
+     * a second completion does not count twice.
      */
     fun devReset() {
-        val all = bank?.challenges.orEmpty()
-        val current = all.indexOfFirst { it.id == _state.value.challenge?.id }
-        if (current < 0) return
-        enterPreview(all, current)
+        _state.value.challenge?.let(::enterPreview)
     }
 
-    private fun enterPreview(all: List<DailyChallenge>, index: Int) {
+    fun devSetHearts(count: Int) {
         if (!BuildConfig.DEBUG) return
         cancelStroke()
-        val challenge = all[index]
+        _state.update { it.copy(livesRemaining = count.coerceIn(0, LIFE_BUDGET), blunderCells = emptySet()) }
+    }
+
+    fun devAddHint() = devEdit { it.withExtraHint() }
+
+    fun devSpendHints() = devEdit { it.devHintsSpent() }
+
+    /** One swipe from won, to test the finish without playing the board out. */
+    fun devAlmostSolve() = devEdit { it.devSolved(leave = DevAlmostLeft) }
+
+    fun devSolve() = devEdit { it.devSolved() }
+
+    fun devRevealLiar() = devEdit { it.devLiarRevealed() }
+
+    /**
+     * Edits the session, as a preview. On the real dig it first steps into a
+     * preview of the same challenge: [complete] would otherwise write a real
+     * record and move the streak, which is exactly what these tools must not do.
+     */
+    private fun devEdit(change: (DailySession) -> DailySession) {
+        if (!BuildConfig.DEBUG) return
+        if (!previewing()) _state.value.challenge?.let(::enterPreview)
+        val base = committed ?: return
+        cancelStroke()
+        commit(change(base))
+    }
+
+    private fun enterPreview(challenge: DailyChallenge) {
+        if (!BuildConfig.DEBUG) return
+        cancelStroke()
         val session = DailySession.start(challenge)
         committed = session
-        _state.update {
-            it.copy(
-                phase = DailyPhase.PLAYING,
-                challenge = challenge,
-                session = session,
-                scheduledEpochDay = todayEpochDay(),
-                focusedCell = null,
-                hint = null,
-                hintCells = emptyList(),
-                coverTouched = false,
-                record = null,
-                revealThisVisit = false,
-                otherDigs = emptyList(),
-                saveFailed = false,
-                unreadableSave = false,
-                devPreview = DevPreview(index + 1, all.size),
-                livesRemaining = LIFE_BUDGET,
-                blunderCells = emptySet(),
-                hintsExhausted = false,
-            )
-        }
+        _state.update { it.freshVisit(challenge, session, todayEpochDay()).copy(devPreview = DevPreview) }
     }
 
     private fun previewing(): Boolean = _state.value.devPreview != null
-
-    private fun otherDigs(saved: DailySaveDto, today: Long, exceptKey: String = sessionKey): List<OtherDig> {
-        val loaded = bank ?: return emptyList()
-        return saved.sessions.filterKeys { it != exceptKey }.mapNotNull { (key, dto) ->
-            val title = loaded.challenge(dto.challengeId)?.takeIf { it.version == dto.contentVersion }?.title
-                ?: return@mapNotNull null
-            OtherDig(key, title, dto.scheduledEpochDay)
-        }.filter { it.epochDay <= today }.sortedByDescending { it.epochDay }
-    }
 
     /** Mirrors the board settings for as long as the screen lives, not a one-off read. */
     private suspend fun mirrorSettings() {
@@ -546,7 +536,7 @@ class DailyDigViewModel(
     /** Record first, reveal second: the record is durable before anything celebrates. */
     private fun complete() {
         val session = committed ?: return
-        val record = recordFor(session)
+        val record = session.toRecord(_state.value.scheduledEpochDay)
         if (previewing()) {
             // Nothing to write: reveal straight away, leave the calendar alone.
             _state.update {
@@ -565,23 +555,6 @@ class DailyDigViewModel(
                 }
             }
         }
-    }
-
-    private fun recordFor(session: DailySession): DailyRecordDto {
-        val crop = session.challenge.composition.crop
-        return DailyRecordDto(
-            challengeId = session.challenge.id,
-            contentVersion = session.challenge.version,
-            scheduledEpochDay = _state.value.scheduledEpochDay,
-            completedAtMillis = System.currentTimeMillis(),
-            kind = session.challenge.kind.name,
-            title = session.challenge.title,
-            completionNote = session.challenge.completionNote,
-            subject = session.challenge.composition.subject,
-            artId = session.challenge.composition.art.id,
-            crop = listOf(crop.left, crop.top, crop.right, crop.bottom),
-            hintsUsed = session.hintsUsed,
-        )
     }
 
     /** Runs a write; on failure keeps the board, blocks further marks and offers Retry. */
@@ -620,3 +593,29 @@ private val PaintMode.mark: CellMark
 
 /** How long a wrong square stays red. Same as the expedition board's blunder flash. */
 private const val BlunderFlashMs = 850L
+
+/** Filled squares the dev menu's "almost done" leaves for the player. */
+private const val DevAlmostLeft = 3
+
+/** A dig just put on screen: everything that belongs to one visit back to its start. */
+private fun DailyDigUiState.freshVisit(challenge: DailyChallenge, session: DailySession, day: Long) = copy(
+    phase = DailyPhase.PLAYING,
+    challenge = challenge,
+    session = session,
+    scheduledEpochDay = day,
+    focusedCell = null,
+    hint = null,
+    hintCells = emptyList(),
+    pendingFlag = null,
+    flagNotice = null,
+    coverTouched = false,
+    record = null,
+    revealThisVisit = false,
+    otherDigs = emptyList(),
+    saveFailed = false,
+    unreadableSave = false,
+    devPreview = null,
+    livesRemaining = LIFE_BUDGET,
+    blunderCells = emptySet(),
+    hintsExhausted = false,
+)

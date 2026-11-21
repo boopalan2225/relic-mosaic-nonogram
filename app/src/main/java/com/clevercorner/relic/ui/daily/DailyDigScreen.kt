@@ -195,20 +195,6 @@ private fun DailyHeader(
     )
 }
 
-/** The debug-only developer menu for whichever dig is open; nothing before one is. */
-@Composable
-private fun DevMenu(state: DailyDigUiState, viewModel: DailyDigViewModel, modifier: Modifier = Modifier) {
-    val challenge = state.challenge ?: return
-    DevButton(
-        preview = state.devPreview,
-        challengeId = challenge.id,
-        onReset = viewModel::devReset,
-        onShuffle = viewModel::devShuffle,
-        onBackToToday = viewModel::openToday,
-        modifier = modifier,
-    )
-}
-
 @Composable
 private fun Unavailable(onRetry: () -> Unit, modifier: Modifier) {
     Column(

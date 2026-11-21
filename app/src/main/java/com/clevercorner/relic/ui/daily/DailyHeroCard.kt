@@ -5,7 +5,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,15 +18,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -35,12 +29,10 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.daily.ChallengeKind
@@ -175,85 +167,6 @@ private fun FillProgress(session: DailySession) {
         )
     }
 }
-
-/**
- * **Debug builds only.** The developer's menu, as one small "DEV" button that
- * sits beside Settings in the header and opens a dialog: which dig this is,
- * and Replay (this dig from a clean board), Next (the next challenge) and --
- * while previewing -- Today (the way back to the real dig).
- *
- * This used to be a full-width red banner with three text buttons above the
- * hero card. That strip cost the board a row of height on every device, and
- * the board is the one part of this screen that has to stay big enough for a
- * finger. A button in the header costs the board nothing.
- *
- * Every action is a preview, so none of them touch the saved records, the
- * calendar or the streak. Once a dig is finished the celebration covers the
- * whole screen, header included, so the screen draws this button a second
- * time *over* it (see `DailyDigScreen`) -- otherwise Replay would be
- * unreachable in exactly the state it exists for.
- */
-@Composable
-internal fun DevButton(
-    preview: DevPreview?,
-    challengeId: String,
-    onReset: () -> Unit,
-    onShuffle: () -> Unit,
-    onBackToToday: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    if (!BuildConfig.DEBUG) return
-    val tone = RelicTheme.colors.mistake
-    var open by rememberSaveable { mutableStateOf(false) }
-
-    Box(
-        modifier = modifier
-            .size(DevButtonSize)
-            .clip(CircleShape)
-            .background(tone.copy(alpha = 0.14f))
-            .border(1.dp, tone.copy(alpha = 0.6f), CircleShape)
-            .clickable(role = Role.Button) { open = true },
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(
-            text = stringResource(R.string.daily_dev_label),
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.Bold,
-            color = tone,
-        )
-    }
-
-    if (open) {
-        // Each action closes the menu first: it is a launcher, not a panel.
-        fun act(action: () -> Unit) = { open = false; action() }
-        AlertDialog(
-            onDismissRequest = { open = false },
-            title = {
-                Text(
-                    text = if (preview != null) {
-                        stringResource(R.string.daily_dev_banner, preview.position, preview.total, challengeId)
-                    } else {
-                        stringResource(R.string.daily_dev_idle, challengeId)
-                    },
-                    style = MaterialTheme.typography.titleMedium,
-                )
-            },
-            text = {
-                Column {
-                    TextButton(onClick = act(onReset)) { Text(stringResource(R.string.daily_dev_reset)) }
-                    TextButton(onClick = act(onShuffle)) { Text(stringResource(R.string.daily_dev_shuffle)) }
-                    if (preview != null) {
-                        TextButton(onClick = act(onBackToToday)) { Text(stringResource(R.string.daily_dev_back_to_today)) }
-                    }
-                }
-            },
-            confirmButton = { TextButton(onClick = { open = false }) { Text(stringResource(R.string.daily_dev_close)) } },
-        )
-    }
-}
-
-/** Same width as the gear it sits beside. */
-private val DevButtonSize = 44.dp
 
 private val CardCorner = 16.dp
 private val ThumbnailSize = 68.dp
