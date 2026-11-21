@@ -2,9 +2,12 @@ package com.clevercorner.relic.ui.common
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.animation.core.LinearEasing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Size
@@ -18,6 +21,8 @@ import androidx.compose.foundation.background
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.ui.art.drawArtwork
+import com.clevercorner.relic.ui.art.drawExcavation
+import com.clevercorner.relic.ui.art.excavationFilter
 import com.clevercorner.relic.ui.art.fitArtwork
 
 /**
@@ -52,6 +57,14 @@ fun rememberFullArtwork(
  * Section 3 allows thumbnails to letterbox but requires portrait and wide
  * artworks to stay whole. The expeditions range from 2:3 to 6:5, so a
  * centre-crop would quietly behead the Egyptian queen.
+ *
+ * @param revealed how much of the artwork has been dug up, 0 (buried under
+ *   dust, dark and linen) to 1 (as painted). See `ExcavationReveal`. A
+ *   lambda, not a float, so an animation can drive it and be read at draw
+ *   time: a float here would recompose the caller's whole screen on every
+ *   frame of the unwrapping. The default is fully revealed, which is exactly
+ *   the old behaviour, so a call site that has not thought about excavation
+ *   never gets a veil it did not ask for.
  */
 @Composable
 fun ArtworkFitted(
@@ -60,14 +73,55 @@ fun ArtworkFitted(
     placeholder: Color,
     modifier: Modifier = Modifier,
     shape: Shape? = null,
+    revealed: () -> Float = FullyRevealed,
 ) {
     val shaped = if (shape != null) modifier.clip(shape) else modifier
+    val torch = rememberTorchFlicker(revealed)
     Box(shaped.background(placeholder)) {
         if (image != null) {
             Canvas(Modifier.fillMaxSize()) {
                 val placement = fitArtwork(asset.size, Size(size.width, size.height))
-                clipRect { drawArtwork(image, placement) }
+                val progress = revealed()
+                clipRect {
+                    drawArtwork(image, placement, colorFilter = excavationFilter(progress))
+                    drawExcavation(placement.bounds, progress, torch.value)
+                }
             }
         }
     }
 }
+
+private val FullyRevealed: () -> Float = { 1f }
+
+/**
+ * The lamp's brightness: steady at 1, dipping slightly once per ambient beat.
+ *
+ * Only an artwork that is still being dug up gets a lamp at all. Without
+ * that, every finished card in the Museum would run an animation whose draw
+ * does nothing, and an idle screen would keep the GPU awake for it -- which
+ * is the thing `rememberAmbientPulse` exists to prevent.
+ *
+ * The "still excavating?" question is asked once per `revealed` lambda and
+ * **outside observation** on purpose. Reading it normally would subscribe
+ * this composition to the finale's animation, and the whole point of the
+ * lambda is that only the draw phase ever sees those frames. A static card's
+ * lambda changes identity when its progress does, so it is re-asked exactly
+ * when it should be.
+ */
+@Composable
+private fun rememberTorchFlicker(revealed: () -> Float): State<Float> {
+    val excavating = remember(revealed) { Snapshot.withoutReadObservation { revealed() } < 1f }
+    return rememberAmbientPulse(
+        periodMillis = TorchPeriodMillis,
+        label = "torch",
+        active = excavating,
+        from = 1f,
+        to = 0f,
+        easing = LinearEasing,
+        // The bright end: a torch parked dim reads as a bug, not as stillness.
+        rest = 1f,
+        burstCycles = 1,
+    )
+}
+
+private const val TorchPeriodMillis = 900

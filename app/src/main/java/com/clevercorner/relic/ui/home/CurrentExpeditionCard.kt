@@ -157,6 +157,7 @@ private fun ExpeditionArtwork(
         // surface, so the frame always encloses *something* and the card
         // does not visibly assemble itself on launch.
         placeholder = colors.shortcutArtWash,
+        revealed = { summary.fraction },
         shape = shape,
         modifier = modifier
             .aspectRatio(1f)

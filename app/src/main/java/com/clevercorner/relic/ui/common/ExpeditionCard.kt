@@ -122,6 +122,9 @@ fun ExpeditionCard(
                     image = image,
                     asset = summary.expedition.art,
                     placeholder = colors.plotCover,
+                    // A locked card keeps its blurred tease; an open one is dug
+                    // up as far as the player has dug it.
+                    revealed = { if (locked) 1f else summary.fraction },
                     modifier = Modifier
                         .fillMaxWidth()
                         .aspectRatio(1.1f)

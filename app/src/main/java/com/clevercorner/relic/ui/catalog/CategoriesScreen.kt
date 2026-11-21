@@ -92,6 +92,9 @@ fun CategoriesScreen(
                         // A row with no cover art is a far better outcome
                         // than a crash on the browse screen.
                         thumbnail = items.firstOrNull()?.expedition?.art,
+                        // The cover is that expedition's art, so it is dug up
+                        // exactly as far as that expedition is.
+                        thumbnailProgress = items.firstOrNull()?.fraction ?: 1f,
                         cache = viewModel.artwork,
                         isActive = category.id == activeCategory?.id,
                         onClick = { onOpenCategory(category) },
@@ -113,6 +116,7 @@ private fun CategoryRow(
     count: Int,
     /** Null for a category that lists no expeditions. See the call site. */
     thumbnail: ArtAsset?,
+    thumbnailProgress: Float,
     cache: ArtImageCache,
     isActive: Boolean,
     onClick: () -> Unit,
@@ -143,6 +147,7 @@ private fun CategoryRow(
                 image = image,
                 asset = thumbnail,
                 placeholder = colors.plotCover,
+                revealed = { thumbnailProgress },
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.size(96.dp),
             )

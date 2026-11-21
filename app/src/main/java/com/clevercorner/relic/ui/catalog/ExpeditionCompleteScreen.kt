@@ -12,12 +12,17 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -25,7 +30,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.rememberFullArtwork
+import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.theme.RelicTheme
+import kotlinx.coroutines.delay
 
 /**
  * Expedition complete: the artwork, unobscured, and where to go next.
@@ -77,10 +84,14 @@ fun ExpeditionCompleteScreen(
 
         if (summary != null) {
             val image by rememberFullArtwork(viewModel.artwork, summary.expedition.art)
+            val unwrapping = rememberUnwrapping(ready = image != null)
             ArtworkFitted(
                 image = image,
                 asset = summary.expedition.art,
                 placeholder = colors.plotCover,
+                // Read at draw time, so the screen does not recompose on
+                // every frame of the unwrapping.
+                revealed = { unwrapping.value },
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier
                     .fillMaxWidth()
@@ -135,6 +146,35 @@ fun ExpeditionCompleteScreen(
         }
     }
 }
+
+/**
+ * The finale: the painting, bound in linen and lost in the dark, unwinds into
+ * the light.
+ *
+ * It is the same "how dug up is it" number the Museum cards are drawn from,
+ * run from 0 to 1 -- so the whole unwrapping is one animated float, not a
+ * second renderer.
+ *
+ * Waits for [ready] (the full-size artwork) before starting, so the show does
+ * not play out behind an empty frame. With animations switched off in the
+ * system settings it skips the show and simply starts revealed: this is
+ * decoration, and the screen's words already say what happened.
+ */
+@Composable
+private fun rememberUnwrapping(ready: Boolean): Animatable<Float, *> {
+    val motion = rememberMotionEnabled()
+    val unwrapping = remember { Animatable(if (motion) 0f else 1f) }
+    LaunchedEffect(ready) {
+        if (!ready || !motion) return@LaunchedEffect
+        delay(UnwrapDelayMillis)
+        unwrapping.animateTo(1f, tween(UnwrapMillis, easing = FastOutSlowInEasing))
+    }
+    return unwrapping
+}
+
+/** A beat to see the bundle before it starts to come apart. */
+private const val UnwrapDelayMillis = 600L
+private const val UnwrapMillis = 3200
 
 /**
  * Applies the artwork's true aspect ratio, guarding against a zero or

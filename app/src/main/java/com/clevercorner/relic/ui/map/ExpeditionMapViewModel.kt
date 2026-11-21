@@ -47,6 +47,8 @@ data class SiblingExpedition(
     val isUnlocked: Boolean,
     /** Whether this is the expedition the map is currently showing. */
     val isCurrent: Boolean,
+    /** How much of it is restored, 0..1: how far its thumbnail has been dug up. */
+    val progress: Float,
 ) {
     /** Installed *and* opened: the only combination that can be dug. */
     val isOpen: Boolean get() = isPlayable && isUnlocked
@@ -181,6 +183,7 @@ class ExpeditionMapViewModel(
                     isPlayable = entry.expedition.isPlayable,
                     isUnlocked = entry.isUnlocked,
                     isCurrent = entry === current,
+                    progress = entry.fraction,
                 )
             },
             moreInMuseum = (summaries.size - shelf.size).coerceAtLeast(0),

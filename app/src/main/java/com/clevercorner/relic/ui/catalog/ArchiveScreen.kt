@@ -103,6 +103,7 @@ private fun ArchiveEntry(summary: ExpeditionSummary, viewModel: CatalogViewModel
             image = image,
             asset = summary.expedition.art,
             placeholder = colors.plotCover,
+            revealed = { summary.fraction },
             shape = RoundedCornerShape(8.dp),
             modifier = Modifier.size(56.dp),
         )

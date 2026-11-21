@@ -3,6 +3,7 @@ package com.clevercorner.relic.ui.art
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -141,11 +142,15 @@ fun cropArtwork(source: SourceSize, crop: UvRect, target: Rect): ArtPlacement {
  * The scale is derived from the decoded bitmap's real dimensions rather than
  * the declared source size, so the picture still lands on the declared
  * geometry even if an asset is ever delivered downsampled.
+ *
+ * [colorFilter] tints the whole artwork; the excavation uses it to wash out
+ * the colour of a find that is still dusty. See [excavationFilter].
  */
 fun DrawScope.drawArtwork(
     image: ImageBitmap,
     placement: ArtPlacement,
     alpha: Float = 1f,
+    colorFilter: ColorFilter? = null,
 ) {
     if (alpha <= 0f) return
     withTransform({
@@ -156,6 +161,6 @@ fun DrawScope.drawArtwork(
             pivot = Offset.Zero,
         )
     }) {
-        drawImage(image = image, topLeft = Offset.Zero, alpha = alpha)
+        drawImage(image = image, topLeft = Offset.Zero, alpha = alpha, colorFilter = colorFilter)
     }
 }

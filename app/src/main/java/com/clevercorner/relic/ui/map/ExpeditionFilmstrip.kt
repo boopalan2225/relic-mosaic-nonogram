@@ -162,6 +162,8 @@ private fun FilmstripCard(
                 image = image,
                 asset = sibling.art,
                 placeholder = colors.plotCover,
+                // Locked ones keep their blur; open ones are as dug as they are.
+                revealed = { if (sibling.isOpen) sibling.progress else 1f },
                 shape = RoundedCornerShape(ThumbnailCorner),
                 modifier = Modifier
                     .width(ThumbnailWidth)
