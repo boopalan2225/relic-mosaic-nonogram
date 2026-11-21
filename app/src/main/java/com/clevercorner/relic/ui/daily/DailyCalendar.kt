@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -91,14 +92,18 @@ private fun CalendarBody(calendar: CalendarState, artwork: ArtImageCache) {
 
     Column(
         modifier = Modifier
+            .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 16.dp, vertical = 8.dp),
+        // Centred, and capped: on a tablet or in landscape the cards stay a calendar's width
+        // instead of stretching edge to edge with the grid's squares ballooning.
+        horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         StreakCard(calendar.streak, total = calendar.completed.size)
 
         Column(
-            modifier = Modifier.fillMaxWidth().dailyCard().padding(12.dp),
+            modifier = Modifier.centeredCard().dailyCard().padding(12.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             MonthBar(
@@ -108,6 +113,7 @@ private fun CalendarBody(calendar: CalendarState, artwork: ArtImageCache) {
             )
             WeekdayLabels()
             MonthGrid(month, calendar, selected) { selected = it.toEpochDay() }
+            Legend()
         }
 
         if (selectedEntry != null) {
@@ -118,16 +124,19 @@ private fun CalendarBody(calendar: CalendarState, artwork: ArtImageCache) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.textSecondary,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp),
+                modifier = Modifier.centeredCard().padding(horizontal = 24.dp, vertical = 8.dp),
             )
         }
     }
 }
 
+/** Every card on this screen: the full width up to a calendar's, centred by the parent column. */
+private fun Modifier.centeredCard(): Modifier = widthIn(max = ContentMaxWidth).fillMaxWidth()
+
 @Composable
 private fun StreakCard(streak: DailyStreak, total: Int) {
     Row(
-        modifier = Modifier.fillMaxWidth().dailyCard().padding(vertical = 14.dp),
+        modifier = Modifier.centeredCard().dailyCard().padding(vertical = 14.dp),
         horizontalArrangement = Arrangement.SpaceEvenly,
     ) {
         Stat(streak.current, stringResource(R.string.daily_streak_current))
@@ -230,11 +239,15 @@ private fun MonthGrid(
     }
 }
 
-private enum class DayState { DONE, OPEN, OUT_OF_RANGE }
+private enum class DayState { DONE, STARTED, OPEN, OUT_OF_RANGE }
 
-/** Done beats everything; then open (joined, not after today); the rest is outside the calendar. */
+/**
+ * Done beats everything, then started (an unfinished dig is saved for the day);
+ * then open (joined, not after today); the rest is outside the calendar.
+ */
 private fun dayState(date: LocalDate, calendar: CalendarState): DayState = when {
     date in calendar.completed -> DayState.DONE
+    date in calendar.started -> DayState.STARTED
     date.isBefore(calendar.start) || date.isAfter(calendar.today) -> DayState.OUT_OF_RANGE
     else -> DayState.OPEN
 }
@@ -249,6 +262,7 @@ private fun DayCell(date: LocalDate, state: DayState, isToday: Boolean, isSelect
     }
     val description = when (state) {
         DayState.DONE -> stringResource(R.string.daily_calendar_day_done, date.format(FullDate))
+        DayState.STARTED -> stringResource(R.string.daily_calendar_day_started, date.format(FullDate))
         else -> date.format(FullDate)
     }
     Box(
@@ -273,10 +287,49 @@ private fun DayCell(date: LocalDate, state: DayState, isToday: Boolean, isSelect
             fontWeight = if (state == DayState.DONE) FontWeight.Bold else FontWeight.Normal,
             color = when (state) {
                 DayState.DONE -> colors.heroSurfaceDeep
-                DayState.OPEN -> colors.heroOnSurface
+                DayState.OPEN, DayState.STARTED -> colors.heroOnSurface
                 DayState.OUT_OF_RANGE -> colors.heroOnSurfaceMuted.copy(alpha = 0.4f)
             },
         )
+        // Played but not finished: a gold dot under the number. Shape, not colour alone, tells it from open.
+        if (state == DayState.STARTED) {
+            Box(Modifier.align(Alignment.BottomCenter).padding(bottom = 3.dp).size(DotSize).clip(CircleShape).background(colors.gold))
+        }
+    }
+}
+
+/** What the marks mean, so a gold circle, a dot and a ring are not a puzzle of their own. */
+@Composable
+private fun Legend() {
+    val colors = RelicTheme.colors
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        LegendItem(stringResource(R.string.daily_calendar_legend_done)) {
+            Box(Modifier.size(LegendMark).clip(CircleShape).background(colors.gold))
+        }
+        LegendItem(stringResource(R.string.daily_calendar_legend_started)) {
+            Box(Modifier.size(LegendMark), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(DotSize).clip(CircleShape).background(colors.gold))
+            }
+        }
+        LegendItem(stringResource(R.string.daily_calendar_legend_today)) {
+            Box(Modifier.size(LegendMark).border(2.dp, colors.gold, CircleShape))
+        }
+    }
+}
+
+@Composable
+private fun LegendItem(label: String, mark: @Composable () -> Unit) {
+    Row(
+        modifier = Modifier.semantics(mergeDescendants = true) {},
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+        mark()
+        Text(label, style = MaterialTheme.typography.labelSmall, color = RelicTheme.colors.heroOnSurfaceMuted)
     }
 }
 
@@ -286,7 +339,7 @@ private fun DigDetail(entry: DigEntry, artwork: ArtImageCache) {
     val colors = RelicTheme.colors
     val record = entry.record
     Row(
-        modifier = Modifier.fillMaxWidth().dailyCard().padding(12.dp),
+        modifier = Modifier.centeredCard().dailyCard().padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val crop = record.crop.takeIf { it.size == 4 }?.let { UvRect(it[0], it[1], it[2], it[3]) }
@@ -313,6 +366,9 @@ private fun DigDetail(entry: DigEntry, artwork: ArtImageCache) {
 private fun weekStart(): DayOfWeek = WeekFields.of(Locale.getDefault()).firstDayOfWeek
 
 private const val DaysInWeek = 7
+private val ContentMaxWidth = 420.dp
+private val DotSize = 5.dp
+private val LegendMark = 14.dp
 private val DetailThumb = 72.dp
 private val MonthTitle: DateTimeFormatter get() = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.getDefault())
 private val FullDate: DateTimeFormatter get() = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)

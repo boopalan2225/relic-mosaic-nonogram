@@ -323,6 +323,15 @@
     <string name="daily_line_row">row %1$d</string>
     <string name="daily_line_column">column %1$d</string>
     <string name="daily_covered_notice">Packed sediment. Resolve the marked line in the open trench to loosen it.</string>
+    <string name="daily_intro_title">Today\u2019s dig has a twist</string>
+    <string name="daily_intro_start">Start digging</string>
+    <string name="daily_intro_restoration">Pencilled squares are an old survey. Some are wrong, so check each one against the numbers.</string>
+    <string name="daily_intro_sealed">Sediment hides part of the board. Solve the framed line to lift the next layer.</string>
+    <string name="daily_intro_lost">Worn clues show \u201C?\u201D. That line has no clue, so lean on the lines that cross it.</string>
+    <string name="daily_intro_mirror">Mark a square and its twin across the fold is marked too. Right-hand clues are left off.</string>
+    <string name="daily_intro_corrupted_twin">One clue is written twice and only one reading is true. Tap it to choose.</string>
+    <string name="daily_intro_corrupted_seal">One clue is false. The seal shows the true total, so add up the rows and columns.</string>
+    <string name="daily_intro_corrupted_smudged">One smudged clue is false. It is the one that contradicts its columns.</string>
     <string name="daily_help_title">How to play</string>
     <string name="daily_help_got_it">Got it</string>
     <string name="daily_help_read_title">Read the numbers</string>
@@ -410,6 +419,10 @@
     <string name="daily_calendar_previous">Previous month</string>
     <string name="daily_calendar_next">Next month</string>
     <string name="daily_calendar_day_done">%1$s, dig completed</string>
+    <string name="daily_calendar_day_started">%1$s, dig started but not finished</string>
+    <string name="daily_calendar_legend_done">Done</string>
+    <string name="daily_calendar_legend_started">Started</string>
+    <string name="daily_calendar_legend_today">Today</string>
     <string name="daily_streak_current">Current streak</string>
     <string name="daily_streak_best">Best streak</string>
     <string name="daily_streak_total">Digs done</string>

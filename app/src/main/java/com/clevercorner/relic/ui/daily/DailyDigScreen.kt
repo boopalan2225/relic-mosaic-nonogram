@@ -73,6 +73,9 @@ fun DailyDigScreen(
     val state by viewModel.state.collectAsStateWithLifecycle()
     var showHelp by rememberSaveable { mutableStateOf(false) }
     var confirmRestart by rememberSaveable { mutableStateOf(false) }
+    // Which dig's intro banner the player has dismissed. Per visit, not saved with the dig:
+    // every time the screen opens, the banner says what today is before anything is touched.
+    var introDismissedFor by rememberSaveable { mutableStateOf<String?>(null) }
     // Where the picture sits on the board, so the celebration can lift it from there.
     var artBounds by remember { mutableStateOf<Rect?>(null) }
     val reveal = rememberReveal(state)
@@ -101,11 +104,23 @@ fun DailyDigScreen(
             when (state.phase) {
                 DailyPhase.LOADING -> Box(Modifier.weight(1f))
                 DailyPhase.UNAVAILABLE -> Unavailable(viewModel::retryLoad, Modifier.weight(1f))
-                else -> DailyContent(
-                    state, viewModel, artwork, fullArt, reveal, { artBounds = it },
-                    onHelp = { showHelp = true },
-                    modifier = Modifier.weight(1f),
-                )
+                else -> Box(Modifier.weight(1f)) {
+                    DailyContent(
+                        state, viewModel, artwork, fullArt, reveal, { artBounds = it },
+                        onHelp = { showHelp = true },
+                        modifier = Modifier.fillMaxSize(),
+                    )
+                    val intro = state.challenge
+                    if (intro != null) {
+                        val digKey = "${intro.id}@${state.scheduledEpochDay}"
+                        DailyIntroBanner(
+                            visible = state.phase == DailyPhase.PLAYING && introDismissedFor != digKey,
+                            kind = intro.kind,
+                            corruption = intro.corruptionStyle,
+                            onStart = { introDismissedFor = digKey },
+                        )
+                    }
+                }
             }
         }
 

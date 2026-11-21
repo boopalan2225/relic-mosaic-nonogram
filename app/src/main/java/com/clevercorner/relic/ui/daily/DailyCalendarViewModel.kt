@@ -31,12 +31,16 @@ data class DigEntry(val record: DailyRecordDto, val art: ArtAsset?)
  * [start] is the first day the calendar shows: the day the player joined,
  * pulled earlier if a completed dig somehow predates it (a clock change),
  * so a finished day is never stranded outside the grid.
+ *
+ * [started] holds the days with an unfinished dig in the save: played, not
+ * done. A day in both sets counts as done (the record wins).
  */
 @Immutable
 data class CalendarState(
     val start: LocalDate,
     val today: LocalDate,
     val completed: Map<LocalDate, DigEntry>,
+    val started: Set<LocalDate>,
     val streak: DailyStreak,
 ) {
     val isEmpty: Boolean get() = completed.isEmpty()
@@ -54,7 +58,8 @@ class DailyCalendarViewModel(content: ContentRepository, dailySaves: DailySaveRe
     ) { daily, artById ->
         val today = todayEpochDay()
         val completed = daily.records.associateBy { it.scheduledEpochDay }
-        val earliest = completed.keys.minOrNull()
+        val startedDays = daily.sessions.values.map { it.scheduledEpochDay }.filter { it !in completed }.toSet()
+        val earliest = (completed.keys + startedDays).minOrNull()
         val joined = daily.joinedEpochDay.takeIf { it >= 0 } ?: today
         CalendarState(
             start = LocalDate.ofEpochDay(listOfNotNull(joined, earliest, today).min()),
@@ -62,6 +67,7 @@ class DailyCalendarViewModel(content: ContentRepository, dailySaves: DailySaveRe
             completed = completed.entries.associate { (day, record) ->
                 LocalDate.ofEpochDay(day) to DigEntry(record, artById[record.artId])
             },
+            started = startedDays.mapTo(HashSet()) { LocalDate.ofEpochDay(it) },
             streak = dailyStreak(completed.keys, today),
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)

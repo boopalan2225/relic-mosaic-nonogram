@@ -22,6 +22,8 @@ internal class KindPresentation(
     /** The one-paragraph rule in the help dialog's "Today's twist" step. */
     @StringRes val helpBody: Int,
     @StringRes val helpCaption: Int,
+    /** The twist in one breath, for the intro banner shown before each dig. */
+    @StringRes val introBody: Int,
     val diagram: MiniBoard,
     /** The kind in miniature, for the chip. [DrawScope] is square, `rect` is its whole canvas. */
     val emblem: DrawScope.(rect: Rect, gold: Color, materials: DailyMaterials) -> Unit,
@@ -34,6 +36,7 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
         label = R.string.daily_kind_restoration,
         helpBody = R.string.daily_help_restoration,
         helpCaption = R.string.daily_help_restoration_caption,
+        introBody = R.string.daily_intro_restoration,
         // Row 2 is clued 5, so the pencilled cross in it is plainly wrong.
         diagram = MiniBoard(
             rows = listOf(".P...", "##X##", ".....", ".....", "....."),
@@ -50,6 +53,7 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
         label = R.string.daily_kind_sealed,
         helpBody = R.string.daily_help_sealed,
         helpCaption = R.string.daily_help_sealed_caption,
+        introBody = R.string.daily_intro_sealed,
         diagram = MiniBoard(
             rows = listOf(".##..", "#####", ".#.#.", "SSSSS", "SSSSS"),
             rowClues = RowClues,
@@ -65,6 +69,7 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
         label = R.string.daily_kind_lost,
         helpBody = R.string.daily_help_lost,
         helpCaption = R.string.daily_help_lost_caption,
+        introBody = R.string.daily_intro_lost,
         diagram = MiniBoard(
             rows = Solved,
             rowClues = RowClues,
@@ -81,6 +86,7 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
         label = R.string.daily_kind_mirror,
         helpBody = R.string.daily_help_mirror,
         helpCaption = R.string.daily_help_mirror_caption,
+        introBody = R.string.daily_intro_mirror,
         diagram = MiniBoard(
             rows = listOf("#..#", "####", ".##.", "#..#", ".##."),
             rowClues = listOf("1 1", "4", "2", "1 1", "2"),
@@ -98,6 +104,7 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
         label = R.string.daily_kind_corrupted,
         helpBody = R.string.daily_help_corrupted_smudged,
         helpCaption = R.string.daily_help_corrupted_smudged_caption,
+        introBody = R.string.daily_intro_corrupted_smudged,
         diagram = MiniBoard(
             rows = Solved,
             rowClues = listOf("2", "5", "1 1", "4", "1"),
@@ -120,6 +127,14 @@ internal val CorruptionStyle.helpBody: Int
         CorruptionStyle.TWIN_INK -> R.string.daily_help_corrupted_twin
         CorruptionStyle.GRAND_TOTAL -> R.string.daily_help_corrupted_seal
         CorruptionStyle.SMUDGED -> R.string.daily_help_corrupted_smudged
+    }
+
+@get:StringRes
+internal val CorruptionStyle.introBody: Int
+    get() = when (this) {
+        CorruptionStyle.TWIN_INK -> R.string.daily_intro_corrupted_twin
+        CorruptionStyle.GRAND_TOTAL -> R.string.daily_intro_corrupted_seal
+        CorruptionStyle.SMUDGED -> R.string.daily_intro_corrupted_smudged
     }
 
 @get:StringRes
