@@ -91,5 +91,5 @@ internal object ScreenTransitions {
     private const val ParallaxFraction = 4
 
     /** See the class note. */
-    private const val DurationMillis = 280
+    const val DurationMillis = 280
 }

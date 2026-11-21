@@ -6,6 +6,7 @@ import android.content.res.Configuration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.dataStoreFile
+import com.clevercorner.relic.ads.InterstitialPacer
 import com.clevercorner.relic.analytics.Telemetry
 import com.clevercorner.relic.analytics.describe
 import com.clevercorner.relic.data.art.ArtImageCache
@@ -16,6 +17,7 @@ import com.clevercorner.relic.data.games.PlayGamesSignIn
 import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
 import com.clevercorner.relic.data.save.DailySaveRepository
+import com.clevercorner.relic.data.save.InterstitialRepository
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.data.save.ReviewRepository
 import com.clevercorner.relic.data.save.SaveRepository
@@ -80,6 +82,14 @@ class AppContainer(context: Context) {
 
     /** Analytics and crash reporting behind two interfaces; see [Telemetry]. */
     val telemetry = Telemetry.create(applicationContext)
+
+    /** Counts finished levels and decides when the between-levels ad is due. */
+    val interstitials = InterstitialPacer(
+        repository = InterstitialRepository(saveStore),
+        scope = scope,
+        // Before the first read the switch is unknown; ads are the default, so on.
+        adsEnabled = { preferences.value?.adsEnabled != false },
+    )
 
     /** Decides when a happy player is asked to rate the app. */
     val reviews = ReviewPrompter(ReviewRepository(saveStore), telemetry.analytics, scope)

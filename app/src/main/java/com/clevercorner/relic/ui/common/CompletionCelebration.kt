@@ -108,6 +108,10 @@ fun CompletionCelebration(
     val sparkle = rememberAmbientPulse(SparklePeriodMs, "celebrationSparkle", repeatMode = RepeatMode.Restart)
     val ink = remember(colors) { CelebrationInk(colors.background, colors.gold, colors.goldSoft, colors.surface) }
     val haptics = LocalHapticFeedback.current
+    // Leaving the finish screen is the one natural break in the game, and
+    // the only place the between-levels ad is ever offered. Both buttons
+    // leave, so both go through it.
+    val interstitials = LocalInterstitialAds.current
     val scope = rememberCoroutineScope()
     var origin by remember { mutableStateOf(Offset.Zero) }
     var slot by remember { mutableStateOf<Rect?>(null) }
@@ -219,7 +223,7 @@ fun CompletionCelebration(
             ) {
                 PrimaryActionPill(
                     label = primaryLabel,
-                    onClick = onPrimary,
+                    onClick = { interstitials.showIfDue(onPrimary) },
                     modifier = Modifier.fillMaxWidth().widthIn(max = ButtonMaxWidth),
                     enabled = awake,
                     pulsing = false,
@@ -227,7 +231,7 @@ fun CompletionCelebration(
                     fill = PillFill.ACTION,
                 )
                 if (secondaryLabel != null) {
-                    TextButton(onClick = onSecondary, enabled = awake) {
+                    TextButton(onClick = { interstitials.showIfDue(onSecondary) }, enabled = awake) {
                         Text(secondaryLabel, color = colors.gold, fontWeight = FontWeight.SemiBold)
                     }
                 }

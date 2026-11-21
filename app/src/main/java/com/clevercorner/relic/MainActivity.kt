@@ -16,6 +16,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.ui.RelicNavHost
+import com.clevercorner.relic.ui.common.EnsureAdsSdkStarted
+import com.clevercorner.relic.ui.common.ProvideInterstitialAds
 import com.clevercorner.relic.ui.common.ProvideRewardedAds
 import com.clevercorner.relic.ui.theme.RelicTheme
 import com.clevercorner.relic.review.ReviewPromptEffect
@@ -45,14 +47,29 @@ class MainActivity : ComponentActivity() {
             if (current != null) {
                 RelicTheme(themeMode = current.themeMode) {
                     SystemBarIcons(dark = RelicTheme.isDark)
+                    EnsureAdsSdkStarted(enabled = current.adsEnabled)
 
                     // One rewarded-ad controller for the whole app, stocked in
                     // the background, so a dialog opens with its ad already
                     // in hand instead of fetching it in front of the player.
-                    ProvideRewardedAds(enabled = current.adsEnabled, analytics = container.telemetry.analytics) {
-                        // No Scaffold. Every screen below either insets itself or
-                        // deliberately bleeds past the bars -- see RelicNavHost.
-                        RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                    // The interstitial is the same idea for the break between
+                    // levels; both report to one pacer so they never stack.
+                    ProvideRewardedAds(
+                        enabled = current.adsEnabled,
+                        analytics = container.telemetry.analytics,
+                        pacer = container.interstitials,
+                    ) {
+                        ProvideInterstitialAds(
+                            enabled = current.adsEnabled,
+                            analytics = container.telemetry.analytics,
+                            pacer = container.interstitials,
+                            // Never stack an ad on the rating sheet.
+                            reviewPending = { container.reviews.requested.value },
+                        ) {
+                            // No Scaffold. Every screen below either insets itself or
+                            // deliberately bleeds past the bars -- see RelicNavHost.
+                            RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                        }
                     }
 
                     // Once, at the root: a win on either board can raise it.

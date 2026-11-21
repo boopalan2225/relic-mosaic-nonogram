@@ -3,6 +3,10 @@ package com.clevercorner.relic.ui
 import android.os.Bundle
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -16,6 +20,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
@@ -61,6 +66,7 @@ import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.LocalChromeCache
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.ui.common.AdBanner
+import com.clevercorner.relic.ui.common.LocalAdsEnabled
 import com.clevercorner.relic.ui.common.LocalAmbientMotionAllowed
 import com.clevercorner.relic.ui.common.findActivity
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
@@ -186,34 +192,6 @@ private fun RelicNavGraph(
         navController.addOnDestinationChangedListener(listener)
         onDispose { navController.removeOnDestinationChangedListener(listener) }
     }
-    // Home and Map are the two painted screens: sky behind the clock, art
-    // behind the gesture bar. Puzzle joined them for the same reason --
-    // its own gradient ground is the thing that should show behind both
-    // bars, not a hard-edged stop where this screen's own padding used to
-    // start. All three inset their own controls and everything else gets
-    // the insets applied for it here.
-    //
-    // ### Why this is now a property of the *destination* and not of state
-    //
-    // This used to be read from `currentRoute`, which flips the moment
-    // `navigate()` is called -- i.e. at the *start* of the transition, not
-    // the end. Toggling `safeDrawingPadding()` on the shared Column below
-    // therefore shifted **both** the outgoing and incoming screens down by
-    // the status bar height while they were still animating. That was the
-    // "glitch" half of the reported symptom, and it was entirely this.
-    //
-    // Reading it from the route *inside* each destination's own scope means
-    // the padding belongs to the screen rather than to the host, so it
-    // cannot change underneath a screen that is still on its way out.
-    //
-    // Settings and the Wallet also bleed (their painted header runs behind
-    // the clock) but are deliberately *not* listed here: this set is what the
-    // ad rail below uses to decide whether to apply the gesture-bar inset,
-    // and those two never carry an ad and clear the bar themselves.
-    val bleedsPastSystemBars: (String?) -> Boolean = { route ->
-        route == Routes.HOME || route == Routes.MAP || route == Routes.PUZZLE || route == Routes.DAILY_DIG
-    }
-
     // Navigation is motion too. Everything decorative in this app already
     // honours the system "remove animations" switch (see `Motion.kt`); the
     // transitions between screens were the one place still ignoring it.
@@ -245,11 +223,18 @@ private fun RelicNavGraph(
     // Painted *before* the insets are applied, so the strip behind the
     // status bar is the app's own paper rather than the bare window. Going
     // edge to edge means nothing fills that strip for you.
-    Column(modifier.background(RelicTheme.colors.background)) {
+    Box(modifier.background(RelicTheme.colors.background)) {
+        // The Settings switch, read in this scope and not the `NavHost`
+        // builder's, so that builder captures no preference values and is
+        // not rebuilt every time one changes.
+        val adsEnabled = LocalAdsEnabled.current
+
         NavHost(
             navController = navController,
             startDestination = Routes.HOME,
-            modifier = Modifier.weight(1f),
+            // Always the whole window, never shrunk to make room for the ad
+            // rail: see the rail below and [screen].
+            modifier = Modifier.fillMaxSize(),
             enterTransition = if (animate) ScreenTransitions.enter else ScreenTransitions.None.enter,
             exitTransition = if (animate) ScreenTransitions.exit else ScreenTransitions.None.exit,
             popEnterTransition =
@@ -574,46 +559,44 @@ private fun RelicNavGraph(
             }
         }
 
-        // One ad slot for the whole app, pinned to the bottom. Previously
-        // each screen carried its own copy; five placements meant five
-        // chances to drift apart, and §9's "never block a saved reveal" is
-        // easier to honour when the slot lives outside the screens entirely.
+        // One ad slot for the whole app, pinned to the bottom of every
+        // screen except [AdFreeRoutes]. One slot outside the screens is
+        // easier to keep consistent than a copy per screen, and §9's "never
+        // block a saved reveal" is easier to honour when no screen can
+        // forget it.
         //
-        // Only [AdRoutes] show it -- see there for why.
+        // ### An overlay, never a row
+        //
+        // The rail used to be a row under a `weight(1f)` NavHost. `currentRoute`
+        // flips at the *start* of a navigation, so leaving Home made the row
+        // appear while Home was still sliding out: the NavHost shrank, Home
+        // was re-measured mid-animation, and it flickered and resized. As an
+        // overlay the rail cannot move anything. The room it needs is
+        // reserved by each destination itself -- see [screen] -- so that
+        // room travels with the screen instead of changing under it.
+        //
+        // It also fades over the length of a slide rather than popping in
+        // over a Home that is still on screen.
         //
         // `adsEnabled` off means this whole Box is never composed, not just
-        // the AdView inside it -- so there is no empty 50dp+padding gap left
-        // behind. The column above reclaims that space the same way it does
-        // on Home already, rather than the toggle swapping one placeholder
-        // for another.
+        // the AdView inside it, and every screen clears the gesture bar as it
+        // always did.
         //
-        // ### Why Home no longer removes the Box, only empties it
-        //
-        // The slot used to be gated on `currentRoute != Routes.HOME`, so
-        // every Home -> anywhere navigation *constructed* an `AdView` and
-        // fired a `loadAd`, and every anywhere -> Home navigation destroyed
-        // it again. `AdView` is a heavyweight interop node; building and
-        // tearing one down on the main thread in the same frame window as a
-        // screen transition was a large part of why navigation stuttered.
-        //
-        // It is also why the page jumped: adding or removing a ~62dp row
-        // changes the `weight(1f)` above it, so *both* screens re-measured
-        // mid-animation.
-        //
-        // Now the Box is composed for the whole life of the app whenever
-        // ads are on, keeping one `AdView` alive across every navigation,
-        // and any other screen simply collapses it to zero height. Same
-        // pixels on screen, none of the churn.
-        //
-        // Read here rather than at the top of this composable, so the
-        // `NavHost` builder above captures no preference values and is not
-        // rebuilt every time one changes.
-        if (container.currentPreferences().adsEnabled) {
-            val showsAd = currentRoute in AdRoutes
+        // One `AdView` stays alive across every navigation, even while the
+        // rail is invisible: building and tearing one down on the main thread
+        // in the same frame window as a screen transition made navigation
+        // stutter.
+        if (adsEnabled) {
+            // Null only for the frame before the start destination is known;
+            // treated as ad-free so Home never flashes a banner on launch.
+            val showsAd = currentRoute != null && currentRoute !in AdFreeRoutes
+            val fade by animateFloatAsState(
+                targetValue = if (showsAd) 1f else 0f,
+                animationSpec = if (animate) tween(ScreenTransitions.DurationMillis) else snap(),
+                label = "adRailFade",
+            )
             // The rail's colour follows the screen above it, and it is
-            // animated rather than switched: `currentRoute` flips at the
-            // start of a navigation, so a hard swap repainted the strip a
-            // frame before the screen that justifies it had arrived.
+            // animated rather than switched, for the same reason as the fade.
             val adRail by animateColorAsState(
                 targetValue = when (currentRoute) {
                     Routes.MAP -> RelicTheme.colors.heroSurfaceDeep
@@ -623,26 +606,21 @@ private fun RelicNavGraph(
             )
             Box(
                 Modifier
+                    .align(Alignment.BottomCenter)
                     .fillMaxWidth()
+                    .graphicsLayer { alpha = fade }
                     // Before the inset, so the colour reaches behind the
                     // gesture bar as well.
                     .background(adRail)
-                    // The painted screens have had no inset applied, so the
-                    // banner would sit under the gesture bar. Applied here
-                    // rather than widening a screen's own padding, because
-                    // the banner is this scope's object, not the screen's.
+                    // Fully faded out means no room at all, so an invisible
+                    // banner on Home can never be tapped by accident.
                     .then(
-                        if (bleedsPastSystemBars(currentRoute)) {
-                            Modifier.navigationBarsPadding()
+                        if (showsAd || fade > 0f) {
+                            Modifier.navigationBarsPadding().height(AdSlotHeight)
                         } else {
-                            Modifier
+                            Modifier.height(0.dp)
                         }
                     )
-                    // Zero everywhere but [AdRoutes]. The AdView inside keeps
-                    // its instance and its loaded fill; it is simply given
-                    // no room to draw in, which costs nothing and survives
-                    // the trip back.
-                    .height(if (showsAd) AdSlotHeight else 0.dp)
                     .clipToBounds()
             ) {
                 AdBanner(Modifier.align(Alignment.Center))
@@ -651,26 +629,15 @@ private fun RelicNavGraph(
     }
 }
 
-/**
- * The only screens that carry the banner: a dig in progress (the map), a
- * puzzle being solved and the Daily Dig board. Everywhere else -- Home, Settings, the Wallet, the
- * Museum -- is somewhere the player is choosing or reading, and an ad there
- * costs goodwill for no attention worth selling.
- *
- * Both are painted screens that already inset their own controls, which is
- * what lets the rail apply the gesture-bar inset itself.
- */
-private val AdRoutes = setOf(Routes.MAP, Routes.PUZZLE, Routes.DAILY_DIG)
+/** The ad rail's height: the 50dp banner plus the 6dp of breathing room around it. */
+private val AdSlotHeight = 62.dp
 
 /**
- * The ad rail's height: the 50dp banner plus the 6dp of breathing room it
- * used to get from vertical padding.
- *
- * A fixed height rather than padding around an intrinsic one, because the
- * slot has to be able to collapse to zero on Home without the AdView inside
- * it being removed from the composition. See the call site.
+ * Screens with no ad of any kind: Home is where the player arrives and
+ * chooses, and it stays clean. The one list that both the rail and
+ * [screen]'s inset handling read, so they cannot disagree.
  */
-private val AdSlotHeight = 62.dp
+private val AdFreeRoutes = setOf(Routes.HOME)
 
 /**
  * One destination, with its window insets applied as a property of the
@@ -717,6 +684,21 @@ private fun NavGraphBuilder.screen(
     } else {
         Modifier.safeDrawingPadding()
     }
+    // The ad rail is an overlay on the bottom edge, so a screen that carries
+    // it reserves that room itself: the gesture-bar inset plus the rail's own
+    // height. `windowInsetsPadding` also consumes the inset, so a screen that
+    // clears the bar itself (`safeDrawingPadding`, `navigationBarsPadding`, a
+    // pathway spacer) pads by nothing more instead of leaving a blank gap
+    // above the banner. A property of the destination, like [bleeds], not of
+    // the current route, so it travels with the screen and cannot change
+    // under one that is still sliding.
+    val railBelow = LocalAdsEnabled.current && route !in AdFreeRoutes
+    val railReserve = if (railBelow) {
+        Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = AdSlotHeight)
+    } else {
+        Modifier
+    }
+
     // Opaque edge to edge. The screen's own background sits *inside* the
     // inset padding and the 640dp cap, so without this the system-bar strips
     // and the tablet gutters were transparent -- and during a slide the
@@ -733,6 +715,7 @@ private fun NavGraphBuilder.screen(
                 .fillMaxHeight()
                 .widthIn(max = ContentMaxWidth)
                 .fillMaxWidth()
+                .then(railReserve)
                 .then(inset)
         ) {
             // Ambient decoration parks while this screen is sliding in or

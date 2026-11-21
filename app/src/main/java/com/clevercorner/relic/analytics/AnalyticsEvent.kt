@@ -18,11 +18,12 @@ enum class PlayMode(val reportingName: String) {
     DAILY("daily"),
 }
 
-/** Which rewarded-ad offer an event is about. */
+/** Which ad an event is about: a rewarded offer, or the between-levels break. */
 enum class AdPlacement(val reportingName: String) {
     LIVES_REFILL("lives_refill"),
     HINT_REFILL("hint_refill"),
     COINS("coins"),
+    LEVEL_BREAK("level_break"),
 }
 
 /** Parameter keys. Firebase truncates at 40 characters; these stay well short. */

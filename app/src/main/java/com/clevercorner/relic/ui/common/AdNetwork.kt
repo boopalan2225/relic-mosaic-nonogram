@@ -6,7 +6,16 @@ import android.net.Network
 import android.net.NetworkCapabilities
 import android.os.Handler
 import android.os.Looper
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.platform.LocalContext
 import com.google.android.gms.ads.AdRequest
+import com.google.android.gms.ads.MobileAds
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.withContext
 
 /**
  * Why an ad could not be had, in the three flavours a player can act on.
@@ -69,4 +78,74 @@ internal fun Context.onNetworkAvailable(onAvailable: () -> Unit): () -> Unit {
     }
     manager.registerDefaultNetworkCallback(callback, Handler(Looper.getMainLooper()))
     return { manager.unregisterNetworkCallback(callback) }
+}
+
+/**
+ * Keeps one full-screen ad stocked, for any ad format.
+ *
+ * Fetches whenever the ad needs one (first run, and after every shown or
+ * dismissed ad) so the next view needs no trip off-screen. A failed load is
+ * retried on a slow timer *and* the instant the network comes back, so a
+ * player who walks out of a tunnel is not waiting on a clock.
+ *
+ * @param state any value that changes whenever the ad's lifecycle does; it
+ *   restarts the check.
+ * @param needsLoad true when nothing is loaded and nothing is in flight.
+ * @param failed true when the last load failed and a retry is pending.
+ */
+@Composable
+internal fun KeepAdStocked(
+    enabled: Boolean,
+    state: Any,
+    needsLoad: Boolean,
+    failed: Boolean,
+    load: () -> Unit,
+    retryQuietly: () -> Unit,
+) {
+    val context = LocalContext.current
+
+    LaunchedEffect(enabled, state) {
+        if (!enabled) return@LaunchedEffect
+        when {
+            needsLoad -> load()
+            failed -> {
+                delay(RETRY_DELAY_MS)
+                retryQuietly()
+            }
+        }
+    }
+
+    DisposableEffect(enabled, context) {
+        val stopListening = if (enabled) context.onNetworkAvailable(retryQuietly) else ({})
+        onDispose(stopListening)
+    }
+}
+
+/** Long enough not to hammer the ad server, short enough that a dialog left open recovers. */
+private const val RETRY_DELAY_MS = 15_000L
+
+/**
+ * Starts the ads SDK the first time ads are on, and never while they are off.
+ *
+ * With the Settings switch off the app should not talk to an ad network at
+ * all, not merely hide what it fetched -- so this replaces the unconditional
+ * start in `Application.onCreate`. Flipping the switch on later starts it
+ * then. Off the main thread: the call does real synchronous work (manifest,
+ * the ads module, `WebView` init) that would otherwise land in a frame.
+ * Loads issued while it is still coming up queue behind it.
+ */
+@Composable
+internal fun EnsureAdsSdkStarted(enabled: Boolean) {
+    val context = LocalContext.current.applicationContext
+    LaunchedEffect(enabled) {
+        if (enabled) withContext(Dispatchers.IO) { AdsSdk.ensureStarted(context) }
+    }
+}
+
+private object AdsSdk {
+    private val started = AtomicBoolean(false)
+
+    fun ensureStarted(context: Context) {
+        if (started.compareAndSet(false, true)) MobileAds.initialize(context)
+    }
 }

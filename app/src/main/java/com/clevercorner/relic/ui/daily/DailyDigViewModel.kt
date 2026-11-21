@@ -643,7 +643,12 @@ class DailyDigViewModel(
                     dailySaves = container.dailySaves,
                     saves = container.saves,
                     crashReporter = container.telemetry.crashReporter,
-                    run = PlayRun(PlayMode.DAILY, container.telemetry.analytics, container.reviews),
+                    run = PlayRun(
+                        PlayMode.DAILY,
+                        container.telemetry.analytics,
+                        container.reviews,
+                        container.interstitials,
+                    ),
                 )
             }
         }

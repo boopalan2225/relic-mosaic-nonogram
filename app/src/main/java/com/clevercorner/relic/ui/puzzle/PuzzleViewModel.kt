@@ -471,7 +471,12 @@ class PuzzleViewModel(
                     artworkCache = container.artwork,
                     analytics = container.telemetry.analytics,
                     crashReporter = container.telemetry.crashReporter,
-                    run = PlayRun(PlayMode.EXPEDITION, container.telemetry.analytics, container.reviews),
+                    run = PlayRun(
+                        PlayMode.EXPEDITION,
+                        container.telemetry.analytics,
+                        container.reviews,
+                        container.interstitials,
+                    ),
                 )
             }
         }

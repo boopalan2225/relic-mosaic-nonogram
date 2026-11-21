@@ -1,6 +1,7 @@
 package com.clevercorner.relic.analytics
 
 import android.os.SystemClock
+import com.clevercorner.relic.ads.InterstitialPacer
 import com.clevercorner.relic.review.ReviewPolicy
 import com.clevercorner.relic.review.ReviewPrompter
 import kotlin.math.roundToInt
@@ -32,6 +33,7 @@ class PlayRun(
     private val mode: PlayMode,
     private val analytics: AnalyticsTracker,
     private val reviews: ReviewPrompter,
+    private val interstitials: InterstitialPacer,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
 ) {
     private var run: Map<String, Any> = emptyMap()
@@ -99,6 +101,7 @@ class PlayRun(
         val happy = ReviewPolicy.isHappyWin(heartsLeft, struggled)
         analytics.log(Events.puzzleComplete(run + extras, elapsedSec(), mistakes, heartsLeft, hintsUsed, happy))
         reviews.onFinished(happy)
+        interstitials.onLevelCleared()
     }
 
     /**

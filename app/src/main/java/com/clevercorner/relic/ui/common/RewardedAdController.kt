@@ -8,8 +8,6 @@ import android.os.Looper
 import android.util.Log
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import com.clevercorner.relic.ads.InterstitialPacer
 import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.analytics.AnalyticsTracker
 import com.clevercorner.relic.analytics.Events
@@ -26,7 +25,6 @@ import com.google.android.gms.ads.FullScreenContentCallback
 import com.google.android.gms.ads.LoadAdError
 import com.google.android.gms.ads.rewarded.RewardedAd
 import com.google.android.gms.ads.rewarded.RewardedAdLoadCallback
-import kotlinx.coroutines.delay
 
 /** Where a rewarded ad is in its own lifecycle, for the button that offers it. */
 enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
@@ -72,6 +70,7 @@ enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
 class RewardedAdController(
     private val context: Context,
     private val analytics: AnalyticsTracker,
+    private val pacer: InterstitialPacer,
 ) {
 
     var state by mutableStateOf(RewardedAdState.IDLE)
@@ -185,6 +184,7 @@ class RewardedAdController(
         }
 
         state = RewardedAdState.SHOWING
+        pacer.fullScreenAdShown()
         analytics.log(Events.adShown(placement))
         ad.show(activity) {
             analytics.log(Events.adRewardEarned(placement))
@@ -210,35 +210,26 @@ val LocalRewardedAdController = staticCompositionLocalOf<RewardedAdController> {
 val LocalAdsEnabled = staticCompositionLocalOf { true }
 
 /**
- * Owns the app's ad controller and keeps it stocked.
- *
- * Fetches whenever the controller drops back to IDLE (first run, and after
- * every watched or dismissed ad) so a second view needs no trip off-screen;
- * `load()`'s own guard stops that double-fetching. A failed load is retried
- * on a slow timer *and* the instant the network comes back, so a player who
- * walks out of a tunnel is not waiting on a clock.
+ * Owns the app's ad controller and keeps it stocked -- see [KeepAdStocked].
  */
 @Composable
-fun ProvideRewardedAds(enabled: Boolean, analytics: AnalyticsTracker, content: @Composable () -> Unit) {
+fun ProvideRewardedAds(
+    enabled: Boolean,
+    analytics: AnalyticsTracker,
+    pacer: InterstitialPacer,
+    content: @Composable () -> Unit,
+) {
     val context = LocalContext.current
-    val controller = remember { RewardedAdController(context, analytics) }
+    val controller = remember { RewardedAdController(context, analytics, pacer) }
 
-    LaunchedEffect(enabled, controller.state) {
-        if (!enabled) return@LaunchedEffect
-        when (controller.state) {
-            RewardedAdState.IDLE -> controller.load()
-            RewardedAdState.UNAVAILABLE -> {
-                delay(RETRY_DELAY_MS)
-                controller.retryQuietly()
-            }
-            else -> Unit
-        }
-    }
-
-    DisposableEffect(enabled, context) {
-        val stopListening = if (enabled) context.onNetworkAvailable(controller::retryQuietly) else ({})
-        onDispose(stopListening)
-    }
+    KeepAdStocked(
+        enabled = enabled,
+        state = controller.state,
+        needsLoad = controller.state == RewardedAdState.IDLE,
+        failed = controller.state == RewardedAdState.UNAVAILABLE,
+        load = controller::load,
+        retryQuietly = controller::retryQuietly,
+    )
 
     CompositionLocalProvider(
         LocalRewardedAdController provides controller,
@@ -248,9 +239,6 @@ fun ProvideRewardedAds(enabled: Boolean, analytics: AnalyticsTracker, content: @
 }
 
 private const val TAG = "RewardedAd"
-
-/** Long enough not to hammer the ad server, short enough that a dialog left open recovers. */
-private const val RETRY_DELAY_MS = 15_000L
 
 /** Just long enough that "Try again" visibly does something when the answer is "still offline". */
 private const val OFFLINE_ANSWER_DELAY_MS = 600L

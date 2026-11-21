@@ -2,7 +2,6 @@ package com.clevercorner.relic
 
 import android.app.Application
 import android.content.ComponentCallbacks2
-import com.google.android.gms.ads.MobileAds
 import com.clevercorner.relic.domain.model.todayEpochDay
 import kotlinx.coroutines.launch
 
@@ -21,22 +20,10 @@ class RelicApplication : Application() {
         super.onCreate()
         container = AppContainer(this)
         // Play Games signs the player in by itself once initialised. Cheap and
-        // documented for Application.onCreate, so no background hop like ads.
+        // documented for Application.onCreate, so no background hop.
         container.playGames.initialize(this)
-        // Off the main thread, explicitly.
-        //
-        // `MobileAds.initialize` is documented as asynchronous, and it is --
-        // for the network round trip. The call itself still does a
-        // meaningful amount of synchronous work before returning: reading
-        // the manifest's app id, loading the ads dynamite module, and
-        // touching `WebView`'s own init. That is tens to low hundreds of
-        // milliseconds of `Application.onCreate`, which the system counts
-        // against cold start, with no first frame drawn for any of it.
-        //
-        // There is nothing to wait for: `AdBanner`'s `loadAd` queues
-        // correctly against an SDK that is still coming up, which is why
-        // the result was already being ignored.
-        container.background.launch { MobileAds.initialize(this@RelicApplication) }
+        // The ads SDK is deliberately not started here: it starts when ads
+        // are on -- see `EnsureAdsSdkStarted`.
         // The Daily Dig calendar starts on the day the player joined.
         container.background.launch { container.dailySaves.ensureJoined(todayEpochDay()) }
         // There is no login screen to hang a welcome bonus on, so app start
