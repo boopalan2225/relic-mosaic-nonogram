@@ -29,7 +29,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.ScreenHeader
-import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.common.rememberFullArtwork
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -59,7 +58,7 @@ fun ExhibitScreen(
     ) {
         ScreenHeader(
             title = summary?.expedition?.title ?: stringResource(R.string.museum_title),
-            subtitle = summary?.let { stringResource(it.category.labelRes()) },
+            subtitle = summary?.category?.title,
             onBack = onBack, onHome = onHome,
         )
 

@@ -41,7 +41,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.clevercorner.relic.AppContainer
-import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.ui.catalog.ArchiveScreen
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
 import com.clevercorner.relic.ui.catalog.CategoriesScreen
@@ -264,7 +263,7 @@ private fun RelicNavGraph(
                 val categoryId = requireNotNull(entry.arguments?.getString(ARG_CATEGORY))
                 CategoryExpeditionsScreen(
                     viewModel = catalogViewModel(container),
-                    category = ArtCategory.fromId(categoryId),
+                    categoryId = categoryId,
                     onOpenExpedition = { navController.navigate(Routes.map(it)) },
                     onOpenCoins = { navController.navigate(Routes.COINS) },
                     onBack = goBack,

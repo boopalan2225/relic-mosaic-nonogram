@@ -37,8 +37,6 @@ import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.ui.common.ArtworkFitted
 import com.clevercorner.relic.ui.common.ChevronRightGlyph
-import com.clevercorner.relic.ui.common.descriptionRes
-import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -95,7 +93,7 @@ fun CategoriesScreen(
                         // than a crash on the browse screen.
                         thumbnail = items.firstOrNull()?.expedition?.art,
                         cache = viewModel.artwork,
-                        isActive = category == activeCategory,
+                        isActive = category.id == activeCategory?.id,
                         onClick = { onOpenCategory(category) },
                     )
                 }
@@ -160,13 +158,13 @@ private fun CategoryRow(
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(
-                text = stringResource(category.labelRes()),
+                text = category.title,
                 style = MaterialTheme.typography.headlineSmall,
                 fontWeight = FontWeight.Bold,
                 color = colors.textPrimary,
             )
             Text(
-                text = stringResource(category.descriptionRes()),
+                text = category.description,
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.textSecondary,
             )

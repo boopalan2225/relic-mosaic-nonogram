@@ -8,22 +8,24 @@ import com.clevercorner.relic.domain.art.SourceSize
 import com.clevercorner.relic.domain.art.aspectDeviation
 
 /**
- * The four categories from section 1.
+ * A shelf in the Museum, exactly as the manifest describes it.
  *
- * Carries an id and nothing else on purpose — display names and descriptions
- * are string resources, because they get translated and these do not.
+ * Deliberately *data*, not an enum: a new category is a content change, so the
+ * app must be able to meet one it has never heard of. Name, description and
+ * badge all travel in the manifest; nothing here needs editing when a shelf is
+ * added. (The trade-off is that they are not translated -- the manifest is
+ * one language, same as the expedition titles and notes beside them.)
+ *
+ * [glyph] is a *key*, not a drawing: the domain stays free of UI, and the UI
+ * falls back to a default badge for a key it does not recognise.
  */
-enum class ArtCategory(val id: String) {
-    ROMAN_MOSAICS("roman_mosaics"),
-    EGYPTIAN_MURALS("egyptian_murals"),
-    ANCIENT_VESSELS("ancient_vessels"),
-    SHIPS_AND_HARBORS("ships_and_harbors");
-
-    companion object {
-        fun fromId(id: String): ArtCategory = entries.firstOrNull { it.id == id }
-            ?: throw IllegalArgumentException("Unknown category id '$id'")
-    }
-}
+@Immutable
+data class ArtCategory(
+    val id: String,
+    val title: String,
+    val description: String,
+    val glyph: String,
+)
 
 /**
  * One artwork as shipped: a native-resolution image plus a list thumbnail.

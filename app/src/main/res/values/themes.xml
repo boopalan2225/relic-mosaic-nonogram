@@ -15,7 +15,7 @@
     -->
     <style name="Theme.RelicMosaicNonograms.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/window_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_relic_app_round</item>
         <item name="postSplashScreenTheme">@style/Theme.RelicMosaicNonograms</item>
     </style>
 </resources>

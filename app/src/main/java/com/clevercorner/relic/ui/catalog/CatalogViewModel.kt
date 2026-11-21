@@ -111,16 +111,21 @@ data class CatalogUiState(
         get() = summaries.filterNot { it.expedition.id == current?.expedition?.id }
 
     /**
-     * Installed expeditions grouped by category, in category declaration
-     * order. Backs the category-list screen -- a category with nothing
-     * installed in it simply does not appear, rather than showing an empty
-     * shell for content that was never shipped.
+     * Installed expeditions grouped by category, in catalogue order. Backs
+     * the category-list screen -- a category with nothing installed in it
+     * simply does not appear, rather than showing an empty shell for content
+     * that was never shipped.
+     *
+     * Grouped from the summaries themselves rather than from a fixed list of
+     * categories, so a shelf the manifest adds later appears with no code
+     * change. Keyed by id, and `groupBy` keeps first-appearance order, which
+     * is the manifest's own shelf order.
      */
     val byCategory: List<Pair<ArtCategory, List<ExpeditionSummary>>>
-        get() = ArtCategory.entries.mapNotNull { category ->
-            val items = summaries.filter { it.category == category }
-            if (items.isEmpty()) null else category to items
-        }
+        get() = summaries
+            .groupBy { it.category.id }
+            .values
+            .map { items -> items.first().category to items }
 }
 
 /**

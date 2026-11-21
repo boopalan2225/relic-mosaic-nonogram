@@ -158,7 +158,7 @@ class ArtImageCache(
     }
 
     private companion object {
-        /** Enough for the six collection cards at typical phone sizes. */
+        /** Enough for the collection cards on screen at once at typical phone sizes. */
         const val DEFAULT_THUMBNAIL_BUDGET_BYTES = 4 * 1024 * 1024
 
         /**

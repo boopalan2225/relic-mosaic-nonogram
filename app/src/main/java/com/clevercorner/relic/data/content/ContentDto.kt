@@ -28,6 +28,10 @@ data class ManifestDto(
 @Serializable
 data class CategoryDto(
     val id: String,
+    val title: String,
+    val description: String,
+    /** Badge key. Optional: an absent or unknown key gets the default badge. */
+    val glyph: String = "",
     val expeditionIds: List<String>,
 )
 

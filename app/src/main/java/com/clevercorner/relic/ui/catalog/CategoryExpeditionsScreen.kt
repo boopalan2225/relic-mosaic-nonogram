@@ -11,14 +11,11 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.ui.common.CoinPurse
 import com.clevercorner.relic.ui.common.ExpeditionCard
 import com.clevercorner.relic.ui.common.ScreenHeader
-import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -35,7 +32,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 @Composable
 fun CategoryExpeditionsScreen(
     viewModel: CatalogViewModel,
-    category: ArtCategory,
+    categoryId: String,
     onOpenExpedition: (String) -> Unit,
     onOpenCoins: () -> Unit,
     onBack: () -> Unit,
@@ -44,7 +41,8 @@ fun CategoryExpeditionsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
-    val items = state.byCategory.firstOrNull { it.first == category }?.second.orEmpty()
+    val shelf = state.byCategory.firstOrNull { it.first.id == categoryId }
+    val items = shelf?.second.orEmpty()
     val unlockPrompt = rememberUnlockPrompt()
 
     ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins, onEarnMoreCoins = onOpenCoins)
@@ -55,7 +53,7 @@ fun CategoryExpeditionsScreen(
             .background(colors.background),
     ) {
         ScreenHeader(
-            title = stringResource(category.labelRes()),
+            title = shelf?.first?.title.orEmpty(),
             onBack = onBack, onHome = onHome,
             trailing = { CoinPurse(state.coins, onClick = onOpenCoins) },
         )

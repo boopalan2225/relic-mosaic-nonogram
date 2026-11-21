@@ -53,8 +53,8 @@ data class Catalog(
 /**
  * Reads bundled content off disk and hands back domain objects.
  *
- * Unlike artwork, this is all small — the full six-expedition bank is well
- * under 100 KiB of JSON — so it is parsed once and kept. The careful memory
+ * Unlike artwork, this is all small — a puzzle bank is about 10 KiB of JSON,
+ * so the whole catalogue is parsed once and kept. The careful memory
  * accounting belongs in `ArtImageCache`, where the megabytes actually are.
  *
  * Only expeditions with a puzzle bank appear in the manifest, so "installed"
@@ -112,11 +112,19 @@ class ContentRepository(
 
     private suspend fun loadCatalog(): Catalog = withContext(io) {
         val dto = json.decodeFromString<ManifestDto>(readAsset(MANIFEST_PATH))
-        val expeditionsById = dto.expeditions.associate { it.id to it.toDomain() }
+        val categoriesById = dto.categories.associate { it.id to it.toDomain() }
+        val expeditionsById = dto.expeditions.associate { expedition ->
+            val category = categoriesById[expedition.category]
+                ?: throw IllegalStateException(
+                    "Expedition '${expedition.id}' is in category '${expedition.category}', " +
+                        "which the manifest does not define"
+                )
+            expedition.id to expedition.toDomain(category)
+        }
 
         val groups = dto.categories.map { category ->
             CategoryGroup(
-                category = ArtCategory.fromId(category.id),
+                category = categoriesById.getValue(category.id),
                 expeditions = category.expeditionIds.map { id ->
                     expeditionsById[id]
                         ?: throw IllegalStateException(
@@ -171,6 +179,13 @@ class ContentRepository(
     }
 }
 
+private fun CategoryDto.toDomain(): ArtCategory = ArtCategory(
+    id = id,
+    title = title,
+    description = description,
+    glyph = glyph,
+)
+
 /**
  * Maps the wire shape onto the domain.
  *
@@ -178,11 +193,11 @@ class ContentRepository(
  * rule, so a malformed manifest fails here, at load, with a message naming the
  * expedition — rather than three screens later as a picture that is subtly off.
  */
-private fun ExpeditionDto.toDomain(): Expedition = Expedition(
+private fun ExpeditionDto.toDomain(category: ArtCategory): Expedition = Expedition(
     id = id,
     version = version,
     title = title,
-    category = ArtCategory.fromId(category),
+    category = category,
     art = ArtAsset(
         id = art.id,
         path = art.path,

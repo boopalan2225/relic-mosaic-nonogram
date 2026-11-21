@@ -28,7 +28,6 @@ import com.clevercorner.relic.domain.model.CoinEconomy
 import com.clevercorner.relic.ui.common.PaintedScreenHeader
 import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
-import com.clevercorner.relic.ui.common.labelRes
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -142,7 +141,7 @@ private fun MapContent(
         // fades into the sheet's own opening colour, so the band and the
         // parchment read as one surface rather than a band and an object.
         PaintedScreenHeader(
-            title = stringResource(expedition.category.labelRes()),
+            title = expedition.category.title,
             onBack = onBack,
             bottomFade = RelicTheme.colors.heroSurfaceHighlight,
             onSettings = onSettings,

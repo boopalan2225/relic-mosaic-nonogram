@@ -1,6 +1,5 @@
 package com.clevercorner.relic.ui.common
 
-import androidx.annotation.StringRes
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -32,27 +31,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
-import com.clevercorner.relic.domain.model.ArtCategory
 import com.clevercorner.relic.ui.catalog.ExpeditionSummary
 import com.clevercorner.relic.ui.theme.RelicTheme
-
-/** Display name for a category. Translated, so it lives in resources. */
-@StringRes
-fun ArtCategory.labelRes(): Int = when (this) {
-    ArtCategory.ROMAN_MOSAICS -> R.string.category_roman_mosaics
-    ArtCategory.EGYPTIAN_MURALS -> R.string.category_egyptian_murals
-    ArtCategory.ANCIENT_VESSELS -> R.string.category_ancient_vessels
-    ArtCategory.SHIPS_AND_HARBORS -> R.string.category_ships_and_harbors
-}
-
-/** One-line description for a category, shown under its name in the list. */
-@StringRes
-fun ArtCategory.descriptionRes(): Int = when (this) {
-    ArtCategory.ROMAN_MOSAICS -> R.string.category_roman_mosaics_desc
-    ArtCategory.EGYPTIAN_MURALS -> R.string.category_egyptian_murals_desc
-    ArtCategory.ANCIENT_VESSELS -> R.string.category_ancient_vessels_desc
-    ArtCategory.SHIPS_AND_HARBORS -> R.string.category_ships_and_harbors_desc
-}
 
 /**
  * One artwork as a card: a category ribbon, the art, the title, and either
@@ -98,7 +78,7 @@ fun ExpeditionCard(
     val targetPx = with(density) { 200.dp.roundToPx() }
     val image by rememberThumbnail(cache, summary.expedition.art, targetPx)
 
-    val category = stringResource(summary.category.labelRes())
+    val category = summary.category.title
     // Either reason -- not installed, or installed but not yet reached --
     // renders identically: the art is blurred, the medallion is shown, and
     // the card does not open. Players do not need to know which kind of

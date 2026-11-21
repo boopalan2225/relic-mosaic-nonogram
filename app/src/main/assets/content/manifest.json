@@ -4,19 +4,30 @@
   "categories": [
     {
       "id": "roman_mosaics",
+      "title": "Roman Mosaics",
+      "description": "Roman floors, villa art and grand patterns.",
+      "glyph": "wreath",
       "expeditionIds": [
         "muse_laurel",
-        "dolphins_courtyard"
+        "dolphins_courtyard",
+        "astronomer_moon",
+        "muse_halo"
       ]
     },
     {
       "id": "egyptian_murals",
+      "title": "Egyptian Murals",
+      "description": "Tomb walls and ancient stories.",
+      "glyph": "eye",
       "expeditionIds": [
         "lotus_nile"
       ]
     },
     {
       "id": "ancient_vessels",
+      "title": "Ancient Vessels",
+      "description": "Jars, bowls and daily life objects.",
+      "glyph": "vessel",
       "expeditionIds": [
         "amphora_olive",
         "bowl_stags"
@@ -24,8 +35,33 @@
     },
     {
       "id": "ships_and_harbors",
+      "title": "Ships & Harbors",
+      "description": "Galleys, harbors and trade across the sea.",
+      "glyph": "ship",
       "expeditionIds": [
         "galley_harbor"
+      ]
+    },
+    {
+      "id": "east_asian_mosaics",
+      "title": "East Asian Mosaics",
+      "description": "Cranes, koi ponds and scholars' studies.",
+      "glyph": "moon",
+      "expeditionIds": [
+        "crane_moon",
+        "scholar_study",
+        "koi_blossoms"
+      ]
+    },
+    {
+      "id": "indian_temples",
+      "title": "Indian Temples",
+      "description": "Temple halls, processions and the golden Kaveri.",
+      "glyph": "gopuram",
+      "expeditionIds": [
+        "kaveri_sunset",
+        "temple_elephants",
+        "yali_temple"
       ]
     }
   ],
@@ -146,6 +182,124 @@
         "dolphins_courtyard-p35"
       ],
       "note": "Dolphins circle a medallion at the heart of a courtyard floor.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "astronomer_moon",
+      "version": 1,
+      "title": "The Astronomer Beneath the Mosaic Moon",
+      "category": "roman_mosaics",
+      "art": {
+        "id": "astronomer_moon",
+        "path": "art/astronomer_moon.webp",
+        "thumbnailPath": "art/astronomer_moon_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 6,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "astronomer_moon-p00",
+        "astronomer_moon-p01",
+        "astronomer_moon-p02",
+        "astronomer_moon-p03",
+        "astronomer_moon-p04",
+        "astronomer_moon-p05",
+        "astronomer_moon-p06",
+        "astronomer_moon-p07",
+        "astronomer_moon-p08",
+        "astronomer_moon-p09",
+        "astronomer_moon-p10",
+        "astronomer_moon-p11",
+        "astronomer_moon-p12",
+        "astronomer_moon-p13",
+        "astronomer_moon-p14",
+        "astronomer_moon-p15",
+        "astronomer_moon-p16",
+        "astronomer_moon-p17",
+        "astronomer_moon-p18",
+        "astronomer_moon-p19",
+        "astronomer_moon-p20",
+        "astronomer_moon-p21",
+        "astronomer_moon-p22",
+        "astronomer_moon-p23",
+        "astronomer_moon-p24",
+        "astronomer_moon-p25",
+        "astronomer_moon-p26",
+        "astronomer_moon-p27",
+        "astronomer_moon-p28",
+        "astronomer_moon-p29",
+        "astronomer_moon-p30",
+        "astronomer_moon-p31",
+        "astronomer_moon-p32",
+        "astronomer_moon-p33",
+        "astronomer_moon-p34",
+        "astronomer_moon-p35"
+      ],
+      "note": "An ancient astronomer keeps watch beneath a moon of tesserae.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "muse_halo",
+      "version": 1,
+      "title": "Muse of the Laurel Halo",
+      "category": "roman_mosaics",
+      "art": {
+        "id": "muse_halo",
+        "path": "art/muse_halo.webp",
+        "thumbnailPath": "art/muse_halo_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 6,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "muse_halo-p00",
+        "muse_halo-p01",
+        "muse_halo-p02",
+        "muse_halo-p03",
+        "muse_halo-p04",
+        "muse_halo-p05",
+        "muse_halo-p06",
+        "muse_halo-p07",
+        "muse_halo-p08",
+        "muse_halo-p09",
+        "muse_halo-p10",
+        "muse_halo-p11",
+        "muse_halo-p12",
+        "muse_halo-p13",
+        "muse_halo-p14",
+        "muse_halo-p15",
+        "muse_halo-p16",
+        "muse_halo-p17",
+        "muse_halo-p18",
+        "muse_halo-p19",
+        "muse_halo-p20",
+        "muse_halo-p21",
+        "muse_halo-p22",
+        "muse_halo-p23",
+        "muse_halo-p24",
+        "muse_halo-p25",
+        "muse_halo-p26",
+        "muse_halo-p27",
+        "muse_halo-p28",
+        "muse_halo-p29",
+        "muse_halo-p30",
+        "muse_halo-p31",
+        "muse_halo-p32",
+        "muse_halo-p33",
+        "muse_halo-p34",
+        "muse_halo-p35"
+      ],
+      "note": "A classical muse, her head ringed by a halo of laurel.",
       "provenance": "Modern illustration in an ancient style. Rights record pending."
     },
     {
@@ -347,6 +501,316 @@
         "galley_harbor-p29"
       ],
       "note": "A laden galley noses toward a quay of cut marble.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "crane_moon",
+      "version": 1,
+      "title": "Crane Beneath the Golden Moon",
+      "category": "east_asian_mosaics",
+      "art": {
+        "id": "crane_moon",
+        "path": "art/crane_moon.webp",
+        "thumbnailPath": "art/crane_moon_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 5,
+      "mapRows": 5,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "crane_moon-p00",
+        "crane_moon-p01",
+        "crane_moon-p02",
+        "crane_moon-p03",
+        "crane_moon-p04",
+        "crane_moon-p05",
+        "crane_moon-p06",
+        "crane_moon-p07",
+        "crane_moon-p08",
+        "crane_moon-p09",
+        "crane_moon-p10",
+        "crane_moon-p11",
+        "crane_moon-p12",
+        "crane_moon-p13",
+        "crane_moon-p14",
+        "crane_moon-p15",
+        "crane_moon-p16",
+        "crane_moon-p17",
+        "crane_moon-p18",
+        "crane_moon-p19",
+        "crane_moon-p20",
+        "crane_moon-p21",
+        "crane_moon-p22",
+        "crane_moon-p23",
+        "crane_moon-p24"
+      ],
+      "note": "A Japanese crane rises beneath a golden moon.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "scholar_study",
+      "version": 1,
+      "title": "The Scholar's Study",
+      "category": "east_asian_mosaics",
+      "art": {
+        "id": "scholar_study",
+        "path": "art/scholar_study.webp",
+        "thumbnailPath": "art/scholar_study_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 6,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "scholar_study-p00",
+        "scholar_study-p01",
+        "scholar_study-p02",
+        "scholar_study-p03",
+        "scholar_study-p04",
+        "scholar_study-p05",
+        "scholar_study-p06",
+        "scholar_study-p07",
+        "scholar_study-p08",
+        "scholar_study-p09",
+        "scholar_study-p10",
+        "scholar_study-p11",
+        "scholar_study-p12",
+        "scholar_study-p13",
+        "scholar_study-p14",
+        "scholar_study-p15",
+        "scholar_study-p16",
+        "scholar_study-p17",
+        "scholar_study-p18",
+        "scholar_study-p19",
+        "scholar_study-p20",
+        "scholar_study-p21",
+        "scholar_study-p22",
+        "scholar_study-p23",
+        "scholar_study-p24",
+        "scholar_study-p25",
+        "scholar_study-p26",
+        "scholar_study-p27",
+        "scholar_study-p28",
+        "scholar_study-p29",
+        "scholar_study-p30",
+        "scholar_study-p31",
+        "scholar_study-p32",
+        "scholar_study-p33",
+        "scholar_study-p34",
+        "scholar_study-p35"
+      ],
+      "note": "A Chinese scholar's study, rendered in tiny tiles.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "koi_blossoms",
+      "version": 1,
+      "title": "Koi Pond with Cherry Blossoms",
+      "category": "east_asian_mosaics",
+      "art": {
+        "id": "koi_blossoms",
+        "path": "art/koi_blossoms.webp",
+        "thumbnailPath": "art/koi_blossoms_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 5,
+      "mapRows": 5,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "koi_blossoms-p00",
+        "koi_blossoms-p01",
+        "koi_blossoms-p02",
+        "koi_blossoms-p03",
+        "koi_blossoms-p04",
+        "koi_blossoms-p05",
+        "koi_blossoms-p06",
+        "koi_blossoms-p07",
+        "koi_blossoms-p08",
+        "koi_blossoms-p09",
+        "koi_blossoms-p10",
+        "koi_blossoms-p11",
+        "koi_blossoms-p12",
+        "koi_blossoms-p13",
+        "koi_blossoms-p14",
+        "koi_blossoms-p15",
+        "koi_blossoms-p16",
+        "koi_blossoms-p17",
+        "koi_blossoms-p18",
+        "koi_blossoms-p19",
+        "koi_blossoms-p20",
+        "koi_blossoms-p21",
+        "koi_blossoms-p22",
+        "koi_blossoms-p23",
+        "koi_blossoms-p24"
+      ],
+      "note": "Koi circle a pond beneath the cherry blossoms.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "kaveri_sunset",
+      "version": 1,
+      "title": "Golden Kaveri Sunset",
+      "category": "indian_temples",
+      "art": {
+        "id": "kaveri_sunset",
+        "path": "art/kaveri_sunset.webp",
+        "thumbnailPath": "art/kaveri_sunset_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 5,
+      "mapRows": 5,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "kaveri_sunset-p00",
+        "kaveri_sunset-p01",
+        "kaveri_sunset-p02",
+        "kaveri_sunset-p03",
+        "kaveri_sunset-p04",
+        "kaveri_sunset-p05",
+        "kaveri_sunset-p06",
+        "kaveri_sunset-p07",
+        "kaveri_sunset-p08",
+        "kaveri_sunset-p09",
+        "kaveri_sunset-p10",
+        "kaveri_sunset-p11",
+        "kaveri_sunset-p12",
+        "kaveri_sunset-p13",
+        "kaveri_sunset-p14",
+        "kaveri_sunset-p15",
+        "kaveri_sunset-p16",
+        "kaveri_sunset-p17",
+        "kaveri_sunset-p18",
+        "kaveri_sunset-p19",
+        "kaveri_sunset-p20",
+        "kaveri_sunset-p21",
+        "kaveri_sunset-p22",
+        "kaveri_sunset-p23",
+        "kaveri_sunset-p24"
+      ],
+      "note": "The Kaveri glows beneath a golden mosaic sunset.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "temple_elephants",
+      "version": 1,
+      "title": "Temple Elephant Procession",
+      "category": "indian_temples",
+      "art": {
+        "id": "temple_elephants",
+        "path": "art/temple_elephants.webp",
+        "thumbnailPath": "art/temple_elephants_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 6,
+      "mapRows": 6,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "temple_elephants-p00",
+        "temple_elephants-p01",
+        "temple_elephants-p02",
+        "temple_elephants-p03",
+        "temple_elephants-p04",
+        "temple_elephants-p05",
+        "temple_elephants-p06",
+        "temple_elephants-p07",
+        "temple_elephants-p08",
+        "temple_elephants-p09",
+        "temple_elephants-p10",
+        "temple_elephants-p11",
+        "temple_elephants-p12",
+        "temple_elephants-p13",
+        "temple_elephants-p14",
+        "temple_elephants-p15",
+        "temple_elephants-p16",
+        "temple_elephants-p17",
+        "temple_elephants-p18",
+        "temple_elephants-p19",
+        "temple_elephants-p20",
+        "temple_elephants-p21",
+        "temple_elephants-p22",
+        "temple_elephants-p23",
+        "temple_elephants-p24",
+        "temple_elephants-p25",
+        "temple_elephants-p26",
+        "temple_elephants-p27",
+        "temple_elephants-p28",
+        "temple_elephants-p29",
+        "temple_elephants-p30",
+        "temple_elephants-p31",
+        "temple_elephants-p32",
+        "temple_elephants-p33",
+        "temple_elephants-p34",
+        "temple_elephants-p35"
+      ],
+      "note": "A procession of temple elephants, picked out in tesserae.",
+      "provenance": "Modern illustration in an ancient style. Rights record pending."
+    },
+    {
+      "id": "yali_temple",
+      "version": 1,
+      "title": "Teal and Ivory Yali Temple",
+      "category": "indian_temples",
+      "art": {
+        "id": "yali_temple",
+        "path": "art/yali_temple.webp",
+        "thumbnailPath": "art/yali_temple_thumb.webp",
+        "width": 1254,
+        "height": 1254
+      },
+      "mapColumns": 5,
+      "mapRows": 5,
+      "starterPlot": {
+        "column": 2,
+        "row": 2
+      },
+      "puzzleIds": [
+        "yali_temple-p00",
+        "yali_temple-p01",
+        "yali_temple-p02",
+        "yali_temple-p03",
+        "yali_temple-p04",
+        "yali_temple-p05",
+        "yali_temple-p06",
+        "yali_temple-p07",
+        "yali_temple-p08",
+        "yali_temple-p09",
+        "yali_temple-p10",
+        "yali_temple-p11",
+        "yali_temple-p12",
+        "yali_temple-p13",
+        "yali_temple-p14",
+        "yali_temple-p15",
+        "yali_temple-p16",
+        "yali_temple-p17",
+        "yali_temple-p18",
+        "yali_temple-p19",
+        "yali_temple-p20",
+        "yali_temple-p21",
+        "yali_temple-p22",
+        "yali_temple-p23",
+        "yali_temple-p24"
+      ],
+      "note": "A yali temple in teal and ivory tesserae.",
       "provenance": "Modern illustration in an ancient style. Rights record pending."
     }
   ]

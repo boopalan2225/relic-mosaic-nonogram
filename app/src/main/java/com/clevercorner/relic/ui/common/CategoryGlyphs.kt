@@ -143,13 +143,43 @@ fun DrawScope.drawShipGlyph(center: Offset, radius: Float, color: Color) {
     drawPath(sail, color = color)
 }
 
-/** Maps a category to its badge glyph. One function, so a new category only needs one line here. */
+/**
+ * A stepped temple tower, narrow at the crown and wide at the base: the Indian
+ * temples badge. Not [drawTempleGlyph], which is the Museum's colonnade.
+ */
+fun DrawScope.drawGopuramGlyph(center: Offset, radius: Float, color: Color) {
+    val tiers = 4
+    val tierHeight = radius * 0.34f
+    val gap = radius * 0.08f
+    val baseWidth = radius * 1.6f
+    val top = center.y - (tiers * tierHeight + (tiers - 1) * gap) / 2f
+    repeat(tiers) { tier ->
+        val width = baseWidth * (0.35f + 0.65f * tier / (tiers - 1))
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(center.x - width / 2f, top + tier * (tierHeight + gap)),
+            size = Size(width, tierHeight),
+            cornerRadius = CornerRadius(tierHeight * 0.25f),
+        )
+    }
+}
+
+/**
+ * Maps a category's glyph key to its badge.
+ *
+ * The key comes from the manifest, so this is the one place a new badge is
+ * registered. An unknown or missing key draws the wreath rather than nothing
+ * or a crash: a shelf with a stock badge is content that works, a shelf that
+ * takes the app down is a bug.
+ */
 fun DrawScope.drawCategoryGlyph(category: ArtCategory, center: Offset, radius: Float, color: Color) {
-    when (category) {
-        ArtCategory.ROMAN_MOSAICS -> drawWreathGlyph(center, radius, color)
-        ArtCategory.EGYPTIAN_MURALS -> drawEyeGlyph(center, radius, color)
-        ArtCategory.ANCIENT_VESSELS -> drawVesselGlyph(center, radius, color)
-        ArtCategory.SHIPS_AND_HARBORS -> drawShipGlyph(center, radius, color)
+    when (category.glyph) {
+        "eye" -> drawEyeGlyph(center, radius, color)
+        "vessel" -> drawVesselGlyph(center, radius, color)
+        "ship" -> drawShipGlyph(center, radius, color)
+        "moon" -> drawMoonGlyph(center, radius, color)
+        "gopuram" -> drawGopuramGlyph(center, radius, color)
+        else -> drawWreathGlyph(center, radius, color)
     }
 }
 

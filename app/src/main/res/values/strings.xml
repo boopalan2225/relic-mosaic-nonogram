@@ -1,15 +1,8 @@
 <resources>
     <string name="app_name">Relic: Mosaic Nonograms</string>
 
-    <!-- Categories. Content titles live in the manifest; these are chrome. -->
-    <string name="category_roman_mosaics">Roman Mosaics</string>
-    <string name="category_roman_mosaics_desc">Roman floors, villa art and grand patterns.</string>
-    <string name="category_egyptian_murals">Egyptian Murals</string>
-    <string name="category_egyptian_murals_desc">Tomb walls and ancient stories.</string>
-    <string name="category_ancient_vessels">Ancient Vessels</string>
-    <string name="category_ancient_vessels_desc">Jars, bowls and daily life objects.</string>
-    <string name="category_ships_and_harbors">Ships &amp; Harbors</string>
-    <string name="category_ships_and_harbors_desc">Galleys, harbors and trade across the sea.</string>
+    <!-- Categories. Names, descriptions and badges live in the manifest, same as
+         every other piece of content; only the count wording is chrome. -->
     <plurals name="category_expedition_count">
         <item quantity="one">%1$d expedition</item>
         <item quantity="other">%1$d expeditions</item>
@@ -284,11 +277,6 @@
     <string name="cd_progress">%1$d of %2$d plots restored</string>
     <string name="cd_dig_bonus">Finishing this dig pays a bonus of %1$d coins</string>
     <string name="cd_dig_bonus_earned">Dig finished. Bonus of %1$d coins earned.</string>
-    <string name="cd_locked_plot">Locked plot</string>
-    <string name="cd_available_plot">Plot ready to dig</string>
-    <string name="cd_started_plot">Plot in progress</string>
-    <string name="cd_restored_plot">Plot restored</string>
-    <string name="cd_home">Home</string>
     <!-- The back control. "Back" rather than naming the destination: the
          same screen is reached from several places, so "Back to Museum"
          would be wrong about as often as it was right. -->
@@ -298,7 +286,6 @@
     <string name="cd_cell_filled">Filled</string>
     <string name="cd_cell_crossed">Crossed out</string>
     <string name="cd_cell_unknown">Undecided</string>
-    <string name="cd_board">Puzzle board, %1$d by %1$d cells</string>
 
     <!-- Daily Dig (v2): one curated excavation a day, each with its own twist.
          Nothing is ever lost: no streak, no penalty, no reward ledger. -->
@@ -329,7 +316,6 @@
     <string name="daily_line_row">row %1$d</string>
     <string name="daily_line_column">column %1$d</string>
     <string name="daily_covered_notice">Packed sediment. Resolve the marked line in the open trench to loosen it.</string>
-    <string name="daily_help">How this dig works</string>
     <string name="daily_help_title">How to play</string>
     <string name="daily_help_got_it">Got it</string>
     <string name="daily_help_read_title">Read the numbers</string>
@@ -382,7 +368,6 @@
     <string name="daily_restart_title">Restart this dig?</string>
     <string name="daily_restart_confirm">Every mark you have made on this dig is cleared and your hearts are restored.</string>
     <string name="daily_restart_keep">Keep digging</string>
-    <string name="daily_close">Close</string>
     <string name="daily_save_failed">Your latest move couldn\'t be saved yet.</string>
     <string name="daily_save_retry">Retry save</string>
     <string name="daily_unreadable">This dig\'s saved progress couldn\'t be read. Your other progress is safe.</string>
