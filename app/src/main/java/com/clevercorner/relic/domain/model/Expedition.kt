@@ -60,7 +60,8 @@ data class Expedition(
     /** Puzzle ids indexed by [MapGrid.indexOf]. One per plot, no exceptions. */
     val puzzleIds: List<String>,
     val note: String,
-    val provenance: String,
+    /** One short true fact about the artwork. Fills the exhibit page, so never blank. */
+    val lore: String,
 ) {
     init {
         require(puzzleIds.isEmpty() || puzzleIds.size == grid.plotCount) {

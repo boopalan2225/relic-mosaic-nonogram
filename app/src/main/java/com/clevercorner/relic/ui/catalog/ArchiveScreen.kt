@@ -31,10 +31,10 @@ import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * Field notes and provenance for every expedition the player has touched.
+ * Field notes and lore for every expedition the player has touched.
  *
  * Distinct from the Museum on purpose: Museum is the gallery of *finished*
- * artwork, Archive is the *record* -- notes and provenance accumulate the
+ * artwork, Archive is the *record* -- notes and lore accumulate the
  * moment an expedition is started, not only once it is complete. Both screens
  * read the same [CatalogViewModel] data; neither invents content the other
  * does not already have.
@@ -110,7 +110,7 @@ private fun ArchiveEntry(summary: ExpeditionSummary, viewModel: CatalogViewModel
             Text(summary.expedition.title, style = MaterialTheme.typography.titleSmall, color = colors.textPrimary)
             Text(summary.expedition.note, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
             Text(
-                text = "${stringResource(R.string.museum_provenance)}: ${summary.expedition.provenance}",
+                text = summary.expedition.lore,
                 style = MaterialTheme.typography.labelSmall,
                 color = colors.textSecondary,
             )

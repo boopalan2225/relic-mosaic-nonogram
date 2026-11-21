@@ -35,6 +35,7 @@ from content import (  # noqa: E402
     BOARD_SIZE,
     CATEGORY_ORDER,
     EXPEDITIONS,
+    LORE,
     VERTICAL_SLICE,
     ExpeditionSpec,
     by_id,
@@ -219,7 +220,7 @@ def build_expedition(spec: ExpeditionSpec) -> tuple[dict, dict]:
         "starterPlot": {"column": spec.starter_column, "row": spec.starter_row},
         "puzzleIds": [p["id"] for p in puzzles],
         "note": spec.note,
-        "provenance": "Modern illustration in an ancient style. Rights record pending.",
+        "lore": LORE[spec.id],
     }
     return entry, bank
 

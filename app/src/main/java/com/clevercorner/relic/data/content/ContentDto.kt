@@ -48,7 +48,7 @@ data class ExpeditionDto(
     /** Empty for an expedition announced in the catalogue but not yet generated. */
     val puzzleIds: List<String> = emptyList(),
     val note: String,
-    val provenance: String,
+    val lore: String,
 )
 
 @Serializable

@@ -208,5 +208,5 @@ private fun ExpeditionDto.toDomain(category: ArtCategory): Expedition = Expediti
     starterPlot = PlotCoord(column = starterPlot.column, row = starterPlot.row),
     puzzleIds = puzzleIds,
     note = note,
-    provenance = provenance,
+    lore = lore,
 )

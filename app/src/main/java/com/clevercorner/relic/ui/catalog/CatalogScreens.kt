@@ -17,6 +17,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
@@ -47,6 +50,9 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * visible from day one -- matching [ExpeditionCard]'s ribbon-and-progress
  * style everywhere it appears, including here -- so a player can see the
  * whole scope of the game, not just what they have already earned.
+ * Tapping a finished artwork opens [ExhibitGalleryDialog], a carousel over
+ * every recovered artwork.
+ *
  * "Museum" is reached through one of Home's two doors, and carries the
  * trailing gear every settings-reachable screen does, plus the purse,
  * since this is the one screen where a balance is about to matter.
@@ -54,17 +60,30 @@ import com.clevercorner.relic.ui.theme.RelicTheme
 @Composable
 fun MuseumScreen(
     viewModel: CatalogViewModel,
-    onOpenExhibit: (String) -> Unit,
     onOpenMap: (String) -> Unit,
     onOpenCoins: () -> Unit,
     onBack: () -> Unit,
     onHome: (() -> Unit)?,
     onSettings: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Opens the gallery on this artwork straight away, e.g. from "View in museum". */
+    initialExhibitId: String? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val colors = RelicTheme.colors
     val unlockPrompt = rememberUnlockPrompt()
+    // The gallery is a dialog over the grid, not a page of its own: closing it
+    // lands the player back among the cards they came from.
+    var galleryStartId by rememberSaveable { mutableStateOf(initialExhibitId) }
+
+    galleryStartId?.let { startId ->
+        ExhibitGalleryDialog(
+            exhibits = state.recovered,
+            startId = startId,
+            cache = viewModel.artwork,
+            onDismiss = { galleryStartId = null },
+        )
+    }
 
     ExpeditionUnlockHost(unlockPrompt, state, viewModel::unlockWithCoins, onEarnMoreCoins = onOpenCoins)
 
@@ -133,7 +152,7 @@ fun MuseumScreen(
                     onClick = {
                         when {
                             !summary.isUnlocked -> unlockPrompt.ask(summary.expedition.id)
-                            summary.isComplete -> onOpenExhibit(summary.expedition.id)
+                            summary.isComplete -> galleryStartId = summary.expedition.id
                             else -> onOpenMap(summary.expedition.id)
                         }
                     },

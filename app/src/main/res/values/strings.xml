@@ -113,7 +113,9 @@
     <string name="collection_overall">%1$d of %2$d patches restored</string>
     <string name="museum_title">Museum</string>
     <string name="museum_empty">No expeditions installed yet.</string>
-    <string name="museum_provenance">Provenance</string>
+    <string name="museum_lore">Did you know?</string>
+    <string name="museum_exhibit_position">%1$d of %2$d</string>
+    <string name="museum_exhibit_close">Close gallery</string>
     <string name="museum_coming_soon_title">More expeditions coming soon</string>
     <string name="museum_coming_soon_body">New digs are being uncovered right now. Keep an eye out, there is more to restore.</string>
 

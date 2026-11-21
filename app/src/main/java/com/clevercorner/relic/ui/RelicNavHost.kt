@@ -55,7 +55,6 @@ import com.clevercorner.relic.ui.daily.DailyDigScreen
 import com.clevercorner.relic.ui.daily.DailyDigViewModel
 import com.clevercorner.relic.ui.daily.DailyCalendarScreen
 import com.clevercorner.relic.ui.daily.DailyCalendarViewModel
-import com.clevercorner.relic.ui.catalog.ExhibitScreen
 import com.clevercorner.relic.ui.catalog.ExpeditionCompleteScreen
 import com.clevercorner.relic.ui.catalog.MuseumScreen
 import com.clevercorner.relic.data.art.ChromeAssets
@@ -297,7 +296,6 @@ private fun RelicNavGraph(
             screen(Routes.MUSEUM) {
                 MuseumScreen(
                     viewModel = catalogViewModel(container),
-                    onOpenExhibit = { navController.navigate(Routes.exhibit(it)) },
                     onOpenMap = { navController.navigate(Routes.map(it)) },
                     onOpenCoins = { navController.navigate(Routes.COINS) },
                     onBack = goBack,
@@ -448,11 +446,16 @@ private fun RelicNavGraph(
                 route = Routes.EXHIBIT,
                 arguments = listOf(navArgument(ARG_EXPEDITION) { type = NavType.StringType }),
             ) { entry ->
-                ExhibitScreen(
+                // An exhibit is the museum with its gallery already open on
+                // that artwork, so "View in museum" lands on the right card.
+                MuseumScreen(
                     viewModel = catalogViewModel(container),
-                    expeditionId = entry.expeditionId(),
+                    onOpenMap = { navController.navigate(Routes.map(it)) },
+                    onOpenCoins = { navController.navigate(Routes.COINS) },
                     onBack = goBack,
                     onHome = homeAction(),
+                    onSettings = { navController.navigate(Routes.SETTINGS) },
+                    initialExhibitId = entry.expeditionId(),
                 )
             }
 
