@@ -20,11 +20,16 @@ import com.clevercorner.relic.domain.daily.DailyBank
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyHint
 import com.clevercorner.relic.domain.daily.DailySession
+import com.clevercorner.relic.domain.daily.Flagging
+import com.clevercorner.relic.domain.daily.choosing
+import com.clevercorner.relic.domain.daily.flagging
+import com.clevercorner.relic.domain.daily.isAccusable
 import com.clevercorner.relic.domain.daily.DailyStroke
 import com.clevercorner.relic.domain.daily.LineRef
 import com.clevercorner.relic.domain.daily.nextHint
 import com.clevercorner.relic.domain.model.todayEpochDay
 import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.LineClue
 import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.ui.puzzle.LIFE_BUDGET
 import com.clevercorner.relic.ui.puzzle.PaintMode
@@ -62,7 +67,7 @@ data class OtherDig(val key: String, val title: String, val epochDay: Long)
 
 /** What a Corrupted Tablet flag just found out: [found] is whether [line] held the false clue. */
 @Immutable
-data class FlagNotice(val line: LineRef, val found: Boolean)
+data class FlagNotice(val line: LineRef, val found: Boolean, val reading: Boolean = false)
 
 /** Developer-only marker: the dig on screen is a preview, so nothing it does is saved. */
 data object DevPreview
@@ -233,14 +238,14 @@ class DailyDigViewModel(
         bank?.challenge(id)?.let(::enterPreview)
     }
 
-    /** The next (or previous) dig of the same kind. */
-    fun devStep(delta: Int) {
+    /** The next (or previous) dig within what the menu is browsing. */
+    fun devStep(delta: Int, filter: DevFilter) {
         val current = _state.value.challenge ?: return
-        devCatalog?.step(current, delta)?.let(::enterPreview)
+        devCatalog?.step(current, delta, filter)?.let(::enterPreview)
     }
 
-    fun devRandom(kind: ChallengeKind) {
-        devCatalog?.random(kind, _state.value.challenge)?.let(::enterPreview)
+    fun devRandom(filter: DevFilter) {
+        devCatalog?.random(filter, _state.value.challenge)?.let(::enterPreview)
     }
 
     /**
@@ -430,10 +435,9 @@ class DailyDigViewModel(
         val hint = base.nextHint()
         val cells = when (hint) {
             is DailyHint.Explained -> hint.deduction.cells
-            is DailyHint.TotalsDisagree, DailyHint.Nothing -> emptyList()
+            is DailyHint.Nothing -> emptyList()
         }
         _state.update { it.copy(hint = hint, hintCells = cells) }
-        if (hint is DailyHint.TotalsDisagree) commit(base.withTotalsRevealed(), keepHint = true)
         if (hint is DailyHint.Explained) {
             val changes = hint.deduction.cells.map { MarkChange(it, base.marks[it], hint.deduction.mark) }
             commit(base.applying(changes, asHint = true), keepHint = true)
@@ -444,12 +448,16 @@ class DailyDigViewModel(
         _state.update { it.copy(hint = null, hintCells = emptyList(), flagNotice = null, coverTouched = false) }
     }
 
-    // ---- Corrupted Tablet: flagging a clue ---------------------------------
+    // ---- Corrupted Tablet: accusing a clue, or reading a twin ---------------
 
-    /** A clue was tapped: ask first, because a wrong flag costs a heart. Ignored when there is nothing to flag. */
+    /**
+     * A clue was tapped: ask first, because a wrong answer costs a heart.
+     * Ignored unless that clue can be accused (or, on Twin Ink, read) --
+     * tapping an honest-looking clue of a Smudges dig does nothing.
+     */
     fun requestFlag(line: LineRef) {
         val base = committed ?: return
-        if (!_state.value.canPlay || !base.hasCorruption || base.flaggedLine != null) return
+        if (!_state.value.canPlay || !base.isAccusable(line)) return
         cancelStroke()
         _state.update { it.copy(pendingFlag = line) }
     }
@@ -458,18 +466,31 @@ class DailyDigViewModel(
         _state.update { it.copy(pendingFlag = null) }
     }
 
-    /** Right: the true clue is restored. Wrong: one heart, and the board is untouched. */
+    /** Suspect Smudges and Grand Total Seal. Right: the true clue is restored. Wrong: one heart, and the line is cleared. */
     fun confirmFlag() {
         val line = _state.value.pendingFlag ?: return
         _state.update { it.copy(pendingFlag = null) }
         val base = committed ?: return
         if (!_state.value.canPlay) return
-        val flagging = base.flagging(line) ?: return
-        if (flagging.correct) {
-            commit(flagging.session)
-            _state.update { it.copy(flagNotice = FlagNotice(line, found = true)) }
-        } else {
-            _state.update { it.copy(livesRemaining = it.livesRemaining - 1, flagNotice = FlagNotice(line, found = false)) }
+        settle(base.flagging(line) ?: return, line, reading = false)
+    }
+
+    /** Twin Ink: [reading] was picked as the true one. Right: free. Wrong: one heart; either way the truth is restored. */
+    fun confirmReading(reading: LineClue) {
+        val line = _state.value.pendingFlag ?: return
+        _state.update { it.copy(pendingFlag = null) }
+        val base = committed ?: return
+        if (!_state.value.canPlay) return
+        settle(base.choosing(reading) ?: return, line, reading = true)
+    }
+
+    private fun settle(flagging: Flagging, line: LineRef, reading: Boolean) {
+        commit(flagging.session)
+        _state.update {
+            it.copy(
+                livesRemaining = it.livesRemaining - if (flagging.correct) 0 else 1,
+                flagNotice = FlagNotice(line, found = flagging.correct, reading = reading),
+            )
         }
     }
 

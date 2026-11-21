@@ -38,11 +38,14 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.save.DailyRecordDto
 import com.clevercorner.relic.domain.daily.ChallengeKind
+import com.clevercorner.relic.domain.daily.ChallengeRules
+import com.clevercorner.relic.domain.daily.CorruptionStyle
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyHint
 import com.clevercorner.relic.domain.daily.LineRef
 import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.puzzle.LineOrientation
+import com.clevercorner.relic.ui.puzzle.asRowText
 import com.clevercorner.relic.ui.common.CelebrationArt
 import com.clevercorner.relic.ui.common.CompletionCelebration
 import com.clevercorner.relic.ui.common.DialogTone
@@ -199,18 +202,23 @@ internal fun DailyMessage(state: DailyDigUiState, session: DailySession, viewMod
 @Composable
 private fun DailyHint.message(): String = when (this) {
     is DailyHint.Explained -> deduction.explain()
-    is DailyHint.TotalsDisagree -> stringResource(R.string.daily_hint_totals, rowTotal, columnTotal)
     DailyHint.Nothing -> stringResource(R.string.daily_hint_nothing)
 }
 
 @Composable
 private fun FlagNotice.message(): String {
     val line = line.spoken()
-    return stringResource(if (found) R.string.daily_flag_found else R.string.daily_flag_wrong, line)
+    val res = when {
+        reading && found -> R.string.daily_reading_found
+        reading -> R.string.daily_reading_wrong
+        found -> R.string.daily_flag_found
+        else -> R.string.daily_flag_wrong
+    }
+    return stringResource(res, line)
 }
 
 @Composable
-private fun LineRef.spoken(): String = stringResource(
+internal fun LineRef.spoken(): String = stringResource(
     if (orientation == LineOrientation.ROW) R.string.daily_line_row else R.string.daily_line_column,
     index + 1,
 )
@@ -232,11 +240,33 @@ private fun DailySession.objective(): String? = when (challenge.kind) {
         }
     }
 
-    ChallengeKind.CORRUPTED_TABLET -> stringResource(
-        if (flaggedLine == null) R.string.daily_status_corrupted else R.string.daily_status_corrupted_found,
-    )
+    ChallengeKind.CORRUPTED_TABLET -> corruptionObjective()
 
     ChallengeKind.RESTORATION, ChallengeKind.LOST_RECORDS, ChallengeKind.MIRROR_RELIC -> null
+}
+
+/**
+ * What to do about the false clue, in the vocabulary of today's style. Each
+ * line names the thing the player can check, because that is the fair
+ * way to find a lie: the two readings, the seal's number, or the smudges.
+ */
+@Composable
+private fun DailySession.corruptionObjective(): String {
+    val rules = challenge.rules as? ChallengeRules.Corrupted ?: return ""
+    if (flaggedLine != null) return stringResource(R.string.daily_status_corrupted_found)
+    return when (rules.style) {
+        CorruptionStyle.TWIN_INK -> {
+            val readings = challenge.twinReadings.orEmpty()
+            stringResource(
+                R.string.daily_status_twin,
+                rules.line.spoken(),
+                readings.getOrNull(0)?.asRowText().orEmpty(),
+                readings.getOrNull(1)?.asRowText().orEmpty(),
+            )
+        }
+        CorruptionStyle.GRAND_TOTAL -> stringResource(R.string.daily_status_seal, challenge.answerTotal)
+        CorruptionStyle.SMUDGED -> stringResource(R.string.daily_status_smudged, (rules.smudged - clearedLines).size)
+    }
 }
 
 /** A quiet objective strip: a gold rule down the left edge, the text beside it. */

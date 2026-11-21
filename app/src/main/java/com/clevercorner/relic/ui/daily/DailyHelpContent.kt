@@ -40,6 +40,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.daily.ChallengeKind
+import com.clevercorner.relic.domain.daily.CorruptionStyle
 import com.clevercorner.relic.ui.common.CrossGlyph
 import com.clevercorner.relic.ui.common.CrossWeightNormal
 import com.clevercorner.relic.ui.common.HeartGlyph
@@ -56,7 +57,12 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * a breath. The last step is the day's twist; the rest never change.
  */
 @Composable
-internal fun DailyHelpDialog(kind: ChallengeKind, onRestart: () -> Unit, onDismiss: () -> Unit) {
+internal fun DailyHelpDialog(
+    kind: ChallengeKind,
+    corruption: CorruptionStyle?,
+    onRestart: () -> Unit,
+    onDismiss: () -> Unit,
+) {
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(24.dp)
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -85,7 +91,7 @@ internal fun DailyHelpDialog(kind: ChallengeKind, onRestart: () -> Unit, onDismi
                 ReadStep()
                 MarkStep()
                 CareStep()
-                TwistStep(kind)
+                TwistStep(kind, corruption)
             }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp),
@@ -154,17 +160,17 @@ private fun CareStep() {
 }
 
 @Composable
-private fun TwistStep(kind: ChallengeKind) {
+private fun TwistStep(kind: ChallengeKind, corruption: CorruptionStyle?) {
     val twist = kind.presentation()
     StepCard(4, stringResource(R.string.daily_help_twist_title), trailing = { KindChip(kind) }) {
         Text(
-            text = stringResource(twist.helpBody),
+            text = stringResource(corruption?.helpBody ?: twist.helpBody),
             style = MaterialTheme.typography.bodyMedium,
             color = RelicTheme.colors.textPrimary,
         )
         MiniBoardView(twist.diagram)
         Text(
-            text = stringResource(twist.helpCaption),
+            text = stringResource(corruption?.helpCaption ?: twist.helpCaption),
             style = MaterialTheme.typography.bodySmall,
             color = RelicTheme.colors.textSecondary,
             modifier = Modifier.fillMaxWidth(),

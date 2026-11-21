@@ -124,12 +124,42 @@ sealed interface ChallengeRules {
 
     /**
      * One clue is printed wrong. [shown] is what the tablet says on [line];
-     * the truth is whatever the answer derives. Flagging the line restores
-     * the true clue (see `DailySession.flagging`).
+     * the truth is whatever the answer derives. How the player catches the
+     * lie is the [style]; each one hands them something checkable, so the
+     * false clue is found by reasoning and never by luck alone.
+     *
+     * Finding the line restores its true clue (see `DailySession.flagging`
+     * and `DailySession.choosing`).
      */
-    data class Corrupted(val line: LineRef, val shown: LineClue) : ChallengeRules {
+    data class Corrupted(
+        val line: LineRef,
+        val shown: LineClue,
+        val style: CorruptionStyle,
+        /** Twin Ink only: whether the false reading is listed before the true one. */
+        val falseFirst: Boolean = true,
+        /** Suspect Smudges only: every smudged line, the false one among them. */
+        val smudged: Set<LineRef> = emptySet(),
+    ) : ChallengeRules {
         override val kind get() = ChallengeKind.CORRUPTED_TABLET
     }
+}
+
+/**
+ * How a Corrupted Tablet lies, and so what the player has to catch it with.
+ *
+ * Every style is admitted at build time only if the lie can be refuted by
+ * line deduction alone (`tools/puzzlegen/daily_kinds.py`), so none of them
+ * is a guess.
+ */
+enum class CorruptionStyle {
+    /** The suspect line prints two readings. The board shows which cannot be true. */
+    TWIN_INK,
+
+    /** A seal prints the true number of squares. The side whose clues disagree with it lies. */
+    GRAND_TOTAL,
+
+    /** A few clues are smudged, the false one among them; every other clue is honest. */
+    SMUDGED,
 }
 
 /** Which way a Mirror Relic folds. Only the vertical fold (left onto right) ships. */
@@ -151,6 +181,9 @@ class DailyChallenge(
 ) {
     val size: Int get() = solution.size
     val kind: ChallengeKind get() = rules.kind
+
+    /** How this Corrupted Tablet lies; null on every other kind. */
+    val corruptionStyle: CorruptionStyle? get() = (rules as? ChallengeRules.Corrupted)?.style
 
     /**
      * Every clue the answer derives, **true** ones. Private on purpose: the
@@ -176,24 +209,52 @@ class DailyChallenge(
         return corruption?.shown ?: trueClue(orientation, index)
     }
 
-    /** What the printed row clues and column clues add up to, a Corrupted Tablet's tell. */
-    val printedRowTotal: Int get() = (0 until size).sumOf { clueFor(LineOrientation.ROW, it).runs.sum() }
-    val printedColumnTotal: Int get() = (0 until size).sumOf { clueFor(LineOrientation.COLUMN, it).runs.sum() }
+    /**
+     * How many squares the answer fills. A Grand Total Seal prints exactly
+     * this number; everything else only uses it as the progress bar's scale.
+     */
+    val answerTotal: Int get() = trueClues.rows.sumOf { line -> line.runs.sum() }
+
+    /**
+     * The lines whose printed clue the player is told may be false, and so
+     * which no hint may reason from and no mark on is held to the answer
+     * until the lie is found (see `DailySession.pencilLines`). Empty for a
+     * Grand Total Seal, where only the side is known, and for every other kind.
+     */
+    val suspects: Set<LineRef>
+        get() = when (val r = rules) {
+            is ChallengeRules.Corrupted -> when (r.style) {
+                CorruptionStyle.TWIN_INK -> setOf(r.line)
+                CorruptionStyle.SMUDGED -> r.smudged
+                CorruptionStyle.GRAND_TOTAL -> emptySet()
+            }
+            else -> emptySet()
+        }
+
+    /**
+     * Twin Ink: both readings of the suspect line, in the order the tablet
+     * lists them. Null on every other dig, and the answer to "which is true"
+     * is never exposed here: the order is authored, not derived.
+     */
+    val twinReadings: List<LineClue>?
+        get() {
+            val r = (rules as? ChallengeRules.Corrupted)?.takeIf { it.style == CorruptionStyle.TWIN_INK } ?: return null
+            val truth = trueClue(r.line.orientation, r.line.index)
+            return if (r.falseFirst) listOf(r.shown, truth) else listOf(truth, r.shown)
+        }
 
     /**
      * How many squares the visible clues add up to: the one number the
      * player could work out for themselves, so showing progress against it
-     * reveals nothing. It is summed on an axis whose clues are all present
-     * and true: the one Lost Records leaves intact, the one a Corrupted
-     * Tablet's false clue is not on, and the rows for everything else.
+     * reveals nothing. Every kind's true clues add up to the answer's
+     * squares; summing the axis Lost Records leaves intact (or the rows)
+     * keeps it the sum of clues the player can really see.
      */
     val visibleFillTotal: Int
         get() {
             val intact = when (val r = rules) {
                 is ChallengeRules.LostRecords ->
                     if (r.hiddenRows.isNotEmpty()) trueClues.columns else trueClues.rows
-                is ChallengeRules.Corrupted ->
-                    if (r.line.orientation == LineOrientation.ROW) trueClues.columns else trueClues.rows
                 else -> trueClues.rows
             }
             return intact.sumOf { line -> line.runs.sum() }
@@ -206,6 +267,11 @@ class DailyChallenge(
         }
         is ChallengeRules.Mirror -> r.isPrinted(orientation, index, size)
         else -> true
+    }
+
+    private companion object {
+        const val MinSmudged = 2
+        const val MaxSmudged = 4
     }
 
     init {
@@ -246,6 +312,18 @@ class DailyChallenge(
                 }
                 require(r.shown != trueClue(r.line.orientation, r.line.index)) {
                     "Challenge '$id' corrupted clue equals the true one"
+                }
+                when (r.style) {
+                    CorruptionStyle.SMUDGED -> {
+                        require(r.line in r.smudged && r.smudged.size in MinSmudged..MaxSmudged) {
+                            "Challenge '$id' smudges $MinSmudged to $MaxSmudged lines, the false one among them"
+                        }
+                        require(r.smudged.all { it.index in 0 until size }) {
+                            "Challenge '$id' smudged line out of range"
+                        }
+                    }
+                    CorruptionStyle.TWIN_INK, CorruptionStyle.GRAND_TOTAL ->
+                        require(r.smudged.isEmpty()) { "Challenge '$id' smudges lines outside Suspect Smudges" }
                 }
             }
         }

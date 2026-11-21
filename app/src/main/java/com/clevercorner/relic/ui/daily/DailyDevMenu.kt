@@ -98,8 +98,11 @@ private fun DevButton(onClick: () -> Unit, modifier: Modifier) {
 private fun DevDialog(state: DailyDigUiState, viewModel: DailyDigViewModel, onClose: () -> Unit) {
     val challenge = state.challenge ?: return
     val catalog = viewModel.devCatalog
-    // The kind whose digs are listed; starts on the open dig's own kind.
+    // What the picker is browsing: starts on the open dig's own kind and variant.
     var shown by rememberSaveable { mutableStateOf(challenge.kind) }
+    var shownVariant by rememberSaveable { mutableStateOf(challenge.devVariant) }
+    val filter = DevFilter(shown, shownVariant)
+    val own = DevFilter(challenge.kind, challenge.devVariant)
     // Each action closes the menu first: it is a launcher, not a panel.
     fun act(action: () -> Unit): () -> Unit = { onClose(); action() }
 
@@ -110,9 +113,10 @@ private fun DevDialog(state: DailyDigUiState, viewModel: DailyDigViewModel, onCl
                 Text(
                     text = stringResource(
                         R.string.daily_dev_position,
-                        stringResource(challenge.kind.presentation().label),
-                        catalog?.numberOf(challenge) ?: 0,
-                        catalog?.of(challenge.kind)?.size ?: 0,
+                        listOfNotNull(stringResource(challenge.kind.presentation().label), challenge.devVariant)
+                            .joinToString(" \u00B7 "),
+                        catalog?.numberOf(challenge, own) ?: 0,
+                        catalog?.of(own)?.size ?: 0,
                     ),
                     style = MaterialTheme.typography.titleMedium,
                 )
@@ -133,15 +137,19 @@ private fun DevDialog(state: DailyDigUiState, viewModel: DailyDigViewModel, onCl
             ) {
                 if (catalog != null) {
                     DevSection(R.string.daily_dev_section_jump) {
-                        DevKindChips(catalog.kinds, shown) { shown = it }
-                        DevTiles(catalog, shown, currentId = challenge.id) { id -> act { viewModel.devJump(id) }() }
+                        DevKindChips(catalog.kinds, shown) { kind -> shown = kind; shownVariant = null }
+                        val variants = catalog.variantsOf(shown)
+                        if (variants.isNotEmpty()) {
+                            DevVariantChips(variants, shownVariant) { shownVariant = it }
+                        }
+                        DevTiles(catalog, filter, currentId = challenge.id) { id -> act { viewModel.devJump(id) }() }
                     }
                 }
                 DevSection(R.string.daily_dev_section_dig) {
                     DevRow {
-                        DevAction(R.string.daily_dev_prev, act { viewModel.devStep(-1) })
-                        DevAction(R.string.daily_dev_next, act { viewModel.devStep(1) })
-                        DevAction(R.string.daily_dev_random, act { viewModel.devRandom(shown) })
+                        DevAction(R.string.daily_dev_prev, act { viewModel.devStep(-1, filter) })
+                        DevAction(R.string.daily_dev_next, act { viewModel.devStep(1, filter) })
+                        DevAction(R.string.daily_dev_random, act { viewModel.devRandom(filter) })
                     }
                     DevRow {
                         DevAction(R.string.daily_dev_reset, act(viewModel::devReset))
@@ -225,12 +233,35 @@ private fun DevKindChips(kinds: List<ChallengeKind>, selected: ChallengeKind, on
     }
 }
 
-/** Every dig of [kind] as a numbered tile; the open one is gold. */
+/** The variants of the chosen kind, with an "All" chip to browse the whole kind. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun DevTiles(catalog: DevCatalog, kind: ChallengeKind, currentId: String, onPick: (String) -> Unit) {
+private fun DevVariantChips(variants: List<String>, selected: String?, onSelect: (String?) -> Unit) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        FilterChip(
+            selected = selected == null,
+            onClick = { onSelect(null) },
+            label = { Text(stringResource(R.string.daily_dev_variant_all), maxLines = 1) },
+        )
+        variants.forEach { variant ->
+            FilterChip(
+                selected = variant == selected,
+                onClick = { onSelect(variant) },
+                label = { Text(variant, maxLines = 1) },
+            )
+        }
+    }
+}
+
+/** Every dig in [filter] as a numbered tile; the open one is gold. */
+@Composable
+private fun DevTiles(catalog: DevCatalog, filter: DevFilter, currentId: String, onPick: (String) -> Unit) {
     val colors = RelicTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        catalog.of(kind).withIndex().toList().chunked(TilesPerRow).forEach { line ->
+        catalog.of(filter).withIndex().toList().chunked(TilesPerRow).forEach { line ->
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 line.forEach { (index, challenge) ->
                     val current = challenge.id == currentId

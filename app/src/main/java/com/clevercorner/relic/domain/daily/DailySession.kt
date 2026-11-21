@@ -46,10 +46,10 @@ data class DailySession(
      * after leaving the dig -- unlike hearts, which are per visit.
      */
     val hintsGranted: Int = 0,
-    /** The line a Corrupted Tablet player correctly flagged: its true clue is printed from now on. */
+    /** The line a Corrupted Tablet player found: its true clue is printed from now on. */
     val flaggedLine: LineRef? = null,
-    /** Whether the Corrupted Tablet's "the totals disagree" hint has been spent. */
-    val totalsRevealed: Boolean = false,
+    /** Lines the player accused wrongly: their ink is now known to be honest (see `flagging`). */
+    val clearedLines: Set<LineRef> = emptySet(),
 ) {
     val size: Int get() = challenge.size
 
@@ -59,10 +59,9 @@ data class DailySession(
 
     private val sealed get() = challenge.rules as? ChallengeRules.SealedDiscovery
     private val mirror get() = challenge.rules as? ChallengeRules.Mirror
-    private val corrupted get() = challenge.rules as? ChallengeRules.Corrupted
 
     /** Whether this dig has a false clue still to be found. */
-    val hasCorruption: Boolean get() = corrupted != null
+    val hasCorruption: Boolean get() = challenge.rules is ChallengeRules.Corrupted
 
     /** The clue as printed *for this player right now*: the one clue read everything else goes through. */
     fun clueAt(orientation: LineOrientation, index: Int): LineClue =
@@ -159,12 +158,18 @@ data class DailySession(
      *
      * Order matters: corrections land **before** releases are checked, so a
      * wrong mark can never be what lifts a covering.
+     *
+     * Marks on [pencilLines] are the exception: the player has been told
+     * those clues may lie, so a mark resting on one is a claim to be tested,
+     * not a mistake. It costs nothing, is not corrected (a correction would
+     * be a free peek at the answer), and is tidied when the lie is found.
      */
     fun placing(changes: List<MarkChange>): Placement {
         val widened = withTwins(changes)
         val written = write(widened)
+        val pencil = pencilCells
         val mistakes = widened
-            .filter { isAccessible(it.cell) && disagrees(it.cell, it.to) }
+            .filter { isAccessible(it.cell) && it.cell !in pencil && disagrees(it.cell, it.to) }
             .mapTo(mutableSetOf()) { it.cell }
         if (written === this && mistakes.isEmpty()) return Placement(this, emptySet())
         val corrections = mistakes.map { MarkChange(it, written.marks[it], written.marks[it].withdrawn()) }
@@ -183,7 +188,7 @@ data class DailySession(
      * round either crosses something new or opens a region, so it ends.
      * Called after the wrong marks are corrected, never before.
      */
-    private fun settled(): DailySession {
+    internal fun settled(): DailySession {
         var current = this
         while (true) {
             val crossed = current.withCompletedLinesCrossed()
@@ -199,12 +204,21 @@ data class DailySession(
      *
      * Lines holding a pencilled [sketch] square are left alone: that mark is
      * the puzzle's claim, not the player's, so "the player filled this line
-     * correctly" is not yet true of it. Covered squares are skipped, and
-     * hidden clues are never consulted (see [satisfiedRows]).
+     * correctly" is not yet true of it. So are the lines a Corrupted Tablet
+     * has not yet cleared of suspicion ([crossExempt]): crossing the blanks
+     * of a line that matches a *false* clue would leave exactly the squares
+     * that are really filled uncrossed, which gives the answer away.
+     * Covered squares are skipped, and hidden clues are never consulted
+     * (see [satisfiedRows]).
      */
     private fun withCompletedLinesCrossed(): DailySession {
-        val rows = satisfiedRows.filterTo(mutableSetOf()) { y -> (0 until size).none { x -> CellCoord(x, y) in sketch } }
-        val columns = satisfiedColumns.filterTo(mutableSetOf()) { x -> (0 until size).none { y -> CellCoord(x, y) in sketch } }
+        val exempt = crossExempt
+        val rows = satisfiedRows.filterTo(mutableSetOf()) { y ->
+            LineRef(LineOrientation.ROW, y) !in exempt && (0 until size).none { x -> CellCoord(x, y) in sketch }
+        }
+        val columns = satisfiedColumns.filterTo(mutableSetOf()) { x ->
+            LineRef(LineOrientation.COLUMN, x) !in exempt && (0 until size).none { y -> CellCoord(x, y) in sketch }
+        }
         val crosses = challenge.solution.crossesForCompletedLines(marks, rows, columns, ::isAccessible)
         if (crosses.isEmpty()) return this
         return copy(marks = marks.with(crosses))
@@ -224,26 +238,7 @@ data class DailySession(
 
     /** Back to the authored starting state. Assistance history is kept. */
     fun restarted(): DailySession =
-        start(challenge).copy(hintsUsed = hintsUsed, hintsGranted = hintsGranted, totalsRevealed = totalsRevealed)
-
-    /** A flag on a Corrupted Tablet: [correct] says whether it found the false clue. */
-    data class Flagging(val session: DailySession, val correct: Boolean)
-
-    /**
-     * Accuses [line] of carrying the false clue. Right: its true clue is
-     * printed from now on (and any line that finishes can cross itself).
-     * Wrong: the board is untouched and the caller charges one heart.
-     * `null` when there is nothing to flag: no corruption, or already found.
-     */
-    fun flagging(line: LineRef): Flagging? {
-        val rules = corrupted ?: return null
-        if (flaggedLine != null || line.index !in 0 until size) return null
-        if (line != rules.line) return Flagging(this, correct = false)
-        return Flagging(copy(flaggedLine = line).settled(), correct = true)
-    }
-
-    /** Spends one hint on the "totals disagree" tell. Written down so it is only given once. */
-    fun withTotalsRevealed(): DailySession = copy(hintsUsed = hintsUsed + 1, totalsRevealed = true)
+        start(challenge).copy(hintsUsed = hintsUsed, hintsGranted = hintsGranted)
 
     /**
      * Opens every region whose release line is fully accessible, fully

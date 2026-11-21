@@ -152,6 +152,7 @@ fun DailyDigScreen(
     if (showHelp && challenge != null) {
         DailyHelpDialog(
             kind = challenge.kind,
+            corruption = challenge.corruptionStyle,
             onRestart = { showHelp = false; confirmRestart = true },
             onDismiss = { showHelp = false },
         )
@@ -163,7 +164,12 @@ fun DailyDigScreen(
         )
     }
     state.pendingFlag?.let { line ->
-        FlagClueDialog(line = line, onConfirm = viewModel::confirmFlag, onDismiss = viewModel::cancelFlag)
+        val readings = challenge?.twinReadings
+        if (readings != null) {
+            ReadingDialog(line = line, readings = readings, onPick = viewModel::confirmReading, onDismiss = viewModel::cancelFlag)
+        } else {
+            FlagClueDialog(line = line, onConfirm = viewModel::confirmFlag, onDismiss = viewModel::cancelFlag)
+        }
     }
 }
 

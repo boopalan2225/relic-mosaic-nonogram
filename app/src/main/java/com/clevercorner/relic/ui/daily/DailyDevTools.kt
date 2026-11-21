@@ -3,21 +3,25 @@ package com.clevercorner.relic.ui.daily
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.daily.ChallengeKind
 import com.clevercorner.relic.domain.daily.ChallengeRules
+import com.clevercorner.relic.domain.daily.CorruptionStyle
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailySession
+import com.clevercorner.relic.domain.daily.choosing
+import com.clevercorner.relic.domain.daily.flagging
 import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.domain.puzzle.MarkChange
 import kotlin.random.Random
 
 /**
- * **Debug builds only.** The bank's challenges grouped by kind and numbered
- * within each, so any dig is one tap away.
+ * **Debug builds only.** The bank's challenges grouped by kind, then by
+ * variant, and numbered within each, so any dig is one tap away.
  *
- * Why not one flat list: the bank interleaves five kinds, and titles repeat
- * across it ("A Hurried Survey" is two different digs), so stepping through
- * it one by one meant wading through everything else and could not tell two
- * digs apart. Per kind, "Restoration #4" is unambiguous and every kind is a
- * short list.
+ * Why not one flat list: the bank interleaves five kinds and runs to
+ * hundreds of digs, and titles repeat across kinds, so stepping through it
+ * one by one meant wading through everything else. Per kind, "Restoration
+ * #4" is unambiguous; per variant ("Twin Ink #7") a kind with several ways
+ * to play is a short list again.
  *
  * Pure (no Android, no state), so the rules for stepping and picking are
  * ordinary code rather than something to eyeball on a device.
@@ -29,24 +33,54 @@ internal class DevCatalog(
     /** The kinds the bank actually has, in declaration order. */
     val kinds: List<ChallengeKind> = ChallengeKind.entries.filter { kind -> all.any { it.kind == kind } }
 
-    fun of(kind: ChallengeKind): List<DailyChallenge> = all.filter { it.kind == kind }
+    /** The variants of [kind] in bank order; empty when it only plays one way (nothing to choose). */
+    fun variantsOf(kind: ChallengeKind): List<String> =
+        all.filter { it.kind == kind }.mapNotNull { it.devVariant }.distinct()
 
-    /** One-based place of [challenge] among its own kind. */
-    fun numberOf(challenge: DailyChallenge): Int = of(challenge.kind).indexOfFirst { it.id == challenge.id } + 1
+    fun of(filter: DevFilter): List<DailyChallenge> =
+        all.filter { it.kind == filter.kind && (filter.variant == null || it.devVariant == filter.variant) }
 
-    /** The neighbour of [from] [delta] places along its kind, wrapping at either end. */
-    fun step(from: DailyChallenge, delta: Int): DailyChallenge {
-        val group = of(from.kind)
+    /** One-based place of [challenge] within [filter]. 0 if it is not in it. */
+    fun numberOf(challenge: DailyChallenge, filter: DevFilter): Int =
+        of(filter).indexOfFirst { it.id == challenge.id } + 1
+
+    /** The neighbour of [from] [delta] places along [filter], wrapping at either end. */
+    fun step(from: DailyChallenge, delta: Int, filter: DevFilter): DailyChallenge {
+        val group = of(filter).ifEmpty { of(DevFilter(from.kind)) }
         val index = group.indexOfFirst { it.id == from.id }
         return group[(index + delta).mod(group.size)]
     }
 
-    /** Any dig of [kind], not [except] when there is a choice, so Random never reloads the one on screen. */
-    fun random(kind: ChallengeKind, except: DailyChallenge?): DailyChallenge {
-        val group = of(kind)
+    /** Any dig within [filter], not [except] when there is a choice, so Random never reloads the one on screen. */
+    fun random(filter: DevFilter, except: DailyChallenge?): DailyChallenge {
+        val group = of(filter)
         return group.filter { it.id != except?.id }.ifEmpty { group }.random(random)
     }
 }
+
+/** What the dev menu is browsing: a kind, optionally narrowed to one of its variants. */
+data class DevFilter(val kind: ChallengeKind, val variant: String? = null)
+
+/**
+ * **Debug builds only.** The way this dig differs from others of its kind,
+ * or null when its kind only plays one way.
+ */
+internal val DailyChallenge.devVariant: String?
+    get() = when (val r = rules) {
+        is ChallengeRules.SealedDiscovery -> r.releases.firstOrNull()?.line?.orientation?.let(::axisLabel)
+        is ChallengeRules.LostRecords -> axisLabel(
+            if (r.hiddenRows.isNotEmpty()) LineOrientation.ROW else LineOrientation.COLUMN,
+        )
+        is ChallengeRules.Corrupted -> when (r.style) {
+            CorruptionStyle.TWIN_INK -> "Twin Ink"
+            CorruptionStyle.GRAND_TOTAL -> "Grand Seal"
+            CorruptionStyle.SMUDGED -> "Smudges"
+        }
+        else -> null
+    }
+
+private fun axisLabel(orientation: LineOrientation): String =
+    if (orientation == LineOrientation.ROW) "Rows" else "Columns"
 
 /**
  * **Debug builds only.** This dig from a clean board and then laid out as
@@ -79,8 +113,14 @@ internal fun DailySession.devSolved(leave: Int = 0): DailySession {
 
 /** **Debug builds only.** A Corrupted Tablet with its false clue already found; anything else unchanged. */
 internal fun DailySession.devLiarRevealed(): DailySession {
-    val line = (challenge.rules as? ChallengeRules.Corrupted)?.line ?: return this
-    return flagging(line)?.session ?: this
+    val rules = challenge.rules as? ChallengeRules.Corrupted ?: return this
+    val line = rules.line
+    val found = when (rules.style) {
+        // Twin Ink is read, not accused: pick the true reading.
+        CorruptionStyle.TWIN_INK -> choosing(challenge.clueFor(line.orientation, line.index, corrected = true))
+        CorruptionStyle.GRAND_TOTAL, CorruptionStyle.SMUDGED -> flagging(line)
+    }
+    return found?.session ?: this
 }
 
 /** **Debug builds only.** Every hint spent, so the "out of hints" path is one tap away. */

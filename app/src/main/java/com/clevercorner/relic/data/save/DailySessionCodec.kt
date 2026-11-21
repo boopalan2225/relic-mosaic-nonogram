@@ -35,8 +35,8 @@ object DailySessionCodec {
         paintMode = paintMode,
         hintsUsed = session.hintsUsed,
         hintsGranted = session.hintsGranted,
-        flaggedLine = session.flaggedLine?.let { "${it.orientation.name}:${it.index}" },
-        totalsRevealed = session.totalsRevealed,
+        flaggedLine = session.flaggedLine?.let(::encodeLine),
+        clearedLines = session.clearedLines.map(::encodeLine).sorted(),
         startedAtMillis = startedAtMillis,
     )
 
@@ -48,6 +48,7 @@ object DailySessionCodec {
         val sketch = dto.sketch.indices.filter { dto.sketch[it] == '1' }
             .mapTo(mutableSetOf()) { CellCoord(it % size, it / size) }
         val flagged = dto.flaggedLine?.let { encoded -> parseLine(encoded, size) ?: return null }
+        val cleared = dto.clearedLines.mapTo(mutableSetOf()) { encoded -> parseLine(encoded, size) ?: return null }
         return DailySession(
             challenge = challenge,
             marks = marks,
@@ -56,9 +57,11 @@ object DailySessionCodec {
             hintsUsed = dto.hintsUsed,
             hintsGranted = dto.hintsGranted,
             flaggedLine = flagged,
-            totalsRevealed = dto.totalsRevealed,
+            clearedLines = cleared,
         )
     }
+
+    private fun encodeLine(line: LineRef): String = "${line.orientation.name}:${line.index}"
 
     private fun parseLine(encoded: String, size: Int): LineRef? {
         val (name, index) = encoded.split(':').takeIf { it.size == 2 } ?: return null

@@ -161,7 +161,11 @@ sealed interface DailyRulesDto {
     @SerialName("mirror_relic")
     data class Mirror(val axis: String) : DailyRulesDto
 
-    /** Only the false clue is stored; the true one is derived from `rows`. */
+    /**
+     * Only the false clue is stored; the true one is derived from `rows`.
+     * `style` is `twin_ink`, `grand_total` or `smudged`, and has no default:
+     * a bank written before the styles existed should fail loudly.
+     */
     @Serializable
     @SerialName("corrupted_tablet")
     data class Corrupted(
@@ -169,8 +173,20 @@ sealed interface DailyRulesDto {
         val axis: String,
         val index: Int,
         val shown: List<Int>,
+        val style: String,
+        /** Twin Ink: whether the false reading is listed first. */
+        val falseFirst: Boolean = true,
+        /** Suspect Smudges: every smudged line, the false one among them. */
+        val smudged: List<LineDto> = emptyList(),
     ) : DailyRulesDto
 }
+
+@Serializable
+data class LineDto(
+    /** `row` or `column`. */
+    val axis: String,
+    val index: Int,
+)
 
 @Serializable
 data class ReleaseDto(

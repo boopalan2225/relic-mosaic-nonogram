@@ -3,6 +3,7 @@ package com.clevercorner.relic.data.content
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.UvRect
 import com.clevercorner.relic.domain.daily.ChallengeRules
+import com.clevercorner.relic.domain.daily.CorruptionStyle
 import com.clevercorner.relic.domain.daily.DailyBank
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyComposition
@@ -106,6 +107,14 @@ private fun DailyRulesDto.toDomain(id: String, size: Int): ChallengeRules = when
     is DailyRulesDto.Corrupted -> ChallengeRules.Corrupted(
         line = LineRef(parseAxis(axis), index),
         shown = LineClue(shown),
+        style = when (style) {
+            "twin_ink" -> CorruptionStyle.TWIN_INK
+            "grand_total" -> CorruptionStyle.GRAND_TOTAL
+            "smudged" -> CorruptionStyle.SMUDGED
+            else -> throw IllegalArgumentException("Challenge '$id' has unknown corruption style '$style'")
+        },
+        falseFirst = falseFirst,
+        smudged = smudged.mapTo(linkedSetOf()) { LineRef(parseAxis(it.axis), it.index) },
     )
 }
 

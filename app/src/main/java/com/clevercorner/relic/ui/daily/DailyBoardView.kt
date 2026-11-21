@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -26,13 +27,17 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.toSize
 import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.daily.ChallengeKind
+import com.clevercorner.relic.domain.daily.CorruptionStyle
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.daily.LineRef
+import com.clevercorner.relic.domain.daily.isAccusable
+import com.clevercorner.relic.domain.daily.pencilLines
 import com.clevercorner.relic.domain.puzzle.CellMark
 import com.clevercorner.relic.domain.puzzle.LineClue
 import com.clevercorner.relic.domain.puzzle.LineOrientation
@@ -77,6 +82,15 @@ internal fun DailyBoard(
     val clueDoneStyle = clueStyle.copy(color = palette.clueSpent)
     val missingStyle = clueStyle.copy(color = palette.frame, fontStyle = FontStyle.Italic)
     val foundStyle = clueStyle.copy(color = colors.gold, fontWeight = FontWeight.Bold)
+    // Gold and softly blurred: "this ink is in doubt". Used for a Twin Ink marker and a smudged clue alike.
+    val doubtStyle = clueStyle.copy(
+        color = colors.gold,
+        fontStyle = FontStyle.Italic,
+        shadow = Shadow(color = colors.gold.copy(alpha = 0.7f), blurRadius = 7f),
+    )
+    val sealStyle = MaterialTheme.typography.titleSmall.copy(fontWeight = FontWeight.Bold)
+    // The Twin Ink marker is one glyph standing in for two readings, so it is drawn large enough to find.
+    val twinMarkerStyle = doubtStyle.copy(fontSize = 20.sp, fontStyle = FontStyle.Normal, fontWeight = FontWeight.Bold)
     val restored = reveal > 0f
 
     // Lost and mirrored lines show a placeholder, and the gutter is sized from
@@ -141,28 +155,28 @@ internal fun DailyBoard(
                 if (reveal < 1f) {
                     val satisfiedRows = session.satisfiedRows
                     val satisfiedColumns = session.satisfiedColumns
+                    val doubtful = session.pencilLines
+                    // One rule for both axes: missing, found, in doubt, spent, or plain.
+                    val styleOf = { line: LineRef, satisfied: Boolean ->
+                        when {
+                            !challenge.isClueVisible(line.orientation, line.index) && !restored -> missingStyle
+                            session.flaggedLine == line -> foundStyle
+                            line in doubtful -> if (challenge.twinReadings != null) twinMarkerStyle else doubtStyle
+                            satisfied -> clueDoneStyle
+                            else -> clueStyle
+                        }
+                    }
                     drawClueTexts(
                         layout = layout,
                         measurer = measurer,
                         rowTexts = rowTexts,
                         columnTexts = columnTexts,
-                        rowStyle = { y ->
-                            when {
-                                !challenge.isClueVisible(LineOrientation.ROW, y) && !restored -> missingStyle
-                                session.flaggedLine == LineRef(LineOrientation.ROW, y) -> foundStyle
-                                y in satisfiedRows -> clueDoneStyle
-                                else -> clueStyle
-                            }
-                        },
-                        columnStyle = { x ->
-                            when {
-                                !challenge.isClueVisible(LineOrientation.COLUMN, x) && !restored -> missingStyle
-                                session.flaggedLine == LineRef(LineOrientation.COLUMN, x) -> foundStyle
-                                x in satisfiedColumns -> clueDoneStyle
-                                else -> clueStyle
-                            }
-                        },
+                        rowStyle = { y -> styleOf(LineRef(LineOrientation.ROW, y), y in satisfiedRows) },
+                        columnStyle = { x -> styleOf(LineRef(LineOrientation.COLUMN, x), x in satisfiedColumns) },
                     )
+                    if (challenge.corruptionStyle == CorruptionStyle.GRAND_TOTAL) {
+                        drawGrandSeal(layout, measurer, challenge.answerTotal, colors.gold, sealStyle)
+                    }
                 }
             }
 
@@ -181,11 +195,17 @@ private fun LineOrientation.text(clue: LineClue): String = when (this) {
     LineOrientation.COLUMN -> clue.asColumnText()
 }
 
-/** Each line's clue as the gutter shows it right now: the player's printed clue, a placeholder, or (finished) the truth. */
+/**
+ * Each line's clue as the gutter shows it right now: the player's printed
+ * clue, a placeholder, a Twin Ink marker (the two readings live in the
+ * objective line and the picker, not squeezed into one gutter slot), or
+ * (finished) the truth.
+ */
 private fun DailySession.clueTexts(orientation: LineOrientation, restored: Boolean, hidden: String): List<String> =
     (0 until size).map { index ->
         when {
             restored -> orientation.text(challenge.clueFor(orientation, index, corrected = true))
+            challenge.twinReadings != null && LineRef(orientation, index) in pencilLines -> TwinClue
             challenge.isClueVisible(orientation, index) -> orientation.text(clueAt(orientation, index))
             else -> hidden
         }
@@ -229,8 +249,8 @@ private fun DailyCellNode(session: DailySession, cell: CellCoord, viewModel: Dai
         R.string.cd_cell,
         cell.y + 1,
         cell.x + 1,
-        if (challenge.isClueVisible(LineOrientation.ROW, cell.y)) session.clueAt(LineOrientation.ROW, cell.y).spoken() else missing,
-        if (challenge.isClueVisible(LineOrientation.COLUMN, cell.x)) session.clueAt(LineOrientation.COLUMN, cell.x).spoken() else missing,
+        if (challenge.isClueVisible(LineOrientation.ROW, cell.y)) session.spokenClue(LineOrientation.ROW, cell.y) else missing,
+        if (challenge.isClueVisible(LineOrientation.COLUMN, cell.x)) session.spokenClue(LineOrientation.COLUMN, cell.x) else missing,
     )
     val mark = stringResource(
         when (session.marks[cell]) {
@@ -249,7 +269,8 @@ private fun DailyCellNode(session: DailySession, cell: CellCoord, viewModel: Dai
     val clear = stringResource(R.string.daily_action_clear)
     val flagRow = stringResource(R.string.daily_action_flag_row, cell.y + 1)
     val flagColumn = stringResource(R.string.daily_action_flag_column, cell.x + 1)
-    val canFlag = session.hasCorruption && session.flaggedLine == null
+    val rowLine = LineRef(LineOrientation.ROW, cell.y)
+    val columnLine = LineRef(LineOrientation.COLUMN, cell.x)
 
     Box(
         Modifier.semantics {
@@ -261,15 +282,25 @@ private fun DailyCellNode(session: DailySession, cell: CellCoord, viewModel: Dai
                     CustomAccessibilityAction(fill) { viewModel.setMark(cell, CellMark.FILLED); true },
                     CustomAccessibilityAction(cross) { viewModel.setMark(cell, CellMark.CROSSED); true },
                     CustomAccessibilityAction(clear) { viewModel.setMark(cell, CellMark.UNKNOWN); true },
-                ) + if (canFlag) {
-                    listOf(
-                        CustomAccessibilityAction(flagRow) { viewModel.requestFlag(LineRef(LineOrientation.ROW, cell.y)); true },
-                        CustomAccessibilityAction(flagColumn) { viewModel.requestFlag(LineRef(LineOrientation.COLUMN, cell.x)); true },
-                    )
-                } else {
-                    emptyList()
-                }
+                ) + listOfNotNull(
+                    flagRow.takeIf { session.isAccusable(rowLine) }?.let { name ->
+                        CustomAccessibilityAction(name) { viewModel.requestFlag(rowLine); true }
+                    },
+                    flagColumn.takeIf { session.isAccusable(columnLine) }?.let { name ->
+                        CustomAccessibilityAction(name) { viewModel.requestFlag(columnLine); true }
+                    },
+                )
             }
         }
     )
+}
+
+/** A clue as a screen reader should hear it: a Twin Ink line names both readings, never one as fact. */
+@Composable
+private fun DailySession.spokenClue(orientation: LineOrientation, index: Int): String {
+    val readings = challenge.twinReadings
+    if (readings != null && LineRef(orientation, index) in pencilLines) {
+        return stringResource(R.string.daily_clue_twin_spoken, readings[0].spoken(), readings[1].spoken())
+    }
+    return clueAt(orientation, index).spoken()
 }

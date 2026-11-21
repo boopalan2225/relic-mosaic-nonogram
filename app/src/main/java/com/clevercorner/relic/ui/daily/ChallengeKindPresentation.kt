@@ -8,6 +8,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.res.stringResource
 import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.daily.ChallengeKind
+import com.clevercorner.relic.domain.daily.CorruptionStyle
 
 /**
  * Everything the UI says or draws *about a kind*, in one place.
@@ -91,12 +92,12 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
         keyline = false,
     )
 
-    // Row 4 (index 3) reads 4 where the truth is 3, so the rows add up to 14
-    // and the columns to 13: the player's tell.
+    // Row 4 (index 3) is the suspect line here. Which way it lies is the
+    // style's help text (`CorruptionStyle.helpBody`); the picture is shared.
     ChallengeKind.CORRUPTED_TABLET -> KindPresentation(
         label = R.string.daily_kind_corrupted,
-        helpBody = R.string.daily_help_corrupted,
-        helpCaption = R.string.daily_help_corrupted_caption,
+        helpBody = R.string.daily_help_corrupted_smudged,
+        helpCaption = R.string.daily_help_corrupted_smudged_caption,
         diagram = MiniBoard(
             rows = Solved,
             rowClues = listOf("2", "5", "1 1", "4", "1"),
@@ -111,6 +112,23 @@ internal fun ChallengeKind.presentation(): KindPresentation = when (this) {
 
 @Composable
 internal fun ChallengeKind.label(): String = stringResource(presentation().label)
+
+/** What the help's "today's twist" step says about each way a Corrupted Tablet lies. */
+@get:StringRes
+internal val CorruptionStyle.helpBody: Int
+    get() = when (this) {
+        CorruptionStyle.TWIN_INK -> R.string.daily_help_corrupted_twin
+        CorruptionStyle.GRAND_TOTAL -> R.string.daily_help_corrupted_seal
+        CorruptionStyle.SMUDGED -> R.string.daily_help_corrupted_smudged
+    }
+
+@get:StringRes
+internal val CorruptionStyle.helpCaption: Int
+    get() = when (this) {
+        CorruptionStyle.TWIN_INK -> R.string.daily_help_corrupted_twin_caption
+        CorruptionStyle.GRAND_TOTAL -> R.string.daily_help_corrupted_seal_caption
+        CorruptionStyle.SMUDGED -> R.string.daily_help_corrupted_smudged_caption
+    }
 
 /**
  * A miniature board for the help dialog.
@@ -135,6 +153,9 @@ internal const val MissingClue = "?"
 
 /** A column clue left off the far side of a Mirror Relic's fold: it equals its twin's. */
 internal const val MirroredClue = "\u2194"
+
+/** A Twin Ink line's gutter marker: it prints two readings, listed in the objective line and the picker. */
+internal const val TwinClue = "\u21C4"
 
 // A finished 5x5 used throughout, so each diagram builds on the last.
 //   . # # . .   2
