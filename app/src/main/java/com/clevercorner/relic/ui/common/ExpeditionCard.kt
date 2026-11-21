@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -151,7 +152,11 @@ fun ExpeditionCard(
             }
 
             Column(
-                modifier = Modifier.padding(12.dp),
+                modifier = Modifier
+                    .padding(12.dp)
+                    // Every card in a grid row is the same height, whatever its
+                    // title length or footer (price, "Locked" or progress).
+                    .heightIn(min = BodyMinHeight),
                 verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
@@ -159,6 +164,9 @@ fun ExpeditionCard(
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                     color = colors.textPrimary,
+                    // A floor as well as a ceiling: a one-line title would
+                    // otherwise pull its footer up out of line with its neighbour.
+                    minLines = 2,
                     maxLines = 2,
                 )
 
@@ -219,6 +227,12 @@ private val LockedArtBlurRadius = 9.dp
 
 /** Enough of the painting to tempt, not enough to spend the reveal. */
 private const val LockedVeilAlpha = 0.5f
+
+/**
+ * Two title lines (2 x 20dp) + gap + the progress block (16dp label, gap, 4dp
+ * bar): the tallest body a card ever has, which the others are padded up to.
+ */
+private val BodyMinHeight = 72.dp
 
 private val LockDiscSize = 48.dp
 private val LockGlyphSize = 26.dp

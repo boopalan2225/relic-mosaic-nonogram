@@ -17,12 +17,20 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 
-/** Everything installed and playable, grouped for the Collection screen. */
+/**
+ * Everything installed and playable.
+ *
+ * [expeditions] is the *play order*: what finishing one opens, what "Next
+ * Expedition" offers, what each unlock costs, and the order the Museum draws
+ * its cards. It is the manifest's own flat list, deliberately **not** the
+ * categories flattened -- that would play every vessel back to back, then
+ * every Roman floor. [groups] only shelves the same expeditions by category.
+ */
 data class Catalog(
     val boardSize: Int,
     val groups: List<CategoryGroup>,
+    val expeditions: List<Expedition>,
 ) {
-    val expeditions: List<Expedition> get() = groups.flatMap(CategoryGroup::expeditions)
 
     fun expedition(id: String): Expedition = expeditions.firstOrNull { it.id == id }
         ?: throw IllegalArgumentException("No installed expedition '$id'")
@@ -134,7 +142,11 @@ class ContentRepository(
                 },
             )
         }
-        Catalog(boardSize = dto.boardSize, groups = groups)
+        Catalog(
+            boardSize = dto.boardSize,
+            groups = groups,
+            expeditions = dto.expeditions.map { expeditionsById.getValue(it.id) },
+        )
     }
 
     private suspend fun loadBank(expeditionId: String): Map<String, PuzzleSolution> =
