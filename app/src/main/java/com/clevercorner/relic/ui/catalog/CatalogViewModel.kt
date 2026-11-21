@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.clevercorner.relic.AppContainer
+import com.clevercorner.relic.analytics.AnalyticsTracker
+import com.clevercorner.relic.analytics.Events
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.domain.model.ArtCategory
@@ -146,6 +148,7 @@ class CatalogViewModel(
     store: CatalogStore,
     private val saves: SaveRepository,
     val artwork: ArtImageCache,
+    private val analytics: AnalyticsTracker,
 ) : ViewModel() {
 
     val state: StateFlow<CatalogUiState> = store.state
@@ -161,7 +164,8 @@ class CatalogViewModel(
      */
     fun unlockWithCoins(summary: ExpeditionSummary) {
         viewModelScope.launch {
-            saves.purchaseExpedition(summary.expedition.id, summary.unlockCost)
+            val bought = saves.purchaseExpedition(summary.expedition.id, summary.unlockCost)
+            if (bought) analytics.log(Events.expeditionUnlocked(summary.expedition.id, summary.unlockCost))
         }
     }
 
@@ -172,6 +176,7 @@ class CatalogViewModel(
                     store = container.catalog,
                     saves = container.saves,
                     artwork = container.artwork,
+                    analytics = container.telemetry.analytics,
                 )
             }
         }

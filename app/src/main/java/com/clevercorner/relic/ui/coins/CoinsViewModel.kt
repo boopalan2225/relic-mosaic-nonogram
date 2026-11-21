@@ -8,6 +8,8 @@ import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.clevercorner.relic.AppContainer
+import com.clevercorner.relic.analytics.AnalyticsTracker
+import com.clevercorner.relic.analytics.Events
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.AdRewardResult
 import com.clevercorner.relic.data.save.ReferralResult
@@ -68,6 +70,7 @@ data class CoinsUiState(
 class CoinsViewModel(
     private val content: ContentRepository,
     private val saves: SaveRepository,
+    private val analytics: AnalyticsTracker,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(CoinsUiState())
@@ -148,6 +151,7 @@ class CoinsViewModel(
         viewModelScope.launch {
             val ownCode = _state.value.referralCode
             val result = saves.redeemReferralCode(code, ownCode)
+            analytics.log(Events.referralRedeemed(result.name.lowercase()))
             _state.value = _state.value.copy(referralMessage = result)
         }
     }
@@ -183,7 +187,11 @@ class CoinsViewModel(
     companion object {
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
             initializer {
-                CoinsViewModel(content = container.content, saves = container.saves)
+                CoinsViewModel(
+                    content = container.content,
+                    saves = container.saves,
+                    analytics = container.telemetry.analytics,
+                )
             }
         }
     }

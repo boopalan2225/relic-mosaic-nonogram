@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.analytics.AdPlacement
 
 /**
  * Hint pressed with none left: an ad earns one more, or carry on unaided.
@@ -16,6 +17,7 @@ import com.clevercorner.relic.R
 @Composable
 fun OutOfHintsDialog(onGranted: () -> Unit, onDismiss: () -> Unit) {
     RewardedRefillDialog(
+        placement = AdPlacement.HINT_REFILL,
         title = stringResource(R.string.hints_out_title),
         body = stringResource(R.string.hints_out_body),
         tone = DialogTone.GOLD,

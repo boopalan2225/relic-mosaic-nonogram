@@ -24,6 +24,20 @@ playServicesGames = "22.1.0"
 # Splash held until Home is ready (setKeepOnScreenCondition), on every API
 # level from minSdk 26 -- the platform splash only exists from 31.
 coreSplashscreen = "1.0.1"
+# Firebase: the BOM pins Analytics and Crashlytics to one compatible set, so
+# neither carries a version of its own below.
+#
+# 34.19.0 and not the newer 35.x: 35.0.0 onwards ships jars whose Kotlin
+# metadata is 2.4, and this project's Kotlin 2.2.x compiler refuses to read
+# them ("incompatible version of Kotlin"). Move to 35.x together with a Kotlin
+# upgrade, never alone.
+firebaseBom = "34.19.0"
+# Reads google-services.json and generates the Firebase resources.
+googleServices = "4.6.0"
+# Uploads the R8 mapping file so release stack traces are readable.
+firebaseCrashlyticsPlugin = "3.0.8"
+# Google Play In-App Review (the "rate this app" sheet).
+playReview = "2.0.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -65,9 +79,18 @@ play-services-ads = { group = "com.google.android.gms", name = "play-services-ad
 # Automatic Play Games sign-in. See PlayGamesSignIn.kt.
 play-services-games = { group = "com.google.android.gms", name = "play-services-games-v2", version.ref = "playServicesGames" }
 
+# Telemetry. See analytics/Telemetry.kt for how it is assembled and gated.
+firebase-bom = { group = "com.google.firebase", name = "firebase-bom", version.ref = "firebaseBom" }
+firebase-analytics = { group = "com.google.firebase", name = "firebase-analytics" }
+firebase-crashlytics = { group = "com.google.firebase", name = "firebase-crashlytics" }
+# The store's own rating sheet. See review/PlayReviewLauncher.kt.
+play-review = { group = "com.google.android.play", name = "review", version.ref = "playReview" }
+
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 # NOT in the local Gradle cache. This is the one genuine download.
 kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+google-services = { id = "com.google.gms.google-services", version.ref = "googleServices" }
+firebase-crashlytics = { id = "com.google.firebase.crashlytics", version.ref = "firebaseCrashlyticsPlugin" }
 

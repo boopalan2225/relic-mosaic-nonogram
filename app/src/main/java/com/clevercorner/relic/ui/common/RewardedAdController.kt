@@ -17,6 +17,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import com.clevercorner.relic.analytics.AdPlacement
+import com.clevercorner.relic.analytics.AnalyticsTracker
+import com.clevercorner.relic.analytics.Events
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -66,7 +69,10 @@ enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
  * seconds. [offer] holds the last failure until an ad is actually in hand.
  */
 @Stable
-class RewardedAdController(private val context: Context) {
+class RewardedAdController(
+    private val context: Context,
+    private val analytics: AnalyticsTracker,
+) {
 
     var state by mutableStateOf(RewardedAdState.IDLE)
         private set
@@ -122,7 +128,13 @@ class RewardedAdController(private val context: Context) {
                     // that tells them apart. Logged, not shown: the player
                     // gets [AdFailure], the developer gets the log.
                     Log.w(TAG, "Rewarded ad failed to load: code=${error.code} ${error.message}")
-                    fail(adFailureFor(error.code, context.isOnline()))
+                    val reason = adFailureFor(error.code, context.isOnline())
+                    // `failure` is held until an ad loads, so while it is
+                    // set this is a retry of the same outage, not news.
+                    if (failure == null) {
+                        analytics.log(Events.adLoadFailed(error.code, reason.name.lowercase()))
+                    }
+                    fail(reason)
                 }
             },
         )
@@ -150,11 +162,12 @@ class RewardedAdController(private val context: Context) {
     /**
      * Shows the ad that [load] fetched, if any is ready.
      *
+     * @param placement which offer the player tapped, for the funnel.
      * @param onEarned called exactly when, and only when, the SDK reports
      *   the view completed. Never called for a skipped, failed, or merely
      *   opened ad -- there is nothing else in this class that could call it.
      */
-    fun show(onEarned: () -> Unit) {
+    fun show(placement: AdPlacement, onEarned: () -> Unit) {
         val ad = loadedAd ?: return
         val activity = context.findActivity() ?: return
 
@@ -166,13 +179,21 @@ class RewardedAdController(private val context: Context) {
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
                 Log.w(TAG, "Rewarded ad failed to show: code=${error.code} ${error.message}")
+                analytics.log(Events.adShowFailed(error.code))
                 fail(AdFailure.UNREACHABLE)
             }
         }
 
         state = RewardedAdState.SHOWING
-        ad.show(activity) { onEarned() }
+        analytics.log(Events.adShown(placement))
+        ad.show(activity) {
+            analytics.log(Events.adRewardEarned(placement))
+            onEarned()
+        }
     }
+
+    /** A dialog offering an ad (or its free stand-in) just opened. */
+    fun promptShown(placement: AdPlacement) = analytics.log(Events.refillPromptShown(placement))
 }
 
 /** The app's one rewarded-ad controller. See the class doc. */
@@ -198,9 +219,9 @@ val LocalAdsEnabled = staticCompositionLocalOf { true }
  * walks out of a tunnel is not waiting on a clock.
  */
 @Composable
-fun ProvideRewardedAds(enabled: Boolean, content: @Composable () -> Unit) {
+fun ProvideRewardedAds(enabled: Boolean, analytics: AnalyticsTracker, content: @Composable () -> Unit) {
     val context = LocalContext.current
-    val controller = remember { RewardedAdController(context) }
+    val controller = remember { RewardedAdController(context, analytics) }
 
     LaunchedEffect(enabled, controller.state) {
         if (!enabled) return@LaunchedEffect

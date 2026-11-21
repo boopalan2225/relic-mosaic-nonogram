@@ -40,6 +40,23 @@
         <meta-data
             android:name="com.google.android.gms.games.APP_ID"
             android:value="@string/game_services_app_id" />
+
+        <!-- Firebase collection is OFF at startup and switched on at runtime by
+             Telemetry, and only when BuildConfig.FIREBASE_ENABLED says a real
+             google-services.json is in place. While the placeholder is
+             checked in, the app never reports to a project it does not own. -->
+        <meta-data
+            android:name="firebase_analytics_collection_enabled"
+            android:value="false" />
+        <meta-data
+            android:name="firebase_crashlytics_collection_enabled"
+            android:value="false" />
+        <!-- Compose navigation is a single Activity, so automatic screen
+             reporting would file every visit under "MainActivity". Screens
+             are reported by hand instead; see RelicNavHost. -->
+        <meta-data
+            android:name="google_analytics_automatic_screen_reporting_enabled"
+            android:value="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

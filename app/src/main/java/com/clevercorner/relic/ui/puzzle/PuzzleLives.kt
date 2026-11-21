@@ -29,6 +29,7 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.ui.common.DialogTone
 import com.clevercorner.relic.ui.common.HeartGlyph
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
@@ -215,6 +216,7 @@ fun OutOfLivesDialog(
     restartLabel: String = stringResource(R.string.puzzle_lives_out_restart),
 ) {
     RewardedRefillDialog(
+        placement = AdPlacement.LIVES_REFILL,
         title = stringResource(R.string.puzzle_lives_out_title),
         body = body,
         tone = DialogTone.DANGER,

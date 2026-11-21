@@ -2,13 +2,18 @@ package com.clevercorner.relic.ui.puzzle
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.graphics.ImageBitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.clevercorner.relic.AppContainer
+import com.clevercorner.relic.analytics.AnalyticsTracker
+import com.clevercorner.relic.analytics.Events
+import com.clevercorner.relic.analytics.Params
+import com.clevercorner.relic.analytics.PlayMode
+import com.clevercorner.relic.analytics.PlayRun
+import com.clevercorner.relic.crash.CrashReporter
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.SaveRepository
@@ -32,156 +37,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
-
-/** Which mark a touch lays down. */
-enum class PaintMode { FILL, CROSS }
-
-/** Where the player is in the solve-then-reward sequence. */
-enum class PuzzlePhase {
-    LOADING,
-    SOLVING,
-
-    /**
-     * Solved and **already saved**. The full-patch reveal is on screen.
-     *
-     * Saving happens on entry to this phase, never on exit, so skipping the
-     * animation or killing the app during it cannot lose the completion.
-     */
-    RESTORED,
-
-    FAILED_TO_LOAD,
-}
-
-@Immutable
-data class PuzzleUiState(
-    val phase: PuzzlePhase = PuzzlePhase.LOADING,
-    val expedition: Expedition? = null,
-    val plot: PlotCoord? = null,
-    val session: PuzzleSession? = null,
-    val artwork: ImageBitmap? = null,
-    val paintMode: PaintMode = PaintMode.FILL,
-    /**
-     * The cell the player last touched, for the board's cursor ring.
-     *
-     * "Where you are", not "what you just painted" -- it follows the finger
-     * across cells a stroke leaves unchanged, and it outlives the stroke so
-     * the place stays marked while you look up at the clue.
-     */
-    val focusedCell: CellCoord? = null,
-    /**
-     * Hearts still beating. One stops each time a stroke lays down a
-     * mark the answer disagrees with; at zero the dig stops until the
-     * player restarts the plot or watches an ad to relight them.
-     *
-     * Session state, not saved state. Leaving the plot and coming back
-     * relights the hearts, which is a loophole only in a game that was
-     * trying to punish you -- this one is explicitly no-timer, no-fail
-     * (section 1), and lives are here for tension, not for a wall.
-     */
-    val livesRemaining: Int = LIFE_BUDGET,
-    /**
-     * Hints bought with an ad view, on top of [HINT_BUDGET].
-     *
-     * Separate from the session's `hintsUsed` because that number is
-     * persisted and feeds the daily bonus: an earned hint must not look
-     * like an unspent one.
-     */
-    val hintsGranted: Int = 0,
-    /**
-     * Cells the last stroke got wrong, for as long as the flash lasts.
-     *
-     * The marks themselves are already corrected to crosses by the time
-     * this is set -- see [PuzzleSession.withMistakesCorrected]. This is
-     * the *event*, not the state: it is what lets the board say "here,
-     * this is what cost you a heart" and then let it go.
-     */
-    val blunderCells: Set<CellCoord> = emptySet(),
-    /** The last hint asked for, kept on screen until dismissed or superseded. */
-    val hint: HintResult? = null,
-    /**
-     * Marks laid, ever, this session. Only ever compared with its own
-     * previous value -- it is the "something happened" signal the touch
-     * and sound feedback keys off, not a statistic.
-     */
-    val markTicks: Int = 0,
-    /** Accessibility setting, mirrored from the save so drawing can read it. */
-    val solidFillMode: Boolean = false,
-    /**
-     * Coins paid for the plot just restored, including the expedition
-     * bonus if this was the last one.
-     *
-     * Only meaningful in [PuzzlePhase.RESTORED], and read back from the
-     * write that granted it rather than recomputed here -- the save decides
-     * what a plot is worth, so the celebration cannot claim a reward the
-     * purse did not actually receive.
-     */
-    val coinsAwarded: Int = 0,
-    /**
-     * The extra coins from today's featured plot, on top of [coinsAwarded]
-     * -- see [com.clevercorner.relic.domain.model.dailyFeaturedPlot]. Zero
-     * on every plot except the one day's dig picks out, and zero on that
-     * one too if its bonus was already claimed earlier today.
-     */
-    val dailyBonusAwarded: Int = 0,
-    /** The streak after claiming [dailyBonusAwarded], for the celebration line. Null when no bonus was claimed. */
-    val dailyStreakAfterClaim: Int? = null,
-    /** Feedback settings, mirrored the same way so the board can answer a touch. */
-    val soundEnabled: Boolean = true,
-    val hapticsEnabled: Boolean = true,
-    val error: String? = null,
-) {
-    val isComplete: Boolean get() = phase == PuzzlePhase.RESTORED
-
-    /**
-     * Whether the board accepts marks right now.
-     *
-     * Being out of hearts is deliberately **not** a [PuzzlePhase]. The
-     * phases are the load-solve-restore sequence, each of which draws a
-     * different screen; running out is a modal interruption to solving
-     * that the player is expected to leave again, and giving it a phase
-     * would mean every `when` on phase has to decide what a half-solved
-     * board looks like.
-     */
-    val canPlay: Boolean get() = phase == PuzzlePhase.SOLVING && livesRemaining > 0
-
-    /** The dig has stalled: the dialog is up, the board is frozen behind it. */
-    val isOutOfLives: Boolean get() = phase == PuzzlePhase.SOLVING && livesRemaining <= 0
-
-    /**
-     * How much of the picture is out of the ground, `0f..1f`.
-     *
-     * Read straight off the session rather than tracked alongside it: a
-     * second counter kept in step by hand is a second counter that will
-     * eventually disagree with the board.
-     */
-    val progress: Float get() = session?.progress ?: 0f
-
-    /** Cells the current hint is pointing at, for the board to highlight. */
-    val hintCells: List<CellCoord>
-        get() = when (val hint = hint) {
-            is HintResult.Explained -> hint.deduction.cells
-            is HintResult.Contradiction -> listOf(hint.cell)
-            else -> emptyList()
-        }
-
-    /**
-     * Hints left on this puzzle: the fixed stock, plus anything earned.
-     *
-     * [HINT_BUDGET] is a stock, not a designed economy -- section 9 leaves
-     * hint allowance explicitly open as a product decision. Two rather
-     * than three because running out is now a *feature*: an exhausted
-     * hint button offers an ad for one more, which never happened when
-     * the stock outlasted the average puzzle.
-     */
-    val hintsRemaining: Int
-        get() = (HINT_BUDGET + hintsGranted - (session?.hintsUsed ?: 0)).coerceAtLeast(0)
-}
-
-/** See [PuzzleUiState.hintsRemaining]. */
-private const val HINT_BUDGET = 2
-
-/** See [PuzzleUiState.livesRemaining]. */
-const val LIFE_BUDGET = 3
 
 /**
  * How long a wrong mark stays red.
@@ -213,6 +68,10 @@ class PuzzleViewModel(
     private val content: ContentRepository,
     private val saves: SaveRepository,
     private val artworkCache: ArtImageCache,
+    private val analytics: AnalyticsTracker,
+    private val crashReporter: CrashReporter,
+    /** The funnel and frustration record for this puzzle; see [PlayRun]. */
+    private val run: PlayRun,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(PuzzleUiState())
@@ -301,6 +160,15 @@ class PuzzleViewModel(
             plot = plot,
             session = session,
         )
+        run.start(
+            identity = mapOf(
+                Params.EXPEDITION_ID to expeditionId,
+                Params.PLOT_INDEX to plotIndex,
+                Params.PUZZLE_ID to puzzleId,
+            ),
+            resumed = saved != null,
+            progress = session.progress,
+        )
 
         val image = runCatching { artworkCache.fullArtwork(expedition.art) }.getOrNull()
         _state.value = _state.value.copy(artwork = image)
@@ -335,6 +203,11 @@ class PuzzleViewModel(
     // ViewModel owns releasing it when the expedition is actually left.
 
     private fun fail(message: String?) {
+        // A puzzle that will not open is a content or install fault, not a
+        // player mistake: worth a non-fatal in the dashboard.
+        crashReporter.recordException(
+            IllegalStateException("Puzzle $expeditionId/$plotIndex failed to load: $message"),
+        )
         _state.value = PuzzleUiState(
             phase = PuzzlePhase.FAILED_TO_LOAD,
             error = message ?: "Could not load this puzzle",
@@ -426,7 +299,10 @@ class PuzzleViewModel(
             // board is designed around.
             livesRemaining = _state.value.livesRemaining - if (blunders.isEmpty()) 0 else 1,
         )
-        if (blunders.isNotEmpty()) fadeBlunderFlash()
+        if (blunders.isNotEmpty()) {
+            fadeBlunderFlash()
+            run.mistake(_state.value.livesRemaining, next.progress)
+        }
 
         if (next.isSolved) completePlot(next) else persist(next)
     }
@@ -455,11 +331,13 @@ class PuzzleViewModel(
      * else. See [com.clevercorner.relic.ui.common.RewardedAdController].
      */
     fun refillLives() {
+        run.livesRefilled()
         _state.value = _state.value.copy(livesRemaining = LIFE_BUDGET, blunderCells = emptySet())
     }
 
     /** One more hint, earned the same way and with the same caveat. */
     fun grantHint() {
+        run.hintGranted()
         _state.value = _state.value.copy(hintsGranted = _state.value.hintsGranted + 1)
     }
 
@@ -472,6 +350,7 @@ class PuzzleViewModel(
      */
     fun restartPlot() {
         val session = committed ?: return
+        run.restarted(session.progress)
         val next = PuzzleSession.start(
             puzzleId = session.puzzleId,
             solution = session.solution,
@@ -515,6 +394,7 @@ class PuzzleViewModel(
                 val next = session.hinted(hint.deduction.cells, hint.deduction.mark).withCompletedLinesCrossed()
                 committed = next
                 _state.value = _state.value.copy(session = next, hint = hint)
+                run.hintUsed(_state.value.hintsRemaining)
                 if (next.isSolved) completePlot(next) else persist(next)
             }
 
@@ -565,7 +445,15 @@ class PuzzleViewModel(
                 dailyBonusAwarded = dailyClaim?.total ?: 0,
                 dailyStreakAfterClaim = dailyClaim?.newStreakCount,
             )
+            run.completed(_state.value.livesRemaining, mapOf(Params.DAILY_FEATURED to isDailyFeature))
+            val finishedExpedition = saves.progress(expedition).firstOrNull()?.isComplete(expedition.plotCount)
+            if (finishedExpedition == true) analytics.log(Events.expeditionComplete(expedition.id))
         }
+    }
+
+    /** The player is leaving for good (not rotating): an unfinished puzzle is an abandoned one. */
+    override fun onCleared() {
+        run.abandon(committed?.progress ?: 0f)
     }
 
     companion object {
@@ -581,6 +469,9 @@ class PuzzleViewModel(
                     content = container.content,
                     saves = container.saves,
                     artworkCache = container.artwork,
+                    analytics = container.telemetry.analytics,
+                    crashReporter = container.telemetry.crashReporter,
+                    run = PlayRun(PlayMode.EXPEDITION, container.telemetry.analytics, container.reviews),
                 )
             }
         }

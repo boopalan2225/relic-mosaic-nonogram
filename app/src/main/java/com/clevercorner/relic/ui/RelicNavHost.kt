@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui
 
+import android.os.Bundle
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -20,6 +21,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -32,6 +34,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NamedNavArgument
 import androidx.navigation.NavBackStackEntry
+import androidx.navigation.NavController
+import androidx.navigation.NavDestination
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavType
@@ -41,6 +45,8 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.clevercorner.relic.AppContainer
+import com.clevercorner.relic.analytics.AnalyticsEvent
+import com.clevercorner.relic.analytics.Events
 import com.clevercorner.relic.ui.catalog.ArchiveScreen
 import com.clevercorner.relic.ui.catalog.CatalogViewModel
 import com.clevercorner.relic.ui.catalog.CategoriesScreen
@@ -163,7 +169,24 @@ private fun RelicNavGraph(
     val scope = rememberCoroutineScope()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+    val analytics = container.telemetry.analytics
 
+    // Compose navigation is one Activity, so Firebase's automatic screen
+    // tracking would see exactly one screen forever. This is the whole of
+    // the replacement: every destination, tracked in one place, which is
+    // what makes "where do players go, and in what order" answerable.
+    //
+    // A listener rather than an effect keyed on the back stack entry state:
+    // that state settles over a couple of frames at startup and logged Home
+    // twice. The listener fires once per real navigation, and Map -> Puzzle ->
+    // Map still counts the second Map visit.
+    DisposableEffect(navController, analytics) {
+        val listener = NavController.OnDestinationChangedListener { _, destination, arguments ->
+            analytics.log(screenView(destination, arguments))
+        }
+        navController.addOnDestinationChangedListener(listener)
+        onDispose { navController.removeOnDestinationChangedListener(listener) }
+    }
     // Home and Map are the two painted screens: sky behind the clock, art
     // behind the gesture bar. Puzzle joined them for the same reason --
     // its own gradient ground is the thing that should show behind both
@@ -324,22 +347,27 @@ private fun RelicNavGraph(
                     themeMode = preferences.themeMode,
                     onThemeModeChange = { mode ->
                         scope.launch { container.saves.setThemeMode(mode) }
+                        analytics.log(Events.settingChanged("theme", mode.name.lowercase()))
                     },
                     solidFillMode = preferences.solidFillMode,
                     onSolidFillModeChange = { enabled ->
                         scope.launch { container.saves.setSolidFillMode(enabled) }
+                        analytics.log(Events.settingChanged("solid_fill", enabled))
                     },
                     soundEnabled = preferences.soundEnabled,
                     onSoundEnabledChange = { enabled ->
                         scope.launch { container.saves.setSoundEnabled(enabled) }
+                        analytics.log(Events.settingChanged("sound", enabled))
                     },
                     hapticsEnabled = preferences.hapticsEnabled,
                     onHapticsEnabledChange = { enabled ->
                         scope.launch { container.saves.setHapticsEnabled(enabled) }
+                        analytics.log(Events.settingChanged("haptics", enabled))
                     },
                     adsEnabled = preferences.adsEnabled,
                     onAdsEnabledChange = { enabled ->
                         scope.launch { container.saves.setAdsEnabled(enabled) }
+                        analytics.log(Events.settingChanged("ads", enabled))
                     },
                     coins = catalogState.coins,
                     onOpenCoins = { navController.navigate(Routes.COINS) },
@@ -761,3 +789,12 @@ private const val DebugCoinGrant = 1000
 
 private fun NavBackStackEntry.plotIndex(): Int =
     requireNotNull(arguments?.getInt(ARG_PLOT)) { "Route is missing $ARG_PLOT" }
+
+private fun screenView(destination: NavDestination, arguments: Bundle?): AnalyticsEvent =
+    Events.screenView(
+        // The route with its arguments cut off: `puzzle/{id}/{n}` is just
+        // `puzzle`, so every visit to a kind of screen lands in one bucket
+        // and the expedition id rides along as a parameter instead.
+        name = destination.route?.substringBefore('/') ?: "unknown",
+        expeditionId = arguments?.getString(ARG_EXPEDITION),
+    )

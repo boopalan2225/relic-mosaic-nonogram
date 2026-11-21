@@ -1,0 +1,66 @@
+package com.clevercorner.relic.analytics
+
+import android.content.Context
+import android.util.Log
+import com.clevercorner.relic.BuildConfig
+import com.clevercorner.relic.crash.CrashReporter
+import com.clevercorner.relic.crash.FirebaseCrashReporter
+import com.clevercorner.relic.crash.NoOpCrashReporter
+import com.google.firebase.FirebaseApp
+
+/**
+ * The app's telemetry, assembled in exactly one place.
+ *
+ * Callers receive two interfaces and never learn whether Firebase is behind
+ * them, which is what lets [BuildConfig.FIREBASE_ENABLED] switch the whole
+ * thing off without touching a single call site.
+ */
+class Telemetry private constructor(
+    val analytics: AnalyticsTracker,
+    val crashReporter: CrashReporter,
+) {
+
+    companion object {
+
+        private const val TAG = "Telemetry"
+
+        /**
+         * Builds the sink stack:
+         *
+         *   composite -> [ Logcat (debug), Firebase Analytics, Crashlytics breadcrumbs ]
+         *
+         * With the placeholder `google-services.json` ([BuildConfig.FIREBASE_ENABLED]
+         * false) only Logcat is left, in debug builds, so the whole event
+         * stream can still be eyeballed with `adb logcat -s Analytics`.
+         */
+        fun create(context: Context): Telemetry {
+            val firebaseReady = BuildConfig.FIREBASE_ENABLED && initializeFirebase(context)
+
+            val crashReporter: CrashReporter =
+                if (firebaseReady) FirebaseCrashReporter() else NoOpCrashReporter
+            // The manifest ships with collection disabled; this is the single
+            // switch that turns it back on, and only for a real project.
+            crashReporter.setCollectionEnabled(firebaseReady)
+
+            val sinks = buildList {
+                if (BuildConfig.DEBUG) add(DebugAnalyticsTracker())
+                if (firebaseReady) {
+                    add(FirebaseAnalyticsTracker(context).apply { setCollectionEnabled(true) })
+                    add(CrashlyticsBreadcrumbTracker(crashReporter))
+                }
+            }
+            val analytics = if (sinks.isEmpty()) NoOpAnalyticsTracker else CompositeAnalyticsTracker(sinks)
+            return Telemetry(analytics, crashReporter)
+        }
+
+        /**
+         * Firebase starts itself from `google-services.json` through its own
+         * ContentProvider; this only confirms that worked. A broken config
+         * degrades to "no telemetry" instead of crashing on launch.
+         */
+        private fun initializeFirebase(context: Context): Boolean =
+            runCatching { FirebaseApp.initializeApp(context.applicationContext) != null }
+                .onFailure { Log.w(TAG, "Firebase unavailable; telemetry stays local", it) }
+                .getOrDefault(false)
+    }
+}

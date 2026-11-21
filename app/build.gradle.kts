@@ -2,7 +2,22 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
+    alias(libs.plugins.google.services)
+    alias(libs.plugins.firebase.crashlytics)
 }
+
+// Telemetry is live only once a real google-services.json replaces the
+// checked-in placeholder. Derived from the file itself rather than from a
+// flag somebody has to remember to flip in a second place: drop the real
+// file in and Analytics, Crashlytics and the R8 mapping upload all wake up
+// together; leave the placeholder and nothing is ever sent to a project we
+// do not own. See analytics/Telemetry.kt.
+val firebaseConfigured: Boolean = file("google-services.json")
+    .takeIf { it.exists() }
+    ?.readText()
+    ?.contains("relic-placeholder")
+    ?.not()
+    ?: false
 
 android {
     namespace = "com.clevercorner.relic"
@@ -20,6 +35,8 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("boolean", "FIREBASE_ENABLED", firebaseConfigured.toString())
     }
 
     buildTypes {
@@ -32,8 +49,19 @@ android {
             // so the .debug variant needs its own Play Games credential to sign
             // in. Release keeps the plain com.clevercorner.relic id.
             applicationIdSuffix = ".debug"
+            // Nothing worth symbolicating, and uploading would slow the
+            // edit-run loop for no benefit.
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
         }
         release {
+            // R8 is on, so a stack trace is unreadable without the mapping
+            // file. Uploading it talks to Firebase, which the placeholder
+            // credentials cannot do -- hence the gate.
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                mappingFileUploadEnabled = firebaseConfigured
+            }
             // R8 was entirely off. `optimization { enable = false }`
             // disables the whole pipeline -- shrinking, obfuscation, the
             // lot -- so the release build shipped every unused class in
@@ -58,6 +86,10 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             applicationIdSuffix = ".benchmark"
+            // A measurement build, not one anybody will read a crash from.
+            configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
+                mappingFileUploadEnabled = false
+            }
         }
     }
     compileOptions {
@@ -122,6 +154,10 @@ dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.play.services.ads)
     implementation(libs.play.services.games)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.analytics)
+    implementation(libs.firebase.crashlytics)
+    implementation(libs.play.review)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

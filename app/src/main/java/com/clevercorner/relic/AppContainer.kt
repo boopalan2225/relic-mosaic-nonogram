@@ -6,6 +6,8 @@ import android.content.res.Configuration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
 import androidx.datastore.dataStoreFile
+import com.clevercorner.relic.analytics.Telemetry
+import com.clevercorner.relic.analytics.describe
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.ChromeImageCache
@@ -15,7 +17,9 @@ import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
 import com.clevercorner.relic.data.save.DailySaveRepository
 import com.clevercorner.relic.data.save.Preferences
+import com.clevercorner.relic.data.save.ReviewRepository
 import com.clevercorner.relic.data.save.SaveRepository
+import com.clevercorner.relic.review.ReviewPrompter
 import com.clevercorner.relic.ui.catalog.CatalogStore
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -74,6 +78,12 @@ class AppContainer(context: Context) {
 
     val playGames = PlayGamesSignIn()
 
+    /** Analytics and crash reporting behind two interfaces; see [Telemetry]. */
+    val telemetry = Telemetry.create(applicationContext)
+
+    /** Decides when a happy player is asked to rate the app. */
+    val reviews = ReviewPrompter(ReviewRepository(saveStore), telemetry.analytics, scope)
+
     /**
      * Every UI-facing preference, `null` only until the save file has been
      * read once. Hot for the life of the process, so any screen reads the
@@ -96,6 +106,8 @@ class AppContainer(context: Context) {
     val homeReady: StateFlow<Boolean> = _homeReady.asStateFlow()
 
     init {
+        // Every report can then be split by theme, ads on or off and so on.
+        scope.launch { preferences.filterNotNull().collect(telemetry.analytics::describe) }
         scope.launch {
             val dark = preferences.filterNotNull().first().themeMode
                 .resolvesDark(systemDark = applicationContext.isSystemInDarkMode())

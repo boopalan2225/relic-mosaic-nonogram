@@ -32,6 +32,7 @@ import com.clevercorner.relic.ui.common.CodeGlyph
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.AdOffer
 import com.clevercorner.relic.ui.common.LocalAdsEnabled
+import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.ui.common.LocalRewardedAdController
 import com.clevercorner.relic.ui.common.adStatusText
 import com.clevercorner.relic.ui.theme.RelicTheme
@@ -122,7 +123,7 @@ internal fun RewardedAdCard(
 
         PrimaryActionPill(
             label = if (offer.isFailure) stringResource(R.string.ad_try_again) else stringResource(R.string.coins_ad_watch),
-            onClick = { if (offer.isFailure) controller.retry() else controller.show(onEarned = onEarned) },
+            onClick = { if (offer.isFailure) controller.retry() else controller.show(AdPlacement.COINS, onEarned = onEarned) },
             enabled = !exhausted && adsEnabled && (offer == AdOffer.READY || offer.isFailure),
             pulsing = false,
             laurels = false,

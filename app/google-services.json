@@ -1,0 +1,37 @@
+{
+  "project_info": {
+    "project_number": "000000000000",
+    "project_id": "relic-placeholder",
+    "storage_bucket": "relic-placeholder.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:0000000000000000000000",
+        "android_client_info": { "package_name": "com.clevercorner.relic" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "AIzaSyDUMMY-REPLACE-WITH-REAL-KEY-000000" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:1111111111111111111111",
+        "android_client_info": { "package_name": "com.clevercorner.relic.debug" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "AIzaSyDUMMY-REPLACE-WITH-REAL-KEY-111111" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:000000000000:android:2222222222222222222222",
+        "android_client_info": { "package_name": "com.clevercorner.relic.benchmark" }
+      },
+      "oauth_client": [],
+      "api_key": [{ "current_key": "AIzaSyDUMMY-REPLACE-WITH-REAL-KEY-222222" }],
+      "services": { "appinvite_service": { "other_platform_oauth_client": [] } }
+    }
+  ],
+  "configuration_version": "1"
+}

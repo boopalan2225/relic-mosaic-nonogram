@@ -8,6 +8,10 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.clevercorner.relic.AppContainer
 import com.clevercorner.relic.BuildConfig
+import com.clevercorner.relic.analytics.Params
+import com.clevercorner.relic.analytics.PlayMode
+import com.clevercorner.relic.analytics.PlayRun
+import com.clevercorner.relic.crash.CrashReporter
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.save.DailyRecordDto
 import com.clevercorner.relic.data.save.DailySaveRepository
@@ -134,6 +138,9 @@ class DailyDigViewModel(
     private val content: ContentRepository,
     private val dailySaves: DailySaveRepository,
     private val saves: SaveRepository,
+    private val crashReporter: CrashReporter,
+    /** The funnel and frustration record for the dig on screen; see [PlayRun]. */
+    private val run: PlayRun,
 ) : ViewModel() {
 
     private val _state = MutableStateFlow(DailyDigUiState())
@@ -202,6 +209,8 @@ class DailyDigViewModel(
 
     private suspend fun open(day: Long, challenge: DailyChallenge, today: Long) {
         stroke = null
+        // Switching digs in place leaves the previous one unfinished.
+        run.abandon(committed?.fillProgress ?: 0f)
         val saved = dailySaves.daily.first()
         sessionKey = dailySessionKey(day, challenge.id, challenge.version)
         val record = saved.records.firstOrNull {
@@ -220,6 +229,16 @@ class DailyDigViewModel(
                 record = record,
                 otherDigs = saved.otherDigs(bank, today, sessionKey),
                 unreadableSave = dto != null && restored == null,
+            )
+        }
+        if (record == null) {
+            run.start(
+                identity = mapOf(
+                    Params.PUZZLE_ID to challenge.id,
+                    Params.CHALLENGE_KIND to challenge.kind.name.lowercase(),
+                ),
+                resumed = dto != null,
+                progress = session.fillProgress,
             )
         }
     }
@@ -396,6 +415,7 @@ class DailyDigViewModel(
         val now = _state.value
         if (now.phase != DailyPhase.PLAYING || now.saveFailed || now.unreadableSave) return
         cancelStroke()
+        run.restarted(base.fillProgress)
         _state.update {
             it.copy(livesRemaining = LIFE_BUDGET, blunderCells = emptySet(), pendingFlag = null, flagNotice = null)
         }
@@ -407,11 +427,13 @@ class DailyDigViewModel(
      * rewarded ad's verified completion; see [RewardedRefillDialog].
      */
     fun refillLives() {
+        run.livesRefilled()
         _state.update { it.copy(livesRemaining = LIFE_BUDGET, blunderCells = emptySet(), hint = null, hintCells = emptyList()) }
     }
 
     /** One more hint, earned the same way. Saved with the session so it is not lost on leaving. */
     fun grantHint() {
+        run.hintGranted()
         val base = committed ?: return
         val next = base.withExtraHint()
         committed = next
@@ -441,6 +463,7 @@ class DailyDigViewModel(
         if (hint is DailyHint.Explained) {
             val changes = hint.deduction.cells.map { MarkChange(it, base.marks[it], hint.deduction.mark) }
             commit(base.applying(changes, asHint = true), keepHint = true)
+            run.hintUsed(committed?.hintsRemaining ?: 0)
         }
     }
 
@@ -492,6 +515,8 @@ class DailyDigViewModel(
                 flagNotice = FlagNotice(line, found = flagging.correct, reading = reading),
             )
         }
+        // A wrong accusation costs a heart exactly like a wrong square.
+        if (!flagging.correct) run.mistake(_state.value.livesRemaining, flagging.session.fillProgress)
     }
 
     // ---- Commit and persistence --------------------------------------------
@@ -521,7 +546,10 @@ class DailyDigViewModel(
                 coverTouched = false,
             )
         }
-        if (mistakes.isNotEmpty()) fadeBlunders()
+        if (mistakes.isNotEmpty()) {
+            fadeBlunders()
+            run.mistake(_state.value.livesRemaining, next.fillProgress)
+        }
         if (next.isSolved) complete() else persist()
     }
 
@@ -570,6 +598,7 @@ class DailyDigViewModel(
             saveLock.withLock {
                 val saved = writing { dailySaves.complete(sessionKey, record) }
                 if (saved) {
+                    run.completed(_state.value.livesRemaining)
                     _state.update {
                         it.copy(phase = DailyPhase.COMPLETED, record = record, revealThisVisit = true, focusedCell = null)
                     }
@@ -585,7 +614,9 @@ class DailyDigViewModel(
         true
     } catch (cancelled: CancellationException) {
         throw cancelled
-    } catch (_: Exception) {
+    } catch (failure: Exception) {
+        // The player sees Retry; the dashboard should see why it was needed.
+        crashReporter.recordException(failure)
         _state.update { it.copy(saveFailed = true) }
         false
     }
@@ -599,9 +630,22 @@ class DailyDigViewModel(
         }
     }
 
+    /** The player is leaving for good (not rotating): an unfinished dig is an abandoned one. */
+    override fun onCleared() {
+        run.abandon(committed?.fillProgress ?: 0f)
+    }
+
     companion object {
         fun factory(container: AppContainer): ViewModelProvider.Factory = viewModelFactory {
-            initializer { DailyDigViewModel(container.content, container.dailySaves, container.saves) }
+            initializer {
+                DailyDigViewModel(
+                    content = container.content,
+                    dailySaves = container.dailySaves,
+                    saves = container.saves,
+                    crashReporter = container.telemetry.crashReporter,
+                    run = PlayRun(PlayMode.DAILY, container.telemetry.analytics, container.reviews),
+                )
+            }
         }
     }
 }

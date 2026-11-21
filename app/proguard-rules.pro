@@ -34,3 +34,12 @@
 # rules cover this entirely. Listed here only so the next person does not
 # add a speculative `-keep class androidx.compose.** { *; }`, which would
 # undo most of what enabling R8 just bought.
+
+# --- Crashlytics --------------------------------------------------------
+# Without file and line information every release stack trace is a dead end.
+# The renamed SourceFile keeps the original file name out of the shipped APK;
+# the uploaded mapping file is what turns it back into one in the dashboard.
+# Firebase ships its own consumer rules for everything else, so there is
+# deliberately no `-keep class com.google.firebase.**` here.
+-keepattributes SourceFile,LineNumberTable
+-renamesourcefileattribute SourceFile

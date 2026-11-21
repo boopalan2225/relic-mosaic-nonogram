@@ -11,6 +11,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -22,6 +23,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
+import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
@@ -50,11 +52,13 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * until an ad is in hand, so silent background retries change nothing on
  * screen. The primary button keeps one size throughout.
  *
+ * @param placement which offer this is, so the funnel can tell hearts from hints.
  * @param onDismiss `null` for a dialog that must be answered (the board is
  *   frozen behind it); otherwise called on tap-outside and Back.
  */
 @Composable
 fun RewardedRefillDialog(
+    placement: AdPlacement,
     title: String,
     body: String,
     tone: DialogTone,
@@ -71,6 +75,7 @@ fun RewardedRefillDialog(
     val adsEnabled = LocalAdsEnabled.current
     val controller = LocalRewardedAdController.current
     val offer = controller.offer
+    LaunchedEffect(placement) { controller.promptShown(placement) }
 
     RelicDialog(
         title = title,
@@ -88,7 +93,7 @@ fun RewardedRefillDialog(
             )
             else -> DialogPrimaryButton(
                 label = watchLabel,
-                onClick = { controller.show(onGranted) },
+                onClick = { controller.show(placement, onGranted) },
                 enabled = offer == AdOffer.READY,
             )
         }
