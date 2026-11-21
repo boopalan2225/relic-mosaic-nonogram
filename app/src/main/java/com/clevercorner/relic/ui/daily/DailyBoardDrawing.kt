@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.clipRect
 import com.clevercorner.relic.domain.art.CellCoord
+import com.clevercorner.relic.domain.daily.ChallengeRules
 import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.daily.Release
 import com.clevercorner.relic.domain.puzzle.CellMark
@@ -99,6 +100,7 @@ internal fun DrawScope.drawDailyBoard(
             }
         }
         if (reveal == 0f) {
+            if (session.challenge.rules is ChallengeRules.Mirror) drawMirrorFold(session.size, layout, palette)
             release?.let { drawReleaseMarker(it, session.size, layout, palette) }
             drawHintHighlight(hintCells, layout, palette)
             drawFocusRing(focus, layout, palette)
@@ -169,6 +171,19 @@ internal fun DrawScope.drawSediment(rect: Rect, materials: DailyMaterials, alpha
     for (i in 0..3) {
         drawLine(grain, Offset(rect.left + step * i, rect.top), Offset(rect.left, rect.top + step * i), rect.width * 0.04f)
     }
+}
+
+/** The fold of a Mirror Relic: a dashed gold line down the middle, where the board reflects onto itself. */
+private fun DrawScope.drawMirrorFold(size: Int, layout: BoardLayout, palette: BoardPalette) {
+    val x = layout.boardRect.left + layout.cellSize * size / 2f
+    val width = layout.cellSize * 0.08f
+    drawLine(
+        color = palette.frame,
+        start = Offset(x, layout.boardRect.top),
+        end = Offset(x, layout.boardRect.bottom),
+        strokeWidth = width,
+        pathEffect = PathEffect.dashPathEffect(floatArrayOf(width * 3f, width * 2f)),
+    )
 }
 
 /** A dashed gold frame round the line whose resolution lifts the next covering. */

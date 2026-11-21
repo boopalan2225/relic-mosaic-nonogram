@@ -42,6 +42,10 @@ data class DailySessionDto(
     val hintsUsed: Int = 0,
     /** Hints earned by ad. Additive: an older save reads as zero. */
     val hintsGranted: Int = 0,
+    /** Corrupted Tablet: the line the player correctly flagged, as `ROW:3` or `COLUMN:0`. Additive. */
+    val flaggedLine: String? = null,
+    /** Corrupted Tablet: whether the "totals disagree" hint was spent. Additive. */
+    val totalsRevealed: Boolean = false,
     val startedAtMillis: Long = 0,
 )
 

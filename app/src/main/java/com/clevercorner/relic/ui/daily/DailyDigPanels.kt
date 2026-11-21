@@ -40,6 +40,7 @@ import com.clevercorner.relic.data.save.DailyRecordDto
 import com.clevercorner.relic.domain.daily.ChallengeKind
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyHint
+import com.clevercorner.relic.domain.daily.LineRef
 import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.ui.common.CelebrationArt
@@ -51,6 +52,7 @@ import com.clevercorner.relic.ui.common.PillFill
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.RelicConfirmDialog
 import com.clevercorner.relic.ui.common.RestartGlyph
+import com.clevercorner.relic.ui.common.WarningGlyph
 import com.clevercorner.relic.ui.puzzle.HintCard
 import com.clevercorner.relic.ui.puzzle.ControlHeight
 import com.clevercorner.relic.ui.puzzle.HintIcon
@@ -183,6 +185,8 @@ internal fun DailyMessage(state: DailyDigUiState, session: DailySession, viewMod
 
         state.hint != null -> HintCard(message = state.hint.message(), onDismiss = viewModel::dismissHint)
 
+        state.flagNotice != null -> HintCard(message = state.flagNotice.message(), onDismiss = viewModel::dismissHint)
+
         state.coverTouched -> HintCard(
             message = stringResource(R.string.daily_covered_notice),
             onDismiss = viewModel::dismissHint,
@@ -195,24 +199,44 @@ internal fun DailyMessage(state: DailyDigUiState, session: DailySession, viewMod
 @Composable
 private fun DailyHint.message(): String = when (this) {
     is DailyHint.Explained -> deduction.explain()
+    is DailyHint.TotalsDisagree -> stringResource(R.string.daily_hint_totals, rowTotal, columnTotal)
     DailyHint.Nothing -> stringResource(R.string.daily_hint_nothing)
 }
 
+@Composable
+private fun FlagNotice.message(): String {
+    val line = line.spoken()
+    return stringResource(if (found) R.string.daily_flag_found else R.string.daily_flag_wrong, line)
+}
+
+@Composable
+private fun LineRef.spoken(): String = stringResource(
+    if (orientation == LineOrientation.ROW) R.string.daily_line_row else R.string.daily_line_column,
+    index + 1,
+)
+
 /**
  * The one line worth showing while playing: in Sealed Discovery, which line
- * lifts the next covering. The other kinds have nothing live to say (their
- * rule is in the story and under Help), so they show nothing and the board
- * gets the room.
+ * lifts the next covering; on a Corrupted Tablet, what to do about the false
+ * clue. The other kinds have nothing live to say (their rule is in the story
+ * and under Help), so they show nothing and the board gets the room.
  */
 @Composable
-private fun DailySession.objective(): String? {
-    if (challenge.kind != ChallengeKind.SEALED_DISCOVERY) return null
-    val release = nextRelease ?: return stringResource(R.string.daily_status_sealed_open)
-    val line = stringResource(
-        if (release.line.orientation == LineOrientation.ROW) R.string.daily_line_row else R.string.daily_line_column,
-        release.line.index + 1,
+private fun DailySession.objective(): String? = when (challenge.kind) {
+    ChallengeKind.SEALED_DISCOVERY -> {
+        val release = nextRelease
+        if (release == null) {
+            stringResource(R.string.daily_status_sealed_open)
+        } else {
+            stringResource(R.string.daily_status_sealed, release.line.spoken())
+        }
+    }
+
+    ChallengeKind.CORRUPTED_TABLET -> stringResource(
+        if (flaggedLine == null) R.string.daily_status_corrupted else R.string.daily_status_corrupted_found,
     )
-    return stringResource(R.string.daily_status_sealed, line)
+
+    ChallengeKind.RESTORATION, ChallengeKind.LOST_RECORDS, ChallengeKind.MIRROR_RELIC -> null
 }
 
 /** A quiet objective strip: a gold rule down the left edge, the text beside it. */
@@ -292,6 +316,21 @@ internal fun RestartDialog(onConfirm: () -> Unit, onDismiss: () -> Unit) {
         emblem = { tint -> RestartGlyph(tint) },
         keepLabel = stringResource(R.string.daily_restart_keep),
         confirmLabel = stringResource(R.string.daily_restart),
+        onKeep = onDismiss,
+        onConfirm = onConfirm,
+    )
+}
+
+/** Asked before a flag lands, because a wrong one costs a heart. */
+@Composable
+internal fun FlagClueDialog(line: LineRef, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    RelicConfirmDialog(
+        title = stringResource(R.string.daily_flag_title),
+        body = stringResource(R.string.daily_flag_confirm, line.spoken()),
+        tone = DialogTone.GOLD,
+        emblem = { tint -> WarningGlyph(tint) },
+        keepLabel = stringResource(R.string.daily_flag_keep),
+        confirmLabel = stringResource(R.string.daily_flag_action),
         onKeep = onDismiss,
         onConfirm = onConfirm,
     )

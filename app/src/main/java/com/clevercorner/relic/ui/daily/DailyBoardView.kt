@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.input.pointer.pointerInput
@@ -23,11 +24,15 @@ import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.toSize
 import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.art.CellCoord
+import com.clevercorner.relic.domain.daily.ChallengeKind
+import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailySession
+import com.clevercorner.relic.domain.daily.LineRef
 import com.clevercorner.relic.domain.puzzle.CellMark
 import com.clevercorner.relic.domain.puzzle.LineClue
 import com.clevercorner.relic.domain.puzzle.LineOrientation
@@ -71,20 +76,19 @@ internal fun DailyBoard(
     val clueStyle = MaterialTheme.typography.labelMedium.copy(color = palette.clueInk)
     val clueDoneStyle = clueStyle.copy(color = palette.clueSpent)
     val missingStyle = clueStyle.copy(color = palette.frame, fontStyle = FontStyle.Italic)
+    val foundStyle = clueStyle.copy(color = colors.gold, fontWeight = FontWeight.Bold)
     val restored = reveal > 0f
 
-    // Lost lines show a placeholder, and the gutter is sized from what is
-    // *shown*, so its width can never hint at how long a lost clue was.
-    val rowTexts = (0 until session.size).map { y ->
-        clueText(challenge.isClueVisible(LineOrientation.ROW, y) || restored, challenge.clues.rows[y]) { it.asRowText() }
-    }
-    val columnTexts = (0 until session.size).map { x ->
-        clueText(challenge.isClueVisible(LineOrientation.COLUMN, x) || restored, challenge.clues.columns[x]) { it.asColumnText() }
-    }
+    // Lost and mirrored lines show a placeholder, and the gutter is sized from
+    // what is *shown* (the false and the true clue both, so its width can
+    // never hint at which line is corrupted).
+    val hiddenClue = if (challenge.kind == ChallengeKind.MIRROR_RELIC) MirroredClue else MissingClue
+    val rowTexts = session.clueTexts(LineOrientation.ROW, restored, hiddenClue)
+    val columnTexts = session.clueTexts(LineOrientation.COLUMN, restored, hiddenClue)
     val gutters = remember(challenge.id, clueStyle) {
         measureClueGutters(
-            rowTexts = (0 until session.size).map { clueText(challenge.isClueVisible(LineOrientation.ROW, it), challenge.clues.rows[it]) { c -> c.asRowText() } },
-            columnTexts = (0 until session.size).map { clueText(challenge.isClueVisible(LineOrientation.COLUMN, it), challenge.clues.columns[it]) { c -> c.asColumnText() } },
+            rowTexts = challenge.gutterTexts(LineOrientation.ROW, hiddenClue),
+            columnTexts = challenge.gutterTexts(LineOrientation.COLUMN, hiddenClue),
             measurer = measurer,
             style = clueStyle,
         )
@@ -107,7 +111,11 @@ internal fun DailyBoard(
                         onPaintStart = { point -> layoutFor().cellAt(point)?.let(viewModel::startStroke) },
                         onPaintContinue = { point -> layoutFor().cellAt(point)?.let(viewModel::extendStroke) },
                         onPaintFinish = viewModel::endStroke,
-                        onTap = { point -> layoutFor().cellAt(point)?.let(viewModel::tap) },
+                        onTap = { point ->
+                            val layout = layoutFor()
+                            // A cell marks; a clue (Corrupted Tablet only) asks to flag it.
+                            layout.cellAt(point)?.let(viewModel::tap) ?: layout.clueLineAt(point)?.let(viewModel::requestFlag)
+                        },
                         onTransform = { _, _ -> },
                         onPaintCancel = viewModel::cancelStroke,
                     )
@@ -141,6 +149,7 @@ internal fun DailyBoard(
                         rowStyle = { y ->
                             when {
                                 !challenge.isClueVisible(LineOrientation.ROW, y) && !restored -> missingStyle
+                                session.flaggedLine == LineRef(LineOrientation.ROW, y) -> foundStyle
                                 y in satisfiedRows -> clueDoneStyle
                                 else -> clueStyle
                             }
@@ -148,6 +157,7 @@ internal fun DailyBoard(
                         columnStyle = { x ->
                             when {
                                 !challenge.isClueVisible(LineOrientation.COLUMN, x) && !restored -> missingStyle
+                                session.flaggedLine == LineRef(LineOrientation.COLUMN, x) -> foundStyle
                                 x in satisfiedColumns -> clueDoneStyle
                                 else -> clueStyle
                             }
@@ -166,11 +176,43 @@ internal fun DailyBoard(
     }
 }
 
-private inline fun clueText(visible: Boolean, clue: LineClue, format: (LineClue) -> String): String =
-    if (visible) format(clue) else MissingClue
+private fun LineOrientation.text(clue: LineClue): String = when (this) {
+    LineOrientation.ROW -> clue.asRowText()
+    LineOrientation.COLUMN -> clue.asColumnText()
+}
 
-/** A worn inscription: unmistakably not a `0`, and not a count of anything. */
-private const val MissingClue = "?"
+/** Each line's clue as the gutter shows it right now: the player's printed clue, a placeholder, or (finished) the truth. */
+private fun DailySession.clueTexts(orientation: LineOrientation, restored: Boolean, hidden: String): List<String> =
+    (0 until size).map { index ->
+        when {
+            restored -> orientation.text(challenge.clueFor(orientation, index, corrected = true))
+            challenge.isClueVisible(orientation, index) -> orientation.text(clueAt(orientation, index))
+            else -> hidden
+        }
+    }
+
+/** Every text a line's gutter slot might ever hold, so sizing it reveals nothing. */
+private fun DailyChallenge.gutterTexts(orientation: LineOrientation, hidden: String): List<String> =
+    (0 until size).flatMap { index ->
+        if (isClueVisible(orientation, index)) {
+            listOf(false, true).map { corrected -> orientation.text(clueFor(orientation, index, corrected)) }
+        } else {
+            listOf(hidden)
+        }
+    }
+
+/** Which line's clue a touch landed on: left of the board is a row clue, above it a column clue. */
+private fun BoardLayout.clueLineAt(point: Offset): LineRef? {
+    val withinRows = point.y >= boardRect.top && point.y < boardRect.bottom
+    val withinColumns = point.x >= boardRect.left && point.x < boardRect.right
+    return when {
+        point.x < boardRect.left && withinRows ->
+            LineRef(LineOrientation.ROW, ((point.y - boardRect.top) / cellSize).toInt().coerceIn(0, boardSize - 1))
+        point.y < boardRect.top && withinColumns ->
+            LineRef(LineOrientation.COLUMN, ((point.x - boardRect.left) / cellSize).toInt().coerceIn(0, boardSize - 1))
+        else -> null
+    }
+}
 
 /**
  * One cell for a screen reader. Selecting it only focuses; marking happens
@@ -180,13 +222,15 @@ private const val MissingClue = "?"
 @Composable
 private fun DailyCellNode(session: DailySession, cell: CellCoord, viewModel: DailyDigViewModel) {
     val challenge = session.challenge
-    val missing = stringResource(R.string.daily_clue_missing)
+    val missing = stringResource(
+        if (challenge.kind == ChallengeKind.MIRROR_RELIC) R.string.daily_clue_mirrored else R.string.daily_clue_missing,
+    )
     val label = stringResource(
         R.string.cd_cell,
         cell.y + 1,
         cell.x + 1,
-        if (challenge.isClueVisible(LineOrientation.ROW, cell.y)) challenge.clues.rows[cell.y].spoken() else missing,
-        if (challenge.isClueVisible(LineOrientation.COLUMN, cell.x)) challenge.clues.columns[cell.x].spoken() else missing,
+        if (challenge.isClueVisible(LineOrientation.ROW, cell.y)) session.clueAt(LineOrientation.ROW, cell.y).spoken() else missing,
+        if (challenge.isClueVisible(LineOrientation.COLUMN, cell.x)) session.clueAt(LineOrientation.COLUMN, cell.x).spoken() else missing,
     )
     val mark = stringResource(
         when (session.marks[cell]) {
@@ -203,6 +247,9 @@ private fun DailyCellNode(session: DailySession, cell: CellCoord, viewModel: Dai
     val fill = stringResource(R.string.daily_action_fill)
     val cross = stringResource(R.string.daily_action_cross)
     val clear = stringResource(R.string.daily_action_clear)
+    val flagRow = stringResource(R.string.daily_action_flag_row, cell.y + 1)
+    val flagColumn = stringResource(R.string.daily_action_flag_column, cell.x + 1)
+    val canFlag = session.hasCorruption && session.flaggedLine == null
 
     Box(
         Modifier.semantics {
@@ -214,7 +261,14 @@ private fun DailyCellNode(session: DailySession, cell: CellCoord, viewModel: Dai
                     CustomAccessibilityAction(fill) { viewModel.setMark(cell, CellMark.FILLED); true },
                     CustomAccessibilityAction(cross) { viewModel.setMark(cell, CellMark.CROSSED); true },
                     CustomAccessibilityAction(clear) { viewModel.setMark(cell, CellMark.UNKNOWN); true },
-                )
+                ) + if (canFlag) {
+                    listOf(
+                        CustomAccessibilityAction(flagRow) { viewModel.requestFlag(LineRef(LineOrientation.ROW, cell.y)); true },
+                        CustomAccessibilityAction(flagColumn) { viewModel.requestFlag(LineRef(LineOrientation.COLUMN, cell.x)); true },
+                    )
+                } else {
+                    emptyList()
+                }
             }
         }
     )

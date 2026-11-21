@@ -8,10 +8,12 @@ import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyComposition
 import com.clevercorner.relic.domain.daily.DailySchedule
 import com.clevercorner.relic.domain.daily.LineRef
+import com.clevercorner.relic.domain.daily.MirrorAxis
 import com.clevercorner.relic.domain.daily.Release
 import com.clevercorner.relic.domain.daily.ScheduleEpoch
 import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.LineClue
 import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
@@ -19,7 +21,7 @@ import com.clevercorner.relic.domain.puzzle.PuzzleSolution
 import java.time.LocalDate
 
 /** The only daily bank schema this build understands. */
-const val DAILY_SCHEMA_VERSION = 1
+const val DAILY_SCHEMA_VERSION = 2
 
 /**
  * Maps the wire bank onto validated domain types.
@@ -62,7 +64,7 @@ internal fun DailyBankDto.toDomain(artById: Map<String, ArtAsset>): DailyBank {
             composition = requireNotNull(compositionsById[dto.compositionId]) {
                 "Challenge '${dto.id}' uses unknown composition '${dto.compositionId}'"
             },
-            rules = dto.rules(solution.size),
+            rules = dto.rules.toDomain(dto.id, solution.size),
         )
     }
 
@@ -74,44 +76,44 @@ internal fun DailyBankDto.toDomain(artById: Map<String, ArtAsset>): DailyBank {
     return DailyBank(challenges, schedule)
 }
 
-private fun DailyChallengeDto.rules(size: Int): ChallengeRules {
-    val payloads = listOfNotNull(restoration, sealed, lost)
-    require(payloads.size == 1) { "Challenge '$id' must carry exactly one rules payload" }
-    return when (kind) {
-        "restoration" -> ChallengeRules.Restoration(
-            sketch = parseSketch(requireNotNull(restoration) { "Challenge '$id' lacks its sketch" }, size),
+private fun DailyRulesDto.toDomain(id: String, size: Int): ChallengeRules = when (this) {
+    is DailyRulesDto.Restoration -> ChallengeRules.Restoration(parseSketch(id, sketchRows, size))
+
+    is DailyRulesDto.Sealed -> {
+        require(regionRows.size == size && regionRows.all { it.length == size }) {
+            "Challenge '$id' region map must be ${size}x$size"
+        }
+        ChallengeRules.SealedDiscovery(
+            size = size,
+            regions = regionRows.flatMap { row -> row.map(Char::toString) },
+            initiallyOpen = initialOpen.toSet(),
+            releases = releases.map { release ->
+                require(release.index in 0 until size) { "Challenge '$id' release index out of range" }
+                Release(LineRef(parseAxis(release.axis), release.index), release.region)
+            },
         )
-
-        "sealed_discovery" -> {
-            val dto = requireNotNull(sealed) { "Challenge '$id' lacks its regions" }
-            require(dto.regionRows.size == size && dto.regionRows.all { it.length == size }) {
-                "Challenge '$id' region map must be ${size}x$size"
-            }
-            ChallengeRules.SealedDiscovery(
-                size = size,
-                regions = dto.regionRows.flatMap { row -> row.map(Char::toString) },
-                initiallyOpen = dto.initialOpen.toSet(),
-                releases = dto.releases.map { release ->
-                    require(release.index in 0 until size) { "Challenge '$id' release index out of range" }
-                    Release(LineRef(parseAxis(release.axis), release.index), release.region)
-                },
-            )
-        }
-
-        "lost_records" -> {
-            val dto = requireNotNull(lost) { "Challenge '$id' lacks its lost lines" }
-            ChallengeRules.LostRecords(dto.hiddenRows.toSet(), dto.hiddenColumns.toSet())
-        }
-
-        else -> throw IllegalArgumentException("Challenge '$id' has unknown kind '$kind'")
     }
+
+    is DailyRulesDto.Lost -> ChallengeRules.LostRecords(hiddenRows.toSet(), hiddenColumns.toSet())
+
+    is DailyRulesDto.Mirror -> ChallengeRules.Mirror(
+        when (axis) {
+            "vertical" -> MirrorAxis.VERTICAL
+            else -> throw IllegalArgumentException("Challenge '$id' has unknown mirror axis '$axis'")
+        },
+    )
+
+    is DailyRulesDto.Corrupted -> ChallengeRules.Corrupted(
+        line = LineRef(parseAxis(axis), index),
+        shown = LineClue(shown),
+    )
 }
 
-private fun DailyChallengeDto.parseSketch(dto: RestorationDto, size: Int): PuzzleMarks {
-    require(dto.sketchRows.size == size && dto.sketchRows.all { it.length == size }) {
+private fun parseSketch(id: String, sketchRows: List<String>, size: Int): PuzzleMarks {
+    require(sketchRows.size == size && sketchRows.all { it.length == size }) {
         "Challenge '$id' sketch must be ${size}x$size"
     }
-    val changes = dto.sketchRows.flatMapIndexed { y, row ->
+    val changes = sketchRows.flatMapIndexed { y, row ->
         row.mapIndexedNotNull { x, char ->
             val mark = when (char) {
                 '#' -> CellMark.FILLED
@@ -128,5 +130,5 @@ private fun DailyChallengeDto.parseSketch(dto: RestorationDto, size: Int): Puzzl
 private fun parseAxis(axis: String): LineOrientation = when (axis) {
     "row" -> LineOrientation.ROW
     "column" -> LineOrientation.COLUMN
-    else -> throw IllegalArgumentException("Unknown release axis '$axis'")
+    else -> throw IllegalArgumentException("Unknown line axis '$axis'")
 }

@@ -134,15 +134,12 @@ internal fun KindChip(kind: ChallengeKind, modifier: Modifier = Modifier) {
 private fun KindEmblem(kind: ChallengeKind) {
     val colors = RelicTheme.colors
     val materials = DailyMaterials(colors.digSoil, colors.digStone, colors.gold)
+    val look = kind.presentation()
     Canvas(Modifier.size(EmblemSize)) {
         val rect = Rect(0f, 0f, size.width, size.height)
-        when (kind) {
-            ChallengeKind.RESTORATION -> drawPencil(rect, colors.gold)
-            ChallengeKind.SEALED_DISCOVERY -> drawSediment(rect, materials, 1f)
-            ChallengeKind.LOST_RECORDS -> drawLostMark(rect, colors.gold)
-        }
+        look.emblem(this, rect, colors.gold, materials)
         // A gold keyline so the dark sediment emblem still reads on the chip.
-        if (kind != ChallengeKind.LOST_RECORDS) {
+        if (look.keyline) {
             drawRect(colors.gold.copy(alpha = 0.7f), rect.topLeft, rect.size, style = Stroke(1.dp.toPx()))
         }
     }

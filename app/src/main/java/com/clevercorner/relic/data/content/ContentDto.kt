@@ -111,33 +111,62 @@ data class DailyCompositionDto(
 data class DailyChallengeDto(
     val id: String,
     val contentVersion: Int,
-    /** `restoration`, `sealed_discovery` or `lost_records`. */
-    val kind: String,
     val compositionId: String,
     val title: String,
     val narrative: String,
     val completionNote: String,
     /** Row-major, `'1'` filled and `'0'` empty. */
     val rows: List<String>,
-    /** Exactly one of the three payloads below is present, matching [kind]. */
-    val restoration: RestorationDto? = null,
-    val sealed: SealedDto? = null,
-    val lost: LostDto? = null,
+    /** The twist. Its `type` discriminator is the challenge's kind. */
+    val rules: DailyRulesDto,
 )
 
+/**
+ * What makes a day different, one case per challenge kind. A new kind is a
+ * new case here, one in the mapper and one in `ChallengeKindPresentation`.
+ * An unknown `type` fails the whole bank load with a clear message rather
+ * than drawing a half-understood board.
+ */
 @Serializable
-data class RestorationDto(
-    /** One string per row: `'#'` sketched fill, `'x'` sketched cross, `'.'` no claim. */
-    val sketchRows: List<String>,
-)
+sealed interface DailyRulesDto {
+    @Serializable
+    @SerialName("restoration")
+    data class Restoration(
+        /** One string per row: `'#'` sketched fill, `'x'` sketched cross, `'.'` no claim. */
+        val sketchRows: List<String>,
+    ) : DailyRulesDto
 
-@Serializable
-data class SealedDto(
-    /** One string per row, one region key per cell. */
-    val regionRows: List<String>,
-    val initialOpen: List<String>,
-    val releases: List<ReleaseDto>,
-)
+    @Serializable
+    @SerialName("sealed_discovery")
+    data class Sealed(
+        /** One string per row, one region key per cell. */
+        val regionRows: List<String>,
+        val initialOpen: List<String>,
+        val releases: List<ReleaseDto>,
+    ) : DailyRulesDto
+
+    @Serializable
+    @SerialName("lost_records")
+    data class Lost(
+        val hiddenRows: List<Int> = emptyList(),
+        val hiddenColumns: List<Int> = emptyList(),
+    ) : DailyRulesDto
+
+    /** The hidden column clues are derived from the axis, not stored twice. */
+    @Serializable
+    @SerialName("mirror_relic")
+    data class Mirror(val axis: String) : DailyRulesDto
+
+    /** Only the false clue is stored; the true one is derived from `rows`. */
+    @Serializable
+    @SerialName("corrupted_tablet")
+    data class Corrupted(
+        /** `row` or `column`. */
+        val axis: String,
+        val index: Int,
+        val shown: List<Int>,
+    ) : DailyRulesDto
+}
 
 @Serializable
 data class ReleaseDto(
@@ -145,12 +174,6 @@ data class ReleaseDto(
     val axis: String,
     val index: Int,
     val region: String,
-)
-
-@Serializable
-data class LostDto(
-    val hiddenRows: List<Int> = emptyList(),
-    val hiddenColumns: List<Int> = emptyList(),
 )
 
 @Serializable

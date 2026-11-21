@@ -3,6 +3,7 @@ package com.clevercorner.relic.domain.daily
 import androidx.compose.runtime.Immutable
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.LineClue
 import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
@@ -45,6 +46,10 @@ data class DailySession(
      * after leaving the dig -- unlike hearts, which are per visit.
      */
     val hintsGranted: Int = 0,
+    /** The line a Corrupted Tablet player correctly flagged: its true clue is printed from now on. */
+    val flaggedLine: LineRef? = null,
+    /** Whether the Corrupted Tablet's "the totals disagree" hint has been spent. */
+    val totalsRevealed: Boolean = false,
 ) {
     val size: Int get() = challenge.size
 
@@ -53,6 +58,34 @@ data class DailySession(
     fun withExtraHint(): DailySession = copy(hintsGranted = hintsGranted + 1)
 
     private val sealed get() = challenge.rules as? ChallengeRules.SealedDiscovery
+    private val mirror get() = challenge.rules as? ChallengeRules.Mirror
+    private val corrupted get() = challenge.rules as? ChallengeRules.Corrupted
+
+    /** Whether this dig has a false clue still to be found. */
+    val hasCorruption: Boolean get() = corrupted != null
+
+    /** The clue as printed *for this player right now*: the one clue read everything else goes through. */
+    fun clueAt(orientation: LineOrientation, index: Int): LineClue =
+        challenge.clueFor(orientation, index, corrected = flaggedLine == LineRef(orientation, index))
+
+    /**
+     * Each change plus its mirror twin, on a Mirror Relic; unchanged
+     * otherwise. A cell and its twin always carry one mark, so every write
+     * path (a stroke, a tap, a hint) widens here once instead of each
+     * knowing about the fold.
+     */
+    private fun withTwins(changes: List<MarkChange>): List<MarkChange> {
+        val fold = mirror ?: return changes
+        // A plain member rather than an extension on the list: inside an
+        // extension on List, a bare `size` is the *list's* size, not the board's.
+        return changes.flatMap { change ->
+            val twin = fold.twin(change.cell, size)
+            listOf(change, MarkChange(twin, marks[twin], change.to))
+        }
+    }
+
+    /** The board as it would look with [changes] laid, twins included. For the live stroke preview. */
+    fun previewing(changes: List<MarkChange>): DailySession = copy(marks = marks.with(withTwins(changes)))
 
     fun isAccessible(cell: CellCoord): Boolean =
         sealed?.let { it.regionAt(cell) in openRegions } ?: true
@@ -94,13 +127,13 @@ data class DailySession(
      */
     val satisfiedRows: Set<Int>
         get() = (0 until size).filterTo(mutableSetOf()) { y ->
-            challenge.isClueVisible(LineOrientation.ROW, y) && marks.rowRuns(y) == challenge.clues.rows[y]
+            challenge.isClueVisible(LineOrientation.ROW, y) && marks.rowRuns(y) == clueAt(LineOrientation.ROW, y)
         }
 
     val satisfiedColumns: Set<Int>
         get() = (0 until size).filterTo(mutableSetOf()) { x ->
             challenge.isClueVisible(LineOrientation.COLUMN, x) &&
-                marks.columnRuns(x) == challenge.clues.columns[x]
+                marks.columnRuns(x) == clueAt(LineOrientation.COLUMN, x)
         }
 
     /** The next covering the player can work towards, for the status line and marker. */
@@ -116,7 +149,7 @@ data class DailySession(
      * mark is not a no-op: it adopts the claim as the player's.
      */
     fun applying(changes: List<MarkChange>, asHint: Boolean = false): DailySession {
-        val written = write(changes)
+        val written = write(withTwins(changes))
         if (written === this) return this
         return written.copy(hintsUsed = hintsUsed + if (asHint) 1 else 0).settled()
     }
@@ -128,8 +161,9 @@ data class DailySession(
      * wrong mark can never be what lifts a covering.
      */
     fun placing(changes: List<MarkChange>): Placement {
-        val written = write(changes)
-        val mistakes = changes
+        val widened = withTwins(changes)
+        val written = write(widened)
+        val mistakes = widened
             .filter { isAccessible(it.cell) && disagrees(it.cell, it.to) }
             .mapTo(mutableSetOf()) { it.cell }
         if (written === this && mistakes.isEmpty()) return Placement(this, emptySet())
@@ -190,7 +224,26 @@ data class DailySession(
 
     /** Back to the authored starting state. Assistance history is kept. */
     fun restarted(): DailySession =
-        start(challenge).copy(hintsUsed = hintsUsed, hintsGranted = hintsGranted)
+        start(challenge).copy(hintsUsed = hintsUsed, hintsGranted = hintsGranted, totalsRevealed = totalsRevealed)
+
+    /** A flag on a Corrupted Tablet: [correct] says whether it found the false clue. */
+    data class Flagging(val session: DailySession, val correct: Boolean)
+
+    /**
+     * Accuses [line] of carrying the false clue. Right: its true clue is
+     * printed from now on (and any line that finishes can cross itself).
+     * Wrong: the board is untouched and the caller charges one heart.
+     * `null` when there is nothing to flag: no corruption, or already found.
+     */
+    fun flagging(line: LineRef): Flagging? {
+        val rules = corrupted ?: return null
+        if (flaggedLine != null || line.index !in 0 until size) return null
+        if (line != rules.line) return Flagging(this, correct = false)
+        return Flagging(copy(flaggedLine = line).settled(), correct = true)
+    }
+
+    /** Spends one hint on the "totals disagree" tell. Written down so it is only given once. */
+    fun withTotalsRevealed(): DailySession = copy(hintsUsed = hintsUsed + 1, totalsRevealed = true)
 
     /**
      * Opens every region whose release line is fully accessible, fully
@@ -209,12 +262,12 @@ data class DailySession(
                 val cells = release.line.cells(size)
                 if (!cells.all { rules.regionAt(it) in opened }) continue
                 if (cells.any { marks[it] == CellMark.UNKNOWN }) continue
-                val (runs, clue) = when (release.line.orientation) {
-                    LineOrientation.ROW -> marks.rowRuns(release.line.index) to challenge.clues.rows[release.line.index]
-                    LineOrientation.COLUMN ->
-                        marks.columnRuns(release.line.index) to challenge.clues.columns[release.line.index]
+                val line = release.line
+                val runs = when (line.orientation) {
+                    LineOrientation.ROW -> marks.rowRuns(line.index)
+                    LineOrientation.COLUMN -> marks.columnRuns(line.index)
                 }
-                if (runs != clue) continue
+                if (runs != clueAt(line.orientation, line.index)) continue
                 opened = opened + release.region
                 progressed = true
             }

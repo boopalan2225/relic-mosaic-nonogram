@@ -25,6 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -48,32 +49,6 @@ import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.puzzle.drawCellCross
 import com.clevercorner.relic.ui.puzzle.rememberBoardPalette
 import com.clevercorner.relic.ui.theme.RelicTheme
-
-/**
- * A tiny teaching board, drawn with the live board's own pencil, sediment,
- * cross and frame code so the help shows exactly what the player will see.
- *
- * [rows] is one string per row. Legend: `#` filled, `x` crossed, `.` empty,
- * `P` pencilled fill, `X` pencilled cross, `S` sediment. A clue of `?` is a
- * worn-away inscription. [framedRow] gets the gold "solve this line" frame.
- */
-private class MiniBoard(
-    val rows: List<String>,
-    val rowClues: List<String>,
-    val columnClues: List<String>,
-    val framedRow: Int? = null,
-    val description: String = "",
-)
-
-// A finished 5x5 used throughout, so each diagram builds on the last.
-//   . # # . .   2
-//   # # # # #   5
-//   . # . # .   1 1
-//   . # # # .   3
-//   . . # . .   1
-private val RowClues = listOf("2", "5", "1 1", "3", "1")
-private val ColumnClues = listOf("1", "4", "2\n2", "3", "1")
-private val Solved = listOf(".##..", "#####", ".#.#.", ".###.", "..#..")
 
 /**
  * How to play, as a card the player can skim: four numbered steps, each
@@ -139,9 +114,7 @@ private fun ReadStep() {
         Bullet(stringResource(R.string.daily_help_read_1))
         Bullet(stringResource(R.string.daily_help_read_2))
         Bullet(stringResource(R.string.daily_help_read_3))
-        MiniBoardView(
-            MiniBoard(Solved, RowClues, ColumnClues, description = stringResource(R.string.daily_help_cd_basics)),
-        )
+        MiniBoardView(MiniBoard(Solved, RowClues, ColumnClues, description = R.string.daily_help_cd_basics))
     }
 }
 
@@ -182,15 +155,16 @@ private fun CareStep() {
 
 @Composable
 private fun TwistStep(kind: ChallengeKind) {
+    val twist = kind.presentation()
     StepCard(4, stringResource(R.string.daily_help_twist_title), trailing = { KindChip(kind) }) {
         Text(
-            text = stringResource(kind.twistBody()),
+            text = stringResource(twist.helpBody),
             style = MaterialTheme.typography.bodyMedium,
             color = RelicTheme.colors.textPrimary,
         )
-        MiniBoardView(kind.diagram())
+        MiniBoardView(twist.diagram)
         Text(
-            text = stringResource(kind.twistCaption()),
+            text = stringResource(twist.helpCaption),
             style = MaterialTheme.typography.bodySmall,
             color = RelicTheme.colors.textSecondary,
             modifier = Modifier.fillMaxWidth(),
@@ -271,45 +245,6 @@ private fun LegendRow(icon: @Composable () -> Unit, title: String, body: String)
     }
 }
 
-private fun ChallengeKind.twistBody() = when (this) {
-    ChallengeKind.RESTORATION -> R.string.daily_help_restoration
-    ChallengeKind.SEALED_DISCOVERY -> R.string.daily_help_sealed
-    ChallengeKind.LOST_RECORDS -> R.string.daily_help_lost
-}
-
-private fun ChallengeKind.twistCaption() = when (this) {
-    ChallengeKind.RESTORATION -> R.string.daily_help_restoration_caption
-    ChallengeKind.SEALED_DISCOVERY -> R.string.daily_help_sealed_caption
-    ChallengeKind.LOST_RECORDS -> R.string.daily_help_lost_caption
-}
-
-@Composable
-private fun ChallengeKind.diagram(): MiniBoard = when (this) {
-    // Row 2 is clued 5, so the pencilled cross in it is plainly wrong.
-    ChallengeKind.RESTORATION -> MiniBoard(
-        rows = listOf(".P...", "##X##", ".....", ".....", "....."),
-        rowClues = RowClues,
-        columnClues = ColumnClues,
-        framedRow = 1,
-        description = stringResource(R.string.daily_help_cd_restoration),
-    )
-
-    ChallengeKind.SEALED_DISCOVERY -> MiniBoard(
-        rows = listOf(".##..", "#####", ".#.#.", "SSSSS", "SSSSS"),
-        rowClues = RowClues,
-        columnClues = ColumnClues,
-        framedRow = 2,
-        description = stringResource(R.string.daily_help_cd_sealed),
-    )
-
-    ChallengeKind.LOST_RECORDS -> MiniBoard(
-        rows = Solved,
-        rowClues = RowClues,
-        columnClues = listOf("1", "4", "?", "3", "?"),
-        description = stringResource(R.string.daily_help_cd_lost),
-    )
-}
-
 @Composable
 private fun MiniBoardView(board: MiniBoard) {
     val palette = rememberBoardPalette()
@@ -318,12 +253,14 @@ private fun MiniBoardView(board: MiniBoard) {
     val clue = MaterialTheme.typography.labelMedium.copy(color = palette.clueInk, textAlign = TextAlign.Center)
     val missing = clue.copy(color = palette.frame, fontStyle = FontStyle.Italic)
     val materials = DailyMaterials(colors.digSoil, colors.digStone, palette.cross)
+    val columns = board.rows.first().length
+    val description = stringResource(board.description)
 
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
         Canvas(
             Modifier
-                .size(BoardWidth, BoardHeight)
-                .semantics { contentDescription = board.description },
+                .size(GutterLeft + CellSize * columns, GutterTop + CellSize * board.rows.size)
+                .semantics { contentDescription = description },
         ) {
             val cell = CellSize.toPx()
             val left = GutterLeft.toPx()
@@ -332,11 +269,11 @@ private fun MiniBoardView(board: MiniBoard) {
             fun rect(x: Int, y: Int) = Rect(left + x * cell, top + y * cell, left + (x + 1) * cell, top + (y + 1) * cell)
 
             board.rowClues.forEachIndexed { y, text ->
-                val m = measurer.measure(text, if (text == "?") missing else clue)
+                val m = measurer.measure(text, if (text == MissingClue || text == MirroredClue) missing else clue)
                 drawText(m, topLeft = Offset(left - pad - m.size.width, top + y * cell + (cell - m.size.height) / 2f))
             }
             board.columnClues.forEachIndexed { x, text ->
-                val m = measurer.measure(text, if (text == "?") missing else clue)
+                val m = measurer.measure(text, if (text == MissingClue || text == MirroredClue) missing else clue)
                 drawText(m, topLeft = Offset(left + x * cell + (cell - m.size.width) / 2f, top - pad - m.size.height))
             }
 
@@ -356,6 +293,17 @@ private fun MiniBoardView(board: MiniBoard) {
                 }
             }
 
+            board.foldAfterColumn?.let { after ->
+                val x = left + after * cell
+                drawLine(
+                    color = palette.frame,
+                    start = Offset(x, top - cell * 0.1f),
+                    end = Offset(x, top + board.rows.size * cell + cell * 0.1f),
+                    strokeWidth = cell * 0.08f,
+                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(cell * 0.2f, cell * 0.14f)),
+                )
+            }
+
             board.framedRow?.let { y ->
                 val frame = Rect(left, top + y * cell, left + board.rows[y].length * cell, top + (y + 1) * cell)
                 drawLineFrame(frame.deflate(cell * 0.06f), cell, palette.frame)
@@ -367,5 +315,3 @@ private fun MiniBoardView(board: MiniBoard) {
 private val CellSize = 32.dp
 private val GutterLeft = 36.dp
 private val GutterTop = 44.dp
-private val BoardWidth = GutterLeft + CellSize * 5
-private val BoardHeight = GutterTop + CellSize * 5

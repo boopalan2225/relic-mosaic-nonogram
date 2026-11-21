@@ -21,6 +21,7 @@ import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailyHint
 import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.daily.DailyStroke
+import com.clevercorner.relic.domain.daily.LineRef
 import com.clevercorner.relic.domain.daily.nextHint
 import com.clevercorner.relic.domain.model.todayEpochDay
 import com.clevercorner.relic.domain.puzzle.CellMark
@@ -59,6 +60,10 @@ enum class DailyPhase {
 @Immutable
 data class OtherDig(val key: String, val title: String, val epochDay: Long)
 
+/** What a Corrupted Tablet flag just found out: [found] is whether [line] held the false clue. */
+@Immutable
+data class FlagNotice(val line: LineRef, val found: Boolean)
+
 /** Developer-only: which of the bank's challenges is being previewed. */
 @Immutable
 data class DevPreview(val position: Int, val total: Int)
@@ -75,6 +80,10 @@ data class DailyDigUiState(
     val focusedCell: CellCoord? = null,
     val hint: DailyHint? = null,
     val hintCells: List<CellCoord> = emptyList(),
+    /** Corrupted Tablet: a clue the player tapped, awaiting their "flag it?" confirmation. */
+    val pendingFlag: LineRef? = null,
+    /** Corrupted Tablet: the outcome of the last confirmed flag, until dismissed. */
+    val flagNotice: FlagNotice? = null,
     /** A covered cell was touched: explain its release, mark nothing. */
     val coverTouched: Boolean = false,
     val record: DailyRecordDto? = null,
@@ -359,7 +368,7 @@ class DailyDigViewModel(
         val current = stroke ?: return
         _state.update {
             it.copy(
-                session = base.copy(marks = base.marks.with(current.changes)),
+                session = base.previewing(current.changes),
                 focusedCell = current.lastPainted,
                 coverTouched = false,
             )
@@ -392,7 +401,9 @@ class DailyDigViewModel(
         val now = _state.value
         if (now.phase != DailyPhase.PLAYING || now.saveFailed || now.unreadableSave) return
         cancelStroke()
-        _state.update { it.copy(livesRemaining = LIFE_BUDGET, blunderCells = emptySet()) }
+        _state.update {
+            it.copy(livesRemaining = LIFE_BUDGET, blunderCells = emptySet(), pendingFlag = null, flagNotice = null)
+        }
         commit(base.restarted())
     }
 
@@ -429,9 +440,10 @@ class DailyDigViewModel(
         val hint = base.nextHint()
         val cells = when (hint) {
             is DailyHint.Explained -> hint.deduction.cells
-            DailyHint.Nothing -> emptyList()
+            is DailyHint.TotalsDisagree, DailyHint.Nothing -> emptyList()
         }
         _state.update { it.copy(hint = hint, hintCells = cells) }
+        if (hint is DailyHint.TotalsDisagree) commit(base.withTotalsRevealed(), keepHint = true)
         if (hint is DailyHint.Explained) {
             val changes = hint.deduction.cells.map { MarkChange(it, base.marks[it], hint.deduction.mark) }
             commit(base.applying(changes, asHint = true), keepHint = true)
@@ -439,7 +451,36 @@ class DailyDigViewModel(
     }
 
     fun dismissHint() {
-        _state.update { it.copy(hint = null, hintCells = emptyList(), coverTouched = false) }
+        _state.update { it.copy(hint = null, hintCells = emptyList(), flagNotice = null, coverTouched = false) }
+    }
+
+    // ---- Corrupted Tablet: flagging a clue ---------------------------------
+
+    /** A clue was tapped: ask first, because a wrong flag costs a heart. Ignored when there is nothing to flag. */
+    fun requestFlag(line: LineRef) {
+        val base = committed ?: return
+        if (!_state.value.canPlay || !base.hasCorruption || base.flaggedLine != null) return
+        cancelStroke()
+        _state.update { it.copy(pendingFlag = line) }
+    }
+
+    fun cancelFlag() {
+        _state.update { it.copy(pendingFlag = null) }
+    }
+
+    /** Right: the true clue is restored. Wrong: one heart, and the board is untouched. */
+    fun confirmFlag() {
+        val line = _state.value.pendingFlag ?: return
+        _state.update { it.copy(pendingFlag = null) }
+        val base = committed ?: return
+        if (!_state.value.canPlay) return
+        val flagging = base.flagging(line) ?: return
+        if (flagging.correct) {
+            commit(flagging.session)
+            _state.update { it.copy(flagNotice = FlagNotice(line, found = true)) }
+        } else {
+            _state.update { it.copy(livesRemaining = it.livesRemaining - 1, flagNotice = FlagNotice(line, found = false)) }
+        }
     }
 
     // ---- Commit and persistence --------------------------------------------
@@ -463,6 +504,7 @@ class DailyDigViewModel(
                 markTicks = it.markTicks + 1,
                 hint = if (keepHint) it.hint else null,
                 hintCells = if (keepHint) it.hintCells else emptyList(),
+                flagNotice = if (keepHint) it.flagNotice else null,
                 livesRemaining = it.livesRemaining - if (mistakes.isEmpty()) 0 else 1,
                 blunderCells = mistakes,
                 coverTouched = false,

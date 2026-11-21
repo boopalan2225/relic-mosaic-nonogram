@@ -19,7 +19,6 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.art.UvRect
-import com.clevercorner.relic.domain.daily.ChallengeKind
 import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.ui.art.cropArtwork
 import com.clevercorner.relic.ui.art.drawArtwork
@@ -57,12 +56,3 @@ internal fun CompositionThumbnail(
         clipRect { drawArtwork(image, cropArtwork(art.size, crop, target)) }
     }
 }
-
-@Composable
-internal fun ChallengeKind.label(): String = stringResource(
-    when (this) {
-        ChallengeKind.RESTORATION -> R.string.daily_kind_restoration
-        ChallengeKind.SEALED_DISCOVERY -> R.string.daily_kind_sealed
-        ChallengeKind.LOST_RECORDS -> R.string.daily_kind_lost
-    }
-)

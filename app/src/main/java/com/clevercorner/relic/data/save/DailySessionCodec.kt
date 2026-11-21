@@ -3,6 +3,8 @@ package com.clevercorner.relic.data.save
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.daily.DailyChallenge
 import com.clevercorner.relic.domain.daily.DailySession
+import com.clevercorner.relic.domain.daily.LineRef
+import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
 
 /**
@@ -33,6 +35,8 @@ object DailySessionCodec {
         paintMode = paintMode,
         hintsUsed = session.hintsUsed,
         hintsGranted = session.hintsGranted,
+        flaggedLine = session.flaggedLine?.let { "${it.orientation.name}:${it.index}" },
+        totalsRevealed = session.totalsRevealed,
         startedAtMillis = startedAtMillis,
     )
 
@@ -43,6 +47,7 @@ object DailySessionCodec {
         if (dto.sketch.length != size * size || dto.sketch.any { it != '0' && it != '1' }) return null
         val sketch = dto.sketch.indices.filter { dto.sketch[it] == '1' }
             .mapTo(mutableSetOf()) { CellCoord(it % size, it / size) }
+        val flagged = dto.flaggedLine?.let { encoded -> parseLine(encoded, size) ?: return null }
         return DailySession(
             challenge = challenge,
             marks = marks,
@@ -50,6 +55,14 @@ object DailySessionCodec {
             openRegions = dto.openRegions.toSet(),
             hintsUsed = dto.hintsUsed,
             hintsGranted = dto.hintsGranted,
+            flaggedLine = flagged,
+            totalsRevealed = dto.totalsRevealed,
         )
+    }
+
+    private fun parseLine(encoded: String, size: Int): LineRef? {
+        val (name, index) = encoded.split(':').takeIf { it.size == 2 } ?: return null
+        val orientation = LineOrientation.entries.firstOrNull { it.name == name } ?: return null
+        return index.toIntOrNull()?.takeIf { it in 0 until size }?.let { LineRef(orientation, it) }
     }
 }

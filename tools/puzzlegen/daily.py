@@ -1,279 +1,158 @@
-"""Daily Dig challenge bank: authors and admits the launch challenges.
+"""Daily Dig challenge bank: authors and admits every challenge.
 
 Tooling, not shipped code. Writes `app/src/main/assets/content/daily/daily_bank.json`
-and refuses to write anything if a single challenge fails admission.
+(schema v2) and refuses to write anything if a single challenge fails admission.
 
-Admission follows docs/DAILY-DIG-CHALLENGES.md section 22. Each board must be
+Five kinds rotate (docs/DAILY-DIG-FIVE-CHALLENGES.md). Each board must be
 solvable by line deduction from the information the player actually has --
 which also proves the solution unique under that information -- and:
 
 - Restoration Day: the clues alone suffice; the sketch mixes true and false
-  claims, false ones of both kinds, and every false claim sits on a cell the
-  opening pass decides, so the conflict surfaces early rather than at the end.
+  claims, false ones of both kinds, each on a cell the opening pass decides.
 - Sealed Discovery: each release line is decidable using only the cells open
   at that stage, so no stage ever needs a covered cell marked.
 - Lost Records: still fully solvable with the hidden clues removed entirely,
-  all of them on one axis (a lost row and a lost column would leave their
-  crossing cell unconstrained, so no such board can be unique).
+  all of them on one axis.
+- Mirror Relic: symmetric, solvable with the mirror rule but *not* without it
+  (the right-hand column clues are not printed).
+- Corrupted Tablet: the printed clues have no solution, and exactly one
+  single-clue removal repairs them back to the true board.
+
+New boards are also kept at least MIN_DISTANCE cells away from every regular
+puzzle and every earlier daily board, rotated or mirrored, so no level is a
+disguised copy of another.
 
 Deterministic: every random choice is seeded from the challenge id, so a rerun
-writes the same bank. Usage: `python3 tools/puzzlegen/daily.py`.
+writes the same bank. The nine launch challenges are never regenerated
+differently. Usage: `python3 tools/puzzlegen/daily.py`.
 """
 
 from __future__ import annotations
 
+import glob
 import json
 import random
 from datetime import date
 from pathlib import Path
 
-from generate import is_interesting
-from nonogram import _fits, clues_for_grid, count_solutions, placements
+import daily_kinds as kinds
+from daily_content import (
+    ART, COMPLETIONS, COMPOSITIONS, KIND_ORDER, KIND_SLUG, LAUNCH_CHALLENGES, NARRATIVES, TITLES,
+)
+from daily_solver import SIZE, candidates, mirror_candidates
 
-SIZE = 10
 ROOT = Path(__file__).resolve().parents[2]
-OUTPUT = ROOT / "app/src/main/assets/content/daily/daily_bank.json"
-MAX_ATTEMPTS = 20_000
-BASE_ROUNDS = (3, 6)
-SCHEMA_VERSION = 1
+CONTENT = ROOT / "app/src/main/assets/content"
+OUTPUT = CONTENT / "daily/daily_bank.json"
+SCHEMA_VERSION = 2
 
-# Source sizes, copied from content/manifest.json. Crops are checked against
-# them so a "square" crop is square in source pixels, not just in UV space.
-ART = {
-    "amphora_olive": (1024, 1536),
-    "galley_harbor": (1374, 1145),
-    "dolphins_courtyard": (1254, 1254),
-    "lotus_nile": (1145, 1374),
-    "bowl_stags": (1254, 1254),
-    "muse_laurel": (1254, 1254),
-}
+# How many generated days follow the launch nine, and when they begin. The
+# launch epoch covers 2026-11-16 .. 2026-11-24 once; a bank update appends an
+# epoch that starts in the future, so no date already handed out changes.
+GENERATED_DAYS = 50
+LAUNCH_START = "2026-11-16"
+GENERATED_START = "2026-11-25"
+CROP_STRIDE = 7  # coprime with the crop count, so consecutive days jump across the art
 
-# (id, art, left, top, width-as-u, subject, note). Height is derived so the
-# crop is square in source pixels -- the board is square and art never stretches.
-COMPOSITIONS = [
-    ("olive_harvest", "amphora_olive", 0.186, 0.260, 0.664,
-     "The olive harvest", "Two figures gather olives beneath a painted tree."),
-    ("amphora_neck", "amphora_olive", 0.117, 0.078, 0.762,
-     "Neck and handles", "Lotus buds and a running scroll crown the vessel."),
-    ("galley_sail", "galley_harbor", 0.088, 0.047, 0.742,
-     "The galley under sail", "Oars out and sail full, bound for the harbour."),
-    ("harbour_temple", "galley_harbor", 0.625, 0.141, 0.371,
-     "The harbour temple", "Columns and cypress above the harbour wall."),
-    ("two_dolphins", "dolphins_courtyard", 0.117, 0.078, 0.781,
-     "Two dolphins", "A pair of dolphins leaping through curling waves."),
-    ("lotus_offering", "lotus_nile", 0.508, 0.374, 0.410,
-     "The lotus offering", "A blue lotus raised above the river."),
-    ("queen_profile", "lotus_nile", 0.117, 0.130, 0.547,
-     "A royal profile", "A queen in a striped headdress, crowned by a cobra."),
-    ("leaping_stags", "bowl_stags", 0.129, 0.078, 0.742,
-     "Leaping stags", "Two stags in full stride around a painted bowl."),
-    ("laurel_crown", "muse_laurel", 0.176, 0.117, 0.605,
-     "The laurel crown", "Golden laurel leaves set in a muse's hair."),
-]
-
-CHALLENGES = [
-    dict(id="restoration-001", kind="restoration", composition="olive_harvest",
-         title="An Uncertain Sketch",
-         narrative="The first survey misplaced a few marks. The surviving clues can set it right.",
-         completion="The harvest scene, restored from a careless first survey."),
-    dict(id="sealed-001", kind="sealed_discovery", composition="galley_sail", axis="row",
-         title="Beneath the Harbour Floor",
-         narrative="Hardened sediment covers the lower trench. Record the exposed edge to loosen it.",
-         completion="Sail and oars, freed from the harbour silt."),
-    dict(id="lost-001", kind="lost_records", composition="two_dolphins",
-         title="The Salt-Worn Tablet",
-         narrative="Salt has erased part of the inscription. The surviving records still tell the whole story.",
-         completion="The courtyard dolphins, recovered from a damaged record."),
-    dict(id="restoration-002", kind="restoration", composition="leaping_stags",
-         title="The Apprentice's Tracing",
-         narrative="An apprentice traced this frieze in a hurry. Some strokes are true; some are not.",
-         completion="The stags run again, their tracing corrected."),
-    dict(id="sealed-002", kind="sealed_discovery", composition="queen_profile", axis="column",
-         title="The Buried Chamber",
-         narrative="Packed earth hides the far side of the chamber. Clear the exposed edge to open the way.",
-         completion="A royal profile, brought out of the dark."),
-    dict(id="lost-002", kind="lost_records", composition="laurel_crown",
-         title="A Weathered Ledger",
-         narrative="Rain wore away several lines of the record. What survives is enough.",
-         completion="The laurel crown, its ledger made whole."),
-    dict(id="restoration-003", kind="restoration", composition="amphora_neck",
-         title="Second Opinions",
-         narrative="Two surveyors disagreed about this vessel. Their pencilled marks still sit on the grid.",
-         completion="The vessel's crown, settled at last."),
-    dict(id="sealed-003", kind="sealed_discovery", composition="harbour_temple", axis="row",
-         title="Under the Temple Steps",
-         narrative="Fallen stone covers the lower steps. Each recorded course loosens the next.",
-         completion="The harbour temple, standing clear of the rubble."),
-    dict(id="lost-003", kind="lost_records", composition="lotus_offering",
-         title="Fragments of the Lotus Hymn",
-         narrative="Only parts of the hymn's tally survive. Follow the crossings to recover the rest.",
-         completion="The lotus offering, its hymn recovered."),
-]
-
-# Epochs never remap the past: a bank update appends an epoch that starts in
-# the future, and every earlier date keeps the challenge it was given.
-SCHEDULE = {
-    "version": 1,
-    "epochs": [{"start": "2026-11-16", "challengeIds": [c["id"] for c in CHALLENGES]}],
-}
-
-# Sealed Discovery stages: three bands across the board, opened in order.
-BANDS = (range(0, 3), range(3, 7), range(7, 10))
-REGION_KEYS = "abc"
+# Two boards closer than this many cells (of 100) read as the same level.
+MIN_DISTANCE = 20
 
 
-def deduce(columns, rows, writable=None, grid=None):
-    """Line deduction. A `None` clue is lost and constrains nothing.
+# ---- Board distance -------------------------------------------------------
 
-    `writable` limits which cells may be decided -- a covered cell stays
-    unknown however obvious it is, because the player cannot mark it.
-    Returns (grid, rounds, round_each_cell_was_decided) or grid=None on a
-    contradiction.
-    """
-    grid = [row[:] for row in grid] if grid else [[None] * SIZE for _ in range(SIZE)]
-    decided: dict[tuple[int, int], int] = {}
-    rounds = 0
-    while True:
-        changed = False
-        for horizontal in (True, False):
-            for index in range(SIZE):
-                clue = rows[index] if horizontal else columns[index]
-                if clue is None:
-                    continue
-                cells = [(k, index) if horizontal else (index, k) for k in range(SIZE)]
-                known = [grid[y][x] for x, y in cells]
-                options = [p for p in placements(clue, SIZE) if _fits(p, known)]
-                if not options:
-                    return None, rounds, decided
-                for k, (x, y) in enumerate(cells):
-                    if known[k] is not None or (writable and not writable[y][x]):
-                        continue
-                    values = {option[k] for option in options}
-                    if len(values) == 1:
-                        grid[y][x] = values.pop()
-                        decided[(x, y)] = rounds
-                        changed = True
-        if not changed:
-            return grid, rounds, decided
-        rounds += 1
+def _bits(rows) -> int:
+    value = 0
+    for row in rows:
+        for cell in row:
+            value = (value << 1) | int(cell)
+    return value
 
 
-def candidates(rng: random.Random):
-    """Base boards: interesting, fully deducible, unique, moderately demanding."""
-    for _ in range(MAX_ATTEMPTS):
-        density = rng.uniform(0.45, 0.60)
-        grid = [[1 if rng.random() < density else 0 for _ in range(SIZE)] for _ in range(SIZE)]
-        if not is_interesting(grid):
-            continue
-        columns, rows = clues_for_grid(grid)
-        solved, rounds, decided = deduce(columns, rows)
-        if solved != grid or not BASE_ROUNDS[0] <= rounds <= BASE_ROUNDS[1]:
-            continue
-        if count_solutions(columns, rows, SIZE) != 1:
-            raise AssertionError("Deduction solved a board exhaustive search calls ambiguous")
-        yield grid, columns, rows, decided, rounds
-    raise RuntimeError("No admissible base board within the attempt budget")
+def _transforms(grid):
+    """The eight rotations and mirror images of a square grid."""
+    size = len(grid)
+    results = []
+    current = [list(row) for row in grid]
+    for _ in range(4):
+        results.append(current)
+        results.append([row[::-1] for row in current])
+        current = [[current[size - 1 - x][y] for x in range(size)] for y in range(size)]
+    return results
 
 
-def restoration(rng, grid, decided):
-    early = sorted(cell for cell, found in decided.items() if found == 0)
-    if len(early) < 8:
-        return None
-    for _ in range(50):
-        wrong = rng.sample(early, 4)
-        right = rng.sample(sorted(set(decided) - set(wrong)), 6)
-        sketch = [["."] * SIZE for _ in range(SIZE)]
-        for x, y in right:
-            sketch[y][x] = "#" if grid[y][x] else "x"
-        for x, y in wrong:
-            sketch[y][x] = "x" if grid[y][x] else "#"
-        if {sketch[y][x] for x, y in wrong} == {"#", "x"}:
-            return {"sketchRows": ["".join(row) for row in sketch]}
-    return None
+def too_close(grid, known: list[int]) -> bool:
+    """Whether `grid`, in any orientation, is within MIN_DISTANCE cells of a known board."""
+    variants = {_bits(t) for t in _transforms(grid)}
+    return any(bin(v ^ k).count("1") < MIN_DISTANCE for v in variants for k in known)
 
 
-def sealed(grid, columns, rows, axis):
-    def band_of(x, y):
-        position = y if axis == "row" else x
-        return next(i for i, band in enumerate(BANDS) if position in band)
-
-    def resolved(state, index):
-        line = state[index] if axis == "row" else [state[y][index] for y in range(SIZE)]
-        return None not in line
-
-    clues = rows if axis == "row" else columns
-    state, open_bands, releases = None, {0}, []
-    for stage in range(len(BANDS)):
-        writable = [[band_of(x, y) in open_bands for x in range(SIZE)] for y in range(SIZE)]
-        state, _, _ = deduce(columns, rows, writable, state)
-        if state is None:
-            return None
-        if stage == len(BANDS) - 1:
-            break
-        # Prefer the line nearest the covering: "record the exposed edge".
-        trigger = next(
-            (i for i in reversed(BANDS[stage]) if clues[i] and resolved(state, i)), None
-        )
-        if trigger is None:
-            return None
-        releases.append({"axis": axis, "index": trigger, "region": REGION_KEYS[stage + 1]})
-        open_bands.add(stage + 1)
-    if state != grid:
-        return None
-    region_rows = [
-        "".join(REGION_KEYS[band_of(x, y)] for x in range(SIZE)) for y in range(SIZE)
-    ]
-    return {"regionRows": region_rows, "initialOpen": ["a"], "releases": releases}
+def regular_boards() -> list[int]:
+    boards = []
+    for path in sorted(glob.glob(str(CONTENT / "puzzles/*.json"))):
+        for puzzle in json.loads(Path(path).read_text())["puzzles"]:
+            boards.append(_bits([[c for c in row] for row in puzzle["rows"]]))
+    return boards
 
 
-def lost(rng, grid, columns, rows):
-    # All lost lines lie on one axis. Losing a row *and* a column leaves the
-    # cell where they cross constrained by nothing at all, so the board can
-    # never be unique -- not a tuning problem, a hard rule.
-    axis = rng.choice(("row", "column"))
-    clues = rows if axis == "row" else columns
-    lines = [i for i in range(SIZE) if clues[i]]
-    # Prefer three lost lines, accept two.
-    for count in (3, 2):
-        for _ in range(150):
-            hidden = sorted(rng.sample(lines, count))
-            hidden_rows = hidden if axis == "row" else []
-            hidden_columns = hidden if axis == "column" else []
-            solved, _, _ = deduce(
-                [None if i in hidden_columns else c for i, c in enumerate(columns)],
-                [None if i in hidden_rows else c for i, c in enumerate(rows)],
-            )
-            if solved == grid:
-                return {"hiddenRows": hidden_rows, "hiddenColumns": hidden_columns}
-    return None
+# ---- Authoring ------------------------------------------------------------
 
-
-def author(spec: dict) -> dict:
+def author(spec: dict, known: list[int], gated: bool) -> dict:
     rng = random.Random(f"relic-daily:{spec['id']}")
-    for grid, columns, rows, decided, rounds in candidates(rng):
-        if spec["kind"] == "restoration":
-            rules = restoration(rng, grid, decided)
-        elif spec["kind"] == "sealed_discovery":
-            rules = sealed(grid, columns, rows, spec["axis"])
+    kind = spec["kind"]
+    source = mirror_candidates(rng) if kind == "mirror_relic" else candidates(rng)
+    for grid, columns, rows, decided, rounds in source:
+        if gated and too_close(grid, known):
+            continue
+        if kind == "restoration":
+            rules = kinds.restoration(rng, grid, decided)
+        elif kind == "sealed_discovery":
+            rules = kinds.sealed(grid, columns, rows, spec["axis"])
+        elif kind == "lost_records":
+            rules = kinds.lost(rng, grid, columns, rows)
+        elif kind == "mirror_relic":
+            rules = kinds.mirror()
+        elif kind == "corrupted_tablet":
+            rules = kinds.corrupted(rng, grid, columns, rows)
         else:
-            rules = lost(rng, grid, columns, rows)
+            raise ValueError(f"{spec['id']}: unknown kind {kind}")
         if rules is None:
             continue
-        key = {"restoration": "restoration", "sealed_discovery": "sealed",
-               "lost_records": "lost"}[spec["kind"]]
+        known.append(_bits(grid))
         return {
             "id": spec["id"],
             "contentVersion": 1,
-            "kind": spec["kind"],
             "compositionId": spec["composition"],
             "title": spec["title"],
             "narrative": spec["narrative"],
             "completionNote": spec["completion"],
             "rows": ["".join(str(cell) for cell in row) for row in grid],
             "rounds": rounds,
-            key: rules,
+            "rules": rules,
         }
     raise RuntimeError(f"{spec['id']}: no admissible board")
+
+
+def generated_specs() -> list[dict]:
+    """The days after launch: five kinds in rotation, each on its own crop."""
+    specs = []
+    for day in range(GENERATED_DAYS):
+        kind = KIND_ORDER[day % len(KIND_ORDER)]
+        nth = day // len(KIND_ORDER)
+        # Restoration, Sealed and Lost already own 001-003 from launch.
+        number = nth + (4 if kind in ("restoration", "sealed_discovery", "lost_records") else 1)
+        composition = COMPOSITIONS[(day * CROP_STRIDE) % len(COMPOSITIONS)]
+        subject = composition[5]
+        lower = subject[0].lower() + subject[1:]
+        specs.append(dict(
+            id=f"{KIND_SLUG[kind]}-{number:03d}",
+            kind=kind,
+            composition=composition[0],
+            axis="row" if nth % 2 == 0 else "column",
+            title=TITLES[kind][nth % len(TITLES[kind])],
+            narrative=NARRATIVES[kind][(nth + day) % len(NARRATIVES[kind])].format(s=lower),
+            completion=COMPLETIONS[kind][(nth * 2 + day) % len(COMPLETIONS[kind])].format(S=subject),
+        ))
+    return specs
 
 
 def composition(entry) -> dict:
@@ -288,30 +167,47 @@ def composition(entry) -> dict:
 
 def main() -> None:
     compositions = [composition(entry) for entry in COMPOSITIONS]
-    known = {c["id"] for c in compositions}
-    ids = [c["id"] for c in CHALLENGES]
+    known_compositions = {c["id"] for c in compositions}
+    if len(known_compositions) != len(compositions):
+        raise ValueError("Duplicate composition ids")
+
+    launch = LAUNCH_CHALLENGES
+    generated = generated_specs()
+    specs = launch + generated
+    ids = [spec["id"] for spec in specs]
     if len(set(ids)) != len(ids):
         raise ValueError("Duplicate challenge ids")
-    for spec in CHALLENGES:
-        if spec["composition"] not in known:
+    for spec in specs:
+        if spec["composition"] not in known_compositions:
             raise ValueError(f"{spec['id']}: unknown composition {spec['composition']}")
-    for epoch in SCHEDULE["epochs"]:
-        date.fromisoformat(epoch["start"])
-        if set(epoch["challengeIds"]) - set(ids):
-            raise ValueError("Schedule references an unknown challenge")
 
-    challenges = [author(spec) for spec in CHALLENGES]
+    # Launch boards are authored first, ungated: they must stay exactly as shipped.
+    known = regular_boards()
+    challenges = [author(spec, known, gated=False) for spec in launch]
+    challenges += [author(spec, known, gated=True) for spec in generated]
+
     bank = {
         "schemaVersion": SCHEMA_VERSION,
         "boardSize": SIZE,
         "compositions": compositions,
         "challenges": challenges,
-        "schedule": SCHEDULE,
+        "schedule": {
+            "version": 1,
+            "epochs": [
+                {"start": LAUNCH_START, "challengeIds": [spec["id"] for spec in launch]},
+                {"start": GENERATED_START, "challengeIds": [spec["id"] for spec in generated]},
+            ],
+        },
     }
+    date.fromisoformat(LAUNCH_START)
+    date.fromisoformat(GENERATED_START)
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_text(json.dumps(bank, indent=1) + "\n")
-    for challenge in challenges:
-        print(f"{challenge['id']:<16} {challenge['kind']:<17} rounds={challenge['rounds']}")
+
+    for kind in KIND_ORDER:
+        count = sum(1 for c in challenges if c["rules"]["type"] == kind)
+        print(f"{kind:<18} {count:>3} challenges")
+    print(f"{len(challenges)} challenges, {len(compositions)} crops")
     print(f"wrote {OUTPUT.relative_to(ROOT)} ({OUTPUT.stat().st_size} bytes)")
 
 

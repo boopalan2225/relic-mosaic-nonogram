@@ -162,6 +162,9 @@ fun DailyDigScreen(
             onDismiss = { confirmRestart = false },
         )
     }
+    state.pendingFlag?.let { line ->
+        FlagClueDialog(line = line, onConfirm = viewModel::confirmFlag, onDismiss = viewModel::cancelFlag)
+    }
 }
 
 /** "Fri 20 Nov": the date this dig belongs to. Null before a dig is open. */

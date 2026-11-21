@@ -4,6 +4,7 @@ import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.UvRect
 import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.domain.puzzle.CellMark
+import com.clevercorner.relic.domain.puzzle.LineClue
 import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.domain.puzzle.PuzzleClues
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
@@ -14,11 +15,18 @@ import com.clevercorner.relic.domain.puzzle.deriveClues
  * The Daily Dig: one curated excavation a day, each with a twist on the
  * familiar nonogram. See `docs/DAILY-DIG-CHALLENGES.md`.
  *
- * Three concrete rule types and no registry, on purpose (section 10): a
- * sealed family is the smallest thing that lets a fourth twist arrive as a
- * new case the compiler then forces every `when` to handle.
+ * Concrete rule types and no registry, on purpose (section 10): a sealed
+ * family is the smallest thing that lets another twist arrive as a new case
+ * the compiler then forces every `when` to handle. Per-kind *presentation*
+ * lives in one place, `ui/daily/ChallengeKindPresentation.kt`.
  */
-enum class ChallengeKind { RESTORATION, SEALED_DISCOVERY, LOST_RECORDS }
+enum class ChallengeKind {
+    RESTORATION,
+    SEALED_DISCOVERY,
+    LOST_RECORDS,
+    MIRROR_RELIC,
+    CORRUPTED_TABLET,
+}
 
 /**
  * A deliberately framed detail of an existing painting.
@@ -98,7 +106,34 @@ sealed interface ChallengeRules {
     ) : ChallengeRules {
         override val kind get() = ChallengeKind.LOST_RECORDS
     }
+
+    /**
+     * A relic folded down the middle: the answer is its own mirror image, so
+     * a cell and its [twin] always carry the same mark and the board writes
+     * both at once. Column clues on the far side of the fold are implied by
+     * their twins and so are not printed (see [isPrinted]).
+     */
+    data class Mirror(val axis: MirrorAxis) : ChallengeRules {
+        override val kind get() = ChallengeKind.MIRROR_RELIC
+
+        fun twin(cell: CellCoord, size: Int): CellCoord = CellCoord(size - 1 - cell.x, cell.y)
+
+        fun isPrinted(orientation: LineOrientation, index: Int, size: Int): Boolean =
+            orientation == LineOrientation.ROW || index < size / 2
+    }
+
+    /**
+     * One clue is printed wrong. [shown] is what the tablet says on [line];
+     * the truth is whatever the answer derives. Flagging the line restores
+     * the true clue (see `DailySession.flagging`).
+     */
+    data class Corrupted(val line: LineRef, val shown: LineClue) : ChallengeRules {
+        override val kind get() = ChallengeKind.CORRUPTED_TABLET
+    }
 }
+
+/** Which way a Mirror Relic folds. Only the vertical fold (left onto right) ships. */
+enum class MirrorAxis { VERTICAL }
 
 /**
  * One authored excavation. Immutable for a given [id] and [version]: a save
@@ -117,28 +152,60 @@ class DailyChallenge(
     val size: Int get() = solution.size
     val kind: ChallengeKind get() = rules.kind
 
-    /** Every clue, including lost ones. Presentation must ask [isClueVisible] first. */
-    val clues: PuzzleClues = solution.deriveClues()
+    /**
+     * Every clue the answer derives, **true** ones. Private on purpose: the
+     * tablet may print something else (see [clueFor]), so presentation, hints
+     * and line-completion must never read these directly.
+     */
+    private val trueClues: PuzzleClues = solution.deriveClues()
+
+    private fun trueClue(orientation: LineOrientation, index: Int): LineClue = when (orientation) {
+        LineOrientation.ROW -> trueClues.rows[index]
+        LineOrientation.COLUMN -> trueClues.columns[index]
+    }
+
+    /**
+     * The clue as the tablet prints it: the one accessor everything that
+     * reads a clue goes through. Only a Corrupted Tablet prints something
+     * other than the truth, and only until the player has flagged that line
+     * ([corrected]) or the dig is finished.
+     */
+    fun clueFor(orientation: LineOrientation, index: Int, corrected: Boolean = false): LineClue {
+        val corruption = (rules as? ChallengeRules.Corrupted)
+            ?.takeIf { !corrected && it.line == LineRef(orientation, index) }
+        return corruption?.shown ?: trueClue(orientation, index)
+    }
+
+    /** What the printed row clues and column clues add up to, a Corrupted Tablet's tell. */
+    val printedRowTotal: Int get() = (0 until size).sumOf { clueFor(LineOrientation.ROW, it).runs.sum() }
+    val printedColumnTotal: Int get() = (0 until size).sumOf { clueFor(LineOrientation.COLUMN, it).runs.sum() }
 
     /**
      * How many squares the visible clues add up to: the one number the
      * player could work out for themselves, so showing progress against it
-     * reveals nothing. Lost Records hides lines on one axis only, so the
-     * other axis is always complete and is the one summed.
+     * reveals nothing. It is summed on an axis whose clues are all present
+     * and true: the one Lost Records leaves intact, the one a Corrupted
+     * Tablet's false clue is not on, and the rows for everything else.
      */
     val visibleFillTotal: Int
         get() {
-            val lost = rules as? ChallengeRules.LostRecords
-            val intact = if (lost != null && lost.hiddenRows.isNotEmpty()) clues.columns else clues.rows
+            val intact = when (val r = rules) {
+                is ChallengeRules.LostRecords ->
+                    if (r.hiddenRows.isNotEmpty()) trueClues.columns else trueClues.rows
+                is ChallengeRules.Corrupted ->
+                    if (r.line.orientation == LineOrientation.ROW) trueClues.columns else trueClues.rows
+                else -> trueClues.rows
+            }
             return intact.sumOf { line -> line.runs.sum() }
         }
 
-    fun isClueVisible(orientation: LineOrientation, index: Int): Boolean {
-        val lost = rules as? ChallengeRules.LostRecords ?: return true
-        return when (orientation) {
-            LineOrientation.ROW -> index !in lost.hiddenRows
-            LineOrientation.COLUMN -> index !in lost.hiddenColumns
+    fun isClueVisible(orientation: LineOrientation, index: Int): Boolean = when (val r = rules) {
+        is ChallengeRules.LostRecords -> when (orientation) {
+            LineOrientation.ROW -> index !in r.hiddenRows
+            LineOrientation.COLUMN -> index !in r.hiddenColumns
         }
+        is ChallengeRules.Mirror -> r.isPrinted(orientation, index, size)
+        else -> true
     }
 
     init {
@@ -162,6 +229,23 @@ class DailyChallenge(
                 // constrains, so such a board can never be unique.
                 require(r.hiddenRows.isEmpty() || r.hiddenColumns.isEmpty()) {
                     "Challenge '$id' Lost Records must hide lines on one axis only"
+                }
+            }
+
+            is ChallengeRules.Mirror -> {
+                require(size % 2 == 0) { "Challenge '$id' Mirror Relic needs an even board" }
+                require((0 until size).all { y -> (0 until size).all { x -> solution.isFilled(x, y) == solution.isFilled(size - 1 - x, y) } }) {
+                    "Challenge '$id' Mirror Relic answer is not symmetric"
+                }
+            }
+
+            is ChallengeRules.Corrupted -> {
+                require(r.line.index in 0 until size) { "Challenge '$id' corrupted line out of range" }
+                require(r.shown.runs.all { it >= 1 } && r.shown.minimumSpan <= size) {
+                    "Challenge '$id' corrupted clue cannot fit a line"
+                }
+                require(r.shown != trueClue(r.line.orientation, r.line.index)) {
+                    "Challenge '$id' corrupted clue equals the true one"
                 }
             }
         }
