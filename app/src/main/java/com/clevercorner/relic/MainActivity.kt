@@ -2,6 +2,8 @@ package com.clevercorner.relic
 
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.animation.AccelerateInterpolator
+import android.view.animation.DecelerateInterpolator
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -40,6 +42,7 @@ class MainActivity : ComponentActivity() {
 
         val container = (application as RelicApplication).container
         splash.keepOnScreenUntil(container.homeReady)
+        splash.popAndFade()
         container.playGames.checkSignedIn(this)
         // The reminder alarm exists only while the app is away: cancelled on
         // entry, set on exit. onStart/onStop rather than onResume/onPause so a
@@ -132,6 +135,41 @@ private fun SplashScreen.keepOnScreenUntil(ready: StateFlow<Boolean>) {
 
 /** The longest the splash may wait for Home. Generous for a cold start; never a hang. */
 private const val SplashCeilingMillis = 1_500L
+
+/**
+ * The hand-over from splash to Home: the medallion swells a little as the
+ * whole splash fades, so the app opens *into* Home rather than cutting to it.
+ *
+ * Home is already drawn underneath (the splash is held until it is), so this
+ * is only a veil lifting -- it adds no wait. A view animator rather than a
+ * hand-rolled clock, so the system's "remove animations" setting turns it
+ * into a plain cut for the people who asked for that.
+ *
+ * `remove()` is mandatory: once an exit listener is set the system no longer
+ * dismisses the splash itself, and a forgotten call leaves it up for good.
+ */
+private fun SplashScreen.popAndFade() {
+    setOnExitAnimationListener { splash ->
+        splash.iconView.animate()
+            .scaleX(SplashPopScale)
+            .scaleY(SplashPopScale)
+            .setDuration(SplashExitMillis)
+            .setInterpolator(DecelerateInterpolator())
+            .start()
+        splash.view.animate()
+            .alpha(0f)
+            .setDuration(SplashExitMillis)
+            .setInterpolator(AccelerateInterpolator())
+            .withEndAction { splash.remove() }
+            .start()
+    }
+}
+
+/** How long the splash takes to lift. Short: it is a flourish, not a feature. */
+private const val SplashExitMillis = 320L
+
+/** How far the medallion swells while it fades. Enough to feel, not enough to read as a zoom. */
+private const val SplashPopScale = 1.2f
 
 /**
  * Tints the status and gesture bar glyphs to suit the resolved theme.

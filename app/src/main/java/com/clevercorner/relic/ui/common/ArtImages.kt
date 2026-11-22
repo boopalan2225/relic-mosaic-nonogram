@@ -1,7 +1,5 @@
 package com.clevercorner.relic.ui.common
 
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
@@ -17,7 +15,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.model.ArtAsset
 import com.clevercorner.relic.ui.art.drawArtwork
@@ -58,6 +55,13 @@ fun rememberFullArtwork(
  * artworks to stay whole. The expeditions range from 2:3 to 6:5, so a
  * centre-crop would quietly behead the Egyptian queen.
  *
+ * The letterbox bars are transparent, so they take the colour of whatever
+ * the card is made of rather than a fill of their own -- a navy bar beside
+ * a portrait on a teal card (or the reverse in light) looked like a
+ * rendering fault, not a mat.
+ *
+ * @param placeholder painted inside the painting's own bounds only: before
+ *   the bitmap decodes, and behind it afterwards.
  * @param revealed how much of the artwork has been dug up, 0 (buried under
  *   dust, dark and linen) to 1 (as painted). See `ExcavationReveal`. A
  *   lambda, not a float, so an animation can drive it and be read at draw
@@ -75,17 +79,21 @@ fun ArtworkFitted(
     shape: Shape? = null,
     revealed: () -> Float = FullyRevealed,
 ) {
-    val shaped = if (shape != null) modifier.clip(shape) else modifier
+val shaped = if (shape != null) modifier.clip(shape) else modifier
     val torch = rememberTorchFlicker(revealed)
-    Box(shaped.background(placeholder)) {
+    // No background on the box: the bars a portrait or wide painting leaves
+    // are *not* part of the picture, so they show whatever the card behind
+    // is made of. The placeholder is painted inside the painting's own
+    // bounds, below -- which is also where it belongs before the bitmap
+    // has decoded, so the card still has a shape to show.
+    Canvas(shaped) {
+        val placement = fitArtwork(asset.size, Size(size.width, size.height))
+        drawRect(placeholder, topLeft = placement.bounds.topLeft, size = placement.bounds.size)
         if (image != null) {
-            Canvas(Modifier.fillMaxSize()) {
-                val placement = fitArtwork(asset.size, Size(size.width, size.height))
-                val progress = revealed()
-                clipRect {
-                    drawArtwork(image, placement, colorFilter = excavationFilter(progress))
-                    drawExcavation(placement.bounds, progress, torch.value)
-                }
+            val progress = revealed()
+            clipRect {
+                drawArtwork(image, placement, colorFilter = excavationFilter(progress))
+                drawExcavation(placement.bounds, progress, torch.value)
             }
         }
     }

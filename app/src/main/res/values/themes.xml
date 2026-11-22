@@ -7,15 +7,23 @@
     </style>
 
     <!--
-      The launch theme. The same icon on the same cream / navy ground the
-      platform splash already showed, now under the app's control so it can
-      be held until Home is ready (MainActivity.keepOnScreenUntil) and so API
-      26-30 get a splash at all. installSplashScreen() swaps to
-      postSplashScreenTheme before the first Compose frame.
+      The launch theme: the medallion on the app's own ground (cream, or navy
+      in night, see values/colors.xml), held until Home is ready
+      (MainActivity.keepOnScreenUntil) and so API 26-30 get a splash at all.
+      installSplashScreen() swaps to postSplashScreenTheme before the first
+      Compose frame.
+
+      The icon is the launcher icon's *foreground layer alone*. The full
+      adaptive icon was tried first, and the system masks it to a circle with
+      its background layer in place (a dark ruins painting), which showed
+      up as a heavy black disc around the medallion on a cream screen. The
+      medallion itself is transparent around its gold ring, so on its own it
+      simply sits on the ground colour. It occupies the middle 57% of the
+      canvas, inside the splash's circular safe zone (66%), so nothing is cut.
     -->
     <style name="Theme.RelicMosaicNonograms.Starting" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/window_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_relic_app_round</item>
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_relic_app_round_foreground</item>
         <item name="postSplashScreenTheme">@style/Theme.RelicMosaicNonograms</item>
     </style>
 </resources>
