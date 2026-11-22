@@ -1,11 +1,11 @@
 package com.clevercorner.relic.analytics
 
 import android.content.Context
-import android.util.Log
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.crash.CrashReporter
 import com.clevercorner.relic.crash.FirebaseCrashReporter
 import com.clevercorner.relic.crash.NoOpCrashReporter
+import com.clevercorner.relic.log.AppLog
 import com.google.firebase.FirebaseApp
 
 /**
@@ -60,7 +60,7 @@ class Telemetry private constructor(
          */
         private fun initializeFirebase(context: Context): Boolean =
             runCatching { FirebaseApp.initializeApp(context.applicationContext) != null }
-                .onFailure { Log.w(TAG, "Firebase unavailable; telemetry stays local", it) }
+                .onFailure { AppLog.w(TAG, it) { "Firebase unavailable; telemetry stays local" } }
                 .getOrDefault(false)
     }
 }

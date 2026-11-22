@@ -1,7 +1,7 @@
 package com.clevercorner.relic.ui.common
 
 import android.content.Context
-import android.util.Log
+import com.clevercorner.relic.log.AppLog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -105,7 +105,7 @@ class InterstitialAdController internal constructor(
                 }
 
                 override fun onAdFailedToLoad(error: LoadAdError) {
-                    Log.w(TAG, "Interstitial failed to load: code=${error.code} ${error.message}")
+                    AppLog.w(TAG) { "Interstitial failed to load: code=${error.code} ${error.message}" }
                     state = InterstitialState.FAILED
                 }
             },
@@ -159,7 +159,7 @@ class InterstitialAdController internal constructor(
             override fun onAdDismissedFullScreenContent() = finish()
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
-                Log.w(TAG, "Interstitial failed to show: code=${error.code} ${error.message}")
+                AppLog.w(TAG) { "Interstitial failed to show: code=${error.code} ${error.message}" }
                 analytics.log(Events.adShowFailed(error.code))
                 finish()
             }

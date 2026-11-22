@@ -5,7 +5,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.os.Handler
 import android.os.Looper
-import android.util.Log
+import com.clevercorner.relic.log.AppLog
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -126,7 +126,7 @@ class RewardedAdController(
                     // DNS filter, no fill) and the code is the only thing
                     // that tells them apart. Logged, not shown: the player
                     // gets [AdFailure], the developer gets the log.
-                    Log.w(TAG, "Rewarded ad failed to load: code=${error.code} ${error.message}")
+                    AppLog.w(TAG) { "Rewarded ad failed to load: code=${error.code} ${error.message}" }
                     val reason = adFailureFor(error.code, context.isOnline())
                     // `failure` is held until an ad loads, so while it is
                     // set this is a retry of the same outage, not news.
@@ -177,7 +177,7 @@ class RewardedAdController(
             }
 
             override fun onAdFailedToShowFullScreenContent(error: AdError) {
-                Log.w(TAG, "Rewarded ad failed to show: code=${error.code} ${error.message}")
+                AppLog.w(TAG) { "Rewarded ad failed to show: code=${error.code} ${error.message}" }
                 analytics.log(Events.adShowFailed(error.code))
                 fail(AdFailure.UNREACHABLE)
             }

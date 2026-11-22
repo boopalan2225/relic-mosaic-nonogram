@@ -1,6 +1,6 @@
 package com.clevercorner.relic.ui.common
 
-import android.util.Log
+import com.clevercorner.relic.log.AppLog
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.widthIn
@@ -51,7 +51,7 @@ fun AdBanner(modifier: Modifier = Modifier) {
                 adUnitId = TEST_AD_UNIT_ID
                 adListener = object : AdListener() {
                     override fun onAdFailedToLoad(error: LoadAdError) {
-                        Log.w(TAG, "Banner failed to load: code=${error.code} ${error.message}")
+                        AppLog.w(TAG) { "Banner failed to load: code=${error.code} ${error.message}" }
                     }
                 }
                 loadAd(AdRequest.Builder().build())

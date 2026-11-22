@@ -1,6 +1,6 @@
 package com.clevercorner.relic.analytics
 
-import android.util.Log
+import com.clevercorner.relic.log.AppLog
 
 /**
  * A sink for [AnalyticsEvent]s.
@@ -30,11 +30,11 @@ object NoOpAnalyticsTracker : AnalyticsTracker {
 class DebugAnalyticsTracker : AnalyticsTracker {
     override fun log(event: AnalyticsEvent) {
         val params = if (event.params.isEmpty()) "" else " | ${event.params}"
-        Log.d(TAG, "EVENT: ${event.name}$params")
+        AppLog.d(TAG) { "EVENT: ${event.name}$params" }
     }
 
     override fun setUserProperty(name: String, value: String?) {
-        Log.d(TAG, "PROPERTY: $name=$value")
+        AppLog.d(TAG) { "PROPERTY: $name=$value" }
     }
 
     private companion object {
@@ -57,7 +57,7 @@ class CompositeAnalyticsTracker(private val sinks: List<AnalyticsTracker>) : Ana
     private inline fun eachSink(delivery: (AnalyticsTracker) -> Unit) {
         sinks.forEach { sink ->
             runCatching { delivery(sink) }
-                .onFailure { Log.w(TAG, "Sink ${sink.javaClass.simpleName} failed", it) }
+                .onFailure { AppLog.w(TAG, it) { "Sink ${sink.javaClass.simpleName} failed" } }
         }
     }
 

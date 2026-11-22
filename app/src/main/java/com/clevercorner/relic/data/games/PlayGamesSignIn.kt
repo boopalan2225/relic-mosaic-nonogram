@@ -2,7 +2,7 @@ package com.clevercorner.relic.data.games
 
 import android.app.Activity
 import android.content.Context
-import android.util.Log
+import com.clevercorner.relic.log.AppLog
 import com.google.android.gms.games.PlayGames
 import com.google.android.gms.games.PlayGamesSdk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -50,7 +50,7 @@ class PlayGamesSignIn {
         runCatching { PlayGamesSdk.initialize(context) }
             .onSuccess { sdkInitialized = true }
             .onFailure {
-                Log.w(TAG, "Play Games SDK unavailable; sign-in disabled", it)
+                AppLog.w(TAG, it) { "Play Games SDK unavailable; sign-in disabled" }
                 _status.value = PlayGamesStatus.SIGNED_OUT
             }
     }
@@ -79,12 +79,12 @@ class PlayGamesSignIn {
     }
 
     private fun publish(signedIn: Boolean) {
-        Log.i(TAG, if (signedIn) "Signed in to Play Games" else "Not signed in to Play Games")
+        AppLog.i(TAG) { if (signedIn) "Signed in to Play Games" else "Not signed in to Play Games" }
         _status.value = if (signedIn) PlayGamesStatus.SIGNED_IN else PlayGamesStatus.SIGNED_OUT
     }
 
     private fun fail(message: String, error: Throwable) {
-        Log.w(TAG, message, error)
+        AppLog.w(TAG, error) { message }
         _status.value = PlayGamesStatus.SIGNED_OUT
     }
 
