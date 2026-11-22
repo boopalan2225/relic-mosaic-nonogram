@@ -24,10 +24,12 @@ import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
 import com.clevercorner.relic.data.save.DailySaveRepository
 import com.clevercorner.relic.data.save.InterstitialRepository
+import com.clevercorner.relic.data.save.NudgeRepository
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.data.save.ReviewRepository
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.data.save.WalletRepository
+import com.clevercorner.relic.nudge.NudgeCoordinator
 import com.clevercorner.relic.review.ReviewPrompter
 import com.clevercorner.relic.ui.catalog.CatalogStore
 import kotlinx.coroutines.CoroutineScope
@@ -130,6 +132,18 @@ class AppContainer(context: Context) {
 
     /** The catalogue and the player's standing in it, joined once for every screen. */
     val catalog = CatalogStore(content, saves, scope)
+
+    /** Local reminders: serverless, from a single alarm. See [NudgeCoordinator]. */
+    val nudges = NudgeCoordinator(
+        context = applicationContext,
+        repository = NudgeRepository(saveStore),
+        catalog = catalog,
+        dailySaves = dailySaves,
+        crashReporter = telemetry.crashReporter,
+        scope = scope,
+        // Before the first read the switch is unknown; reminders default to on.
+        isEnabled = { preferences.value?.remindersEnabled != false },
+    )
 
     private val _homeReady = MutableStateFlow(false)
 

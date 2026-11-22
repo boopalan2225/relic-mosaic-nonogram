@@ -29,7 +29,10 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
@@ -78,6 +81,7 @@ import com.clevercorner.relic.ui.map.ExpeditionMapScreen
 import com.clevercorner.relic.ui.map.ExpeditionMapViewModel
 import com.clevercorner.relic.ui.puzzle.PuzzleScreen
 import com.clevercorner.relic.ui.puzzle.PuzzleViewModel
+import com.clevercorner.relic.nudge.rememberRemindersToggle
 import com.clevercorner.relic.ui.settings.AboutScreen
 import com.clevercorner.relic.ui.settings.DebugExpeditionState
 import com.clevercorner.relic.ui.settings.SettingsProgress
@@ -328,6 +332,15 @@ private fun RelicNavGraph(
                 val activity = LocalContext.current.findActivity()
                 // Picks up a sign-in that happened outside the app since launch.
                 LaunchedEffect(activity) { activity?.let(container.playGames::checkSignedIn) }
+                val reminders = rememberRemindersToggle(
+                    reminders = container.nudges,
+                    enabled = preferences.remindersEnabled,
+                    onEnabledChange = { enabled ->
+                        scope.launch { container.nudges.setEnabled(enabled) }
+                        analytics.log(Events.settingChanged("reminders", enabled))
+                    },
+                )
+                var reminderPreviewStep by remember { mutableIntStateOf(0) }
                 SettingsScreen(
                     themeMode = preferences.themeMode,
                     onThemeModeChange = { mode ->
@@ -349,6 +362,8 @@ private fun RelicNavGraph(
                         scope.launch { container.saves.setHapticsEnabled(enabled) }
                         analytics.log(Events.settingChanged("haptics", enabled))
                     },
+                    reminders = reminders,
+                    onDebugPreviewReminder = { container.nudges.debugPreview(reminderPreviewStep++) },
                     adsEnabled = preferences.adsEnabled,
                     adFreeOwned = preferences.adFreeOwned,
                     adFreePassSecondsLeft = upsell?.passSecondsLeft ?: 0,

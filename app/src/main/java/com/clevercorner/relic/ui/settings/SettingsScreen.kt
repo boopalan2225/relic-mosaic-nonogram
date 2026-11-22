@@ -25,6 +25,8 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.data.games.PlayGamesStatus
 import com.clevercorner.relic.R
+import com.clevercorner.relic.nudge.RemindersToggle
+import com.clevercorner.relic.ui.common.BellGlyph
 import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LockGlyph
 import com.clevercorner.relic.ui.common.OverlapSquaresGlyph
@@ -127,6 +129,7 @@ fun SettingsScreen(
     onSoundEnabledChange: (Boolean) -> Unit,
     hapticsEnabled: Boolean,
     onHapticsEnabledChange: (Boolean) -> Unit,
+    reminders: RemindersToggle,
     adsEnabled: Boolean,
     /** Owns the ad-free purchase: only an owner's switch actually flips a preference. */
     adFreeOwned: Boolean,
@@ -147,6 +150,8 @@ fun SettingsScreen(
     onDebugToggleAdFree: () -> Unit = {},
     /** Debug-only: leaves a short pass, so the time-up prompt can be seen without waiting. */
     onDebugShortPass: () -> Unit = {},
+    /** Debug-only: shows the next reminder from the bank, so the copy can be read on a real shade. */
+    onDebugPreviewReminder: () -> Unit = {},
     /** Debug-only: one row per installed expedition, for the progress/lock panel. */
     debugExpeditions: List<DebugExpeditionState> = emptyList(),
     onDebugStepProgress: (String, Int) -> Unit = { _, _ -> },
@@ -232,6 +237,19 @@ fun SettingsScreen(
                 )
             }
 
+            SettingsSection(stringResource(R.string.settings_notifications)) {
+                ToggleRow(
+                    icon = { tint -> BellGlyph(tint) },
+                    title = stringResource(R.string.settings_reminders),
+                    body = stringResource(
+                        if (reminders.blockedBySystem) R.string.settings_reminders_blocked_body
+                        else R.string.settings_reminders_body,
+                    ),
+                    checked = reminders.checked,
+                    onCheckedChange = reminders.onChange,
+                )
+            }
+
             SettingsSection(stringResource(R.string.settings_progress)) {
                 ProgressSummary(progress)
             }
@@ -279,6 +297,7 @@ fun SettingsScreen(
                         adFreeOwned = adFreeOwned,
                         onToggleAdFree = onDebugToggleAdFree,
                         onShortPass = onDebugShortPass,
+                        onPreviewReminder = onDebugPreviewReminder,
                         debugExpeditions = debugExpeditions,
                         onDebugStepProgress = onDebugStepProgress,
                         onDebugSetComplete = onDebugSetComplete,

@@ -126,6 +126,8 @@ data class GameSaveDto(
     val daily: DailySaveDto = DailySaveDto(),
     /** When the store review sheet may be shown. Additive: an older save reads as fresh. */
     val review: ReviewState = ReviewState(),
+    /** Local reminders: the switch and the pacing. Additive: an older save reads as fresh. */
+    val nudges: NudgeState = NudgeState(),
     /**
      * Levels and digs finished since the last between-levels ad, or since
      * install. Persisted so a player who only ever plays three levels a

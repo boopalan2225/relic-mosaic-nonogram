@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Local reminders: every line a nudge can say.
+
+      Every title and body is formatted with the same two arguments, so any
+      line may use either: %1$s is the expedition's title, %2$d is the
+      Daily Dig streak. A line only uses what its kind guarantees exists:
+      STREAK_SAVER lines may use %2$d; ALMOST_THERE and UNFINISHED_DIG lines
+      may use %1$s; nothing else uses either.
+
+      Expedition titles are long ("Black-Figure Amphora of the Olive
+      Harvest"). A notification title is one line and ends in an ellipsis, so
+      %1$s only ever appears in a body, which wraps. Titles stay short.
+
+      Voice: a cheeky dig-site colleague. Puns are welcome, guilt is not.
+      The joke is always on the dust, the squares or the situation, never on
+      the player. Never urgency theatre, never a number the player cannot
+      act on.
+    -->
+
+    <string name="nudge_channel_name">Dig reminders</string>
+    <string name="nudge_channel_description">Occasional, friendly nudges to come back to the dig site. Never more than one a day.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title">Your %2$d-day streak is sweating</string>
+    <string name="nudge_streak_1_body">Today\'s Daily Dig is still sealed and the streak keeps checking the clock. One quick dig calms it down.</string>
+    <string name="nudge_streak_2_title">%2$d days in a row. Don\'t fumble it!</string>
+    <string name="nudge_streak_2_body">Today\'s tablet takes a few minutes. Your streak would really rather not become a museum exhibit.</string>
+    <string name="nudge_streak_3_title">Breaking news: a tablet was found</string>
+    <string name="nudge_streak_3_body">Today\'s Daily Dig is open. Crack it before midnight and your %2$d-day streak lives to dig another day.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">So close you can taste the dust</string>
+    <string name="nudge_almost_1_body">%1$s is almost restored. The last plots are staring at you like a dog by the front door.</string>
+    <string name="nudge_almost_2_title">The finish line has a welcome mat</string>
+    <string name="nudge_almost_2_body">A few plots left on %1$s, then you get to say \"I restored that\" at parties. Everyone will be thrilled.</string>
+    <string name="nudge_almost_3_title">Don\'t leave it half dug!</string>
+    <string name="nudge_almost_3_body">%1$s is nearly whole. Archaeologists hate a cliffhanger almost as much as you do.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Your brush filed a missing-person report</string>
+    <string name="nudge_unfinished_1_body">%1$s is right where you left it. A few squares and a new piece of the picture appears.</string>
+    <string name="nudge_unfinished_2_title">Plot twist: there\'s another plot</string>
+    <string name="nudge_unfinished_2_body">A few minutes of digging could uncover more of %1$s. Pun fully intended.</string>
+    <string name="nudge_unfinished_3_title">The sand is whispering your name</string>
+    <string name="nudge_unfinished_3_body">Okay, it\'s mostly whispering \"more squares\". Every plot you restore uncovers a bit more of %1$s.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Your first relic is getting impatient</string>
+    <string name="nudge_fresh_1_body">It\'s been buried for 2,000 years, so it can wait a little longer. But a few squares would make its day.</string>
+    <string name="nudge_fresh_2_title">Ever excavated anything?</string>
+    <string name="nudge_fresh_2_body">No experience needed. Grab a brush and uncover your first piece of hidden art.</string>
+    <string name="nudge_fresh_3_title">Psst... there\'s art under all that dust</string>
+    <string name="nudge_fresh_3_body">Fill in a few squares and watch it appear. Weirdly satisfying. Slightly addictive.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Your dig site is gathering dust</string>
+    <string name="nudge_dusty_1_body">Dust is the one thing archaeologists actually fight. A few minutes of brushing sorts it out.</string>
+    <string name="nudge_dusty_2_title">The sand never sleeps</string>
+    <string name="nudge_dusty_2_body">Your expedition is right where you left it, collecting a fine layer of drama. Quick dig?</string>
+    <string name="nudge_dusty_3_title">Your tools miss you</string>
+    <string name="nudge_dusty_3_body">The brushes are lonely and the squares are getting restless. Come say hi?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">The tent flap is always open</string>
+    <string name="nudge_farewell_1_body">We\'ll stop knocking now. Your dig site and your progress will be here whenever you\'re ready.</string>
+    <string name="nudge_farewell_2_title">Last note from the dig site</string>
+    <string name="nudge_farewell_2_body">No more pings, promise. Your progress is safe and the squares will wait. They\'re very, very patient.</string>
+    <string name="nudge_farewell_3_title">Until the next expedition</string>
+    <string name="nudge_farewell_3_body">We\'ll keep quiet from here. Your relics aren\'t going anywhere. That\'s kind of their whole thing.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_reminders">Dig reminders</string>
+    <string name="settings_reminders_body">A friendly nudge now and then. Never more than one a day.</string>
+    <string name="settings_reminders_blocked_body">Notifications are blocked for Relic. Flip the switch to sort that out in system settings.</string>
+
+    <!-- Developer Tools. Each tap shows the next line of the whole bank. -->
+    <string name="settings_debug_preview_reminder">Preview a reminder</string>
+    <string name="settings_debug_preview_reminder_body">Shows the next line of the reminder bank, kind by kind. Needs notifications allowed.</string>
+</resources>

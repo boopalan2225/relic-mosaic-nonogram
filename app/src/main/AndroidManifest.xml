@@ -7,6 +7,13 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Local reminders (see the nudge package). POST_NOTIFICATIONS is asked
+         for at runtime from Android 13, on the player's own time. The boot
+         permission is only so the one pending alarm survives a reboot. No
+         exact-alarm permission: a reminder may be a few minutes late. -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
     <application
         android:name=".RelicApplication"
         android:allowBackup="true"
@@ -68,6 +75,17 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- The alarm, and the two system broadcasts that clear alarms. Not
+             exported: the system can still deliver its own broadcasts. -->
+        <receiver
+            android:name=".nudge.NudgeReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>

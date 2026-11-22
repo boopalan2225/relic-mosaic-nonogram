@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
@@ -153,6 +154,27 @@ fun DrawScope.drawHapticGlyph(center: Offset, radius: Float, color: Color) {
     drawLine(color, Offset(center.x + xOffset, center.y - tickHalf), Offset(center.x + xOffset, center.y + tickHalf), stroke, cap = StrokeCap.Round)
 }
 
+/** A bell: the reminders concept. */
+fun DrawScope.drawBellGlyph(center: Offset, radius: Float, color: Color) {
+    val stroke = radius * 0.16f
+    val body = Path().apply {
+        moveTo(center.x - radius * 0.75f, center.y + radius * 0.4f)
+        lineTo(center.x - radius * 0.5f, center.y + radius * 0.2f)
+        lineTo(center.x - radius * 0.5f, center.y - radius * 0.2f)
+        arcTo(
+            rect = Rect(center.x - radius * 0.5f, center.y - radius * 0.7f, center.x + radius * 0.5f, center.y + radius * 0.3f),
+            startAngleDegrees = 180f,
+            sweepAngleDegrees = 180f,
+            forceMoveTo = false,
+        )
+        lineTo(center.x + radius * 0.5f, center.y + radius * 0.2f)
+        lineTo(center.x + radius * 0.75f, center.y + radius * 0.4f)
+        close()
+    }
+    drawPath(body, color, style = Stroke(width = stroke, join = StrokeJoin.Round))
+    drawCircle(color, radius * 0.16f, Offset(center.x, center.y + radius * 0.7f))
+}
+
 fun DrawScope.drawStarGlyph(center: Offset, radius: Float, color: Color) {
     val outerR = radius * 0.95f
     val innerR = radius * 0.4f
@@ -242,6 +264,13 @@ fun SpeakerGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZ
 fun HapticGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawHapticGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
+    }
+}
+
+@Composable
+fun BellGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+    Canvas(modifier.size(size)) {
+        drawBellGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 

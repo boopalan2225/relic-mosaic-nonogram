@@ -14,7 +14,10 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.splashscreen.SplashScreen
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.clevercorner.relic.nudge.ReminderPermissionEffect
 import com.clevercorner.relic.ui.RelicNavHost
 import com.clevercorner.relic.ui.adfree.ProvideAdFreeUpsell
 import com.clevercorner.relic.ui.common.ProvideWallet
@@ -38,6 +41,13 @@ class MainActivity : ComponentActivity() {
         val container = (application as RelicApplication).container
         splash.keepOnScreenUntil(container.homeReady)
         container.playGames.checkSignedIn(this)
+        // The reminder alarm exists only while the app is away: cancelled on
+        // entry, set on exit. onStart/onStop rather than onResume/onPause so a
+        // permission dialog or a system sheet does not count as leaving.
+        lifecycle.addObserver(object : DefaultLifecycleObserver {
+            override fun onStart(owner: LifecycleOwner) = container.nudges.onForeground()
+            override fun onStop(owner: LifecycleOwner) = container.nudges.onBackground()
+        })
 
         setContent {
             // Null only until the save file has been read once -- time the
@@ -95,6 +105,8 @@ class MainActivity : ComponentActivity() {
 
                     // Once, at the root: a win on either board can raise it.
                     ReviewPromptEffect(container.reviews)
+                    // Once per cold start, never mid-play.
+                    ReminderPermissionEffect(container.nudges)
                 }
             }
         }

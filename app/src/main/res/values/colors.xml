@@ -10,4 +10,8 @@
       This file is deliberately down to the one value XML needs.
     -->
     <color name="window_background">#FBF3E4</color>
+
+    <!-- Tints the reminder notification's small icon: the Terracotta of
+         ui/theme/Color.kt, which reads on both the light and the dark shade. -->
+    <color name="nudge_accent">#BF5B3C</color>
 </resources>

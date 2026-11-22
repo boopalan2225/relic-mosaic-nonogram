@@ -92,6 +92,7 @@ fun DeveloperToolsRow(
     adFreeOwned: Boolean,
     onToggleAdFree: () -> Unit,
     onShortPass: () -> Unit,
+    onPreviewReminder: () -> Unit,
     debugExpeditions: List<DebugExpeditionState>,
     onDebugStepProgress: (String, Int) -> Unit,
     onDebugSetComplete: (String) -> Unit,
@@ -138,6 +139,12 @@ fun DeveloperToolsRow(
                 body = stringResource(R.string.settings_debug_short_pass_body),
                 titleColor = colors.textPrimary,
                 onClick = onShortPass,
+            )
+            DeveloperTool(
+                title = stringResource(R.string.settings_debug_preview_reminder),
+                body = stringResource(R.string.settings_debug_preview_reminder_body),
+                titleColor = colors.textPrimary,
+                onClick = onPreviewReminder,
             )
             if (debugExpeditions.isNotEmpty()) {
                 Column(Modifier.padding(start = SettingsRowTextInset, end = 4.dp, bottom = 12.dp)) {

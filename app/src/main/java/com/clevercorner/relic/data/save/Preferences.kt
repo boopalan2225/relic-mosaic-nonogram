@@ -26,6 +26,8 @@ data class Preferences(
     val soundEnabled: Boolean,
     val hapticsEnabled: Boolean,
     val solidFillMode: Boolean,
+    /** The player's switch for local reminders. The system permission is a separate gate. */
+    val remindersEnabled: Boolean,
 )
 
 /** The banked ad-free time, as the typed value the rest of the app reasons about. */
@@ -47,5 +49,6 @@ internal fun GameSaveDto.toPreferences(now: ClockReading): Preferences {
         soundEnabled = soundEnabled,
         hapticsEnabled = hapticsEnabled,
         solidFillMode = solidFillMode,
+        remindersEnabled = nudges.enabled,
     )
 }
