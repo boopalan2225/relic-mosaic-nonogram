@@ -33,8 +33,18 @@ enum class PurchaseResult {
  */
 interface PurchaseGateway {
 
-    /** The price as the button should show it. A store supplies this localised. */
-    val priceLabel: String
+    /**
+     * The price as the button should show it, in the player's own currency
+     * -- or `null` when the store has not told us.
+     *
+     * Never a guess. A real implementation returns Play's
+     * `ProductDetails.oneTimePurchaseOfferDetails.formattedPrice`, which is
+     * already converted, taxed and rounded for the player's Play country. The
+     * app holds no price and no currency of its own; the prices live in Play
+     * Console. The paywall drops the figure when this is `null` rather than
+     * show a dollar amount to someone who pays in rupees.
+     */
+    val priceLabel: String?
 
     /** Runs the whole purchase flow for the ad-free product. */
     suspend fun buyAdFree(): PurchaseResult
@@ -48,7 +58,7 @@ interface PurchaseGateway {
  * a release build -- see `AppContainer.purchases`.
  */
 class SimulatedPurchaseGateway : PurchaseGateway {
-    override val priceLabel: String = AdFreePerks.PlaceholderPrice
+    override val priceLabel: String? = AdFreePerks.PlaceholderPrice
 
     override suspend fun buyAdFree(): PurchaseResult {
         delay(SimulatedStoreMillis)
@@ -64,7 +74,7 @@ class SimulatedPurchaseGateway : PurchaseGateway {
  * release variant and forgot this was a stand-in.
  */
 object UnavailablePurchaseGateway : PurchaseGateway {
-    override val priceLabel: String = AdFreePerks.PlaceholderPrice
+    override val priceLabel: String? = null
 
     override suspend fun buyAdFree(): PurchaseResult = PurchaseResult.UNAVAILABLE
 }

@@ -116,7 +116,8 @@ object AdFreePerks {
     const val ProductId = "relic_ad_free"
 
     /**
-     * Shown until a real store supplies the localised price.
+     * What the *simulated* store (debug builds) claims to charge. Never shown
+     * in a release build: real prices come from Play, per country.
      * Kept small on purpose: the purchase is a thank-you bonus, not the business.
      */
     const val PlaceholderPrice = "$2.99"

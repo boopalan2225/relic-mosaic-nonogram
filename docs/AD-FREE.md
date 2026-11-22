@@ -13,8 +13,9 @@ Two ways to get it. All numbers live in `domain/model/AdFree.kt` (`AdFreePerks`)
 
 Example: finish levels 1-3, no ad. Level 4 done, ad. Rewarded ad watched 30s ago, so level 4's ad waits for the next break.
 
-## 1. Purchase (one time, $2.99 placeholder)
+## 1. Purchase (one time)
 
+- **Price:** set in Play Console, never in the app. The button shows whatever Play returns for the player's country (`formattedPrice`), already converted into local currency, with local tax and rounding. If the store hasn't answered, the button says "Go ad-free" with no figure. The `$2.99` constant is the debug simulator's, nothing else.
 - Turns off banner and between-levels videos, permanently. The Settings switch is the owner's.
 - Refills cost a short wait instead of an ad: **15s hearts, 8s hints**. "Skip the wait" costs coins.
 - **36 coins a day** (claimable once per game-day).

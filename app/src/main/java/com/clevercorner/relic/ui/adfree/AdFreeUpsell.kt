@@ -99,12 +99,16 @@ class AdFreeUpsell(
     /** Ad-free seconds left, as of the last tick. Zero when none. */
     val passSecondsLeft: Int get() = passDeadline.secondsLeft(now)
 
-    val priceLabel: String get() = gateway.priceLabel
+    /** The store's price for this player, or `null` until it has said. */
+    val priceLabel: String? get() = gateway.priceLabel
 
     val isOpen: Boolean get() = origin != null
 
     /** Whether [candidate] still fits under the cap, as of the last tick. */
     fun canTake(candidate: AdPack): Boolean = passDeadline.canTake(candidate, now)
+
+    /** Something can still be earned: the smallest pack fits, or one is half-watched. */
+    val canEarn: Boolean get() = pack != null || canTake(AdFreePerks.Packs.first())
 
     /** Opens the paywall. A no-op for someone who already owns it. */
     fun open(origin: String) {

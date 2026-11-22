@@ -10,6 +10,8 @@ import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -87,6 +89,11 @@ fun RelicDialogFrame(
                 .border(FrameWidth, goldFrame(), shape)
                 .padding(FrameInset)
                 .border(InnerRuleWidth, innerHighlight(), shape)
+                // Inside the frame, so the gold rule stays put and only the
+                // content moves. A no-op until a dialog is taller than the
+                // window -- the ad-free offer at a large font size, say --
+                // when the alternative is buttons you cannot reach.
+                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp),
