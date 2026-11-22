@@ -30,6 +30,9 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.analytics.AdPlacement
+import com.clevercorner.relic.domain.model.AdFreePerks
+import com.clevercorner.relic.domain.model.CoinEconomy
+import com.clevercorner.relic.domain.model.CoinSource
 import com.clevercorner.relic.ui.common.DialogTone
 import com.clevercorner.relic.ui.common.HeartGlyph
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
@@ -195,8 +198,8 @@ private fun rememberLastLifePulse(active: Boolean): State<Float> {
  * The dig has stalled: every heart is spent.
  *
  * Two ways on, and the one that costs nothing is the one in the default
- * position. Restarting clears the plot; refilling (an ad, or straight away
- * with ads off) leaves the board alone -- so the offer is "keep your
+ * position. Restarting clears the plot; refilling (an ad, or a short wait
+ * for an ad-free owner) leaves the board alone -- so the offer is "keep your
  * work", which is a thing worth watching an ad for, rather than "continue
  * at all", which would make lives a toll gate.
  *
@@ -231,6 +234,9 @@ fun OutOfLivesDialog(
         secondaryLabel = restartLabel,
         onSecondary = onRestart,
         onGranted = onLivesRefilled,
+        adFreeWaitSeconds = AdFreePerks.HeartsRefillWaitSeconds,
+        coinCost = CoinEconomy.HeartsRefillCost,
+        coinSource = CoinSource.HEARTS_REFILL,
         devGrantLabel = stringResource(R.string.puzzle_lives_out_dev),
     )
 }

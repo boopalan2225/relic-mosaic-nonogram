@@ -16,6 +16,8 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.ui.RelicNavHost
+import com.clevercorner.relic.ui.adfree.ProvideAdFreeUpsell
+import com.clevercorner.relic.ui.common.ProvideWallet
 import com.clevercorner.relic.ui.common.EnsureAdsSdkStarted
 import com.clevercorner.relic.ui.common.ProvideInterstitialAds
 import com.clevercorner.relic.ui.common.ProvideRewardedAds
@@ -47,15 +49,16 @@ class MainActivity : ComponentActivity() {
             if (current != null) {
                 RelicTheme(themeMode = current.themeMode) {
                     SystemBarIcons(dark = RelicTheme.isDark)
-                    EnsureAdsSdkStarted(enabled = current.adsEnabled)
+                    EnsureAdsSdkStarted()
 
                     // One rewarded-ad controller for the whole app, stocked in
                     // the background, so a dialog opens with its ad already
                     // in hand instead of fetching it in front of the player.
+                    // It is always on: rewarded ads are the player's choice.
                     // The interstitial is the same idea for the break between
-                    // levels; both report to one pacer so they never stack.
+                    // levels, and is the one that follows the ad-free state;
+                    // both report to one pacer so they never stack.
                     ProvideRewardedAds(
-                        enabled = current.adsEnabled,
                         analytics = container.telemetry.analytics,
                         pacer = container.interstitials,
                     ) {
@@ -68,7 +71,25 @@ class MainActivity : ComponentActivity() {
                         ) {
                             // No Scaffold. Every screen below either insets itself or
                             // deliberately bleeds past the bars -- see RelicNavHost.
-                            RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                            // The wallet and the ad-free paywall sit inside both ad
+                            // providers: every refill dialog and every "go ad-free"
+                            // button shares one instance of each.
+                            ProvideWallet(
+                                repository = container.wallet,
+                                analytics = container.telemetry.analytics,
+                            ) {
+                                ProvideAdFreeUpsell(
+                                    owned = current.adFreeOwned,
+                                    passActive = current.passActive,
+                                    repository = container.adFree,
+                                    gateway = container.purchases,
+                                    analytics = container.telemetry.analytics,
+                                    scope = container.background,
+                                    clock = container.clock,
+                                ) {
+                                    RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                                }
+                            }
                         }
                     }
 

@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui.common
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,26 +25,43 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.analytics.AdPlacement
+import com.clevercorner.relic.domain.model.AdFreePerks
+import com.clevercorner.relic.domain.model.CoinEconomy
+import com.clevercorner.relic.domain.model.CoinSource
+import com.clevercorner.relic.ui.adfree.LocalAdFreeUpsell
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * "You're out of X: watch an ad to get it back, or take the free way on."
+ * "You're out of X: watch an ad to get it back -- or pay coins, or wait."
  *
- * One dialog for every rewarded refill (hearts, hints, and whatever
- * follows), so the ad-state wording, the button order and the
- * earn-exactly-once rule live in one place. What differs between them --
- * tone, emblem, copy -- is passed in; how an ad is offered is not.
+ * One dialog for every refill (hearts, hints, and whatever follows), so the
+ * ad-state wording, the button order and the earn-exactly-once rule live in
+ * one place. What differs between them -- tone, emblem, copy, price -- is
+ * passed in; how a refill is offered is not.
  *
- * ### The three situations it handles
+ * ### The situations it handles
  *
- * - **Ads on, ad ready:** the primary button shows it; [onGranted] fires
- *   only from the SDK's verified completion via [RewardedAdController.show].
- * - **Ads on, no ad:** a line says why (offline / no fill / unreachable)
- *   and the primary button becomes "Try again". The free way on stays put.
- * - **Ads off** ([LocalAdsEnabled], i.e. the Settings switch today and an
- *   ad-free purchase tomorrow): no ad wording at all, and the primary
- *   button grants the refill directly. Also what makes the dialog usable
- *   on an emulator whose network blocks ad domains.
+ * **Ads on** (anyone who has not bought ad-free -- including someone whose
+ * banners are off for a while from watching ads for time):
+ * - *Ad ready:* the primary button shows it; [onGranted] fires only from the
+ *   SDK's verified completion via [RewardedAdController.show]. Nothing else
+ *   is offered beside it. A coin refill next to a working ad would swap our
+ *   most valuable impression for coins with no other use.
+ * - *No ad:* a line says why (offline / no fill / unreachable), the primary
+ *   button becomes "Try again", and **now** "Use N coins instead" appears.
+ *   There is no ad revenue to lose at that point, and the player is not
+ *   stranded.
+ *
+ * **Owner** (paid for ad-free): no ad wording at all. A short, visible wait
+ * ([adFreeWaitSeconds]) stands in for the ad, then the primary button grants
+ * the refill. The wait is the fair half of the deal -- see [AdFreePerks] --
+ * and, unlike an ad, it works offline. "Skip the wait" pays coins to have it
+ * at once, so coins are never *required*: with an empty purse the wait is
+ * still a way on.
+ *
+ * Someone who has not bought ad-free also gets a quiet "Go ad-free" link:
+ * this is the moment ads are most in the way, so it is the moment the offer
+ * makes the most sense. It is never the loud button.
  *
  * ### Why it does not flicker
  *
@@ -53,6 +71,8 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * screen. The primary button keeps one size throughout.
  *
  * @param placement which offer this is, so the funnel can tell hearts from hints.
+ * @param adFreeWaitSeconds how long an ad-free player waits instead of watching.
+ * @param coinCost what paying coins costs, and [coinSource] how the ledger files it.
  * @param onDismiss `null` for a dialog that must be answered (the board is
  *   frozen behind it); otherwise called on tap-outside and Back.
  */
@@ -69,12 +89,24 @@ fun RewardedRefillDialog(
     secondaryLabel: String,
     onSecondary: () -> Unit,
     onGranted: () -> Unit,
+    adFreeWaitSeconds: Int,
+    coinCost: Int,
+    coinSource: CoinSource,
     onDismiss: (() -> Unit)? = null,
     devGrantLabel: String? = null,
 ) {
-    val adsEnabled = LocalAdsEnabled.current
     val controller = LocalRewardedAdController.current
+    val upsell = LocalAdFreeUpsell.current
+    val wallet = LocalWallet.current
     val offer = controller.offer
+    // Only a paying owner skips the ad. Someone with ad-free *time* earned it
+    // by watching ads, and still sees the ad here: refills are the most
+    // valuable ad we show, and the time they banked was for banners and
+    // between-level videos, not for these.
+    val adFree = upsell?.owned == true
+    val waitLeft = if (adFree) rememberRefillCountdown(adFreeWaitSeconds) else 0
+    // Coins sit beside the ad only once it has failed -- see [CoinEconomy.HintRefillCost].
+    val coinsOffered = if (adFree) waitLeft > 0 else offer.isFailure
     LaunchedEffect(placement) { controller.promptShown(placement) }
 
     RelicDialog(
@@ -83,10 +115,20 @@ fun RewardedRefillDialog(
         emblem = emblem,
         onDismiss = onDismiss,
         body = body,
-        content = { if (adsEnabled) AdStatusSlot(offer, readyNote) },
+        content = {
+            if (adFree) {
+                RefillWaitSlot(secondsLeft = waitLeft, totalSeconds = adFreeWaitSeconds)
+            } else {
+                AdStatusSlot(offer, readyNote)
+            }
+        },
     ) {
         when {
-            !adsEnabled -> DialogPrimaryButton(label = freeLabel, onClick = onGranted)
+            adFree -> DialogPrimaryButton(
+                label = freeLabel,
+                onClick = onGranted,
+                enabled = waitLeft == 0,
+            )
             offer.isFailure -> DialogPrimaryButton(
                 label = stringResource(R.string.ad_try_again),
                 onClick = controller::retry,
@@ -97,6 +139,25 @@ fun RewardedRefillDialog(
                 enabled = offer == AdOffer.READY,
             )
         }
+        // Coins. For an owner the button goes once the wait is over -- there
+        // is nothing left to skip -- but its space stays, so the dialog does
+        // not jump under a thumb that is about to tap "Get". For everyone else
+        // it only ever appears on failure, so it eases in instead of leaving
+        // a gap that is empty nearly every time.
+        if (wallet != null) {
+            if (adFree) {
+                Box(
+                    modifier = Modifier.heightIn(min = CoinRowHeight),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    if (coinsOffered) CoinOption(wallet, adFree, coinCost, coinSource, onGranted)
+                }
+            } else {
+                AnimatedVisibility(visible = coinsOffered) {
+                    CoinOption(wallet, adFree, coinCost, coinSource, onGranted)
+                }
+            }
+        }
         // Debug builds only, and only for dialogs that opt in: the reward
         // with no ad and no restart, so a developer can keep playing a board
         // without sitting through an ad each time the hearts run out.
@@ -104,7 +165,44 @@ fun RewardedRefillDialog(
             DialogSecondaryButton(label = devGrantLabel, onClick = onGranted)
         }
         DialogSecondaryButton(label = secondaryLabel, onClick = onSecondary)
+        if (!adFree && upsell != null) {
+            DialogSecondaryButton(
+                label = stringResource(R.string.adfree_link),
+                onClick = { upsell.open(placement.reportingName) },
+                color = RelicTheme.colors.gold,
+            )
+        }
     }
+}
+
+/** Matches [DialogSecondaryButton]'s touch-target height, so a vacated slot is exactly that tall. */
+private val CoinRowHeight = 48.dp
+
+/**
+ * The coin road, as one quiet button: "Or use 20 coins" on ads,
+ * "Skip the wait - 20 coins" when ad-free. Disabled, and saying what is
+ * missing, when the purse is short -- a greyed button that does not say why
+ * is a dead end.
+ */
+@Composable
+private fun CoinOption(
+    wallet: Wallet,
+    adFree: Boolean,
+    cost: Int,
+    source: CoinSource,
+    onPaid: () -> Unit,
+) {
+    val affordable = wallet.canAfford(cost)
+    DialogSecondaryButton(
+        label = when {
+            !affordable -> stringResource(R.string.refill_coins_short, cost, wallet.coins)
+            adFree -> stringResource(R.string.refill_skip_wait, cost)
+            else -> stringResource(R.string.refill_pay_coins, cost)
+        },
+        onClick = { wallet.spend(cost, source, onPaid) },
+        color = RelicTheme.colors.gold,
+        enabled = affordable,
+    )
 }
 
 /** The player-facing sentence for an [offer]. One place, so every ad surface says the same thing. */
@@ -126,7 +224,7 @@ fun adStatusText(offer: AdOffer, readyNote: String? = null): String = when (offe
  * "You're offline" without the focus being yanked.
  */
 @Composable
-private fun AdStatusSlot(offer: AdOffer, readyNote: String) {
+internal fun AdStatusSlot(offer: AdOffer, readyNote: String) {
     val colors = RelicTheme.colors
     Box(
         modifier = Modifier
@@ -161,4 +259,5 @@ private fun AdStatusSlot(offer: AdOffer, readyNote: String) {
     }
 }
 
-private val StatusSlotHeight = 44.dp
+/** Height of the one-line status area, shared by the ad status and the ad-free wait so swapping them moves nothing. */
+internal val StatusSlotHeight = 44.dp

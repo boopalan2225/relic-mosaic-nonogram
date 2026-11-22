@@ -194,9 +194,14 @@ fun DialogSecondaryButton(
     label: String,
     onClick: () -> Unit,
     color: Color = RelicTheme.colors.heroOnSurfaceMuted,
+    enabled: Boolean = true,
 ) {
-    TextButton(onClick = onClick, modifier = Modifier.heightIn(min = 48.dp)) {
-        Text(text = label, color = color, fontWeight = FontWeight.SemiBold)
+    TextButton(onClick = onClick, enabled = enabled, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(
+            text = label,
+            color = if (enabled) color else RelicTheme.colors.heroOnSurfaceMuted.copy(alpha = 0.6f),
+            fontWeight = FontWeight.SemiBold,
+        )
     }
 }
 

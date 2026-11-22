@@ -67,6 +67,7 @@ import com.clevercorner.relic.data.art.LocalChromeCache
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.ui.common.AdBanner
 import com.clevercorner.relic.ui.common.LocalAdsEnabled
+import com.clevercorner.relic.ui.adfree.LocalAdFreeUpsell
 import com.clevercorner.relic.ui.common.LocalAmbientMotionAllowed
 import com.clevercorner.relic.ui.common.findActivity
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
@@ -323,6 +324,7 @@ private fun RelicNavGraph(
                 val preferences = container.currentPreferences()
                 val catalogState by catalogViewModel(container).state.collectAsStateWithLifecycle()
                 val playGamesStatus by container.playGames.status.collectAsStateWithLifecycle()
+                val upsell = LocalAdFreeUpsell.current
                 val activity = LocalContext.current.findActivity()
                 // Picks up a sign-in that happened outside the app since launch.
                 LaunchedEffect(activity) { activity?.let(container.playGames::checkSignedIn) }
@@ -348,9 +350,27 @@ private fun RelicNavGraph(
                         analytics.log(Events.settingChanged("haptics", enabled))
                     },
                     adsEnabled = preferences.adsEnabled,
-                    onAdsEnabledChange = { enabled ->
-                        scope.launch { container.saves.setAdsEnabled(enabled) }
-                        analytics.log(Events.settingChanged("ads", enabled))
+                    adFreeOwned = preferences.adFreeOwned,
+                    adFreePassSecondsLeft = upsell?.passSecondsLeft ?: 0,
+                    onAdFreeChange = { on ->
+                        // The switch is the owner's. Anyone else -- asking for
+                        // ad-free, or for ads back during banked time -- is shown
+                        // the options instead of a flip that would do nothing,
+                        // and the switch stays where it was.
+                        if (preferences.adFreeOwned) {
+                            scope.launch { container.saves.setAdsEnabled(!on) }
+                            analytics.log(Events.settingChanged("ads", !on))
+                        } else {
+                            upsell?.open(SettingsUpsellOrigin)
+                        }
+                    },
+                    onDebugShortPass = {
+                        scope.launch { container.adFree.debugSetPassSeconds(DebugShortPassSeconds) }
+                    },
+                    onDebugToggleAdFree = {
+                        scope.launch {
+                            if (preferences.adFreeOwned) container.adFree.revoke() else container.adFree.grant()
+                        }
                     },
                     coins = catalogState.coins,
                     onOpenCoins = { navController.navigate(Routes.COINS) },
@@ -772,6 +792,12 @@ private fun NavBackStackEntry.expeditionId(): String =
  * `BuildConfig.DEBUG`.
  */
 private const val DebugCoinGrant = 1000
+
+/** Reported with the paywall-shown event, so the funnel can tell Settings from the refill dialogs. */
+private const val SettingsUpsellOrigin = "settings"
+
+/** What the debug "short pass" leaves: enough to see the time-up prompt without waiting. */
+private const val DebugShortPassSeconds = 20
 
 private fun NavBackStackEntry.plotIndex(): Int =
     requireNotNull(arguments?.getInt(ARG_PLOT)) { "Route is missing $ARG_PLOT" }

@@ -6,6 +6,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -22,6 +26,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.adfree.AdFreeTimerPill
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.model.CoinEconomy
@@ -151,80 +156,112 @@ private fun MapContent(
         // off: at the reference viewport nothing moves; at a 2.0 font scale
         // the sheet grows and the page becomes scrollable, which is worth
         // more than keeping the composition on one screen.
-        Column(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth()
-                .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
-        ) {
-            ParchmentSheet {
-                // One gutter, declared once. The filmstrip is the single child
-                // that does not take it, because it has to reach both edges.
-                val gutter = Modifier.padding(horizontal = SheetGutter)
+        //
+        // The box is here for its height: the map is sized as a share of what
+        // is *visible*, and inside a scrolling column the only height on offer
+        // is infinite.
+        BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            val maxMapHeight = maxHeight * MapHeightShare
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }),
+            ) {
+                ParchmentSheet {
+                    // One gutter, declared once. The filmstrip is the single child
+                    // that does not take it, because it has to reach both edges.
+                    val gutter = Modifier.padding(horizontal = SheetGutter)
+                    val artworkRatio = expedition.grid.columns.toFloat() / expedition.grid.rows
 
-                ExpeditionTitleBlock(
-                    title = expedition.title,
-                    note = expedition.note,
-                    modifier = gutter,
-                )
+                    // The ad-free timer sits beside the title, where the eye lands
+                    // first. It draws nothing unless time is banked.
+                    Row(
+                        modifier = gutter.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalAlignment = Alignment.Top,
+                    ) {
+                        ExpeditionTitleBlock(
+                            title = expedition.title,
+                            note = expedition.note,
+                            modifier = Modifier.weight(1f),
+                        )
+                        AdFreeTimerPill()
+                    }
 
-                ExpeditionMap(
-                    expedition = expedition,
-                    progress = progress,
-                    artwork = state.artwork,
-                    onPlotTap = onPlotTap,
-                    modifier = gutter
-                        .fillMaxWidth()
-                        // The slab gets the artwork's own shape rather than a
-                        // share of the screen: expeditions range from 2:3 to
-                        // 6:5, and a fixed box would letterbox most of them.
-                        // [fitArtwork] still centres inside whatever it is
-                        // given, so an odd ratio costs margin, never a crop.
-                        .aspectRatio(expedition.grid.columns.toFloat() / expedition.grid.rows),
-                )
+                    // The slab gets the artwork's own shape rather than a share
+                    // of the screen -- expeditions range from 2:3 to 6:5, and a
+                    // fixed box would letterbox most of them -- but never more
+                    // than [MapHeightShare] of the visible height. Full width
+                    // made a 4x6 map one and a half screens' widths tall: the
+                    // painting alone ate over half the screen and pushed the
+                    // progress and the dig button to the fold. Capping the
+                    // *width* by the height keeps the ratio exact, so an odd
+                    // shape costs margin, never a crop.
+                    Box(modifier = gutter.fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+                        ExpeditionMap(
+                            expedition = expedition,
+                            progress = progress,
+                            artwork = state.artwork,
+                            onPlotTap = onPlotTap,
+                            modifier = Modifier
+                                .widthIn(max = maxMapHeight * artworkRatio)
+                                .fillMaxWidth()
+                                .aspectRatio(artworkRatio),
+                        )
+                    }
 
-                DigProgressRail(
-                    restored = state.restoredCount,
-                    total = state.plotCount,
-                    bonus = CoinEconomy.ExpeditionBonus,
-                    modifier = gutter,
-                )
-
-                PrimaryActionPill(
-                    label = stringResource(
-                        when {
-                            state.isExpeditionComplete -> R.string.map_expedition_complete
-                            state.restoredCount == 0 -> R.string.map_start_digging
-                            else -> R.string.map_continue_digging
-                        }
-                    ),
-                    onClick = { state.selectedPlot?.let(onDig) },
-                    enabled = state.canDig,
-                    modifier = gutter,
-                    // The action teal, not the card material: on Home this pill
-                    // sits on the page and borrows the doors' parchment, but
-                    // here it sits *on* that parchment and needs to be the one
-                    // thing on the sheet that is obviously a control.
-                    fill = PillFill.ACTION,
-                )
-
-                // Hidden, not just skipped visually: with the ad banner already
-                // claiming this same real estate below the fold, a composed-but-
-                // invisible filmstrip would still eat the scroll and talkback
-                // order for a shelf nobody can see.
-                if (!adsVisible) {
-                    ExpeditionFilmstrip(
-                        shelf = state.shelf,
-                        moreInMuseum = state.moreInMuseum,
-                        cache = cache,
-                        onOpen = onOpenExpedition,
-                        onOpenMuseum = onOpenMuseum,
+                    DigProgressRail(
+                        restored = state.restoredCount,
+                        total = state.plotCount,
+                        bonus = CoinEconomy.ExpeditionBonus,
+                        modifier = gutter,
                     )
+
+                    PrimaryActionPill(
+                        label = stringResource(
+                            when {
+                                state.isExpeditionComplete -> R.string.map_expedition_complete
+                                state.restoredCount == 0 -> R.string.map_start_digging
+                                else -> R.string.map_continue_digging
+                            }
+                        ),
+                        onClick = { state.selectedPlot?.let(onDig) },
+                        enabled = state.canDig,
+                        modifier = gutter,
+                        // The action teal, not the card material: on Home this pill
+                        // sits on the page and borrows the doors' parchment, but
+                        // here it sits *on* that parchment and needs to be the one
+                        // thing on the sheet that is obviously a control.
+                        fill = PillFill.ACTION,
+                    )
+
+                    // Hidden, not just skipped visually: with the ad banner already
+                    // claiming this same real estate below the fold, a composed-but-
+                    // invisible filmstrip would still eat the scroll and talkback
+                    // order for a shelf nobody can see.
+                    if (!adsVisible) {
+                        ExpeditionFilmstrip(
+                            shelf = state.shelf,
+                            moreInMuseum = state.moreInMuseum,
+                            cache = cache,
+                            onOpen = onOpenExpedition,
+                            onOpenMuseum = onOpenMuseum,
+                        )
+                    }
                 }
             }
         }
     }
 }
+
+/**
+ * The most of the visible height the excavation may take.
+ *
+ * Chosen so the title above and the progress rail and dig button below stay
+ * on screen with it at the tallest ratio (4x6): the map is the star, but a
+ * map that pushes the one button that matters off the page is not helping it.
+ */
+private const val MapHeightShare = 0.52f
 
 @Composable
 private fun MapMessage(content: @Composable () -> Unit) {

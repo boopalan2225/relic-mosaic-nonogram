@@ -11,6 +11,7 @@ import com.clevercorner.relic.AppContainer
 import com.clevercorner.relic.analytics.AnalyticsTracker
 import com.clevercorner.relic.analytics.Events
 import com.clevercorner.relic.data.content.ContentRepository
+import com.clevercorner.relic.data.save.AdFreeRepository
 import com.clevercorner.relic.data.save.AdRewardResult
 import com.clevercorner.relic.data.save.ReferralResult
 import com.clevercorner.relic.data.save.SaveRepository
@@ -45,6 +46,9 @@ data class CoinsUiState(
     val dailyFeature: DailyFeature? = null,
     val adRewardsRemainingToday: Int = CoinEconomy.RewardedAdDailyCap,
     val adRewardMessage: AdRewardResult? = null,
+    /** Owns the ad-free purchase, so the wallet offers the daily stipend instead of ad coins. */
+    val adFreeOwned: Boolean = false,
+    val stipendClaimedToday: Boolean = false,
 )
 
 /**
@@ -70,6 +74,7 @@ data class CoinsUiState(
 class CoinsViewModel(
     private val content: ContentRepository,
     private val saves: SaveRepository,
+    private val adFree: AdFreeRepository,
     private val analytics: AnalyticsTracker,
 ) : ViewModel() {
 
@@ -121,6 +126,13 @@ class CoinsViewModel(
         }
 
         viewModelScope.launch { loadDailyFeature(today) }
+
+        viewModelScope.launch {
+            combine(adFree.owned, adFree.stipendClaimedOn(today)) { owned, claimed -> owned to claimed }
+                .collect { (owned, claimed) ->
+                    _state.value = _state.value.copy(adFreeOwned = owned, stipendClaimedToday = claimed)
+                }
+        }
     }
 
     /**
@@ -175,6 +187,11 @@ class CoinsViewModel(
         _state.value = _state.value.copy(adRewardMessage = null)
     }
 
+    /** The ad-free owner's daily coins. The repository refuses a second claim and a non-owner. */
+    fun claimStipend() {
+        viewModelScope.launch { adFree.claimStipend(todayEpochDay()) }
+    }
+
     /** The three flows a wallet row is built from, carried together -- see [CatalogSnapshot]'s cousin in CatalogViewModel. */
     private data class WalletSnapshot(
         val coins: Int,
@@ -190,6 +207,7 @@ class CoinsViewModel(
                 CoinsViewModel(
                     content = container.content,
                     saves = container.saves,
+                    adFree = container.adFree,
                     analytics = container.telemetry.analytics,
                 )
             }

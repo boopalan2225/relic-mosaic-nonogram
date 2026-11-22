@@ -9,6 +9,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
@@ -118,6 +119,38 @@ fun CoinPurse(
     shimmer: Boolean = false,
 ) {
     val colors = RelicTheme.colors
+    // heroOnSurface rather than gold: the chip's own fill is already
+    // warm, and gold-on-gold is the one pairing in this palette that
+    // cannot be made to clear 4.5:1 in both themes.
+    GoldPill(
+        modifier = modifier,
+        onClick = onClick,
+        onClickLabel = stringResource(R.string.cd_open_wallet),
+        shimmer = shimmer,
+    ) {
+        CoinAmount(amount = coins, tint = colors.heroOnSurface)
+    }
+}
+
+/**
+ * The gold-ruled pill every small header readout wears: a warm fill, a gold
+ * frame, and -- when [onClick] is given -- the one shape of button that goes
+ * with them.
+ *
+ * Pulled out of [CoinPurse] so the purse and the ad-free timer beside it are
+ * the same object, not two things that look nearly alike. A change to the
+ * pill's look is one edit.
+ *
+ * @param onClickLabel what a screen reader says the tap does. Only used with [onClick].
+ */
+@Composable
+fun GoldPill(
+    modifier: Modifier = Modifier,
+    onClick: (() -> Unit)? = null,
+    onClickLabel: String? = null,
+    shimmer: Boolean = false,
+    content: @Composable RowScope.() -> Unit,
+) {
     val shape = RoundedCornerShape(percent = 50)
 
     Row(
@@ -128,21 +161,13 @@ fun CoinPurse(
             .border(FrameWidth, goldFrame(), shape)
             .then(
                 if (onClick != null) {
-                    Modifier.clickable(
-                        role = Role.Button,
-                        onClickLabel = stringResource(R.string.cd_open_wallet),
-                        onClick = onClick,
-                    )
+                    Modifier.clickable(role = Role.Button, onClickLabel = onClickLabel, onClick = onClick)
                 } else Modifier,
             )
             .padding(horizontal = 12.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
-    ) {
-        // heroOnSurface rather than gold: the chip's own fill is already
-        // warm, and gold-on-gold is the one pairing in this palette that
-        // cannot be made to clear 4.5:1 in both themes.
-        CoinAmount(amount = coins, tint = colors.heroOnSurface)
-    }
+        content = content,
+    )
 }
 
 /**

@@ -25,13 +25,14 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.data.save.AdRewardResult
 import com.clevercorner.relic.data.save.ReferralResult
+import com.clevercorner.relic.domain.model.AdFreePerks
 import com.clevercorner.relic.domain.model.CoinEconomy
 import com.clevercorner.relic.ui.common.AdGlyph
 import com.clevercorner.relic.ui.common.CalendarGlyph
 import com.clevercorner.relic.ui.common.CodeGlyph
+import com.clevercorner.relic.ui.common.CoinGlyph
 import com.clevercorner.relic.ui.common.PrimaryActionPill
 import com.clevercorner.relic.ui.common.AdOffer
-import com.clevercorner.relic.ui.common.LocalAdsEnabled
 import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.ui.common.LocalRewardedAdController
 import com.clevercorner.relic.ui.common.adStatusText
@@ -59,6 +60,9 @@ private fun CardTitleRow(title: String, glyph: @Composable (Color) -> Unit) {
  * The rewarded-ad card: load quietly, show on request, pay only on the
  * SDK's own confirmation. See [com.clevercorner.relic.ui.common.RewardedAdController]
  * for what "confirmation" means here and why this never pays on a tap.
+ *
+ * Only composed while ads are on -- see `CoinsScreen` -- so it never has to
+ * explain why it cannot work.
  */
 @Composable
 internal fun RewardedAdCard(
@@ -68,7 +72,6 @@ internal fun RewardedAdCard(
     onMessageShown: () -> Unit,
 ) {
     val controller = LocalRewardedAdController.current
-    val adsEnabled = LocalAdsEnabled.current
     val offer = controller.offer
     val colors = RelicTheme.colors
 
@@ -109,11 +112,6 @@ internal fun RewardedAdCard(
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.heroOnSurfaceMuted,
             )
-            !adsEnabled -> Text(
-                text = stringResource(R.string.coins_ad_off),
-                style = MaterialTheme.typography.labelMedium,
-                color = colors.heroOnSurfaceMuted,
-            )
             offer != AdOffer.READY -> Text(
                 text = adStatusText(offer),
                 style = MaterialTheme.typography.labelMedium,
@@ -124,7 +122,38 @@ internal fun RewardedAdCard(
         PrimaryActionPill(
             label = if (offer.isFailure) stringResource(R.string.ad_try_again) else stringResource(R.string.coins_ad_watch),
             onClick = { if (offer.isFailure) controller.retry() else controller.show(AdPlacement.COINS, onEarned = onEarned) },
-            enabled = !exhausted && adsEnabled && (offer == AdOffer.READY || offer.isFailure),
+            enabled = !exhausted && (offer == AdOffer.READY || offer.isFailure),
+            pulsing = false,
+            laurels = false,
+        )
+    }
+}
+
+/**
+ * The ad-free owner's stand-in for the ad card: a daily gift of coins.
+ *
+ * Pays [AdFreePerks.DailyStipendCoins] once per game-day, on a tap, and
+ * says when to come back -- so the "delay" here is a calendar day, not a
+ * video. See [AdFreePerks] for why the amount is a third of what ads can pay.
+ */
+@Composable
+internal fun PatronStipendCard(claimedToday: Boolean, onClaim: () -> Unit) {
+    val colors = RelicTheme.colors
+    WalletCard {
+        CardTitleRow(stringResource(R.string.coins_stipend_title)) { tint -> CoinGlyph(tint) }
+        Text(
+            text = stringResource(R.string.coins_stipend_body, AdFreePerks.DailyStipendCoins),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.heroOnSurfaceMuted,
+        )
+        PrimaryActionPill(
+            label = if (claimedToday) {
+                stringResource(R.string.coins_stipend_claimed)
+            } else {
+                stringResource(R.string.coins_stipend_claim, AdFreePerks.DailyStipendCoins)
+            },
+            onClick = onClaim,
+            enabled = !claimedToday,
             pulsing = false,
             laurels = false,
         )

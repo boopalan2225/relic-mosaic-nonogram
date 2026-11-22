@@ -14,6 +14,12 @@ import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.ChromeImageCache
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.games.PlayGamesSignIn
+import com.clevercorner.relic.data.purchase.PurchaseGateway
+import com.clevercorner.relic.data.purchase.SimulatedPurchaseGateway
+import com.clevercorner.relic.data.purchase.UnavailablePurchaseGateway
+import com.clevercorner.relic.data.save.AdFreeRepository
+import com.clevercorner.relic.data.save.AndroidDeviceClock
+import com.clevercorner.relic.data.save.DeviceClock
 import com.clevercorner.relic.data.save.GameSaveDto
 import com.clevercorner.relic.data.save.GameSaveSerializer
 import com.clevercorner.relic.data.save.DailySaveRepository
@@ -21,6 +27,7 @@ import com.clevercorner.relic.data.save.InterstitialRepository
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.data.save.ReviewRepository
 import com.clevercorner.relic.data.save.SaveRepository
+import com.clevercorner.relic.data.save.WalletRepository
 import com.clevercorner.relic.review.ReviewPrompter
 import com.clevercorner.relic.ui.catalog.CatalogStore
 import kotlinx.coroutines.CoroutineScope
@@ -74,9 +81,28 @@ class AppContainer(context: Context) {
 
     val chrome = ChromeImageCache(applicationContext.resources)
 
-    val saves = SaveRepository(saveStore)
+    /** The monotonic clock ad-free time is measured on -- see `ClockReading`. */
+    val clock: DeviceClock = AndroidDeviceClock(applicationContext)
+
+    val saves = SaveRepository(saveStore, clock)
 
     val dailySaves = DailySaveRepository(saveStore)
+
+    /** The ad-free entitlement and its daily stipend. */
+    val adFree = AdFreeRepository(saveStore, clock)
+
+    /** The purse, for the small spends: refills. */
+    val wallet = WalletRepository(saveStore)
+
+    /**
+     * Where the ad-free purchase is made.
+     *
+     * Debug builds simulate a successful store so the whole flow can be
+     * played with; release builds fail closed until a real billing client
+     * replaces this line -- see [PurchaseGateway].
+     */
+    val purchases: PurchaseGateway =
+        if (BuildConfig.DEBUG) SimulatedPurchaseGateway() else UnavailablePurchaseGateway
 
     val playGames = PlayGamesSignIn()
 

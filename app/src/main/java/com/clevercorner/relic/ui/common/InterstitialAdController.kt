@@ -212,6 +212,9 @@ fun ProvideInterstitialAds(
 
     CompositionLocalProvider(
         LocalInterstitialAds provides InterstitialShower(controller::showIfDue),
+        // The same switch gates the banner, so it is provided here too: one
+        // "automatic ads are on" answer for both.
+        LocalAdsEnabled provides enabled,
         content = content,
     )
 }

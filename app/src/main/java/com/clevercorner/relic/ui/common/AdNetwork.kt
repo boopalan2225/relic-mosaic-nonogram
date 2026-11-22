@@ -9,6 +9,7 @@ import android.os.Looper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
@@ -125,22 +126,33 @@ internal fun KeepAdStocked(
 private const val RETRY_DELAY_MS = 15_000L
 
 /**
- * Starts the ads SDK the first time ads are on, and never while they are off.
+ * Starts the ads SDK once, off the main thread.
  *
- * With the Settings switch off the app should not talk to an ad network at
- * all, not merely hide what it fetched -- so this replaces the unconditional
- * start in `Application.onCreate`. Flipping the switch on later starts it
- * then. Off the main thread: the call does real synchronous work (manifest,
- * the ads module, `WebView` init) that would otherwise land in a frame.
- * Loads issued while it is still coming up queue behind it.
+ * It used to wait for the Settings switch, so an ad-free player's app never
+ * talked to an ad network. Rewarded ads now stay available to everyone (they
+ * are how coins, refills and ad-free time are earned), so the SDK is always
+ * needed -- but it still replaces the start in `Application.onCreate`: the
+ * call does real synchronous work (manifest, the ads module, `WebView` init)
+ * that would otherwise land in a frame. Loads issued while it is still coming
+ * up queue behind it.
  */
 @Composable
-internal fun EnsureAdsSdkStarted(enabled: Boolean) {
+internal fun EnsureAdsSdkStarted() {
     val context = LocalContext.current.applicationContext
-    LaunchedEffect(enabled) {
-        if (enabled) withContext(Dispatchers.IO) { AdsSdk.ensureStarted(context) }
+    LaunchedEffect(Unit) {
+        withContext(Dispatchers.IO) { AdsSdk.ensureStarted(context) }
     }
 }
+
+/**
+ * Whether the *automatic* ads -- the banner and the video between levels --
+ * are on. Off for an ad-free owner who has switched them off, and for anyone
+ * with ad-free play time banked.
+ *
+ * Deliberately not about rewarded ads, which stay available to everyone:
+ * they are the player's own choice, and the way coins are earned.
+ */
+val LocalAdsEnabled = staticCompositionLocalOf { true }
 
 private object AdsSdk {
     private val started = AtomicBoolean(false)

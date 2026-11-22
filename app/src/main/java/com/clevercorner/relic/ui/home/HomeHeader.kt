@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.adfree.AdFreeTimerPill
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.CoinPurse
 import com.clevercorner.relic.ui.common.GearGlyph
@@ -51,6 +52,14 @@ internal fun HomeHeader(height: Dp, coins: Int, onOpenCoins: () -> Unit, modifie
                 .align(Alignment.TopCenter)
                 .statusBarsPadding()
                 .padding(top = WordmarkTopInset),
+        )
+        // Opposite the purse, in the other open patch of sky. Draws nothing
+        // unless ad-free time is banked, so Home is exactly as it was without it.
+        AdFreeTimerPill(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .statusBarsPadding()
+                .padding(PurseInset),
         )
         CoinPurse(
             coins = coins,

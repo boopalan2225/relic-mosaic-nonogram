@@ -13,6 +13,7 @@ import com.clevercorner.relic.data.save.Preferences
 fun AnalyticsTracker.describe(preferences: Preferences) {
     setUserProperty(UserProperties.THEME_MODE, preferences.themeMode.name.lowercase())
     setUserProperty(UserProperties.ADS_ENABLED, preferences.adsEnabled.toString())
+    setUserProperty(UserProperties.AD_FREE_OWNER, preferences.adFreeOwned.toString())
     setUserProperty(UserProperties.SOLID_FILL, preferences.solidFillMode.toString())
 }
 
@@ -20,5 +21,6 @@ fun AnalyticsTracker.describe(preferences: Preferences) {
 object UserProperties {
     const val THEME_MODE = "theme_mode"
     const val ADS_ENABLED = "ads_enabled"
+    const val AD_FREE_OWNER = "ad_free_owner"
     const val SOLID_FILL = "solid_fill"
 }

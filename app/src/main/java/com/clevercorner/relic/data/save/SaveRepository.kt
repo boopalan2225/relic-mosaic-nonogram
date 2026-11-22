@@ -41,10 +41,13 @@ data class DailyClaimResult(
  * "mark the plot restored" cannot half-happen and two completions cannot
  * interleave into a duplicated reward.
  */
-class SaveRepository(private val store: DataStore<GameSaveDto>) {
+class SaveRepository(
+    private val store: DataStore<GameSaveDto>,
+    private val clock: DeviceClock,
+) {
 
     /** Every UI-facing preference, emitted only when one of them changes. */
-    val preferences: Flow<Preferences> = store.data.map { it.toPreferences() }.distinctUntilChanged()
+    val preferences: Flow<Preferences> = store.data.map { it.toPreferences(clock.read()) }.distinctUntilChanged()
 
     val activeExpeditionId: Flow<String?> = store.data.map { it.activeExpeditionId }
 
@@ -56,9 +59,6 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
 
     /** A short haptic tick when a cell is marked. */
     val hapticsEnabled: Flow<Boolean> = store.data.map { it.hapticsEnabled }
-
-    /** The one ad slot in the app. Off hides it everywhere, not per-screen. */
-    val adsEnabled: Flow<Boolean> = store.data.map { it.adsEnabled }
 
     /** The purse, for every screen that shows a balance or a price. */
     val coins: Flow<Int> = store.data.map { it.coins }
@@ -137,6 +137,7 @@ class SaveRepository(private val store: DataStore<GameSaveDto>) {
         store.updateData { it.copy(hapticsEnabled = enabled) }
     }
 
+    /** The player's wish about ads. Has no effect without the ad-free purchase; see [toPreferences]. */
     suspend fun setAdsEnabled(enabled: Boolean) {
         store.updateData { it.copy(adsEnabled = enabled) }
     }
@@ -518,7 +519,7 @@ private const val REFERRAL_CODE_LENGTH = 8
  * apart the way they would if five call sites each did `copy(coins = ...)`
  * by hand.
  */
-private fun GameSaveDto.earn(amount: Int, source: CoinSource): GameSaveDto {
+internal fun GameSaveDto.earn(amount: Int, source: CoinSource): GameSaveDto {
     if (amount <= 0) return this
     return copy(
         coins = coins + amount,
@@ -535,7 +536,7 @@ private fun GameSaveDto.earn(amount: Int, source: CoinSource): GameSaveDto {
  * so a caller that skips the check would be the one introducing a negative
  * balance, not this one silently hiding the bug.
  */
-private fun GameSaveDto.spend(amount: Int, source: CoinSource): GameSaveDto = copy(
+internal fun GameSaveDto.spend(amount: Int, source: CoinSource): GameSaveDto = copy(
     coins = coins - amount,
     lifetimeCoinsSpent = lifetimeCoinsSpent + amount,
     recentTransactions = recordTransaction("SPEND", source, amount),

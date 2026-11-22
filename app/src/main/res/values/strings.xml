@@ -56,6 +56,9 @@
     <string name="coins_source_STREAK_MILESTONE">Streak milestone</string>
     <string name="coins_source_REFERRAL">Referral redeemed</string>
     <string name="coins_source_REWARDED_AD">Watched an ad</string>
+    <string name="coins_source_PATRON_STIPEND">Patron\'s daily coins</string>
+    <string name="coins_source_HINT_REFILL">Bought a hint</string>
+    <string name="coins_source_HEARTS_REFILL">Refilled hearts</string>
     <string name="coins_source_EXPEDITION_PURCHASE">Expedition unlocked</string>
     <string name="coins_source_DEBUG_GRANT">Developer grant</string>
 
@@ -66,7 +69,6 @@
     <string name="coins_ad_remaining">%1$d of %2$d left today</string>
     <string name="coins_ad_exhausted">Today\'s ad coins are claimed. More tomorrow.</string>
     <string name="coins_ad_watch">Watch now</string>
-    <string name="coins_ad_off">Ads are switched off in Settings. Switch them on to earn coins this way.</string>
     <string name="ad_try_again">Try again</string>
     <string name="ad_status_preparing">Getting an ad ready\u2026</string>
     <string name="ad_status_playing">Ad playing\u2026</string>
@@ -159,7 +161,7 @@
     <string name="puzzle_lives_out_note">A short ad, then your hearts are back.</string>
     <string name="puzzle_lives_out_restart">Restart plot</string>
     <string name="puzzle_lives_out_dev">DEV \u00B7 Refill hearts (no ad)</string>
-    <string name="puzzle_hint_watch">Watch an ad for one more hint</string>
+    <string name="puzzle_hint_watch">Get one more hint</string>
 
     <!-- Hints. The deduction engine supplies the facts; these phrase them. -->
     <string name="hint_line_row">Row %1$d</string>
@@ -209,12 +211,19 @@
     <string name="settings_haptics">Haptic feedback</string>
     <string name="settings_haptics_body">A light tap on the glass when you mark a cell.</string>
 
-    <!-- Ads. One toggle controls every ad in the app: the banner slot
-         (RelicNavHost's AdBanner), the video between levels and the
-         rewarded offers. Off removes all of them everywhere, not per-screen. -->
-    <string name="settings_ads">Ads</string>
-    <string name="settings_show_ads">Show ads</string>
-    <string name="settings_show_ads_body">Ads help keep Relic free. Turn them off and the banner and the videos between levels go away, and hearts and hints refill without watching one.</string>
+    <!-- Ad-free card at the top of Settings: the one place the ad switch lives.
+         On means no banner and no videos between levels (rewarded ads are always
+         the player's own choice). Titled for what the player wants, not for the
+         thing they are turning off: nobody switches ads ON on purpose. -->
+    <string name="settings_adfree">Ad-free</string>
+    <string name="settings_adfree_body">Play in peace. No banners, no breaks.</string>
+    <string name="settings_adfree_body_pass">Quiet mode is on \u00B7 %1$s left</string>
+    <string name="settings_adfree_body_owned">Thank you. The quiet is yours.</string>
+    <!-- Ad-free time left, short enough for a header pill. -->
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">%1$s of ad-free time left. Opens the ad-free options.</string>
+    <string name="cd_open_adfree">Open ad-free options</string>
 
     <!-- Progress. Mirrors the counts already shown on Home and the Museum,
          gathered into one place for a player checking in on everything. -->
@@ -248,6 +257,11 @@
     <string name="settings_reset_progress_body">Clears every expedition\'s restored plots, saved boards, coins and unlocks. Settings are kept.</string>
     <string name="settings_grant_coins">Grant 1000 coins</string>
     <string name="settings_grant_coins_body">Debug builds only. Tops up the purse so the unlock prices can be tried out.</string>
+    <string name="settings_debug_ad_free">Ad-free purchase (simulated)</string>
+    <string name="settings_debug_ad_free_on">Debug builds only. Owned. Tap to take it away and replay the offer.</string>
+    <string name="settings_debug_ad_free_off">Debug builds only. Not owned. Tap to grant it for free.</string>
+    <string name="settings_debug_short_pass">Ad-free pass: 20 seconds left</string>
+    <string name="settings_debug_short_pass_body">Debug builds only. Leaves a 20-second pass, so the time-up prompt can be seen.</string>
     <string name="settings_reset_progress_dialog_title">Reset all progress?</string>
     <string name="settings_reset_progress_dialog_body">Every expedition goes back to untouched ground. This cannot be undone.</string>
     <string name="settings_reset_progress_confirm">Reset everything</string>
@@ -380,6 +394,42 @@
     <string name="hints_out_free">Get a hint</string>
     <string name="hints_out_note">A short ad, then one more hint.</string>
     <string name="hints_out_dismiss">Keep digging</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Go ad-free</string>
+    <string name="adfree_title_time_up">Ad-free time is up</string>
+    <string name="adfree_body_time_up">Missing the quiet? Make it permanent with one small purchase, or watch ads for a bit more.</string>
+    <string name="adfree_ad_ready">Ad ready \u00B7 watch more, bank more</string>
+    <string name="adfree_ad_ready_banked">%1$d min banked \u00B7 watch more to add</string>
+    <string name="adfree_ad_ready_progress">Ad %1$d of %2$d ready \u00B7 finish for +%3$d bonus min</string>
+    <string name="adfree_pack_next">Watch ad %1$d of %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Watch %1$s for %2$d minutes ad-free</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d ad</item>
+        <item quantity="other">%1$d ads</item>
+    </plurals>
+    <string name="adfree_done">Done</string>
+    <string name="adfree_dev_skip_ad">DEV \u00B7 count an ad as watched</string>
+    <string name="adfree_pass_full">You\'re at the 3-hour limit. Enjoy the quiet!</string>
+    <string name="refill_pay_coins">Use %1$d coins instead</string>
+    <string name="refill_skip_wait">Skip the wait \u00B7 %1$d coins</string>
+    <string name="refill_coins_short">Need %1$d coins (you have %2$d)</string>
+    <string name="adfree_body">One small purchase, once. Or earn a little quiet by watching ads.</string>
+    <string name="adfree_perk_no_ads">No banner and no videos between levels.</string>
+    <string name="adfree_perk_quick_refills">Quick refills: hearts in %1$ds and hints in %2$ds instead of an ad. Works offline too.</string>
+    <string name="adfree_perk_stipend">%1$d free coins every day.</string>
+    <string name="adfree_buy">Go ad-free \u00B7 %1$s</string>
+    <string name="adfree_buying">Opening the store\u2026</string>
+    <string name="adfree_keep_ads">Keep ads</string>
+    <string name="adfree_unavailable">The store isn\'t available right now. Please try again later.</string>
+    <string name="adfree_link">Tired of ads? Go ad-free</string>
+    <string name="refill_wait_running">Preparing your refill\u2026 %1$ds</string>
+    <string name="refill_wait_done">Ready</string>
+    <string name="coins_stipend_title">Patron\'s daily coins</string>
+    <string name="coins_stipend_body">Thank you for going ad-free. Claim %1$d coins every day.</string>
+    <string name="coins_stipend_claim">Claim %1$d coins</string>
+    <string name="coins_stipend_claimed">Claimed. More tomorrow.</string>
     <string name="daily_dev_label">DEV</string>
     <string name="daily_dev_close">Close</string>
     <string name="daily_dev_position">%1$s \u00B7 %2$d of %3$d</string>

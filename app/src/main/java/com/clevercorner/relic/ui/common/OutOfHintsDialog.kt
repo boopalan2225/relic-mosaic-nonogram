@@ -5,6 +5,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.analytics.AdPlacement
+import com.clevercorner.relic.domain.model.AdFreePerks
+import com.clevercorner.relic.domain.model.CoinEconomy
+import com.clevercorner.relic.domain.model.CoinSource
 
 /**
  * Hint pressed with none left: an ad earns one more, or carry on unaided.
@@ -28,6 +31,9 @@ fun OutOfHintsDialog(onGranted: () -> Unit, onDismiss: () -> Unit) {
         secondaryLabel = stringResource(R.string.hints_out_dismiss),
         onSecondary = onDismiss,
         onGranted = onGranted,
+        adFreeWaitSeconds = AdFreePerks.HintRefillWaitSeconds,
+        coinCost = CoinEconomy.HintRefillCost,
+        coinSource = CoinSource.HINT_REFILL,
         onDismiss = onDismiss,
     )
 }

@@ -29,7 +29,6 @@ import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LockGlyph
 import com.clevercorner.relic.ui.common.OverlapSquaresGlyph
 import com.clevercorner.relic.ui.common.PlayGlyph
-import com.clevercorner.relic.ui.common.AdGlyph
 import com.clevercorner.relic.ui.common.HapticGlyph
 import com.clevercorner.relic.ui.common.LaurelFlourish
 import com.clevercorner.relic.ui.common.PaintedScreenHeader
@@ -129,7 +128,12 @@ fun SettingsScreen(
     hapticsEnabled: Boolean,
     onHapticsEnabledChange: (Boolean) -> Unit,
     adsEnabled: Boolean,
-    onAdsEnabledChange: (Boolean) -> Unit,
+    /** Owns the ad-free purchase: only an owner's switch actually flips a preference. */
+    adFreeOwned: Boolean,
+    /** Ad-free play seconds banked from watching ads. */
+    adFreePassSecondsLeft: Int,
+    /** The ad-free switch was turned [on] or off. What that means is decided by the caller. */
+    onAdFreeChange: (on: Boolean) -> Unit,
     coins: Int,
     onOpenCoins: () -> Unit,
     playGamesStatus: PlayGamesStatus,
@@ -139,6 +143,10 @@ fun SettingsScreen(
     onResetProgress: () -> Unit,
     /** Debug-only: tops the purse up so the unlock till can be tested. */
     onGrantCoins: () -> Unit,
+    /** Debug-only: flips the simulated ad-free purchase on and off, to replay the paywall. */
+    onDebugToggleAdFree: () -> Unit = {},
+    /** Debug-only: leaves a short pass, so the time-up prompt can be seen without waiting. */
+    onDebugShortPass: () -> Unit = {},
     /** Debug-only: one row per installed expedition, for the progress/lock panel. */
     debugExpeditions: List<DebugExpeditionState> = emptyList(),
     onDebugStepProgress: (String, Int) -> Unit = { _, _ -> },
@@ -173,6 +181,13 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
+            AdFreeCard(
+                owned = adFreeOwned,
+                adsEnabled = adsEnabled,
+                passSecondsLeft = adFreePassSecondsLeft,
+                onAdFreeChange = onAdFreeChange,
+            )
+
             WalletHeroCard(coins = coins, onClick = onOpenCoins)
 
             SettingsSection(stringResource(R.string.settings_account)) {
@@ -214,16 +229,6 @@ fun SettingsScreen(
                         onHapticsEnabledChange(enabled)
                         if (enabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     },
-                )
-            }
-
-            SettingsSection(stringResource(R.string.settings_ads)) {
-                ToggleRow(
-                    icon = { tint -> AdGlyph(tint) },
-                    title = stringResource(R.string.settings_show_ads),
-                    body = stringResource(R.string.settings_show_ads_body),
-                    checked = adsEnabled,
-                    onCheckedChange = onAdsEnabledChange,
                 )
             }
 
@@ -271,6 +276,9 @@ fun SettingsScreen(
                     DeveloperToolsRow(
                         onResetProgress = onResetProgress,
                         onGrantCoins = onGrantCoins,
+                        adFreeOwned = adFreeOwned,
+                        onToggleAdFree = onDebugToggleAdFree,
+                        onShortPass = onDebugShortPass,
                         debugExpeditions = debugExpeditions,
                         onDebugStepProgress = onDebugStepProgress,
                         onDebugSetComplete = onDebugSetComplete,

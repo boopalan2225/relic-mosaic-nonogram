@@ -77,7 +77,8 @@ fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTh
  * Developer Tools, expanded in place. A destructive whole-catalogue reset
  * behind a confirmation dialog -- see `SaveRepository.resetProgress()` --
  * a coin grant, because testing the unlock till otherwise means restoring
- * twenty patches by hand every install, and a per-expedition progress panel
+ * twenty patches by hand every install, an ad-free switch to replay the
+ * paywall without a store, and a per-expedition progress panel
  * (see [DebugExpeditionList]) for walking any one expedition to any valid
  * state without touching the rest of the catalogue.
  * Gated by [BuildConfig.DEBUG] at the call site in [SettingsScreen]. Tinted
@@ -88,6 +89,9 @@ fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTh
 fun DeveloperToolsRow(
     onResetProgress: () -> Unit,
     onGrantCoins: () -> Unit,
+    adFreeOwned: Boolean,
+    onToggleAdFree: () -> Unit,
+    onShortPass: () -> Unit,
     debugExpeditions: List<DebugExpeditionState>,
     onDebugStepProgress: (String, Int) -> Unit,
     onDebugSetComplete: (String) -> Unit,
@@ -120,6 +124,20 @@ fun DeveloperToolsRow(
                 body = stringResource(R.string.settings_grant_coins_body),
                 titleColor = colors.textPrimary,
                 onClick = onGrantCoins,
+            )
+            DeveloperTool(
+                title = stringResource(R.string.settings_debug_ad_free),
+                body = stringResource(
+                    if (adFreeOwned) R.string.settings_debug_ad_free_on else R.string.settings_debug_ad_free_off,
+                ),
+                titleColor = colors.textPrimary,
+                onClick = onToggleAdFree,
+            )
+            DeveloperTool(
+                title = stringResource(R.string.settings_debug_short_pass),
+                body = stringResource(R.string.settings_debug_short_pass_body),
+                titleColor = colors.textPrimary,
+                onClick = onShortPass,
             )
             if (debugExpeditions.isNotEmpty()) {
                 Column(Modifier.padding(start = SettingsRowTextInset, end = 4.dp, bottom = 12.dp)) {

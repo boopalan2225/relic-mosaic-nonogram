@@ -202,19 +202,15 @@ val LocalRewardedAdController = staticCompositionLocalOf<RewardedAdController> {
 }
 
 /**
- * Whether ads are on. When they are off -- today the Settings switch,
- * tomorrow an ad-free purchase -- nothing is loaded and every place that
- * would have offered an ad grants its reward directly instead. Read by the
- * UI so it can drop the ad wording; enforced here so nothing fetches.
- */
-val LocalAdsEnabled = staticCompositionLocalOf { true }
-
-/**
  * Owns the app's ad controller and keeps it stocked -- see [KeepAdStocked].
+ *
+ * Always on. Rewarded ads are the player's own choice -- a refill, coins, the
+ * way to buy ad-free time -- so they stay available to everyone, including
+ * an ad-free owner who wants coins. Only the *automatic* ads (banner and
+ * between-levels video) follow [LocalAdsEnabled].
  */
 @Composable
 fun ProvideRewardedAds(
-    enabled: Boolean,
     analytics: AnalyticsTracker,
     pacer: InterstitialPacer,
     content: @Composable () -> Unit,
@@ -223,7 +219,7 @@ fun ProvideRewardedAds(
     val controller = remember { RewardedAdController(context, analytics, pacer) }
 
     KeepAdStocked(
-        enabled = enabled,
+        enabled = true,
         state = controller.state,
         needsLoad = controller.state == RewardedAdState.IDLE,
         failed = controller.state == RewardedAdState.UNAVAILABLE,
@@ -233,7 +229,6 @@ fun ProvideRewardedAds(
 
     CompositionLocalProvider(
         LocalRewardedAdController provides controller,
-        LocalAdsEnabled provides enabled,
         content = content,
     )
 }

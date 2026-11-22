@@ -115,12 +115,21 @@ fun CoinsScreen(
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 RibbonHeading(stringResource(R.string.coins_earn_title))
 
+                // Rewarded ads are the player's own choice, so the card is
+                // there for everyone. An ad-free owner also gets the daily
+                // stipend.
                 RewardedAdCard(
                     remainingToday = state.adRewardsRemainingToday,
                     message = state.adRewardMessage,
                     onEarned = viewModel::onAdRewardEarned,
                     onMessageShown = viewModel::consumeAdRewardMessage,
                 )
+                if (state.adFreeOwned) {
+                    PatronStipendCard(
+                        claimedToday = state.stipendClaimedToday,
+                        onClaim = viewModel::claimStipend,
+                    )
+                }
 
                 DailyFeatureCard(
                     feature = state.dailyFeature,
@@ -401,6 +410,9 @@ private fun CoinSource.labelRes(): Int = when (this) {
     CoinSource.STREAK_MILESTONE -> R.string.coins_source_STREAK_MILESTONE
     CoinSource.REFERRAL -> R.string.coins_source_REFERRAL
     CoinSource.REWARDED_AD -> R.string.coins_source_REWARDED_AD
+    CoinSource.HINT_REFILL -> R.string.coins_source_HINT_REFILL
+    CoinSource.HEARTS_REFILL -> R.string.coins_source_HEARTS_REFILL
+    CoinSource.PATRON_STIPEND -> R.string.coins_source_PATRON_STIPEND
     CoinSource.EXPEDITION_PURCHASE -> R.string.coins_source_EXPEDITION_PURCHASE
     CoinSource.DEBUG_GRANT -> R.string.coins_source_DEBUG_GRANT
 }

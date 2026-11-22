@@ -27,6 +27,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.adfree.AdFreeTimerPill
 import com.clevercorner.relic.ui.common.ComingSoonBanner
 import com.clevercorner.relic.ui.common.CoinPurse
 import com.clevercorner.relic.ui.common.ExpeditionCard
@@ -120,7 +121,14 @@ fun MuseumScreen(
                 style = MaterialTheme.typography.labelLarge,
                 color = colors.textSecondary,
             )
-            CoinPurse(state.coins, onClick = onOpenCoins)
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                // Draws nothing unless ad-free time is banked.
+                AdFreeTimerPill()
+                CoinPurse(state.coins, onClick = onOpenCoins)
+            }
         }
 
         if (state.summaries.isEmpty()) {

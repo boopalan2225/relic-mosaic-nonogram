@@ -23,6 +23,7 @@ enum class AdPlacement(val reportingName: String) {
     LIVES_REFILL("lives_refill"),
     HINT_REFILL("hint_refill"),
     COINS("coins"),
+    AD_FREE_PASS("ad_free_pass"),
     LEVEL_BREAK("level_break"),
 }
 
@@ -45,6 +46,9 @@ object Params {
     const val CLEAN_WIN = "clean_win"
     const val DAILY_FEATURED = "daily_featured"
     const val PLACEMENT = "placement"
+    const val ORIGIN = "origin"
+    const val SOURCE = "source"
+    const val AMOUNT = "amount"
     const val ERROR_CODE = "error_code"
     const val REASON = "reason"
     const val PRICE = "price"
@@ -198,6 +202,38 @@ object Events {
 
     fun settingChanged(setting: String, value: Any) =
         AnalyticsEvent("setting_changed", mapOf(Params.SETTING to setting, Params.VALUE to value))
+
+    // ---- Is the ad-free offer working? ----------------------------------
+
+    /** The paywall opened. [origin] is where from: `settings`, or an [AdPlacement] name. */
+    fun adFreePaywallShown(origin: String) =
+        AnalyticsEvent("adfree_paywall_shown", mapOf(Params.ORIGIN to origin))
+
+    /** A purchase attempt ended: `purchased`, `cancelled` or `unavailable`. */
+    fun adFreePurchaseResult(origin: String, result: String) = AnalyticsEvent(
+        "adfree_purchase_result",
+        mapOf(Params.ORIGIN to origin, Params.RESULT to result),
+    )
+
+    /**
+     * A rewarded ad was watched for ad-free time. [origin] is where the offer
+     * was opened and [minutes] what that ad banked, a pack's bonus included on
+     * its last ad -- so which pack sizes players choose can be read straight off.
+     */
+    fun adFreePassEarned(origin: String, minutes: Int) =
+        AnalyticsEvent("adfree_pass_earned", mapOf(Params.ORIGIN to origin, Params.AMOUNT to minutes))
+
+    /** Banked ad-free time ran out. The moment the permanent offer is shown. */
+    fun adFreePassExpired() = AnalyticsEvent("adfree_pass_expired")
+
+    /**
+     * Coins left the purse on a refill. Per [source] and [amount], so the
+     * prices in `CoinEconomy` can be tuned from what players actually choose.
+     */
+    fun coinsSpent(source: String, amount: Int) = AnalyticsEvent(
+        "coins_spent",
+        mapOf(Params.SOURCE to source, Params.AMOUNT to amount),
+    )
 
     // ---- Is the review prompt working? ----------------------------------
 

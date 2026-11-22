@@ -45,6 +45,24 @@ object CoinEconomy {
      */
     const val RewardedAdDailyCap = 5
 
+    /**
+     * One more hint, bought with coins. One plot's reward: a hint costs
+     * about what a plot earns, so a hint-heavy plot nets nothing.
+     *
+     * Offered to a player on ads **only when no ad can be shown** (offline, no
+     * fill, blocked network) -- never beside a working ad. A coin refill beside
+     * a ready ad would swap our most valuable impression for coins nobody
+     * needs for anything else. With no ad there is no revenue to lose, and the
+     * player is not stranded. Paying owners get coins as "skip the wait".
+     */
+    const val HintRefillCost = 10
+
+    /**
+     * Refilling hearts with coins. Same rules as [HintRefillCost]: a fallback
+     * when there is no ad, and an owner's way to skip the wait.
+     */
+    const val HeartsRefillCost = 20
+
     /** How many consecutive game-days of play earn the streak milestone. */
     const val StreakMilestoneInterval = 30
 
@@ -142,6 +160,12 @@ enum class CoinSource {
     STREAK_MILESTONE,
     REFERRAL,
     REWARDED_AD,
+    /** The ad-free perk: [AdFreePerks.DailyStipendCoins] once per game-day. */
+    PATRON_STIPEND,
+    /** Skipped the ad: coins for one more hint. */
+    HINT_REFILL,
+    /** Skipped the ad: coins for a full set of hearts. */
+    HEARTS_REFILL,
     EXPEDITION_PURCHASE,
     /** Settings → Developer Tools, debug builds only. Never a real player-facing source. */
     DEBUG_GRANT,

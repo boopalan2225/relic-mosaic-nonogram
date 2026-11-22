@@ -1,5 +1,7 @@
 package com.clevercorner.relic.data.save
 
+import com.clevercorner.relic.domain.model.ClockReading
+import com.clevercorner.relic.domain.model.PassDeadline
 import com.clevercorner.relic.ui.theme.ThemeMode
 
 /**
@@ -15,16 +17,35 @@ import com.clevercorner.relic.ui.theme.ThemeMode
  */
 data class Preferences(
     val themeMode: ThemeMode,
+    /** Whether the banner and the between-levels video are shown. Rewarded ads are never affected. */
     val adsEnabled: Boolean,
+    /** Owns the one-time ad-free purchase. */
+    val adFreeOwned: Boolean,
+    /** Has ad-free time banked from watching rewarded ads. */
+    val passActive: Boolean,
     val soundEnabled: Boolean,
     val hapticsEnabled: Boolean,
     val solidFillMode: Boolean,
 )
 
-internal fun GameSaveDto.toPreferences(): Preferences = Preferences(
-    themeMode = runCatching { ThemeMode.valueOf(themeMode) }.getOrDefault(ThemeMode.SYSTEM),
-    adsEnabled = adsEnabled,
-    soundEnabled = soundEnabled,
-    hapticsEnabled = hapticsEnabled,
-    solidFillMode = solidFillMode,
-)
+/** The banked ad-free time, as the typed value the rest of the app reasons about. */
+internal fun GameSaveDto.passDeadline() = PassDeadline(adFreePassUntilElapsedMs, adFreePassBootCount)
+
+internal fun GameSaveDto.toPreferences(now: ClockReading): Preferences {
+    val passActive = passDeadline().isActive(now)
+    return Preferences(
+        themeMode = runCatching { ThemeMode.valueOf(themeMode) }.getOrDefault(ThemeMode.SYSTEM),
+        // Two ways to have no banner: own the purchase and switch ads off, or
+        // have pass time banked. Nobody else can. This is the single place the
+        // rule lives, so an old save with the switch off, or a tampered one,
+        // simply shows ads. Evaluated when the save changes, so the moment time
+        // runs out is a write -- see `AdFreeRepository.settleExpired` -- and
+        // not something this function can notice by itself.
+        adsEnabled = if (adFreeOwned) adsEnabled else !passActive,
+        adFreeOwned = adFreeOwned,
+        passActive = passActive,
+        soundEnabled = soundEnabled,
+        hapticsEnabled = hapticsEnabled,
+        solidFillMode = solidFillMode,
+    )
+}

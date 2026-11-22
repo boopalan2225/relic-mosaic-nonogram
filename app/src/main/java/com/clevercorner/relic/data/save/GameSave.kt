@@ -26,12 +26,38 @@ data class GameSaveDto(
     /** A short haptic tick when a cell is marked. */
     val hapticsEnabled: Boolean = true,
     /**
-     * The one ad slot in the app (see
-     * [com.clevercorner.relic.ui.common.AdBanner]). Off means off
-     * everywhere -- there is exactly one banner to hide, not a per-screen
-     * setting.
+     * The player's *wish* about ads. Only honoured for an ad-free owner --
+     * see [adFreeOwned] and [toPreferences], which is the one place the
+     * two are combined. Off means off everywhere: there is exactly one
+     * banner and one between-levels video to hide, not a per-screen setting.
      */
     val adsEnabled: Boolean = true,
+    /**
+     * Whether the one-time ad-free purchase is owned.
+     *
+     * An entitlement, not a preference: it is never cleared by a progress
+     * reset, and a store sync can set it or clear it. Additive: an older
+     * save reads as not owned.
+     */
+    val adFreeOwned: Boolean = false,
+    /** The last game-day the ad-free daily coin stipend was claimed, or -1. */
+    val patronStipendEpochDay: Long = -1,
+    /**
+     * When the ad-free time earned from rewarded ads runs out, as milliseconds
+     * on the device's monotonic clock (`SystemClock.elapsedRealtime()`) of the
+     * boot named by [adFreePassBootCount]. Zero means none. Read it through
+     * [passDeadline], never raw.
+     *
+     * Monotonic, not the calendar, so changing the phone's date or time zone
+     * does nothing to it -- a wall-clock deadline let anyone wind the clock
+     * back and skip ads. It keeps passing while the app is closed or killed
+     * (it is a stored deadline, not a running timer), and ends at a reboot,
+     * when the clock it was measured on is gone. Additive: an older save reads
+     * as none.
+     */
+    val adFreePassUntilElapsedMs: Long = 0,
+    /** Which boot [adFreePassUntilElapsedMs] belongs to, from [com.clevercorner.relic.data.save.DeviceClock]. */
+    val adFreePassBootCount: Int = 0,
     val activeExpeditionId: String? = null,
     /**
      * The purse: earned by restoring plots and the sources in
