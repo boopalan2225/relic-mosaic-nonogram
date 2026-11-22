@@ -1,15 +1,12 @@
 package com.clevercorner.relic.ui.puzzle
 
-import android.view.SoundEffectConstants
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalView
+import com.clevercorner.relic.ui.common.LocalFeedback
 
 /**
  * The board's sense of touch: a tick per mark, a thump per finished line.
@@ -22,20 +19,22 @@ import androidx.compose.ui.platform.LocalView
  *
  * Two weights, deliberately:
  *
- * - **every mark** gets `TextHandleMove`, the lightest tick Compose
- *   exposes. A drag across nine cells fires it nine times, so anything
- *   heavier turns a stroke into a drill.
- * - **a line falling into place** gets `LongPress`. It is the only moment
+ * - **every mark** gets the lightest tick. A drag across nine cells fires
+ *   it nine times, so anything heavier turns a stroke into a drill.
+ * - **a line falling into place** gets a thump. It is the only moment
  *   in a plot that is worth more than a tick, and it is earned.
  *
  * Both are driven off counters rather than off the session, so the effects
  * cannot re-fire when the board recomposes for an unrelated reason -- a
  * theme change replaying the last twelve clicks would be a delightful bug
  * to find in the wild.
+ *
+ * How the effects reach the player (and why not the system's own UI
+ * feedback) is explained on [com.clevercorner.relic.ui.common.Feedback].
  */
 @Composable
 fun BoardFeedback(state: PuzzleUiState) {
-    val haptics = LocalHapticFeedback.current
+    val feedback = LocalFeedback.current
     val session = state.session
 
     MarkTickFeedback(state.markTicks, state.soundEnabled, state.hapticsEnabled)
@@ -48,8 +47,7 @@ fun BoardFeedback(state: PuzzleUiState) {
     LaunchedEffect(linesDone) {
         val gained = linesDone > previousLines.intValue
         previousLines.intValue = linesDone
-        if (!gained) return@LaunchedEffect
-        if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        if (gained) feedback.thump(haptics = hapticsOn)
     }
 }
 
@@ -59,8 +57,7 @@ fun BoardFeedback(state: PuzzleUiState) {
  */
 @Composable
 fun MarkTickFeedback(markTicks: Int, soundEnabled: Boolean, hapticsEnabled: Boolean) {
-    val haptics = LocalHapticFeedback.current
-    val view = LocalView.current
+    val feedback = LocalFeedback.current
     // Read through `rememberUpdatedState` so the effect always sees the
     // current preference without restarting on a toggle.
     val soundOn by rememberUpdatedState(soundEnabled)
@@ -68,7 +65,6 @@ fun MarkTickFeedback(markTicks: Int, soundEnabled: Boolean, hapticsEnabled: Bool
 
     LaunchedEffect(markTicks) {
         if (markTicks == 0) return@LaunchedEffect
-        if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        if (soundOn) view.playSoundEffect(SoundEffectConstants.CLICK)
+        feedback.tick(sound = soundOn, haptics = hapticsOn)
     }
 }

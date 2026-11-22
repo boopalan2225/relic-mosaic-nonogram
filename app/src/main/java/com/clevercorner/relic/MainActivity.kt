@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.nudge.ReminderPermissionEffect
 import com.clevercorner.relic.ui.RelicNavHost
 import com.clevercorner.relic.ui.adfree.ProvideAdFreeUpsell
+import com.clevercorner.relic.ui.common.ProvideFeedback
 import com.clevercorner.relic.ui.common.ProvideWallet
 import com.clevercorner.relic.ui.common.EnsureAdsSdkStarted
 import com.clevercorner.relic.ui.common.ProvideInterstitialAds
@@ -100,7 +101,9 @@ class MainActivity : ComponentActivity() {
                                     scope = container.background,
                                     clock = container.clock,
                                 ) {
-                                    RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                                    ProvideFeedback {
+                                        RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                                    }
                                 }
                             }
                         }

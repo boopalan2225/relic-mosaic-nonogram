@@ -40,12 +40,10 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.lerp
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -107,7 +105,7 @@ fun CompletionCelebration(
     val progress = remember { Animatable(if (playing) 0f else 1f) }
     val sparkle = rememberAmbientPulse(SparklePeriodMs, "celebrationSparkle", repeatMode = RepeatMode.Restart)
     val ink = remember(colors) { CelebrationInk(colors.background, colors.gold, colors.goldSoft, colors.surface) }
-    val haptics = LocalHapticFeedback.current
+    val feedback = LocalFeedback.current
     // Leaving the finish screen is the one natural break in the game, and
     // the only place the between-levels ad is ever offered. Both buttons
     // leave, so both go through it.
@@ -120,7 +118,7 @@ fun CompletionCelebration(
     // Waits for the art's slot to be measured, so the lift has a destination.
     LaunchedEffect(slot != null) {
         if (slot == null || !playing) return@LaunchedEffect
-        if (hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+        feedback.thump(haptics = hapticsEnabled)
         progress.animateTo(1f, tween(CelebrationMs, easing = LinearEasing))
     }
 

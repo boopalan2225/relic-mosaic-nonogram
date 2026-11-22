@@ -2,8 +2,6 @@ package com.clevercorner.relic.ui.settings
 
 import androidx.compose.foundation.ScrollState
 import androidx.compose.runtime.saveable.rememberSaveable
-import android.content.Context
-import android.media.AudioManager
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -14,11 +12,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -28,6 +23,7 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.nudge.RemindersToggle
 import com.clevercorner.relic.ui.common.BellGlyph
 import com.clevercorner.relic.ui.common.InfoGlyph
+import com.clevercorner.relic.ui.common.LocalFeedback
 import com.clevercorner.relic.ui.common.LockGlyph
 import com.clevercorner.relic.ui.common.OverlapSquaresGlyph
 import com.clevercorner.relic.ui.common.PlayGlyph
@@ -164,10 +160,7 @@ fun SettingsScreen(
 ) {
     val colors = RelicTheme.colors
     val context = LocalContext.current
-    val haptics = LocalHapticFeedback.current
-    val audioManager = remember(context) {
-        context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
-    }
+    val feedback = LocalFeedback.current
 
     Column(
         modifier = modifier
@@ -221,7 +214,8 @@ fun SettingsScreen(
                     checked = soundEnabled,
                     onCheckedChange = { enabled ->
                         onSoundEnabledChange(enabled)
-                        if (enabled) audioManager?.playSoundEffect(AudioManager.FX_KEY_CLICK)
+                        // Flipping a switch on proves it, by playing the thing it turned on.
+                        if (enabled) feedback.tick(sound = true, haptics = false)
                     },
                 )
                 SettingsDivider()
@@ -232,7 +226,7 @@ fun SettingsScreen(
                     checked = hapticsEnabled,
                     onCheckedChange = { enabled ->
                         onHapticsEnabledChange(enabled)
-                        if (enabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                        if (enabled) feedback.thump(haptics = true)
                     },
                 )
             }
