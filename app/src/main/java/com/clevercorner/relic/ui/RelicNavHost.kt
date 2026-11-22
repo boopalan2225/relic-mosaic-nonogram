@@ -530,7 +530,6 @@ private fun RelicNavGraph(
                     },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
                     onBack = goBack,
-                    adsVisible = container.currentPreferences().adsEnabled,
                 )
             }
 

@@ -5,8 +5,9 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -63,9 +64,15 @@ enum class HeaderScene {
  * > around and leaves a hole where it came from. This cost four rounds on
  * > the Home header; it is not a matter of taste.
  *
- * @param height the band's height. Computed by the caller, which is the only
- *   scope that knows how wide the screen is and how much of it this band has
- *   been given.
+ * @param height the band's **minimum** height. Computed by the caller, which
+ *   is the only scope that knows how wide the screen is and how much of it
+ *   this band has been given. A minimum rather than a fixed height because
+ *   the caller cannot know how tall its own chrome will be: a two-line title
+ *   and a subtitle on a [Nameplate], at a large font size, is taller than
+ *   any painted ratio that suits a small phone, and a fixed band simply cut
+ *   the plate off. Now the band grows to fit, and [content] is centred in it
+ *   -- so when nothing overflows, nothing moves. [content] must therefore
+ *   size itself (`fillMaxWidth()`, not `fillMaxSize()`).
  * @param bottomFade the colour the painting dissolves into at its foot, or
  *   null to end it on a hard edge. Opt-in rather than always-on because
  *   this band is shared: a header that meets a plinth of a known colour
@@ -93,7 +100,8 @@ fun SceneryHeader(
     Box(
         modifier
             .fillMaxWidth()
-            .height(height),
+            .heightIn(min = height),
+        contentAlignment = Alignment.Center,
     ) {
         Image(
             painter = rememberChromePainter(scene.drawableFor(dark)),
