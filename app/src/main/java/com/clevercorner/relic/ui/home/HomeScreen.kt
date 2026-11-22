@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.ScrollState
@@ -121,7 +120,7 @@ fun HomeScreen(
                 )
         ) {
             HomeScenery(scenery, scroll)
-            HomePathway(pathway, pathwayHeight)
+            HomePathway(pathway)
 
             // Worked out once, here, because only this scope knows how wide
             // the content column is. Handing the number down beats letting
@@ -269,6 +268,11 @@ private fun HomeSettingsButton(
             .border(FrameWidth, goldFrame(), shape)
             .padding(FrameInset)
             .border(InnerRuleWidth, innerHighlight(), shape)
+            // Clip again, now that the padding has shrunk the bounds: the
+            // ripple fills the clickable's own (inset, rectangular) area and
+            // is only shaped by a clip above it. The outer clip is too far
+            // out to round it.
+            .clip(shape)
             .clickable(onClick = onClick, role = Role.Button)
             .padding(horizontal = 18.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -354,31 +358,28 @@ private fun BoxScope.HomeScenery(art: HomeSceneryArt, scroll: ScrollState) {
 }
 
 /**
- * One of the two pathway masters and the two facts about it that the layout
+ * One of the two pathway files and the one fact about it that the layout
  * needs but cannot see.
+ *
+ * The files are **trimmed to their painted area**. The originals shipped as
+ * rounded rectangles with 9-13px of transparent margin on the left, right
+ * and bottom, so the page showed through as a strip down each side with
+ * rounded corners and the stones never reached the screen edges. They are
+ * now cropped inside those corners (14px left, 11px right, 30px bottom of
+ * the 737x283 / 760x288 originals), so full width really is full width. If
+ * the art is repainted, trim it the same way rather than compensating in
+ * code.
  *
  * @param aspect width:height of the file, so its rendered height can be
  *   known before it is measured.
- * @param transparentTail the share of the file's height that is **empty**
- *   below the last painted pixel. Both masters have one: the light art
- *   stops 7 rows short of its own bottom edge and the dark one 8. Bottom-
- *   aligning the image therefore bottom-aligns the transparency, and the
- *   page shows through as a thin strip under the stones -- obvious in dark
- *   mode, where the stones are bright against a near-black body, and easy
- *   to miss in light mode, where they are not.
- *
- *   Measured off the alpha channel, not eyeballed. Re-measure if the art is
- *   repainted; trimming the files would work equally well and this exists
- *   because the masters are staying intact.
  */
 private data class PathwayArt(
     @param:DrawableRes val res: Int,
     val aspect: Float,
-    val transparentTail: Float,
 )
 
-private val LightPathway = PathwayArt(R.drawable.pathway_light, 737f / 283f, 0.0247f)
-private val DarkPathway = PathwayArt(R.drawable.pathway_dark, 760f / 288f, 0.0278f)
+private val LightPathway = PathwayArt(R.drawable.pathway_light, 712f / 253f)
+private val DarkPathway = PathwayArt(R.drawable.pathway_dark, 735f / 258f)
 
 /**
  * The stone path at the foot of the scene.
@@ -389,22 +390,17 @@ private val DarkPathway = PathwayArt(R.drawable.pathway_dark, 760f / 288f, 0.027
  * upper edge is transparent, so it blends into the footer ground rather
  * than requiring the whole page to be painted its colour.
  *
- * Pushed down by its own empty tail so the painted stones reach the
- * physical bottom of the screen. See [PathwayArt.transparentTail].
- *
  * It does **not** scroll with the content. It is the ground the scene
  * stands on, not an item in it.
  */
 @Composable
-private fun HomePathway(art: PathwayArt, renderedHeight: Dp) {
+private fun HomePathway(art: PathwayArt) {
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
         Image(
             painter = rememberChromePainter(art.res),
             contentDescription = null,
             contentScale = ContentScale.FillWidth,
-            modifier = Modifier
-                .fillMaxWidth()
-                .offset(y = renderedHeight * art.transparentTail),
+            modifier = Modifier.fillMaxWidth(),
         )
     }
 }
