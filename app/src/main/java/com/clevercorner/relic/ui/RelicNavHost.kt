@@ -672,10 +672,14 @@ private val AdSlotHeight = 62.dp
 
 /**
  * Screens with no ad of any kind: Home is where the player arrives and
- * chooses, and it stays clean. The one list that both the rail and
+ * chooses, and it stays clean; About is the studio's own page, and legal
+ * text is no place for a banner. The one list that both the rail and
  * [screen]'s inset handling read, so they cannot disagree.
+ *
+ * Privacy Policy and Terms of Service are still inert rows in Settings with
+ * no destination of their own. When they get routes, add them here.
  */
-private val AdFreeRoutes = setOf(Routes.HOME)
+private val AdFreeRoutes = setOf(Routes.HOME, Routes.ABOUT)
 
 /**
  * One destination, with its window insets applied as a property of the
