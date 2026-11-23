@@ -83,6 +83,9 @@ import com.clevercorner.relic.ui.puzzle.PuzzleScreen
 import com.clevercorner.relic.ui.puzzle.PuzzleViewModel
 import com.clevercorner.relic.nudge.rememberRemindersToggle
 import com.clevercorner.relic.ui.settings.AboutScreen
+import com.clevercorner.relic.ui.settings.LegalScreen
+import com.clevercorner.relic.ui.settings.PrivacyPolicy
+import com.clevercorner.relic.ui.settings.TermsOfService
 import com.clevercorner.relic.ui.tutorial.TutorialScreen
 import com.clevercorner.relic.ui.settings.DebugExpeditionState
 import com.clevercorner.relic.ui.settings.SettingsProgress
@@ -101,6 +104,8 @@ private object Routes {
     const val ARCHIVE = "archive"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
+    const val PRIVACY = "privacy"
+    const val TERMS = "terms"
     const val TUTORIAL = "tutorial"
     const val MAP = "map/{expeditionId}"
     const val PUZZLE = "puzzle/{expeditionId}/{plotIndex}"
@@ -403,6 +408,8 @@ private fun RelicNavGraph(
                             ?.expedition?.title,
                     ),
                     onAbout = { navController.navigate(Routes.ABOUT) },
+                    onPrivacy = { navController.navigate(Routes.PRIVACY) },
+                    onTerms = { navController.navigate(Routes.TERMS) },
                     onHowToPlay = { navController.navigate(Routes.TUTORIAL) },
                     onResetProgress = {
                         scope.launch { container.saves.resetProgress() }
@@ -467,6 +474,14 @@ private fun RelicNavGraph(
                     onBack = goBack,
                     onHome = homeAction(),
                 )
+            }
+
+            screen(Routes.PRIVACY) {
+                LegalScreen(PrivacyPolicy, onBack = goBack, onHome = homeAction())
+            }
+
+            screen(Routes.TERMS) {
+                LegalScreen(TermsOfService, onBack = goBack, onHome = homeAction())
             }
 
             screen(Routes.TUTORIAL) {
@@ -684,10 +699,8 @@ private val AdSlotHeight = 62.dp
  * text is no place for a banner. The one list that both the rail and
  * [screen]'s inset handling read, so they cannot disagree.
  *
- * Privacy Policy and Terms of Service are still inert rows in Settings with
- * no destination of their own. When they get routes, add them here.
  */
-private val AdFreeRoutes = setOf(Routes.HOME, Routes.ABOUT)
+private val AdFreeRoutes = setOf(Routes.HOME, Routes.ABOUT, Routes.PRIVACY, Routes.TERMS)
 
 /**
  * One destination, with its window insets applied as a property of the

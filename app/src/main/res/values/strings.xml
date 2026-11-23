@@ -365,7 +365,6 @@
     <string name="about_privacy_policy_body">What we keep, and what we do not</string>
     <string name="about_terms_of_service">Terms of Service</string>
     <string name="about_terms_of_service_body">The rules of using Relic</string>
-    <string name="about_coming_soon">Coming soon</string>
     <!-- About: a true fact from the museum, picked from what the player has
          recovered. Until something is, it teases instead. -->
     <string name="about_section_museum">From the museum</string>

@@ -106,13 +106,11 @@ data class SettingsProgress(
  * than silently dropping a real, already-persisted user choice to match a
  * design doc that predates it.
  *
- * ### One honest flag, not a fake action
+ * ### Legal pages live in the app
  *
- * `Privacy Policy` and `Terms of Service` have no hosted URL yet, so they
- * stay inactive rows with a "Coming soon" label and no accent colour of
- * their own -- muted is the cue that these two are not yet fully alive,
- * same as it was before this colour pass. `How to Play` is alive: it opens
- * the animated walkthrough in `ui/tutorial`.
+ * `Privacy Policy` and `Terms of Service` open [LegalScreen] in place, so
+ * the text works offline and ships in the same build as the behaviour it
+ * describes. `How to Play` opens the animated walkthrough in `ui/tutorial`.
  */
 @Composable
 fun SettingsScreen(
@@ -138,6 +136,8 @@ fun SettingsScreen(
     onPlayGamesSignIn: () -> Unit,
     progress: SettingsProgress,
     onAbout: () -> Unit,
+    onPrivacy: () -> Unit,
+    onTerms: () -> Unit,
     onHowToPlay: () -> Unit,
     onResetProgress: () -> Unit,
     /** Debug-only: tops the purse up so the unlock till can be tested. */
@@ -269,16 +269,20 @@ fun SettingsScreen(
                     accentColor = colors.gold,
                 )
                 SettingsDivider()
-                InactiveRow(
+                NavRow(
                     icon = { tint -> LockGlyph(tint) },
                     title = stringResource(R.string.about_privacy_policy),
                     body = stringResource(R.string.about_privacy_policy_body),
+                    onClick = onPrivacy,
+                    accentColor = colors.gold,
                 )
                 SettingsDivider()
-                InactiveRow(
+                NavRow(
                     icon = { tint -> LockGlyph(tint) },
                     title = stringResource(R.string.about_terms_of_service),
                     body = stringResource(R.string.about_terms_of_service_body),
+                    onClick = onTerms,
+                    accentColor = colors.gold,
                 )
                 SettingsDivider()
                 NavRow(

@@ -41,8 +41,8 @@ import java.time.LocalDate
  * expedition or retuning a reward cannot leave this page quietly wrong.
  *
  * Privacy Policy and Terms of Service stay in Settings, beside the other
- * legal rows. Duplicating inert "coming soon" rows here would be two
- * places to forget to switch on.
+ * legal rows. Linking them here as well would be two entry points to keep
+ * in step for no extra reader.
  */
 @Composable
 fun AboutScreen(

@@ -305,21 +305,3 @@ fun ExpandableRow(
         )
     }
 }
-
-/**
- * A row with no interaction at all -- not a disabled button, since there is
- * nothing a disabled button would eventually re-enable to. "Coming soon" is
- * the only cue a sighted user gets, and there is deliberately no chevron:
- * per the spec, "do not show a control that looks interactive if it has no
- * action." Stays neutral on purpose; that is itself the signal.
- */
-@Composable
-fun InactiveRow(icon: @Composable (Color) -> Unit, title: String, body: String) {
-    SettingsRow(icon = icon, title = title, body = body) {
-        Text(
-            text = stringResource(R.string.about_coming_soon),
-            style = MaterialTheme.typography.bodySmall,
-            color = RelicTheme.colors.textSecondary,
-        )
-    }
-}

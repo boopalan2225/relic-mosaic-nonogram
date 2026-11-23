@@ -21,7 +21,7 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  * other leaving-Settings row does -- a chevron and the whole row as the
  * button. Connected and checking rows carry no chevron, because there is
  * nothing to press ("do not show a control that looks interactive if it has
- * no action", the same rule as [InactiveRow]).
+ * no action").
  */
 @Composable
 fun PlayGamesRow(status: PlayGamesStatus, onSignIn: () -> Unit) {
