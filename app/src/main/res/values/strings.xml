@@ -282,13 +282,89 @@
     <!-- About screen -->
     <string name="about_title">About</string>
     <string name="about_tagline">A beautiful ancient world hiding underneath a puzzle.</string>
-    <string name="about_version">Version %1$s (%2$d)</string>
+    <string name="about_version">Version %1$s · Build %2$d</string>
     <string name="about_privacy_policy">Privacy Policy</string>
     <string name="about_privacy_policy_body">What we keep, and what we do not</string>
     <string name="about_terms_of_service">Terms of Service</string>
     <string name="about_terms_of_service_body">The rules of using Relic</string>
     <string name="about_coming_soon">Coming soon</string>
-    <string name="about_artwork_title">About the artwork</string>
+    <!-- About: a true fact from the museum, picked from what the player has
+         recovered. Until something is, it teases instead. -->
+    <string name="about_section_museum">From the museum</string>
+    <string name="about_museum_empty">Finish an expedition and a true fact about it is pinned up here.</string>
+
+    <!-- About: the hero. The mini puzzle fills itself in; its clues are
+         computed from the picture, so there is nothing here to keep in sync. -->
+    <string name="about_hero_cd">A small puzzle that fills in square by square to reveal an amphora.</string>
+    <string name="about_hero_replay">Dig it again</string>
+    <string name="about_hero_blurb">Every picture in Relic starts as a handful of numbers. Fill the right squares and the ancient world comes back, one patch at a time.</string>
+
+    <!-- About: the collection. Counts come from the live catalogue. -->
+    <string name="about_section_collection">The collection</string>
+    <string name="about_stat_expeditions">Expeditions</string>
+    <string name="about_stat_plots">Plots</string>
+    <string name="about_stat_cultures">Cultures</string>
+    <string name="about_dig_progress">%1$d of %2$d plots restored</string>
+    <string name="about_dig_recovered_none">Your first artwork is waiting to be uncovered.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d artwork brought back to the museum</item>
+        <item quantity="other">%1$d artworks brought back to the museum</item>
+    </plurals>
+
+    <!-- About: how a dig works. Every number is read from the game's own
+         constants, so these lines cannot drift from the rules. -->
+    <string name="about_section_how">How a dig works</string>
+    <string name="about_how_numbers_title">Read the numbers</string>
+    <string name="about_how_numbers_body">Each clue lists the runs of filled squares in its row or column, in order, with a gap between runs.</string>
+    <string name="about_how_mark_title">Fill and cross</string>
+    <string name="about_how_mark_body">Fill what belongs to the picture and cross what does not. Finish a patch and that piece of the artwork is restored.</string>
+    <string name="about_how_hearts_title">Hearts, not timers</string>
+    <string name="about_how_hearts_body">Each dig gives you %1$d hearts. A wrong mark costs one and is put right for you. Out of hearts? Refill them for %2$d coins or with a short ad.</string>
+    <string name="about_how_daily_title">Daily Dig</string>
+    <string name="about_how_daily_body">One curated excavation every day, each with its own twist. Keep a streak going for a bonus of %1$d coins every %2$d days.</string>
+    <string name="about_how_coins_title">Coins</string>
+    <string name="about_how_coins_body">Earn %1$d coins for every restored plot and %2$d more for finishing an expedition. Spend them to open an expedition ahead of its turn.</string>
+
+    <!-- About: field notes. Short, true, and the same logic the hints use. -->
+    <string name="about_section_notes">Field notes</string>
+    <string name="about_note_big_title">Start with the big numbers</string>
+    <string name="about_note_big_body">A clue that nearly fills its line leaves almost no room to slide, so some squares are certain from the first look.</string>
+    <string name="about_note_cross_title">Cross as you go</string>
+    <string name="about_note_cross_body">Marking the squares you know are empty makes every line that crosses them easier.</string>
+    <string name="about_note_finish_title">Close a line when it is done</string>
+    <string name="about_note_finish_body">Once a line shows every run its clue asks for, cross out the rest of it.</string>
+    <string name="about_note_hint_title">Stuck? Ask for a hint</string>
+    <string name="about_note_hint_body">A hint explains one step of the logic, so you learn the trick and not just the answer.</string>
+
+    <!-- About: the Daily Dig twists. Titles reuse daily_kind_*. -->
+    <string name="about_section_daily">Daily Dig twists</string>
+    <string name="about_daily_intro">Each day brings one hand-picked excavation with a twist of its own.</string>
+    <string name="about_daily_restoration">An old survey is pencilled in. Some of it is right and some is wrong, so check every mark against the numbers.</string>
+    <string name="about_daily_sealed">Packed sediment covers part of the site. Solve the framed line and the next covering lifts.</string>
+    <string name="about_daily_lost">Some clues have worn away and show a question mark. The lines crossing them still decide every square.</string>
+    <string name="about_daily_mirror">A symmetric relic: mark a square and its twin across the fold is marked too.</string>
+    <string name="about_daily_corrupted">One clue is false. Work out which one, using only the clues that are honest.</string>
+
+    <!-- About: the worlds. Descriptions come from the catalogue itself. -->
+    <string name="about_section_worlds">Worlds to dig</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d expedition \u00B7 %2$d of %3$d plots restored</item>
+        <item quantity="other">%1$d expeditions \u00B7 %2$d of %3$d plots restored</item>
+    </plurals>
+    <string name="about_section_good">Good to know</string>
+    <string name="about_good_free_title">Free to play</string>
+    <string name="about_good_free_body">Relic is supported by ads: a banner, and a short video now and then between levels.</string>
+    <string name="about_good_adfree_title">Ad-free, your way</string>
+    <string name="about_good_adfree_body">Buy it once and keep it, or watch ads to bank %1$d minutes of quiet each. Ad-free play also refills hearts in %2$ds and hints in %3$ds, and pays %4$d free coins a day. It never locks or sells puzzles.</string>
+    <string name="about_good_comfort_title">Play your way</string>
+    <string name="about_good_comfort_body">Light, dark, or follow your phone. Solid-fill mode keeps solved squares flat while you work. Sound, touch feedback and reminders are all optional.</string>
+    <string name="about_good_saved_title">Saved on this device</string>
+    <string name="about_good_saved_body">Leave a dig half finished and come back to it. Your progress, coins and settings are kept.</string>
+    <string name="about_good_pace_title">No clocks to beat</string>
+    <string name="about_good_pace_body">Take as long as you like. There is no timer on any puzzle.</string>
+
+    <!-- About: the footer. The developer name is the one the package carries. -->
+    <string name="about_credit">Created by Clever Corner</string>
 
     <!-- Accessibility -->
     <string name="cd_progress">%1$d of %2$d plots restored</string>

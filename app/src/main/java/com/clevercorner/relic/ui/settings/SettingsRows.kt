@@ -134,6 +134,8 @@ fun SettingsRow(
     body: String,
     modifier: Modifier = Modifier,
     accentColor: Color = RelicTheme.colors.textSecondary,
+    /** Anything that belongs under the body: a stat line, a small bar. Empty by default. */
+    footer: @Composable () -> Unit = {},
     trailing: @Composable () -> Unit = {},
 ) {
     val colors = RelicTheme.colors
@@ -150,6 +152,7 @@ fun SettingsRow(
         Column(modifier = Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge, color = colors.textPrimary)
             Text(body, style = MaterialTheme.typography.bodySmall, color = colors.textSecondary)
+            footer()
         }
         trailing()
     }

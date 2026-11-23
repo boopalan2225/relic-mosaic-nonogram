@@ -4,79 +4,118 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.clevercorner.relic.BuildConfig
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.clevercorner.relic.R
+import com.clevercorner.relic.ui.catalog.CatalogViewModel
+import com.clevercorner.relic.ui.common.LaurelFlourish
+import com.clevercorner.relic.ui.common.PrimaryActionPill
+import com.clevercorner.relic.ui.common.RelicWordmark
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.theme.RelicTheme
+import java.time.LocalDate
 
 /**
- * Identity, version and credits. Nothing else.
+ * What Relic is, how it plays, and who made it.
  *
- * Privacy Policy and Terms of Service used to live here as inactive rows;
- * they moved to the About section of `SettingsScreen.kt` itself, one tap
- * closer and flat like every other legal/help row there, rather than one
- * level deeper under a screen titled "About". This screen is left with
- * exactly what belongs on it: who made this, what version it is, and the
- * one piece of credit the doc asks for.
+ * Laid out as the game itself is: a hero that shows the idea (a puzzle that
+ * digs itself up), then the same gold-ruled cards Settings uses for the
+ * detail, then a flourish to end on a note instead of blank paper.
  *
- * Version/build read from [BuildConfig] rather than `PackageManager` --
- * both describe the exact same `defaultConfig` values, and the generated
- * constant needs no try/catch for a package that can never fail to resolve
- * from inside itself.
+ * Nothing here is typed in twice. The collection counts come from the live
+ * catalogue, the rules' numbers from the game's own constants, and the
+ * version from [com.clevercorner.relic.BuildConfig] -- so adding an
+ * expedition or retuning a reward cannot leave this page quietly wrong.
+ *
+ * Privacy Policy and Terms of Service stay in Settings, beside the other
+ * legal rows. Duplicating inert "coming soon" rows here would be two
+ * places to forget to switch on.
  */
 @Composable
 fun AboutScreen(
+    viewModel: CatalogViewModel,
     onBack: () -> Unit,
     onHome: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
-    val colors = RelicTheme.colors
+    val state by viewModel.state.collectAsStateWithLifecycle()
+    val facts = remember(state) { state.toAboutFacts(LocalDate.now().toEpochDay()) }
+    val context = LocalContext.current
 
     Column(
         modifier = modifier
             .fillMaxSize()
-            .background(colors.background),
+            .background(RelicTheme.colors.background),
     ) {
         ScreenHeader(title = stringResource(R.string.about_title), onBack = onBack, onHome = onHome)
 
         Column(
-            modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.titleLarge,
-                color = colors.textPrimary,
-            )
-            Text(
-                text = stringResource(R.string.about_tagline),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.textSecondary,
-            )
-            Text(
-                text = stringResource(R.string.about_version, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary,
-            )
+            RelicWordmark()
+            AboutHeroCard()
+            // Absent, not zeroed, until the catalogue has loaded: a row of
+            // "0 expeditions" is a lie the player would actually read.
+            facts?.let { CollectionSection(it) }
+            MuseumSection(facts?.museumFact)
+            HowADigWorksSection()
+            FieldNotesSection()
+            DailyTwistsSection()
+            facts?.let { WorldsSection(it.worlds) }
+            GoodToKnowSection()
+            AboutFooter(onRate = { openPlayStoreListing(context) })
+        }
+    }
+}
 
-            Text(
-                text = stringResource(R.string.about_artwork_title).uppercase(),
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.textSecondary,
-                modifier = Modifier.padding(top = 12.dp),
-            )
-            Text(
-                text = stringResource(R.string.settings_about_body),
-                style = MaterialTheme.typography.bodyMedium,
-                color = colors.textSecondary,
-            )
+@Composable
+private fun AboutFooter(onRate: () -> Unit) {
+    val colors = RelicTheme.colors
+    Column(
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(18.dp),
+    ) {
+        PrimaryActionPill(
+            label = stringResource(R.string.settings_rate),
+            onClick = onRate,
+            pulsing = false,
+            // The closing flourish below carries the laurels; two pairs
+            // stacked a few dp apart would be a wedding invitation.
+            laurels = false,
+            modifier = Modifier.fillMaxWidth(),
+        )
+        LaurelFlourish {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(
+                    text = stringResource(R.string.settings_footer),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = colors.textPrimary,
+                )
+                Text(
+                    text = stringResource(R.string.about_credit),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = colors.textSecondary,
+                )
+            }
         }
     }
 }

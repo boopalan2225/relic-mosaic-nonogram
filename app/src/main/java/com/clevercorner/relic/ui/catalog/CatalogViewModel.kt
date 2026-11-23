@@ -83,10 +83,21 @@ data class CatalogUiState(
 
     val totalPuzzles: Int get() = summaries.sumOf(ExpeditionSummary::total)
 
-    /** What Continue should open: whatever was last played, else the first. */
+    /**
+     * What Continue should open: whatever was last played *while it still has
+     * digging in it*, else the first open expedition that does.
+     *
+     * A finished expedition never counts as current. The last-played id
+     * stays saved after the final plot, so without this check Home kept
+     * offering the painting that was already done and the one just unlocked
+     * behind it never showed up -- completing an expedition looked like it
+     * opened nothing. Only once *everything* open is finished does the last
+     * played one (then the first) come back, so Home is never empty.
+     */
     val current: ExpeditionSummary?
-        get() = summaries.firstOrNull { it.expedition.id == activeExpeditionId }
+        get() = summaries.firstOrNull { it.expedition.id == activeExpeditionId && !it.isComplete }
             ?: summaries.firstOrNull { it.isUnlocked && it.expedition.isPlayable && !it.isComplete }
+            ?: summaries.firstOrNull { it.expedition.id == activeExpeditionId }
             ?: summaries.firstOrNull()
 
     /**

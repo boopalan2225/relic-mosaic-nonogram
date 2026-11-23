@@ -459,7 +459,11 @@ private fun RelicNavGraph(
             }
 
             screen(Routes.ABOUT) {
-                AboutScreen(onBack = goBack, onHome = homeAction())
+                AboutScreen(
+                    viewModel = catalogViewModel(container),
+                    onBack = goBack,
+                    onHome = homeAction(),
+                )
             }
 
             screen(
