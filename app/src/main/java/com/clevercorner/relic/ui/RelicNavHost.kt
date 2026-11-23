@@ -335,6 +335,7 @@ private fun RelicNavGraph(
                 val preferences = container.currentPreferences()
                 val catalogState by catalogViewModel(container).state.collectAsStateWithLifecycle()
                 val playGamesStatus by container.playGames.status.collectAsStateWithLifecycle()
+                val studioApps by container.studioApps.apps.collectAsStateWithLifecycle()
                 val upsell = LocalAdFreeUpsell.current
                 val activity = LocalContext.current.findActivity()
                 // Picks up a sign-in that happened outside the app since launch.
@@ -397,6 +398,7 @@ private fun RelicNavGraph(
                     coins = catalogState.coins,
                     onOpenCoins = { navController.navigate(Routes.COINS) },
                     playGamesStatus = playGamesStatus,
+                    studioApps = studioApps,
                     onPlayGamesSignIn = { activity?.let(container.playGames::signIn) },
                     progress = SettingsProgress(
                         expeditionsCompleted = catalogState.recovered.size,

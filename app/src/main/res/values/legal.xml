@@ -46,6 +46,9 @@
     <string name="privacy_reminders_title">Reminders</string>
     <string name="privacy_reminders_body">Dig reminders are notifications that your phone makes by itself. There is no server and no push service behind them, and nothing about you is sent anywhere to produce one.\n\nRelic sets one quiet alarm on your phone, and when it goes off the app looks at your save file and decides whether a reminder is worth sending. At most one appears a day, and they stop altogether if you do not come back.\n\nOn Android 13 and newer, Relic asks permission once. You can turn reminders off any time with the Dig reminders switch in Settings or in Android\'s notification settings.</string>
 
+    <string name="privacy_creations_title">Our other creations</string>
+    <string name="privacy_creations_body">Settings lists our other apps. So the list can stay fresh without an app update, Relic asks Firebase Remote Config for it when you open the app. That is an ordinary internet request: Google receives your IP address, the random Firebase ID described above and basic device details. Nothing about how you play is sent with it.\n\nThe icons are downloaded from a web address in that list, so the server hosting them also sees your IP address, as any website would. Tapping an app opens its page in Google Play. We do not see what you do there.</string>
+
     <string name="privacy_permissions_title">Permissions Relic asks for</string>
     <string name="privacy_permissions_body">\u2022 Internet and network state: to load ads and send the reports above, and to tell an outage from a failed request\n\u2022 Notifications: for dig reminders, only if you allow them\n\u2022 Run at start-up: so your one pending reminder survives a phone restart\n\u2022 Vibration: for the tick under your finger and the thump of a finished line\n\nThat is the whole list. No location, no contacts, no storage, no camera, no microphone.</string>
 

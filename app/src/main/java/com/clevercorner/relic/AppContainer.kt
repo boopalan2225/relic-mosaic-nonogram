@@ -29,12 +29,16 @@ import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.data.save.ReviewRepository
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.data.save.WalletRepository
+import com.clevercorner.relic.data.studio.FirebaseStudioList
+import com.clevercorner.relic.data.studio.StudioAppsRepository
+import com.clevercorner.relic.data.studio.bundledStudioApps
 import com.clevercorner.relic.nudge.NudgeCoordinator
 import com.clevercorner.relic.review.ReviewPrompter
 import com.clevercorner.relic.ui.catalog.CatalogStore
 import com.clevercorner.relic.update.AppUpdateCoordinator
 import com.clevercorner.relic.update.MockUpdateEngine
 import com.clevercorner.relic.update.PlayUpdateEngine
+import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -114,6 +118,20 @@ class AppContainer(context: Context) {
     /** Analytics and crash reporting behind two interfaces; see [Telemetry]. */
     val telemetry = Telemetry.create(applicationContext)
 
+    /**
+     * The studio's other apps for Settings: bundled, then Remote Config when
+     * Firebase is live. See [StudioAppsRepository].
+     */
+    val studioApps = StudioAppsRepository(
+        bundled = bundledStudioApps(applicationContext),
+        ownPackage = applicationContext.packageName,
+        remote = if (BuildConfig.FIREBASE_ENABLED && FirebaseApp.getApps(applicationContext).isNotEmpty()) {
+            FirebaseStudioList()
+        } else {
+            null
+        },
+    )
+
     /** Counts finished levels and decides when the between-levels ad is due. */
     val interstitials = InterstitialPacer(
         repository = InterstitialRepository(saveStore),
@@ -169,6 +187,7 @@ class AppContainer(context: Context) {
     val homeReady: StateFlow<Boolean> = _homeReady.asStateFlow()
 
     init {
+        studioApps.refresh()
         // Every report can then be split by theme, ads on or off and so on.
         scope.launch { preferences.filterNotNull().collect(telemetry.analytics::describe) }
         scope.launch {

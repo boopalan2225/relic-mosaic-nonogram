@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      "Our other creations": the apps that ship inside Relic, for the first
+      launch before any list has been fetched. Newer apps arrive through
+      Remote Config with their own text; see data/studio.
+
+      The pitch is one sentence in the studio's voice: what you do, and why
+      it is satisfying. Keep it to two or three lines at normal font size;
+      the row does not grow to fit an essay.
+    -->
+
+    <string name="studio_apps_title">Our other creations</string>
+    <string name="studio_apps_open_description">Opens %1$s on Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Tap &amp; Solve</string>
+    <string name="studio_arrow_escape_pitch">Tap an arrow and it flies off the board. Straight grids or flowing curves, one satisfying escape at a time.</string>
+
+</resources>

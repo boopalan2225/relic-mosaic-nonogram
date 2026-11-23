@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.data.games.PlayGamesStatus
 import com.clevercorner.relic.R
+import com.clevercorner.relic.data.studio.StudioApp
 import com.clevercorner.relic.nudge.RemindersToggle
 import com.clevercorner.relic.ui.common.BellGlyph
 import com.clevercorner.relic.ui.common.InfoGlyph
@@ -134,6 +135,8 @@ fun SettingsScreen(
     onOpenCoins: () -> Unit,
     playGamesStatus: PlayGamesStatus,
     onPlayGamesSignIn: () -> Unit,
+    /** The studio's other apps, already curated. Empty hides the section. */
+    studioApps: List<StudioApp>,
     progress: SettingsProgress,
     onAbout: () -> Unit,
     onPrivacy: () -> Unit,
@@ -293,6 +296,8 @@ fun SettingsScreen(
                     accentColor = colors.gold,
                 )
             }
+
+            StudioAppsSection(studioApps) { openPlayStoreListing(context, it) }
 
             if (BuildConfig.DEBUG) {
                 SettingsSection(

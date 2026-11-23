@@ -25,6 +25,7 @@ internal val PrivacyPolicy = LegalDocument(
         LegalSection(R.string.privacy_ads_title, R.string.privacy_ads_body),
         LegalSection(R.string.privacy_google_title, R.string.privacy_google_body),
         LegalSection(R.string.privacy_reminders_title, R.string.privacy_reminders_body),
+        LegalSection(R.string.privacy_creations_title, R.string.privacy_creations_body),
         LegalSection(R.string.privacy_permissions_title, R.string.privacy_permissions_body),
         LegalSection(R.string.privacy_never_title, R.string.privacy_never_body),
         LegalSection(R.string.privacy_keep_title, R.string.privacy_keep_body),

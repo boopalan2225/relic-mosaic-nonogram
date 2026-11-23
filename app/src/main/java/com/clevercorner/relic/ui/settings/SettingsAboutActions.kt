@@ -194,9 +194,12 @@ private fun DeveloperTool(
     }
 }
 
-/** Play Store if it is installed, the web listing otherwise. Never a dead button. */
-fun openPlayStoreListing(context: Context) {
-    val packageName = context.packageName
+/**
+ * A Play Store listing -- this app's by default, or another Clever Corner
+ * app's by [packageName]. The Play Store app if it is installed, the web
+ * listing otherwise. Never a dead button.
+ */
+fun openPlayStoreListing(context: Context, packageName: String = context.packageName) {
     val storeIntent = Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri()).apply {
         setPackage("com.android.vending")
     }
