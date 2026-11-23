@@ -34,6 +34,7 @@ import com.clevercorner.relic.ui.common.safeBottomPadding
 import com.clevercorner.relic.ui.common.SpeakerGlyph
 import com.clevercorner.relic.ui.common.StarGlyph
 import com.clevercorner.relic.ui.theme.RelicTheme
+import com.clevercorner.relic.ui.update.UpdateBannerSlot
 import com.clevercorner.relic.ui.theme.ThemeMode
 
 /**
@@ -179,6 +180,10 @@ fun SettingsScreen(
                 .padding(horizontal = 20.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(20.dp),
         ) {
+            // First, because it is the one thing here with a deadline of sorts.
+            // Emits nothing at all while there is no update.
+            UpdateBannerSlot()
+
             AdFreeCard(
                 owned = adFreeOwned,
                 adsEnabled = adsEnabled,

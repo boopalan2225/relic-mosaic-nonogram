@@ -146,6 +146,7 @@ fun DeveloperToolsRow(
                 titleColor = colors.textPrimary,
                 onClick = onPreviewReminder,
             )
+            UpdateMockTools()
             if (debugExpeditions.isNotEmpty()) {
                 Column(Modifier.padding(start = SettingsRowTextInset, end = 4.dp, bottom = 12.dp)) {
                     Text(

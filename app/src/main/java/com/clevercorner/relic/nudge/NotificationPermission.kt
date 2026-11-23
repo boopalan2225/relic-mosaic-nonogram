@@ -37,7 +37,10 @@ private const val AskDelayMillis = 2_500L
 @Composable
 fun ReminderPermissionEffect(reminders: NudgeCoordinator) {
     if (!NeedsRuntimePermission) return
-    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
+    val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        // A yes switches reminders on; see NudgeRepository.observeNotificationsAllowed.
+        reminders.syncNotificationPermission()
+    }
     LaunchedEffect(Unit) {
         delay(AskDelayMillis)
         if (reminders.shouldAskForPermission()) {
@@ -79,6 +82,7 @@ fun rememberRemindersToggle(
     }
     val launcher = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
         allowed = reminders.notificationsAllowed()
+        reminders.syncNotificationPermission()
         if (!allowed) context.openNotificationSettings()
     }
     return RemindersToggle(

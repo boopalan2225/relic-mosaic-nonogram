@@ -27,6 +27,9 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -48,11 +51,15 @@ import com.clevercorner.relic.ui.catalog.ExpeditionSummary
 import com.clevercorner.relic.ui.common.FrameInset
 import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.GearGlyph
+import com.clevercorner.relic.ui.common.rememberMotionEnabled
+import com.clevercorner.relic.ui.update.LocalAppUpdates
+import com.clevercorner.relic.update.banner
 import com.clevercorner.relic.ui.common.InnerRuleWidth
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
 import com.clevercorner.relic.ui.common.innerHighlight
 import com.clevercorner.relic.ui.theme.RelicTheme
+import com.clevercorner.relic.ui.update.UpdateBannerSlot
 
 /**
  * Home: a painted landing page. Ruins and wordmark at the top, the one
@@ -98,6 +105,8 @@ fun HomeScreen(
     // metric that matters here, next to "Displayed" (time to first frame).
     ReportDrawnWhen { !state.isLoading }
     val summary = state.current
+    // Only HomeSections draws the banner, so only then does Home make room for it.
+    val updateShowing = summary != null && LocalAppUpdates.current.state.banner != null
 
     BoxWithConstraints(modifier.fillMaxSize()) {
         val scenery = if (RelicTheme.isDark) DarkScenery else LightScenery
@@ -107,6 +116,20 @@ fun HomeScreen(
         // heights follow from their own ratios. Nothing is cropped.
         val sceneryHeight = maxWidth / scenery.aspect
         val pathwayHeight = maxWidth / pathway.aspect
+
+        // While an update banner is showing, the content rides up over the
+        // empty road at the foot of the painting instead of starting below
+        // all of it. The art is its own layer, sized to its full height, so
+        // nothing is cropped or moved: the cards simply start sooner. A share
+        // of the header, not a fixed number, so it covers the same patch of
+        // road on a narrow phone as on a wide one. Without it a banner pushes
+        // the Settings door off the bottom of the screen.
+        val headerHeight = sceneryHeight * scenery.sceneFraction
+        val updateLift by animateDpAsState(
+            targetValue = if (updateShowing) headerHeight * UpdateLiftShare else 0.dp,
+            animationSpec = if (rememberMotionEnabled()) tween(UpdateLiftMillis) else snap(),
+            label = "updateLift",
+        )
         val scroll = rememberSaveable(saver = ScrollState.Saver) { ScrollState(0) }
 
         Box(
@@ -145,7 +168,7 @@ fun HomeScreen(
                 // flat colour behind the hero card, which is exactly what
                 // it was painted to do.
                 HomeHeader(
-                    height = sceneryHeight * scenery.sceneFraction,
+                    height = headerHeight - updateLift,
                     coins = state.coins,
                     onOpenCoins = onOpenCoins,
                 )
@@ -217,6 +240,12 @@ private fun HomeSections(
             .padding(horizontal = OuterMargin)
             .padding(top = HeaderToCardGap),
     ) {
+        // Nothing, not even a gap, until an update exists. The next thing down
+        // is a card whose ribbon hangs over its top edge, so the gap is the
+        // same "room before a ribbon" that sits above this banner, which keeps
+        // the two cards evenly spaced from the header and from each other.
+        UpdateBannerSlot(Modifier.padding(bottom = HeaderToCardGap))
+
         CurrentExpeditionCard(
             summary = summary,
             cache = cache,
@@ -483,6 +512,15 @@ private val OuterMargin: Dp = 16.dp
 
 /** Gap between the painted band and the hero card's ribbon. */
 private val HeaderToCardGap = 10.dp
+
+/**
+ * How much of the header the content rides up over while an update banner
+ * shows: the empty road at the foot of the painting, below the wordmark and
+ * the arches. A fifth keeps the banner's ribbon on sand on both masters; any
+ * more starts to cover the lake.
+ */
+private const val UpdateLiftShare = 0.2f
+private const val UpdateLiftMillis = 300
 
 /** Gutter between the hero card and the two doors. */
 private val SectionGap = 18.dp

@@ -32,6 +32,24 @@ class NudgeRepository(private val store: DataStore<GameSaveDto>) {
 
     suspend fun markPermissionAsked() = update { it.copy(permissionAsked = true) }
 
+    /**
+     * Records what the system now says about notifications, and treats a
+     * move from refused to allowed as the player saying yes to reminders.
+     *
+     * Reminders are on by default, but a switch that was off -- because the
+     * permission was refused, or the player turned it off meanwhile -- must
+     * not stay off after they have *granted* the permission: that is the
+     * clearest yes there is. Only the move is a grant. The first time the app
+     * looks, [NudgeState.notificationsAllowed] is `null`, and that is just a
+     * baseline, so an existing player's own choice is never overridden by an
+     * update that merely started watching. Once granted, switching reminders
+     * off sticks until the permission is revoked and granted again.
+     */
+    suspend fun observeNotificationsAllowed(allowed: Boolean) = update { state ->
+        val granted = allowed && state.notificationsAllowed == false
+        state.copy(notificationsAllowed = allowed, enabled = state.enabled || granted)
+    }
+
     private suspend fun update(transform: (NudgeState) -> NudgeState) {
         store.updateData { save -> save.copy(nudges = transform(save.nudges)) }
     }

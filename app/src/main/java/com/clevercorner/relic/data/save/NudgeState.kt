@@ -25,4 +25,11 @@ data class NudgeState(
     val nudgesSent: Int = 0,
     /** The notification permission has been asked for on the player's own time, once. */
     val permissionAsked: Boolean = false,
+    /**
+     * What the system last said about notifications: `null` until the app has
+     * looked once. It exists to tell a *grant* (refused, then allowed) from a
+     * phone that was simply always allowed -- see
+     * [NudgeRepository.observeNotificationsAllowed].
+     */
+    val notificationsAllowed: Boolean? = null,
 )

@@ -174,7 +174,7 @@ private fun DebugBadge(text: String, color: Color) {
 }
 
 @Composable
-private fun DebugActionButton(text: String, color: Color = RelicTheme.colors.textPrimary, onClick: () -> Unit) {
+internal fun DebugActionButton(text: String, color: Color = RelicTheme.colors.textPrimary, onClick: () -> Unit) {
     TextButton(onClick = onClick) {
         Text(text = text, style = MaterialTheme.typography.labelMedium, color = color)
     }

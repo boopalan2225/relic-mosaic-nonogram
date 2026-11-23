@@ -28,6 +28,7 @@ import com.clevercorner.relic.ui.common.EnsureAdsSdkStarted
 import com.clevercorner.relic.ui.common.ProvideInterstitialAds
 import com.clevercorner.relic.ui.common.ProvideRewardedAds
 import com.clevercorner.relic.ui.theme.RelicTheme
+import com.clevercorner.relic.ui.update.ProvideAppUpdates
 import com.clevercorner.relic.review.ReviewPromptEffect
 import kotlinx.coroutines.flow.StateFlow
 
@@ -49,7 +50,12 @@ class MainActivity : ComponentActivity() {
         // entry, set on exit. onStart/onStop rather than onResume/onPause so a
         // permission dialog or a system sheet does not count as leaving.
         lifecycle.addObserver(object : DefaultLifecycleObserver {
-            override fun onStart(owner: LifecycleOwner) = container.nudges.onForeground()
+            override fun onStart(owner: LifecycleOwner) {
+                container.nudges.onForeground()
+                // Whenever the app comes to the front: also how an update that
+                // finished downloading while it was away becomes "ready".
+                container.appUpdates.refresh()
+            }
             override fun onStop(owner: LifecycleOwner) = container.nudges.onBackground()
         })
 
@@ -102,7 +108,9 @@ class MainActivity : ComponentActivity() {
                                     clock = container.clock,
                                 ) {
                                     ProvideFeedback {
-                                        RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                                        ProvideAppUpdates(container.appUpdates) {
+                                            RelicNavHost(container = container, modifier = Modifier.fillMaxSize())
+                                        }
                                     }
                                 }
                             }

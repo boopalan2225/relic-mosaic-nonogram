@@ -32,6 +32,9 @@ import com.clevercorner.relic.data.save.WalletRepository
 import com.clevercorner.relic.nudge.NudgeCoordinator
 import com.clevercorner.relic.review.ReviewPrompter
 import com.clevercorner.relic.ui.catalog.CatalogStore
+import com.clevercorner.relic.update.AppUpdateCoordinator
+import com.clevercorner.relic.update.MockUpdateEngine
+import com.clevercorner.relic.update.PlayUpdateEngine
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -146,6 +149,16 @@ class AppContainer(context: Context) {
     )
 
     private val _homeReady = MutableStateFlow(false)
+
+    /**
+     * App updates: the store's flexible flow, with a developer-tools mock
+     * behind the same buttons. See [AppUpdateCoordinator].
+     */
+    val appUpdates = AppUpdateCoordinator(
+        play = PlayUpdateEngine(applicationContext),
+        mock = MockUpdateEngine(scope),
+        scope = scope,
+    )
 
     /**
      * True once Home can draw its first frame *complete*: preferences read,

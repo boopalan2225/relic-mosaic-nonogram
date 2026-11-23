@@ -66,6 +66,9 @@ class NudgeCoordinator(
         scheduler.cancel()
         notifier.dismiss()
         scope.launch { repository.recordActivity(clock.millis()) }
+        // The permission can change while the app is away (system settings),
+        // so every return to the front is a chance to notice a grant.
+        syncNotificationPermission()
     }
 
     fun onBackground() {
@@ -75,6 +78,16 @@ class NudgeCoordinator(
     }
 
     // ---- The player's switch and the permission --------------------------
+
+    /**
+     * Tells reminders what the system now says, so a *grant* switches them on.
+     * Called on every return to the app, and right after a permission dialog
+     * (which does not take the app to the background, so the first call alone
+     * would miss it).
+     */
+    fun syncNotificationPermission() {
+        scope.launch { repository.observeNotificationsAllowed(notifier.canPost()) }
+    }
 
     suspend fun setEnabled(enabled: Boolean) {
         repository.setEnabled(enabled)

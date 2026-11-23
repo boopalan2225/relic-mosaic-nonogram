@@ -285,6 +285,17 @@
     <string name="settings_debug_unlock_button">Unlock</string>
     <string name="settings_debug_lock_button">Lock</string>
 
+    <!-- Developer Tools: the pretend app store. -->
+    <string name="settings_debug_update_header">In-app update (mock)</string>
+    <string name="settings_debug_update_body">Debug builds only. Pretends Play has an update, so both banners can be seen. Tap Update on the first banner to play the whole journey.</string>
+    <string name="settings_debug_update_status">Showing: %1$s</string>
+    <string name="settings_debug_update_status_mock">Showing: %1$s (mock)</string>
+    <string name="settings_debug_update_none">Nothing</string>
+    <string name="settings_debug_update_available">Available</string>
+    <string name="settings_debug_update_downloading">Downloading</string>
+    <string name="settings_debug_update_ready">Ready</string>
+    <string name="settings_debug_update_clear">Clear</string>
+
     <!-- About screen -->
     <string name="about_title">About</string>
     <string name="about_tagline">A beautiful ancient world hiding underneath a puzzle.</string>
@@ -371,6 +382,23 @@
 
     <!-- About: the footer. The developer name is the one the package carries. -->
     <string name="about_credit">Created by Clever Corner</string>
+
+    <!-- In-app update banners (Home and Settings). Two cards: one while an
+         update is on offer or downloading, one once it is ready to install. -->
+    <string name="update_ribbon_available">New update</string>
+    <string name="update_ribbon_ready">Ready to install</string>
+    <string name="update_available_title">Fresh finds are waiting</string>
+    <string name="update_available_body">Keep digging while the update downloads.</string>
+    <string name="update_downloading_title">Packing the crate\u2026</string>
+    <string name="update_downloading_body">%1$d%% downloaded. Keep digging meanwhile.</string>
+    <string name="update_downloading_body_unknown">Downloading. Keep digging meanwhile.</string>
+    <string name="update_ready_title">Your update has arrived</string>
+    <string name="update_ready_body">Restart Relic to unpack it. Your progress is saved.</string>
+    <string name="update_action_update">Update</string>
+    <string name="update_action_downloading">Downloading\u2026</string>
+    <string name="update_action_later">Later</string>
+    <string name="update_action_restart">Restart</string>
+    <string name="update_action_play_later">Play later</string>
 
     <!-- Accessibility -->
     <string name="cd_progress">%1$d of %2$d plots restored</string>
