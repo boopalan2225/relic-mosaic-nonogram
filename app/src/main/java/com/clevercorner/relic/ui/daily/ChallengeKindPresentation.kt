@@ -18,12 +18,12 @@ import com.clevercorner.relic.domain.daily.CorruptionStyle
  * compiler insists), plus the rules themselves in the domain and the bank.
  */
 internal class KindPresentation(
-    @StringRes val label: Int,
+    @param:StringRes val label: Int,
     /** The one-paragraph rule in the help dialog's "Today's twist" step. */
-    @StringRes val helpBody: Int,
-    @StringRes val helpCaption: Int,
+    @param:StringRes val helpBody: Int,
+    @param:StringRes val helpCaption: Int,
     /** The twist in one breath, for the intro banner shown before each dig. */
-    @StringRes val introBody: Int,
+    @param:StringRes val introBody: Int,
     val diagram: MiniBoard,
     /** The kind in miniature, for the chip. [DrawScope] is square, `rect` is its whole canvas. */
     val emblem: DrawScope.(rect: Rect, gold: Color, materials: DailyMaterials) -> Unit,
@@ -160,7 +160,7 @@ internal class MiniBoard(
     val columnClues: List<String>,
     val framedRow: Int? = null,
     val foldAfterColumn: Int? = null,
-    @StringRes val description: Int,
+    @param:StringRes val description: Int,
 )
 
 /** A worn inscription: unmistakably not a `0`, and not a count of anything. */

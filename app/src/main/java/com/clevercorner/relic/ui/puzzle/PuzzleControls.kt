@@ -355,15 +355,6 @@ internal val ControlHeight = 60.dp
 private val FrameWidth = 1.5.dp
 
 /**
- * The toolbar's glyphs, a shade larger than the 18dp default.
- *
- * These three carry no ring and no fill of their own -- they are a mark
- * on the page next to a filled toggle -- so they need the extra weight to
- * look like they belong on the same row as it.
- */
-private val ToolbarIcon = 22.dp
-
-/**
  * The hint lamp, bigger than its neighbours on purpose.
  *
  * The lamp is a wide, low silhouette -- a spout, a belly and a handle with
@@ -408,4 +399,3 @@ private val ControlCorner = 10.dp
 /** Breathing room between the toggle's frame and its keys. */
 private val ToggleInset = 5.dp
 
-private val NoteCorner = 14.dp

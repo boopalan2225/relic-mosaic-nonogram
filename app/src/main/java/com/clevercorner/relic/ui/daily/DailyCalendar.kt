@@ -47,6 +47,7 @@ import com.clevercorner.relic.ui.common.ChevronRightGlyph
 import com.clevercorner.relic.ui.common.CircleIconButton
 import com.clevercorner.relic.ui.common.CircleIconButtonSize
 import com.clevercorner.relic.ui.common.ScreenHeader
+import com.clevercorner.relic.ui.common.currentLocale
 import com.clevercorner.relic.ui.theme.RelicTheme
 import java.time.DayOfWeek
 import java.time.LocalDate
@@ -169,7 +170,7 @@ private fun MonthBar(month: YearMonth, onPrevious: (() -> Unit)?, onNext: (() ->
     Row(verticalAlignment = Alignment.CenterVertically) {
         MonthArrow(onPrevious, stringResource(R.string.daily_calendar_previous)) { ChevronLeftGlyph(colors.gold) }
         Text(
-            text = month.format(MonthTitle),
+            text = month.format(monthTitle(currentLocale())),
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
             color = colors.heroOnSurface,
@@ -191,11 +192,12 @@ private fun MonthArrow(onClick: (() -> Unit)?, description: String, glyph: @Comp
 
 @Composable
 private fun WeekdayLabels() {
-    val first = weekStart()
+    val locale = currentLocale()
+    val first = weekStart(locale)
     Row(Modifier.fillMaxWidth()) {
         repeat(DaysInWeek) { offset ->
             Text(
-                text = first.plus(offset.toLong()).getDisplayName(TextStyle.NARROW, Locale.getDefault()),
+                text = first.plus(offset.toLong()).getDisplayName(TextStyle.NARROW, locale),
                 style = MaterialTheme.typography.labelSmall,
                 color = RelicTheme.colors.heroOnSurfaceMuted,
                 textAlign = TextAlign.Center,
@@ -213,7 +215,7 @@ private fun MonthGrid(
     onSelect: (LocalDate) -> Unit,
 ) {
     // How many blank cells precede the 1st, given the locale's first day of the week.
-    val lead = (month.atDay(1).dayOfWeek.value - weekStart().value + DaysInWeek) % DaysInWeek
+    val lead = (month.atDay(1).dayOfWeek.value - weekStart(currentLocale()).value + DaysInWeek) % DaysInWeek
     val rows = (lead + month.lengthOfMonth() + DaysInWeek - 1) / DaysInWeek
 
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -363,12 +365,12 @@ private fun DigDetail(entry: DigEntry, artwork: ArtImageCache) {
     }
 }
 
-private fun weekStart(): DayOfWeek = WeekFields.of(Locale.getDefault()).firstDayOfWeek
+private fun weekStart(locale: Locale): DayOfWeek = WeekFields.of(locale).firstDayOfWeek
 
 private const val DaysInWeek = 7
 private val ContentMaxWidth = 420.dp
 private val DotSize = 5.dp
 private val LegendMark = 14.dp
 private val DetailThumb = 72.dp
-private val MonthTitle: DateTimeFormatter get() = DateTimeFormatter.ofPattern("LLLL yyyy", Locale.getDefault())
+private fun monthTitle(locale: Locale): DateTimeFormatter = DateTimeFormatter.ofPattern("LLLL yyyy", locale)
 private val FullDate: DateTimeFormatter get() = DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)

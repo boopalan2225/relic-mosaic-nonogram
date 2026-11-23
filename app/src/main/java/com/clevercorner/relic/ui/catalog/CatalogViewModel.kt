@@ -53,18 +53,6 @@ data class ExpeditionSummary(
      */
     fun isAffordable(coins: Int): Boolean =
         !isUnlocked && expedition.isPlayable && coins >= unlockCost
-
-    /**
-     * Whether the player has ever looked at this artwork -- started or
-     * finished, as opposed to purely announced in the catalogue.
-     *
-     * Backs the Home screen's "other expeditions" rule: a discovered
-     * expedition shows its real thumbnail, because the player has already
-     * seen real pixels of it inside the puzzle itself. An undiscovered one
-     * shows a common placeholder instead, so there is still something left
-     * to find.
-     */
-    val isDiscovered: Boolean get() = isStarted || isComplete
 }
 
 @Immutable

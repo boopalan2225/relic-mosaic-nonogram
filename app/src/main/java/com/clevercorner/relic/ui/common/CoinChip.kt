@@ -23,6 +23,7 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -65,7 +66,7 @@ fun CoinAmount(
     glyphSize: Dp = 16.dp,
     style: TextStyle = MaterialTheme.typography.labelLarge,
 ) {
-    val spoken = stringResource(R.string.coins_amount, amount)
+    val spoken = pluralStringResource(R.plurals.coins_amount, amount, amount)
     val displayedAmount by animateIntAsState(
         targetValue = amount,
         animationSpec = tween(durationMillis = CoinRollMillis),

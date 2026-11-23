@@ -2,9 +2,6 @@ package com.clevercorner.relic.domain.puzzle
 
 import com.clevercorner.relic.domain.art.CellCoord
 
-/** Baseline board size from section 4. Every shipped puzzle is 10x10. */
-const val DEFAULT_BOARD_SIZE = 10
-
 /**
  * What the player has put in a cell.
  *
@@ -36,11 +33,6 @@ class PuzzleSolution(
     fun isFilled(cell: CellCoord): Boolean = isFilled(cell.x, cell.y)
 
     val filledCount: Int get() = filled.count { it }
-
-    /** Row-major `"0101..."` form used by the content manifest and the tooling. */
-    fun toRowStrings(): List<String> = (0 until size).map { y ->
-        buildString { for (x in 0 until size) append(if (isFilled(x, y)) '1' else '0') }
-    }
 
     companion object {
         /**

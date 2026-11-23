@@ -48,8 +48,8 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -437,7 +437,9 @@ private fun PageDots(current: Int, count: Int, modifier: Modifier = Modifier) {
  */
 @Composable
 private fun rememberExhibitImage(cache: ArtImageCache, asset: ArtAsset, settled: Boolean): ImageBitmap? {
-    val targetPx = with(LocalDensity.current) { LocalConfiguration.current.screenWidthDp.dp.roundToPx() }
+    // Window size in px, straight from the window: screenWidthDp is rounded and
+    // its insets behaviour varies with target SDK.
+    val targetPx = LocalWindowInfo.current.containerSize.width
     val thumbnail by rememberThumbnail(cache, asset, targetPx)
     val full = if (settled) rememberFullArtwork(cache, asset).value else null
     return full ?: thumbnail

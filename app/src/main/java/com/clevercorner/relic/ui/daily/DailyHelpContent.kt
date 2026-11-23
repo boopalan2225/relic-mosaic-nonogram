@@ -106,7 +106,10 @@ private fun ReadStep() {
         Bullet(stringResource(R.string.daily_help_read_1))
         Bullet(stringResource(R.string.daily_help_read_2))
         Bullet(stringResource(R.string.daily_help_read_3))
-        MiniBoardView(MiniBoard(Solved, RowClues, ColumnClues, description = R.string.daily_help_cd_basics))
+        MiniBoardView(
+            MiniBoard(Solved, RowClues, ColumnClues, description = R.string.daily_help_cd_basics),
+            modifier = Modifier.fillMaxWidth(),
+        )
     }
 }
 
@@ -154,7 +157,7 @@ private fun TwistStep(kind: ChallengeKind, corruption: CorruptionStyle?) {
             style = MaterialTheme.typography.bodyMedium,
             color = RelicTheme.colors.textPrimary,
         )
-        MiniBoardView(twist.diagram)
+        MiniBoardView(twist.diagram, modifier = Modifier.fillMaxWidth())
         Text(
             text = stringResource(corruption?.helpCaption ?: twist.helpCaption),
             style = MaterialTheme.typography.bodySmall,

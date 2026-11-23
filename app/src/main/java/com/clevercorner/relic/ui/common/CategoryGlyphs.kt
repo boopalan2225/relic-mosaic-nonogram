@@ -145,7 +145,7 @@ fun DrawScope.drawShipGlyph(center: Offset, radius: Float, color: Color) {
 
 /**
  * A stepped temple tower, narrow at the crown and wide at the base: the Indian
- * temples badge. Not [drawTempleGlyph], which is the Museum's colonnade.
+ * temples badge.
  */
 fun DrawScope.drawGopuramGlyph(center: Offset, radius: Float, color: Color) {
     val tiers = 4
@@ -229,20 +229,6 @@ fun WreathGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE
 fun EyeGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawEyeGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
-    }
-}
-
-@Composable
-fun VesselGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
-    Canvas(modifier.size(size)) {
-        drawVesselGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
-    }
-}
-
-@Composable
-fun ShipGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
-    Canvas(modifier.size(size)) {
-        drawShipGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 

@@ -93,11 +93,11 @@ fun CompletionCelebration(
     chips: List<String>,
     primaryLabel: String,
     onPrimary: () -> Unit,
+    modifier: Modifier = Modifier,
     secondaryLabel: String? = null,
     onSecondary: () -> Unit = {},
     animate: Boolean = true,
     hapticsEnabled: Boolean = true,
-    modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
     val motion = rememberMotionEnabled()

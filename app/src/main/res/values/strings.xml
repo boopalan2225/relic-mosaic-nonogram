@@ -20,7 +20,10 @@
 
     <!-- Coins. The two roads into a locked expedition: finish the one before
          it, or pay for it. Prices come from CoinEconomy, never from here. -->
-    <string name="coins_amount">%1$d coins</string>
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d coin</item>
+        <item quantity="other">%1$d coins</item>
+    </plurals>
     <string name="coins_earned">+%1$d coins</string>
     <string name="unlock_title">Open this dig early?</string>
     <string name="unlock_free_path">Finish %1$s and this one opens for nothing.</string>
@@ -28,7 +31,10 @@
     <string name="unlock_price_label">Price</string>
     <string name="unlock_purse_label">Your purse</string>
     <string name="unlock_confirm">Unlock for %1$d</string>
-    <string name="unlock_short_by">%1$d coins short. Restore a few more patches.</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">%1$d coin short. Restore a few more patches.</item>
+        <item quantity="other">%1$d coins short. Restore a few more patches.</item>
+    </plurals>
     <string name="unlock_earn_more">Earn more coins</string>
     <string name="unlock_dismiss">Not yet</string>
     <string name="expedition_price_tag">Unlock for %1$d</string>

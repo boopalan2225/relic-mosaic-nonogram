@@ -226,6 +226,9 @@ internal fun ReferralCard(
 ) {
     val colors = RelicTheme.colors
     val context = LocalContext.current
+    // Resolved in composition, not inside the click: a string read through
+    // `context` would not follow a locale change.
+    val shareText = stringResource(R.string.coins_share_text, code)
     var input by remember { mutableStateOf("") }
 
     LaunchedEffect(message) {
@@ -260,7 +263,7 @@ internal fun ReferralCard(
                 onClick = {
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
-                        putExtra(Intent.EXTRA_TEXT, context.getString(R.string.coins_share_text, code))
+                        putExtra(Intent.EXTRA_TEXT, shareText)
                     }
                     context.startActivity(Intent.createChooser(send, null))
                 },

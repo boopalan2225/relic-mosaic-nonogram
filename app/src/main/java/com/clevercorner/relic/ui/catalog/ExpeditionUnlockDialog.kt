@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -113,8 +114,9 @@ fun ExpeditionUnlockDialog(
 
         if (!affordable) {
             Text(
-                text = stringResource(
-                    R.string.unlock_short_by,
+                text = pluralStringResource(
+                    R.plurals.unlock_short_by,
+                    summary.unlockCost - coins,
                     summary.unlockCost - coins,
                 ),
                 style = MaterialTheme.typography.labelMedium,

@@ -137,7 +137,7 @@ private fun IntroCard(kind: ChallengeKind, corruption: CorruptionStyle?, onStart
         )
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Box(Modifier.clip(RoundedCornerShape(12.dp)).background(colors.surfaceVariant).padding(8.dp)) {
-                MiniBoardView(look.diagram, cellSize = BannerCell, spotlight = { glow.value }, modifier = Modifier)
+                MiniBoardView(look.diagram, cellSize = BannerCell, spotlight = { glow.value })
             }
             Text(
                 text = stringResource(corruption?.introBody ?: look.introBody),

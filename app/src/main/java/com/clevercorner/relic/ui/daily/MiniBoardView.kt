@@ -2,7 +2,6 @@ package com.clevercorner.relic.ui.daily
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -37,15 +36,15 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *   pencil, the worn clues and the sediment. A steady 1 is the static help
  *   diagram; a pulse is the banner's animation. The plain squares and clues
  *   never move, so the eye lands on the one thing that is different today.
- * @param modifier the default fills the width, centring the board in a dialog;
- *   pass a plain [Modifier] to wrap the board's own size.
+ * @param modifier applied to the board. Pass `Modifier.fillMaxWidth()` to centre
+ *   the board in a dialog; the default wraps the board's own size.
  */
 @Composable
 internal fun MiniBoardView(
     board: MiniBoard,
+    modifier: Modifier = Modifier,
     cellSize: Dp = DefaultCellSize,
     spotlight: () -> Float = FullSpotlight,
-    modifier: Modifier = Modifier.fillMaxWidth(),
 ) {
     val palette = rememberBoardPalette()
     val colors = RelicTheme.colors

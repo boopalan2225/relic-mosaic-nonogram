@@ -282,41 +282,6 @@ fun DrawScope.drawChevronLeftGlyph(center: Offset, radius: Float, color: Color) 
     }
 }
 
-/** A classical pediment on columns. Doubles as the Museum tab's icon. */
-fun DrawScope.drawTempleGlyph(center: Offset, radius: Float, color: Color) {
-    val width = radius * 1.7f
-    val height = radius * 1.5f
-    val left = center.x - width / 2f
-    val top = center.y - height / 2f
-
-    drawPath(
-        path = Path().apply {
-            moveTo(left, top + height * 0.34f)
-            lineTo(center.x, top)
-            lineTo(left + width, top + height * 0.34f)
-            close()
-        },
-        color = color,
-    )
-
-    val columns = 4
-    val columnWidth = width * 0.1f
-    val gap = (width - columns * columnWidth) / (columns + 1)
-    repeat(columns) { i ->
-        drawRect(
-            color = color,
-            topLeft = Offset(left + gap * (i + 1) + columnWidth * i, top + height * 0.44f),
-            size = Size(columnWidth, height * 0.4f),
-        )
-    }
-
-    drawRect(
-        color = color,
-        topLeft = Offset(left, top + height * 0.86f),
-        size = Size(width, height * 0.14f),
-    )
-}
-
 /** A sprig of laurel. [mirrored] flips it for the other side of the wordmark. */
 fun DrawScope.drawLaurelGlyph(
     center: Offset,
@@ -392,36 +357,6 @@ fun DrawScope.drawCalendarGlyph(center: Offset, radius: Float, color: Color) {
     listOf(0.34f, 0.66f).forEach { fraction ->
         drawCircle(color, radius * 0.1f, Offset(left + width * fraction, top + height * 0.58f))
     }
-}
-
-/** Open book for the Archive tab. */
-fun DrawScope.drawBookGlyph(center: Offset, radius: Float, color: Color) {
-    val width = radius * 1.8f
-    val height = radius * 1.35f
-    val left = center.x - width / 2f
-    val top = center.y - height / 2f
-    val stroke = radius * 0.15f
-
-    drawRoundRect(
-        color = color,
-        topLeft = Offset(left, top),
-        size = Size(width * 0.45f, height),
-        cornerRadius = CornerRadius(radius * 0.12f),
-        style = Stroke(width = stroke),
-    )
-    drawRoundRect(
-        color = color,
-        topLeft = Offset(left + width * 0.55f, top),
-        size = Size(width * 0.45f, height),
-        cornerRadius = CornerRadius(radius * 0.12f),
-        style = Stroke(width = stroke),
-    )
-    drawLine(
-        color = color,
-        start = Offset(center.x, top + height * 0.04f),
-        end = Offset(center.x, top + height * 0.96f),
-        strokeWidth = stroke * 0.8f,
-    )
 }
 
 /**
@@ -616,23 +551,9 @@ fun CompassGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZ
 }
 
 @Composable
-fun TempleGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
-    Canvas(modifier.size(size)) {
-        drawTempleGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
-    }
-}
-
-@Composable
 fun CalendarGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawCalendarGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
-    }
-}
-
-@Composable
-fun BookGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
-    Canvas(modifier.size(size)) {
-        drawBookGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint)
     }
 }
 
@@ -645,7 +566,7 @@ fun CoinGlyph(tint: Color, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) 
 
 /** A single laurel sprig, for flanking a short line of text decoratively. */
 @Composable
-fun LaurelSprigGlyph(tint: Color, mirrored: Boolean = false, modifier: Modifier = Modifier, size: Dp = ICON_SIZE) {
+fun LaurelSprigGlyph(tint: Color, modifier: Modifier = Modifier, mirrored: Boolean = false, size: Dp = ICON_SIZE) {
     Canvas(modifier.size(size)) {
         drawLaurelGlyph(Offset(this.size.width / 2f, this.size.height / 2f), this.size.minDimension / 2f, tint, mirrored)
     }

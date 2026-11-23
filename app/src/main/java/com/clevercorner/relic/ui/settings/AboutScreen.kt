@@ -48,8 +48,8 @@ import java.time.LocalDate
 fun AboutScreen(
     viewModel: CatalogViewModel,
     onBack: () -> Unit,
-    onHome: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
+    onHome: (() -> Unit)? = null,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val facts = remember(state) { state.toAboutFacts(LocalDate.now().toEpochDay()) }

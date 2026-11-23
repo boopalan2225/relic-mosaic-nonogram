@@ -3,7 +3,6 @@ package com.clevercorner.relic.ui.settings
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
-import android.net.Uri
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -24,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.core.net.toUri
 import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CodeGlyph
@@ -227,7 +227,7 @@ private fun DeveloperTool(
 /** Play Store if it is installed, the web listing otherwise. Never a dead button. */
 fun openPlayStoreListing(context: Context) {
     val packageName = context.packageName
-    val storeIntent = Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$packageName")).apply {
+    val storeIntent = Intent(Intent.ACTION_VIEW, "market://details?id=$packageName".toUri()).apply {
         setPackage("com.android.vending")
     }
     try {
@@ -235,7 +235,7 @@ fun openPlayStoreListing(context: Context) {
     } catch (_: ActivityNotFoundException) {
         val webIntent = Intent(
             Intent.ACTION_VIEW,
-            Uri.parse("https://play.google.com/store/apps/details?id=$packageName"),
+            "https://play.google.com/store/apps/details?id=$packageName".toUri(),
         )
         context.startActivity(webIntent)
     }

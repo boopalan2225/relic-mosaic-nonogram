@@ -44,6 +44,7 @@ import com.clevercorner.relic.ui.common.HeaderInset
 import com.clevercorner.relic.ui.common.ScreenHeader
 import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.SettingsButton
+import com.clevercorner.relic.ui.common.currentLocale
 import com.clevercorner.relic.ui.common.rememberFullArtwork
 import com.clevercorner.relic.ui.common.rememberMotionEnabled
 import com.clevercorner.relic.ui.puzzle.MarkTickFeedback
@@ -51,7 +52,6 @@ import com.clevercorner.relic.ui.puzzle.OutOfLivesDialog
 import com.clevercorner.relic.ui.theme.RelicTheme
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * The Daily Dig: today's excavation, start to finish.
@@ -128,7 +128,7 @@ fun DailyDigScreen(
         val record = state.record
         val finished = state.challenge
         val celebrating = state.phase == DailyPhase.COMPLETED && record != null && finished != null && reveal >= 1f
-        if (celebrating && record != null && finished != null) {
+        if (celebrating) {
             DailyCelebration(
                 challenge = finished,
                 record = record,
@@ -193,7 +193,7 @@ fun DailyDigScreen(
 private fun DailyDigUiState.dateSubtitle(): String? {
     if (challenge == null) return null
     return LocalDate.ofEpochDay(scheduledEpochDay)
-        .format(DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault()))
+        .format(DateTimeFormatter.ofPattern("EEE d MMM", currentLocale()))
 }
 
 @Composable

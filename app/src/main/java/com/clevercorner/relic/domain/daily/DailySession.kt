@@ -60,9 +60,6 @@ data class DailySession(
     private val sealed get() = challenge.rules as? ChallengeRules.SealedDiscovery
     private val mirror get() = challenge.rules as? ChallengeRules.Mirror
 
-    /** Whether this dig has a false clue still to be found. */
-    val hasCorruption: Boolean get() = challenge.rules is ChallengeRules.Corrupted
-
     /** The clue as printed *for this player right now*: the one clue read everything else goes through. */
     fun clueAt(orientation: LineOrientation, index: Int): LineClue =
         challenge.clueFor(orientation, index, corrected = flaggedLine == LineRef(orientation, index))

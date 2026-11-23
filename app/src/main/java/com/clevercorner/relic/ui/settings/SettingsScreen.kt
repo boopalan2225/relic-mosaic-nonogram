@@ -142,6 +142,9 @@ fun SettingsScreen(
     onResetProgress: () -> Unit,
     /** Debug-only: tops the purse up so the unlock till can be tested. */
     onGrantCoins: () -> Unit,
+    onBack: () -> Unit,
+    modifier: Modifier = Modifier,
+    onHome: (() -> Unit)? = null,
     /** Debug-only: flips the simulated ad-free purchase on and off, to replay the paywall. */
     onDebugToggleAdFree: () -> Unit = {},
     /** Debug-only: leaves a short pass, so the time-up prompt can be seen without waiting. */
@@ -154,9 +157,6 @@ fun SettingsScreen(
     onDebugSetComplete: (String) -> Unit = {},
     onDebugSetPurchased: (String, Boolean) -> Unit = { _, _ -> },
     onDebugClearExpedition: (String) -> Unit = {},
-    onBack: () -> Unit,
-    onHome: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
 ) {
     val colors = RelicTheme.colors
     val context = LocalContext.current

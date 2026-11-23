@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!--
+      PluralsCandidate: informational, not off.
+
+      The app ships one language, and nearly every "%d coins" / "%d plots"
+      string is a reward or a total that is never 1 (10, 20, 160 coins;
+      "7 / 24 plots"). Converting them all to <plurals> would be churn for
+      no player-visible change. The strings that CAN be 1 -- the wallet
+      balance, "N coins short" -- are real plurals. If you add a count that
+      can be 1, make it a plural; the rule still reports at info level.
+    -->
+    <issue id="PluralsCandidate" severity="informational" />
+</lint>

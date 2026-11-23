@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
     <!--
       Local reminders: every line a nudge can say.
@@ -18,18 +18,22 @@
       The joke is always on the dust, the squares or the situation, never on
       the player. Never urgency theatre, never a number the player cannot
       act on.
+
+      Lint's StringFormatCount is ignored on the streak lines below: they use
+      only %2$d on purpose, because the shared argument list above is how
+      every kind is formatted.
     -->
 
     <string name="nudge_channel_name">Dig reminders</string>
     <string name="nudge_channel_description">Occasional, friendly nudges to come back to the dig site. Never more than one a day.</string>
 
     <!-- A streak worth keeping is about to lapse. -->
-    <string name="nudge_streak_1_title">Your %2$d-day streak is sweating</string>
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Your %2$d-day streak is sweating</string>
     <string name="nudge_streak_1_body">Today\'s Daily Dig is still sealed and the streak keeps checking the clock. One quick dig calms it down.</string>
-    <string name="nudge_streak_2_title">%2$d days in a row. Don\'t fumble it!</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d days in a row. Don\'t fumble it!</string>
     <string name="nudge_streak_2_body">Today\'s tablet takes a few minutes. Your streak would really rather not become a museum exhibit.</string>
     <string name="nudge_streak_3_title">Breaking news: a tablet was found</string>
-    <string name="nudge_streak_3_body">Today\'s Daily Dig is open. Crack it before midnight and your %2$d-day streak lives to dig another day.</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Today\'s Daily Dig is open. Crack it before midnight and your %2$d-day streak lives to dig another day.</string>
 
     <!-- The expedition is nearly finished. -->
     <string name="nudge_almost_1_title">So close you can taste the dust</string>
@@ -52,7 +56,7 @@
     <string name="nudge_fresh_1_body">It\'s been buried for 2,000 years, so it can wait a little longer. But a few squares would make its day.</string>
     <string name="nudge_fresh_2_title">Ever excavated anything?</string>
     <string name="nudge_fresh_2_body">No experience needed. Grab a brush and uncover your first piece of hidden art.</string>
-    <string name="nudge_fresh_3_title">Psst... there\'s art under all that dust</string>
+    <string name="nudge_fresh_3_title">Psst… there\'s art under all that dust</string>
     <string name="nudge_fresh_3_body">Fill in a few squares and watch it appear. Weirdly satisfying. Slightly addictive.</string>
 
     <!-- A few days away. -->

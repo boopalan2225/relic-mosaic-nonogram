@@ -8,7 +8,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import com.clevercorner.relic.R
 
 /**
@@ -89,7 +89,7 @@ val LocalChromeCache: ProvidableCompositionLocal<ChromeImageCache> = composition
 @Composable
 fun rememberChromeImage(@DrawableRes id: Int): ImageBitmap {
     val cache = LocalChromeCache.current
-    val resources = LocalContext.current.resources
+    val resources = LocalResources.current
     return remember(cache, id) { cache.get(resources, id) }
 }
 

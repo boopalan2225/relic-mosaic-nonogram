@@ -151,19 +151,5 @@ fun MapGrid.aspectDeviation(source: SourceSize): Float {
     return kotlin.math.abs(source.aspect / mapAspect - 1f)
 }
 
-/**
- * Side length of one square patch, in source pixels.
- *
- * Fractional results are expected and fine — `bowl_stags` is 1254px across a
- * 5-column map, giving 250.8. The renderer samples continuously, so this is
- * never rounded into a crop. It is, however, exactly the number the sharpness
- * gate in section 6 cares about.
- */
-fun MapGrid.patchSidePx(source: SourceSize): Float = source.width.toFloat() / columns
-
-/** Side length of one puzzle cell's image window, in source pixels. */
-fun MapGrid.cellSidePx(source: SourceSize, boardSize: Int): Float =
-    patchSidePx(source) / boardSize
-
 /** Largest aspect mismatch we accept without a human approving the composition. */
 const val ASPECT_TOLERANCE = 0.005f

@@ -29,6 +29,23 @@
     <fields>;
 }
 
+# --- Room (a transitive dependency, not ours) ---------------------------
+# The AdMob SDK pulls in WorkManager 2.7.0, which pulls in Room 2.2.5, and
+# WorkManager's own database is created at app start, from a ContentProvider,
+# before any of our code runs. Room instantiates its generated `*_Impl`
+# reflectively through the no-arg constructor.
+#
+# Room 2.2.5 ships `-keep class * extends androidx.room.RoomDatabase`, which
+# was enough under R8's compatibility mode. AGP's full mode does not keep a
+# kept class's default constructor, so the release build crashed on launch
+# with "Failed to create an instance of androidx.work.impl.WorkDatabase".
+#
+# Delete this once play-services-ads is new enough to bring a Room that ships
+# the constructor in its own rule (Room 2.4+ does).
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+}
+
 # --- Compose ------------------------------------------------------------
 # `proguard-android-optimize.txt` plus the Compose artifacts' own bundled
 # rules cover this entirely. Listed here only so the next person does not

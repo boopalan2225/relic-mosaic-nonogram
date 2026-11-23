@@ -6,7 +6,7 @@ import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.nudge.NudgeKind
 
 /** One reminder as resource ids. Resolved against a [Context] only at the last moment. */
-internal class NudgeText(@StringRes val title: Int, @StringRes val body: Int)
+internal class NudgeText(@param:StringRes val title: Int, @param:StringRes val body: Int)
 
 /** The words a reminder is formatted with. See the header of `values/nudges.xml`. */
 internal class NudgeArgs(val expeditionTitle: String = "", val streak: Int = 0)

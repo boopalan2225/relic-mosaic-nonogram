@@ -185,6 +185,14 @@ android {
         // build time and gains nothing.
         noCompress += "webp"
     }
+
+    lint {
+        // Severity overrides, each with its reason, live in lint.xml.
+        lintConfig = file("lint.xml")
+        // A release must not ship past a lint error. This is the default;
+        // it is written down so nobody "fixes" a red build by flipping it.
+        abortOnError = true
+    }
 }
 
 composeCompiler {
@@ -192,7 +200,7 @@ composeCompiler {
     // never mutated in place, which is what lets ~30 composables taking
     // them as parameters skip recomposition. Each entry carries its
     // justification in the file itself.
-    stabilityConfigurationFile = layout.projectDirectory.file("compose-stability.conf")
+    stabilityConfigurationFiles.add(layout.projectDirectory.file("compose-stability.conf"))
 
     // Opt-in, because it slows the build and is not wanted on a normal
     // edit-compile cycle:
@@ -218,7 +226,6 @@ dependencies {
     implementation(libs.androidx.compose.foundation)
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
-    implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.lifecycle.runtime.ktx)

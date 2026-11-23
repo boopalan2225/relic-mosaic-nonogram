@@ -1,5 +1,6 @@
 package com.clevercorner.relic.ui.common
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.media.AudioAttributes
 import android.media.AudioFormat
@@ -143,6 +144,10 @@ private class AndroidFeedback(context: Context) : Feedback {
         track
     }.getOrNull()
 
+    // The two `predefined` ids are API 29 constants, but they are compile-time
+    // ints: nothing loads a missing class on API 26-28, and `effect()` only
+    // hands them to the platform behind an SDK_INT >= Q check.
+    @SuppressLint("InlinedApi")
     private enum class Weight(val oneShotMillis: Long, val amplitude: Int, val predefined: Int) {
         Tick(oneShotMillis = 14, amplitude = 90, predefined = VibrationEffect.EFFECT_TICK),
         Thump(oneShotMillis = 40, amplitude = 220, predefined = VibrationEffect.EFFECT_HEAVY_CLICK),
