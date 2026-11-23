@@ -33,45 +33,14 @@ import com.clevercorner.relic.ui.common.WarningGlyph
 import com.clevercorner.relic.ui.theme.RelicTheme
 
 /**
- * The two expand-in-place rows in Settings, plus the one external intent.
+ * The debug-only Developer Tools row (expand-in-place), plus the one
+ * external intent.
  *
- * Both rows below exist because the spec's own rule is explicit: "If a
- * destination is not implemented, flag it for the developer rather than
- * silently creating a fake action." Neither How to Play nor Developer
- * Tools had a real destination to wire up, so each gets an honest in-place
- * stand-in instead of a chevron to nowhere.
+ * Developer Tools had no destination to wire up, and the spec's own rule is
+ * explicit: "If a destination is not implemented, flag it for the developer
+ * rather than silently creating a fake action." So it gets an honest
+ * in-place stand-in instead of a chevron to nowhere.
  */
-
-/**
- * A rules reminder that expands in place rather than opening a screen, and
- * rather than pretending to "replay" a tutorial that does not exist. See
- * `RELIC-MASTER-IMPLEMENTATION.md` section 3 -- the first-launch tutorial
- * itself is still unimplemented, so there is nothing to replay yet.
- */
-@Composable
-fun HowToPlayRow(icon: @Composable (Color) -> Unit, accentColor: Color = RelicTheme.colors.gold) {
-    val colors = RelicTheme.colors
-    var expanded by remember { mutableStateOf(false) }
-
-    Column {
-        ExpandableRow(
-            icon = icon,
-            title = stringResource(R.string.settings_how_to_play),
-            body = stringResource(R.string.settings_how_to_play_body),
-            expanded = expanded,
-            onToggle = { expanded = !expanded },
-            accentColor = accentColor,
-        )
-        if (expanded) {
-            Text(
-                text = stringResource(R.string.settings_how_to_play_detail),
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.textSecondary,
-                modifier = Modifier.padding(start = SettingsRowTextInset, bottom = 12.dp),
-            )
-        }
-    }
-}
 
 /**
  * Developer Tools, expanded in place. A destructive whole-catalogue reset

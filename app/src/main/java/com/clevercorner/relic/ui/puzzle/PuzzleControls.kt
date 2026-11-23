@@ -44,6 +44,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.clevercorner.relic.R
 import com.clevercorner.relic.ui.common.CrossGlyph
+import com.clevercorner.relic.ui.common.InfoGlyph
 import com.clevercorner.relic.ui.common.LampGlyph
 import com.clevercorner.relic.ui.common.OutOfHintsDialog
 import com.clevercorner.relic.ui.common.goldFrame
@@ -63,11 +64,17 @@ import com.clevercorner.relic.ui.theme.RelicTheme
  *
  * Settings is not here: it sits in the header's right corner, where every
  * screen keeps it (see [PuzzleHeaderBand]).
+ *
+ * How to play is: one tap from the board to the walkthrough, for a player
+ * who has just met a nonogram and is staring at a grid of numbers. It shares
+ * the row rather than adding one -- the board takes the height the rest of
+ * the screen leaves, so every extra row shrinks every cell.
  */
 @Composable
 fun SolvingControls(
     state: PuzzleUiState,
     viewModel: PuzzleViewModel,
+    onHowToPlay: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Row(
@@ -81,6 +88,20 @@ fun SolvingControls(
         PaintModeToggle(state.paintMode, viewModel::setPaintMode, Modifier.weight(1f))
 
         HintButton(state, viewModel)
+
+        HowToPlayButton(onHowToPlay)
+    }
+}
+
+/** The way to the walkthrough, captioned like Hint beside it. */
+@Composable
+private fun HowToPlayButton(onClick: () -> Unit) {
+    IconLabelButton(
+        onClick = onClick,
+        enabled = true,
+        label = stringResource(R.string.puzzle_how_to_play),
+    ) {
+        InfoGlyph(tint = RelicTheme.colors.gold, size = HintIcon)
     }
 }
 

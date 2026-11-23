@@ -106,15 +106,13 @@ data class SettingsProgress(
  * than silently dropping a real, already-persisted user choice to match a
  * design doc that predates it.
  *
- * ### Two honest flags, not two fake actions
+ * ### One honest flag, not a fake action
  *
- * `How to Play` has no tutorial to replay -- there isn't one in the
- * codebase (`RELIC-MASTER-IMPLEMENTATION.md` section 3 lists it as future
- * work). It expands in place with a rules reminder instead of a fake
- * "replay" button. `Privacy Policy` and `Terms of Service` have no hosted
- * URL yet, so they stay inactive rows with a "Coming soon" label and no
- * accent colour of their own -- muted is the cue that these two are not yet
- * fully alive, same as it was before this colour pass.
+ * `Privacy Policy` and `Terms of Service` have no hosted URL yet, so they
+ * stay inactive rows with a "Coming soon" label and no accent colour of
+ * their own -- muted is the cue that these two are not yet fully alive,
+ * same as it was before this colour pass. `How to Play` is alive: it opens
+ * the animated walkthrough in `ui/tutorial`.
  */
 @Composable
 fun SettingsScreen(
@@ -140,6 +138,7 @@ fun SettingsScreen(
     onPlayGamesSignIn: () -> Unit,
     progress: SettingsProgress,
     onAbout: () -> Unit,
+    onHowToPlay: () -> Unit,
     onResetProgress: () -> Unit,
     /** Debug-only: tops the purse up so the unlock till can be tested. */
     onGrantCoins: () -> Unit,
@@ -262,7 +261,13 @@ fun SettingsScreen(
                     accentColor = colors.gold,
                 )
                 SettingsDivider()
-                HowToPlayRow(icon = { tint -> PlayGlyph(tint) })
+                NavRow(
+                    icon = { tint -> PlayGlyph(tint) },
+                    title = stringResource(R.string.settings_how_to_play),
+                    body = stringResource(R.string.settings_how_to_play_body),
+                    onClick = onHowToPlay,
+                    accentColor = colors.gold,
+                )
                 SettingsDivider()
                 InactiveRow(
                     icon = { tint -> LockGlyph(tint) },

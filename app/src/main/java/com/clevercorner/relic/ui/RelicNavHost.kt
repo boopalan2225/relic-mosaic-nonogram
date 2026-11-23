@@ -83,6 +83,7 @@ import com.clevercorner.relic.ui.puzzle.PuzzleScreen
 import com.clevercorner.relic.ui.puzzle.PuzzleViewModel
 import com.clevercorner.relic.nudge.rememberRemindersToggle
 import com.clevercorner.relic.ui.settings.AboutScreen
+import com.clevercorner.relic.ui.tutorial.TutorialScreen
 import com.clevercorner.relic.ui.settings.DebugExpeditionState
 import com.clevercorner.relic.ui.settings.SettingsProgress
 import com.clevercorner.relic.ui.settings.SettingsScreen
@@ -100,6 +101,7 @@ private object Routes {
     const val ARCHIVE = "archive"
     const val SETTINGS = "settings"
     const val ABOUT = "about"
+    const val TUTORIAL = "tutorial"
     const val MAP = "map/{expeditionId}"
     const val PUZZLE = "puzzle/{expeditionId}/{plotIndex}"
     const val EXHIBIT = "exhibit/{expeditionId}"
@@ -401,6 +403,7 @@ private fun RelicNavGraph(
                             ?.expedition?.title,
                     ),
                     onAbout = { navController.navigate(Routes.ABOUT) },
+                    onHowToPlay = { navController.navigate(Routes.TUTORIAL) },
                     onResetProgress = {
                         scope.launch { container.saves.resetProgress() }
                     },
@@ -464,6 +467,10 @@ private fun RelicNavGraph(
                     onBack = goBack,
                     onHome = homeAction(),
                 )
+            }
+
+            screen(Routes.TUTORIAL) {
+                TutorialScreen(onBack = goBack, onHome = homeAction())
             }
 
             screen(
@@ -568,6 +575,7 @@ private fun RelicNavGraph(
                         navController.popBackStack()
                     },
                     onSettings = { navController.navigate(Routes.SETTINGS) },
+                    onHowToPlay = { navController.navigate(Routes.TUTORIAL) },
                 )
             }
 

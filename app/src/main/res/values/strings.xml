@@ -150,6 +150,7 @@
     <string name="puzzle_fill">Fill</string>
     <string name="puzzle_cross">Cross</string>
     <string name="puzzle_hint">Hint</string>
+    <string name="puzzle_how_to_play">How to play</string>
     <string name="puzzle_tiles">%1$d / %2$d</string>
     <string name="puzzle_restored">Patch restored</string>
     <string name="puzzle_restored_body">%1$d tesserae back where they belong.</string>
@@ -241,15 +242,75 @@
 
     <!-- Help and store presence. Rate opens the Play Store directly;
          leaving the app is the point, so it is not a screen of its own.
-         How to Play expands in place with the detail text below; there is
-         no replayable first-launch tutorial to point at yet (see
-         RELIC-MASTER-IMPLEMENTATION.md section 3), so this is the honest
-         interim answer, not a fake "replay" action. -->
+         How to Play opens the animated walkthrough (ui/tutorial). -->
     <string name="settings_rate">Rate Relic</string>
     <string name="settings_rate_body">Leave a review on Google Play</string>
     <string name="settings_how_to_play">How to Play</string>
-    <string name="settings_how_to_play_body">Replay the walkthrough</string>
-    <string name="settings_how_to_play_detail">Numbers beside each row and column describe its filled runs, in order, with at least one empty cell between runs. Fill or cross a cell with the tools below the board. Finish every cell correctly to restore that patch of the artwork; a mistake costs a life, and a hint is there when you are stuck.</string>
+    <string name="settings_how_to_play_body">Learn nonograms and how to dig</string>
+
+    <!-- The animated walkthrough: lessons on one little board, first the
+         nonogram itself (for players who have never met one), then how Relic
+         plays it. Each lesson is a title, a body, a caption per moment of its
+         animation, and a description of the animation for screen readers. See
+         ui/tutorial/TutorialLessons.kt. -->
+    <string name="tutorial_step_of">%1$s · Step %2$d of %3$d</string>
+    <string name="tutorial_part_nonogram">Nonogram basics</string>
+    <string name="tutorial_part_relic">Playing Relic</string>
+    <string name="tutorial_next">Next</string>
+    <string name="tutorial_skip">Skip</string>
+    <string name="tutorial_start">Start digging</string>
+
+    <string name="tutorial_goal_title">Uncover the hidden picture</string>
+    <string name="tutorial_goal_body">A nonogram is a picture puzzle. Every square in the grid is either part of the picture or empty, and the numbers around the edge tell you which.</string>
+    <string name="tutorial_goal_cd">A five by five board with the top two rows already filled in. A finger fills the remaining squares one by one until a ring shape appears.</string>
+    <string name="tutorial_goal_caption_1">A nonogram hides a picture inside a grid.</string>
+    <string name="tutorial_goal_caption_2">Each square is either filled or left empty.</string>
+    <string name="tutorial_goal_caption_3">The numbers around the edge tell you which.</string>
+    <string name="tutorial_goal_caption_4">Satisfy every clue and the picture appears!</string>
+
+    <string name="tutorial_lines_title">Rows and columns</string>
+    <string name="tutorial_lines_body">Numbers on the left clue the row beside them. Numbers along the top clue the column below them. Every square sits in one of each, and the grid is finished only when every row and column clue is satisfied at the same time.</string>
+    <string name="tutorial_lines_cd">A five by five board. The second row, clued 1 1, and the first column, clued 3, are highlighted. A finger fills the square where they cross, then the rest of the column, then the last square of the row.</string>
+    <string name="tutorial_lines_caption_1">Left numbers clue the row. Top numbers clue the column.</string>
+    <string name="tutorial_lines_caption_2">Every square is in a row and a column. Both must agree.</string>
+    <string name="tutorial_lines_caption_3">Column clue 3: three filled squares, side by side.</string>
+    <string name="tutorial_lines_caption_4">Row and column both done. A finished grid satisfies every clue at once!</string>
+
+    <string name="tutorial_read_title">Read the numbers</string>
+    <string name="tutorial_read_body">Each number is a run of filled squares in its row or column. More than one number means more than one run, in order, with at least one empty square between neighbouring runs.</string>
+    <string name="tutorial_read_cd">A five by five board. The middle row, clued 1 1 1, fills in as three single squares with a gap between each.</string>
+    <string name="tutorial_read_caption_1">This row is clued 1 1 1: three single squares.</string>
+    <string name="tutorial_read_caption_2">Runs never touch: at least one empty square sits between them.</string>
+    <string name="tutorial_read_caption_3">Three squares and two gaps make exactly five. It fits perfectly!</string>
+
+    <string name="tutorial_mark_title">Fill and cross</string>
+    <string name="tutorial_mark_body">Fill squares that are part of the picture. Cross squares you know are empty, like those before the first run or after the last.</string>
+    <string name="tutorial_mark_tip">Drag to mark a stretch. Touch a marked square to clear it. Pinch to zoom.</string>
+    <string name="tutorial_mark_cd">A finger fills three squares in the top row, then switches to Cross and marks the two end squares.</string>
+    <string name="tutorial_mark_caption_1">Fill the squares that belong to the picture.</string>
+    <string name="tutorial_mark_caption_2">Switch to Cross. Squares before the first run and after the last are empty.</string>
+    <string name="tutorial_mark_caption_3">The row says 3, and three squares are filled. Solved!</string>
+
+    <string name="tutorial_logic_title">Let logic do the work</string>
+    <string name="tutorial_logic_body">No guessing needed. Slide a run along its row and see where it can fit. Any square it always covers is certain.</string>
+    <string name="tutorial_logic_cd">A run of three slides left and right along the top row of five. The middle square is covered both times, so it fills in.</string>
+    <string name="tutorial_logic_caption_1">This row says 3. Where can a run of 3 sit in five squares?</string>
+    <string name="tutorial_logic_caption_2">Left or right, the middle square is always covered. It must be filled.</string>
+
+    <string name="tutorial_hearts_title">Mind your hearts</string>
+    <string name="tutorial_hearts_body">A wrong square costs a heart, and the game fixes it for you. Run out and you can refill them and keep your work.</string>
+    <string name="tutorial_hearts_cd">A finger fills a square that should be empty. It flashes red, one of three hearts goes dark, and the square becomes a cross.</string>
+    <string name="tutorial_hearts_caption_1">What if you tap a square that is really empty?</string>
+    <string name="tutorial_hearts_caption_2">Oops! A heart is spent, and the game corrects the square for you.</string>
+    <string name="tutorial_hearts_caption_3">Right squares cost nothing. Think first, tap second.</string>
+
+    <string name="tutorial_hint_title">Stuck? Ask for a hint</string>
+    <string name="tutorial_hint_body">A hint points out a square you can be sure of and explains why. Every plot comes with a couple, and you can earn more.</string>
+    <string name="tutorial_hint_tip">Finish every square and that patch of the artwork is restored.</string>
+    <string name="tutorial_hint_cd">The Hint lamp lights up and a gold ring circles one square, which fills in. Two more squares follow, the board is complete, and a gold shine sweeps across it.</string>
+    <string name="tutorial_hint_caption_1">Stuck? Tap Hint.</string>
+    <string name="tutorial_hint_caption_2">It rings a square you can be sure of. Fill it.</string>
+    <string name="tutorial_hint_caption_3">Every square in place. The patch is restored!</string>
     <string name="settings_about">About</string>
     <string name="settings_about_relic">About Relic</string>
     <string name="settings_about_relic_body">The idea, the rules and the looks</string>

@@ -80,6 +80,7 @@ fun PuzzleScreen(
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
     onSettings: () -> Unit,
+    onHowToPlay: () -> Unit,
     reservesNavigationBarSpace: Boolean,
     modifier: Modifier = Modifier,
 ) {
@@ -106,7 +107,7 @@ fun PuzzleScreen(
             )
 
             else -> PuzzleContent(
-                state, viewModel, onBackToMap, onSettings, reservesNavigationBarSpace, { artBounds = it },
+                state, viewModel, onBackToMap, onSettings, onHowToPlay, reservesNavigationBarSpace, { artBounds = it },
             )
         }
 
@@ -127,6 +128,7 @@ private fun PuzzleContent(
     viewModel: PuzzleViewModel,
     onBackToMap: () -> Unit,
     onSettings: () -> Unit,
+    onHowToPlay: () -> Unit,
     reservesNavigationBarSpace: Boolean,
     onArtBounds: (Rect) -> Unit,
 ) {
@@ -254,7 +256,7 @@ private fun PuzzleContent(
             }
 
             // The finish is an overlay (see PuzzleCelebration); under it there is nothing to play.
-            if (!state.isComplete) SolvingControls(state, viewModel)
+            if (!state.isComplete) SolvingControls(state, viewModel, onHowToPlay)
         }
 
         // Last row, so whatever the nav host puts below -- the ad banner,
