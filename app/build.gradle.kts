@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -19,6 +21,77 @@ val firebaseConfigured: Boolean = file("google-services.json")
     ?.not()
     ?: false
 
+// --- Versioning ---------------------------------------------------------
+// Two numbers, both in /version.properties (the single source):
+//
+//   versionName  MAJOR.MINOR.PATCH, the marketing version. Edited by hand.
+//   buildNumber  Play's versionCode. The number the NEXT release carries.
+//                Never edited by hand: a release build bumps it itself.
+//
+// A release build (assembleRelease / bundleRelease, however they were
+// triggered -- `build` included) uses buildNumber as it stands, and ONLY once
+// it has succeeded does it write buildNumber + 1 back, so a failed build
+// never burns a number and no two artifacts ever share one. Debug and
+// benchmark builds read the file but never write it. Commit the bumped file.
+//
+// CI that owns its own counter: `-PbuildNumber=N`. The file is then left alone.
+val versionFile: File = rootProject.layout.projectDirectory.file("version.properties").asFile
+val buildNumberOverride: Int? = providers.gradleProperty("buildNumber").orNull?.toInt()
+
+val versionProps: Provider<Properties> = providers
+    .fileContents(rootProject.layout.projectDirectory.file("version.properties"))
+    .asText
+    .map { text -> Properties().apply { load(text.reader()) } }
+
+val appVersionName: String = versionProps.get().getProperty("versionName")?.trim().let { name ->
+    require(name != null && Regex("""\d+\.\d+\.\d+""").matches(name)) {
+        "version.properties: versionName must be MAJOR.MINOR.PATCH, got '$name'"
+    }
+    name
+}
+
+val appBuildNumber: Int = (buildNumberOverride ?: versionProps.get().getProperty("buildNumber")?.trim()?.toIntOrNull())
+    .let { number ->
+        require(number != null && number >= 1) {
+            "version.properties: buildNumber must be a whole number >= 1, got '$number'"
+        }
+        number
+    }
+
+/**
+ * Writes `used + 1` back to version.properties -- but only if the file still
+ * says `used`. That makes it idempotent: `assembleRelease bundleRelease` in
+ * one invocation runs this twice and must bump once. A top-level class (not a
+ * lambda) so the configuration cache has nothing script-shaped to serialise.
+ */
+class BumpBuildNumber(private val file: File, private val used: Int) : Action<Task>, java.io.Serializable {
+    override fun execute(task: Task) {
+        val line = Regex("(?m)^buildNumber=(\\d+)\\s*$")
+        val text = file.readText()
+        if (line.find(text)?.groupValues?.get(1)?.toInt() != used) return
+        file.writeText(line.replace(text, "buildNumber=${used + 1}"))
+    }
+}
+
+if (buildNumberOverride == null) {
+    tasks.configureEach {
+        if (name == "assembleRelease" || name == "bundleRelease") {
+            doLast(BumpBuildNumber(versionFile, appBuildNumber))
+        }
+    }
+}
+
+// `./gradlew printVersion` -- what would a build get right now? Values are
+// captured at configuration time so the task stays configuration-cache safe.
+tasks.register("printVersion") {
+    val name = appVersionName
+    val build = appBuildNumber
+    doLast {
+        println("Version name : $name")
+        println("Build number : $build")
+    }
+}
+
 android {
     namespace = "com.clevercorner.relic"
     compileSdk {
@@ -31,8 +104,8 @@ android {
         applicationId = "com.clevercorner.relic"
         minSdk = 26
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = appBuildNumber
+        versionName = appVersionName
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -49,6 +122,8 @@ android {
             // so the .debug variant needs its own Play Games credential to sign
             // in. Release keeps the plain com.clevercorner.relic id.
             applicationIdSuffix = ".debug"
+            // Release keeps the bare version; everything else is visibly not.
+            versionNameSuffix = "-debug"
             // Nothing worth symbolicating, and uploading would slow the
             // edit-run loop for no benefit.
             configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
@@ -86,6 +161,7 @@ android {
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             applicationIdSuffix = ".benchmark"
+            versionNameSuffix = "-benchmark"
             // A measurement build, not one anybody will read a crash from.
             configure<com.google.firebase.crashlytics.buildtools.gradle.CrashlyticsExtension> {
                 mappingFileUploadEnabled = false
