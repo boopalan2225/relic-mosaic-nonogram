@@ -325,7 +325,7 @@
     <string name="about_how_mark_title">Fill and cross</string>
     <string name="about_how_mark_body">Fill what belongs to the picture and cross what does not. Finish a patch and that piece of the artwork is restored.</string>
     <string name="about_how_hearts_title">Hearts, not timers</string>
-    <string name="about_how_hearts_body">Each dig gives you %1$d hearts. A wrong mark costs one and is put right for you. Out of hearts? Refill them for %2$d coins or with a short ad.</string>
+    <string name="about_how_hearts_body">Each dig gives you %1$d hearts. A wrong mark costs one and is put right for you. Out of hearts? Refill them with a short ad.</string>
     <string name="about_how_daily_title">Daily Dig</string>
     <string name="about_how_daily_body">One curated excavation every day, each with its own twist. Keep a streak going for a bonus of %1$d coins every %2$d days.</string>
     <string name="about_how_coins_title">Coins</string>
@@ -494,7 +494,6 @@
     <string name="adfree_done">Done</string>
     <string name="adfree_dev_skip_ad">DEV \u00B7 count an ad as watched</string>
     <string name="adfree_pass_full">You\'re at the 3-hour limit. Enjoy the quiet!</string>
-    <string name="refill_pay_coins">Use %1$d coins instead</string>
     <string name="refill_skip_wait">Skip the wait \u00B7 %1$d coins</string>
     <string name="refill_coins_short">Need %1$d coins (you have %2$d)</string>
     <string name="adfree_forever_title">Ad-free, for good</string>

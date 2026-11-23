@@ -235,7 +235,7 @@ fun OutOfLivesDialog(
         onSecondary = onRestart,
         onGranted = onLivesRefilled,
         adFreeWaitSeconds = AdFreePerks.HeartsRefillWaitSeconds,
-        coinCost = CoinEconomy.HeartsRefillCost,
+        skipWaitCost = CoinEconomy.HeartsSkipWaitCost,
         coinSource = CoinSource.HEARTS_REFILL,
         devGrantLabel = stringResource(R.string.puzzle_lives_out_dev),
     )

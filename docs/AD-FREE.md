@@ -17,7 +17,7 @@ Example: finish levels 1-3, no ad. Level 4 done, ad. Rewarded ad watched 30s ago
 
 - **Price:** set in Play Console, never in the app. The button shows whatever Play returns for the player's country (`formattedPrice`), already converted into local currency, with local tax and rounding. If the store hasn't answered, the button says "Go ad-free" with no figure. The `$2.99` constant is the debug simulator's, nothing else.
 - Turns off banner and between-levels videos, permanently. The Settings switch is the owner's.
-- Refills cost a short wait instead of an ad: **15s hearts, 8s hints**. "Skip the wait" costs coins.
+- Refills cost a short wait instead of an ad: **15s hearts, 8s hints**. "Skip the wait" costs coins (see Reference numbers). This is the **only** place coins buy a refill: a player on ads can refill only by watching an ad, or by going ad-free. There is deliberately no "use coins instead" fallback when an ad fails to load, because airplane mode would turn it into a free bypass.
 - **36 coins a day** (claimable once per game-day).
 - Unlocks no content, puzzles or expeditions. Never pay-to-win.
 - Revoked (refund or failed store sync): ads come back.
@@ -55,5 +55,5 @@ One rewarded ad must never pay for more ad-free play than it earns. An hour of p
 | Item | Value |
 |---|---|
 | Rewarded coin ad | 12 coins, max 5 a day |
-| Hint refill | 10 coins |
-| Hearts refill | 20 coins |
+| Skip the wait, hints (owners only) | 10 coins |
+| Skip the wait, hearts (owners only) | 20 coins |

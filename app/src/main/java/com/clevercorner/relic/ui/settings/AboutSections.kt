@@ -128,7 +128,7 @@ internal fun HowADigWorksSection() {
                     icon = { HeartGlyph(it, lit = true) },
                     accent = colors.mistake,
                     title = stringResource(R.string.about_how_hearts_title),
-                    body = stringResource(R.string.about_how_hearts_body, LIFE_BUDGET, CoinEconomy.HeartsRefillCost),
+                    body = stringResource(R.string.about_how_hearts_body, LIFE_BUDGET),
                 ),
                 AboutFact(
                     icon = { StarGlyph(it) },

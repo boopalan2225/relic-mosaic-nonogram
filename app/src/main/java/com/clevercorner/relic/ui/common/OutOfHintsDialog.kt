@@ -32,7 +32,7 @@ fun OutOfHintsDialog(onGranted: () -> Unit, onDismiss: () -> Unit) {
         onSecondary = onDismiss,
         onGranted = onGranted,
         adFreeWaitSeconds = AdFreePerks.HintRefillWaitSeconds,
-        coinCost = CoinEconomy.HintRefillCost,
+        skipWaitCost = CoinEconomy.HintSkipWaitCost,
         coinSource = CoinSource.HINT_REFILL,
         onDismiss = onDismiss,
     )
