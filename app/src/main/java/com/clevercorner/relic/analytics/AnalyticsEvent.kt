@@ -25,6 +25,7 @@ enum class AdPlacement(val reportingName: String) {
     COINS("coins"),
     AD_FREE_PASS("ad_free_pass"),
     LEVEL_BREAK("level_break"),
+    CELEBRATION_BONUS("celebration_bonus"),
 }
 
 /** Parameter keys. Firebase truncates at 40 characters; these stay well short. */
@@ -57,6 +58,13 @@ object Params {
     const val RESULT = "result"
     const val WINS = "wins"
     const val WIN_STREAK = "win_streak"
+
+    // Firebase's own ad revenue vocabulary. The names are not ours to
+    // choose: these exact keys are what the built-in reporting reads.
+    const val AD_PLATFORM = "ad_platform"
+    const val AD_FORMAT = "ad_format"
+    const val CURRENCY = "currency"
+    const val PRECISION = "precision"
 }
 
 /**
@@ -188,6 +196,32 @@ object Events {
 
     fun adShowFailed(errorCode: Int) =
         AnalyticsEvent("ad_show_failed", mapOf(Params.ERROR_CODE to errorCode))
+
+    /**
+     * What one impression was actually worth.
+     *
+     * Named `ad_impression` and parameterised Firebase's way on purpose:
+     * that exact name and `value`/`currency` pair is what feeds the built-in
+     * ad revenue reporting, and from there ARPDAU and LTV. Without it the
+     * AdMob dashboard knows the number and the app never does, which means
+     * no way to tell a profitable cohort from an expensive one.
+     *
+     * [valueMicros] is millionths of a unit of [currency]; Firebase wants
+     * the unit, so it is divided here rather than at three call sites.
+     * [precision] is AdMob's own estimate of how exact the figure is
+     * (0 unknown, 1 estimated, 2 publisher-provided, 3 precise).
+     */
+    fun adRevenue(format: String, valueMicros: Long, currency: String, precision: Int) =
+        AnalyticsEvent(
+            "ad_impression",
+            mapOf(
+                Params.AD_PLATFORM to "admob",
+                Params.AD_FORMAT to format,
+                Params.VALUE to valueMicros / 1_000_000.0,
+                Params.CURRENCY to currency,
+                Params.PRECISION to precision,
+            ),
+        )
 
     fun expeditionUnlocked(expeditionId: String, price: Int) = AnalyticsEvent(
         "expedition_unlocked",

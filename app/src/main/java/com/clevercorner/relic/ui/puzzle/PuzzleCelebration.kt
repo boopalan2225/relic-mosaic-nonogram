@@ -7,6 +7,7 @@ import androidx.compose.ui.res.stringResource
 import com.clevercorner.relic.R
 import com.clevercorner.relic.domain.art.plotUv
 import com.clevercorner.relic.ui.common.CelebrationArt
+import com.clevercorner.relic.ui.common.CelebrationBonusAd
 import com.clevercorner.relic.ui.common.CompletionCelebration
 
 /**
@@ -19,7 +20,12 @@ import com.clevercorner.relic.ui.common.CompletionCelebration
  * There is no score and no stars; the picture is the celebration.
  */
 @Composable
-internal fun PuzzleCelebration(state: PuzzleUiState, from: Rect?, onBackToMap: () -> Unit) {
+internal fun PuzzleCelebration(
+    state: PuzzleUiState,
+    from: Rect?,
+    onBackToMap: () -> Unit,
+    onBonusAdEarned: () -> Unit,
+) {
     val expedition = state.expedition ?: return
     val plot = state.plot ?: return
     val session = state.session ?: return
@@ -48,5 +54,12 @@ internal fun PuzzleCelebration(state: PuzzleUiState, from: Rect?, onBackToMap: (
         primaryLabel = stringResource(R.string.puzzle_back_to_map),
         onPrimary = onBackToMap,
         hapticsEnabled = state.hapticsEnabled,
+        bonus = {
+            CelebrationBonusAd(
+                available = state.bonusAdAvailable,
+                earned = state.bonusAdEarned,
+                onEarned = onBonusAdEarned,
+            )
+        },
     )
 }

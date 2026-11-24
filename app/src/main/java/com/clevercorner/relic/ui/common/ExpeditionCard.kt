@@ -24,7 +24,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -77,14 +76,14 @@ fun ExpeditionCard(
     // Decode to roughly the width the card will actually occupy rather than
     // the thumbnail's full size.
     val targetPx = with(density) { 200.dp.roundToPx() }
-    val image by rememberThumbnail(cache, summary.expedition.art, targetPx)
+    // Either reason -- not installed, or installed but not yet reached --
+    // renders identically: soft art, the medallion, and a card that does not
+    // open. Players do not need to know which kind of locked this is.
+    val locked = !summary.expedition.isPlayable || !unlocked
+    // Locked art is decoded tiny: that is the "blur". See LockedThumbnailWidthPx.
+    val image by rememberThumbnail(cache, summary.expedition.art, if (locked) LockedThumbnailWidthPx else targetPx)
 
     val category = summary.category.title
-    // Either reason -- not installed, or installed but not yet reached --
-    // renders identically: the art is blurred, the medallion is shown, and
-    // the card does not open. Players do not need to know which kind of
-    // "not yet" they are looking at.
-    val locked = !summary.expedition.isPlayable || !unlocked
     // A price turns the lock from a wall into a door. The content gate
     // still has the final say: nothing can be bought that is not installed.
     val forSale = locked && summary.expedition.isPlayable && unlockCost != null
@@ -122,18 +121,13 @@ fun ExpeditionCard(
                     image = image,
                     asset = summary.expedition.art,
                     placeholder = colors.plotCover,
-                    // A locked card keeps its blurred tease; an open one is dug
+                    // A locked card keeps its soft tease (a tiny decode, see
+                    // LockedThumbnailWidthPx); an open one is dug
                     // up as far as the player has dug it.
                     revealed = { if (locked) 1f else summary.fraction },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .aspectRatio(1.1f)
-                        // Blurred, not just unreachable: this is the same
-                        // "not yet installed" state the map's filmstrip
-                        // shows with a blur rather than a flat disable, so
-                        // a not-yet-unlocked exhibit reads as something to
-                        // want rather than something broken.
-                        .then(if (locked) Modifier.blur(LockedArtBlurRadius) else Modifier),
+                        .aspectRatio(1.1f),
                 )
                 if (locked) {
                     Box(
@@ -224,9 +218,6 @@ fun ExpeditionCard(
         }
     }
 }
-
-/** Enough blur to lose detail, not enough to lose the painting's palette. */
-private val LockedArtBlurRadius = 9.dp
 
 /** Enough of the painting to tempt, not enough to spend the reveal. */
 private const val LockedVeilAlpha = 0.5f

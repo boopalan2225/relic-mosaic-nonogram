@@ -92,6 +92,41 @@ tasks.register("printVersion") {
     }
 }
 
+// --- AdMob IDs ----------------------------------------------------------
+// One place, one pair of sets. The App ID goes to the manifest through a
+// placeholder and the three unit IDs through BuildConfig, so no Kotlin file
+// carries an ID and no ID can be left behind by a half-finished swap.
+//
+// TEST: Google's own published sample IDs. They always serve a clearly
+// labelled test creative, never real revenue, and are safe on any device.
+// PRODUCTION: Relic's AdMob account. Used by `release` only; see its block.
+// AdMob IDs are not secrets -- every APK carries them in plain sight -- so
+// they are fine to keep in source.
+class AdIds(val appId: String, val banner: String, val interstitial: String, val rewarded: String) {
+    companion object {
+        val Test = AdIds(
+            appId = "ca-app-pub-3940256099942544~3347511713",
+            banner = "ca-app-pub-3940256099942544/6300978111",
+            interstitial = "ca-app-pub-3940256099942544/1033173712",
+            rewarded = "ca-app-pub-3940256099942544/5224354917",
+        )
+        val Production = AdIds(
+            appId = "ca-app-pub-1760636730140464~7775351451",
+            banner = "ca-app-pub-1760636730140464/4124201856",
+            interstitial = "ca-app-pub-1760636730140464/6640479163",
+            rewarded = "ca-app-pub-1760636730140464/5245711832",
+        )
+    }
+}
+
+/** Applies one set of [AdIds] to a build type or to the default config. */
+fun com.android.build.api.dsl.VariantDimension.applyAdIds(ids: AdIds) {
+    manifestPlaceholders["admobAppId"] = ids.appId
+    buildConfigField("String", "ADMOB_BANNER_ID", "\"${ids.banner}\"")
+    buildConfigField("String", "ADMOB_INTERSTITIAL_ID", "\"${ids.interstitial}\"")
+    buildConfigField("String", "ADMOB_REWARDED_ID", "\"${ids.rewarded}\"")
+}
+
 android {
     namespace = "com.clevercorner.relic"
     compileSdk {
@@ -110,6 +145,10 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         buildConfigField("boolean", "FIREBASE_ENABLED", firebaseConfigured.toString())
+
+        // Every build starts on Google's published TEST ads. Only `release`
+        // switches to Relic's real ones, below.
+        applyAdIds(AdIds.Test)
     }
 
     buildTypes {
@@ -131,6 +170,11 @@ android {
             }
         }
         release {
+            // The one and only build type that serves real ads. Debug and
+            // benchmark installs are the ones that end up on a developer's
+            // own phone, where a stray tap on a live ad is an invalid-traffic
+            // strike against the AdMob account. Release is what Play ships.
+            applyAdIds(AdIds.Production)
             // R8 is on, so a stack trace is unreadable without the mapping
             // file. Uploading it talks to Firebase, which the placeholder
             // credentials cannot do -- hence the gate.
@@ -158,6 +202,9 @@ android {
         // side with both other variants.
         create("benchmark") {
             initWith(getByName("release"))
+            // `initWith(release)` copied release's real ad IDs across. This
+            // build lives on test phones, so put the test ones back.
+            applyAdIds(AdIds.Test)
             signingConfig = signingConfigs.getByName("debug")
             matchingFallbacks += listOf("release")
             applicationIdSuffix = ".benchmark"
@@ -184,6 +231,12 @@ android {
         // Delivery art is already WebP. Re-compressing it in the APK wastes
         // build time and gains nothing.
         noCompress += "webp"
+        // The app ships one language, but every AndroidX and Play Services
+        // artifact brings its own ~80 translations along. Without this they
+        // are all packaged, for strings nothing in this app can ever show.
+        // Add a language here on the same commit that adds its values-xx
+        // folder, or the translation will be built and then dropped.
+        localeFilters += "en"
     }
 
     lint {
@@ -245,6 +298,14 @@ dependencies {
     implementation(libs.coil.network.okhttp)
     implementation(libs.play.review)
     implementation(libs.play.app.update)
+    implementation(libs.play.billing)
+    implementation(libs.user.messaging.platform)
+    implementation(libs.androidx.profileinstaller)
+    // Names every composable in a Perfetto trace, so "the first frame of the
+    // map takes 150 ms" becomes "this composable takes 40 of them". It adds
+    // a trace section per composable, which is its own cost, so it ships in
+    // the measurement build only -- never in release.
+    "benchmarkImplementation"("androidx.compose.runtime:runtime-tracing:1.0.0-beta01")
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

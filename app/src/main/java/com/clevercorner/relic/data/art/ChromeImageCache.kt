@@ -2,12 +2,13 @@ package com.clevercorner.relic.data.art
 
 import androidx.compose.runtime.Stable
 import android.content.res.Resources
+import android.os.Process
 import androidx.annotation.DrawableRes
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.res.imageResource
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.yield
 import java.util.concurrent.ConcurrentHashMap
 
 /**
@@ -103,17 +104,35 @@ class ChromeImageCache(
      * Failures are swallowed on purpose: a prewarm is an optimisation, and
      * a missing resource should surface at the call site that actually
      * needs it, not as a crash during startup.
+     *
+     * @param background run at background thread priority. For work nobody is
+     *   waiting on (the tier after Home), so it yields the CPU to the UI and
+     *   render threads instead of competing with them. A trace on a Galaxy
+     *   M31s showed two 80-90 ms decodes and the GC pass they provoked landing
+     *   on top of the first screen transition, on a CPU with few fast cores.
+     *   Leave it false for the tier the splash screen is waiting for.
      */
-    suspend fun prewarm(ids: IntArray) = withContext(io) {
-        for (id in ids) {
-            if (decoded.containsKey(id)) continue
-            runCatching { decodeOnce(resources, id) }
+    suspend fun prewarm(ids: IntArray, background: Boolean = false) = withContext(io) {
+        // The pool's threads are shared, so whatever priority is set here must be
+        // put back, or every later job on this thread would inherit it.
+        val original = Process.getThreadPriority(Process.myTid())
+        if (background) Process.setThreadPriority(Process.THREAD_PRIORITY_BACKGROUND)
+        try {
+            for (id in ids) {
+                if (decoded.containsKey(id)) continue
+                runCatching { decodeOnce(resources, id) }
+                // A decode is the unit of work; between two of them, let anything
+                // more urgent run. Free when nothing else is waiting.
+                if (background) yield()
+            }
+        } finally {
+            if (background) Process.setThreadPriority(original)
         }
     }
 
     private fun decodeOnce(resources: Resources, @DrawableRes id: Int): ImageBitmap =
         synchronized(decodeLocks.getOrPut(id) { Any() }) {
-            decoded[id] ?: ImageBitmap.imageResource(resources, id).also { decoded[id] = it }
+            decoded[id] ?: BitmapDecoding.decodeResource(resources, id).also { decoded[id] = it }
         }
 
     /** Resident bytes, for the memory gate and for logging. */

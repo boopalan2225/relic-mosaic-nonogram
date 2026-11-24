@@ -2,17 +2,15 @@ package com.clevercorner.relic.data.art
 
 import androidx.compose.runtime.Stable
 import android.content.res.AssetManager
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.util.LruCache
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.asImageBitmap
 import com.clevercorner.relic.domain.model.ArtAsset
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Loads expedition artwork, under the memory rules in section 6.
@@ -61,6 +59,9 @@ class ArtImageCache(
         override fun sizeOf(key: String, value: ImageBitmap): Int = value.estimatedBytes()
     }
 
+    /** One monitor per thumbnail, so a decode of one never blocks another. */
+    private val thumbnailLocks = ConcurrentHashMap<String, Mutex>()
+
     /**
      * The full-resolution artwork, decoded at native size.
      *
@@ -91,16 +92,25 @@ class ArtImageCache(
      * [targetWidthPx] should be the real on-screen width in physical pixels.
      * Decoding a 512px thumbnail for a 120px card wastes 16x the memory, and
      * on a Collection screen showing six of them that actually adds up.
+     *
+     * Concurrent requests for the same thumbnail wait on the first decode
+     * rather than starting a second one. Six cards appearing at once used
+     * to mean six racing decodes of the same bytes, each briefly holding
+     * its own copy.
      */
     suspend fun thumbnail(asset: ArtAsset, targetWidthPx: Int): ImageBitmap {
         require(targetWidthPx > 0) { "Target width must be positive, got $targetWidthPx" }
         val key = "${asset.id}@$targetWidthPx"
         thumbnails.get(key)?.let { return it }
 
-        val sampleSize = sampleSizeFor(asset.size.width, targetWidthPx)
-        val decoded = decode(asset.thumbnailPath, sampleSize)
-        thumbnails.put(key, decoded)
-        return decoded
+        val gate = thumbnailLocks.getOrPut(key) { Mutex() }
+        return gate.withLock {
+            // Someone may have finished while this coroutine waited.
+            thumbnails.get(key) ?: run {
+                val sampleSize = sampleSizeFor(asset.size.width, targetWidthPx)
+                decode(asset.thumbnailPath, sampleSize).also { thumbnails.put(key, it) }
+            }
+        }
     }
 
     /**
@@ -144,21 +154,18 @@ class ArtImageCache(
     fun residentBytes(): Int = (residentArt?.estimatedBytes() ?: 0) + thumbnails.size()
 
     private suspend fun decode(path: String, sampleSize: Int): ImageBitmap = withContext(io) {
-        val options = BitmapFactory.Options().apply {
-            inPreferredConfig = Bitmap.Config.ARGB_8888
-            inSampleSize = sampleSize
-            // Assets carry no density, so density scaling would be a guess that
-            // silently resizes the image out from under the tile geometry.
-            inScaled = false
-        }
-        val bitmap = assets.open(path).use { stream ->
-            BitmapFactory.decodeStream(stream, null, options)
-        } ?: error("Could not decode artwork asset '$path'")
-        bitmap.asImageBitmap()
+        BitmapDecoding.decodeAsset(assets, path, sampleSize)
     }
 
     private companion object {
-        /** Enough for the collection cards on screen at once at typical phone sizes. */
+        /**
+         * The thumbnail budget when nobody says otherwise. Enough for the
+         * collection cards on screen at once at typical phone sizes.
+         *
+         * Prefer [thumbnailBudgetFor], which scales this to the device. A
+         * fixed budget means a 1 GB Go device and a 16 GB flagship are
+         * asked to hold exactly the same amount, and only one of them dies.
+         */
         const val DEFAULT_THUMBNAIL_BUDGET_BYTES = 4 * 1024 * 1024
 
         /**

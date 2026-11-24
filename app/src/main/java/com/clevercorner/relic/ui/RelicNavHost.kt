@@ -69,6 +69,7 @@ import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.LocalChromeCache
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.ui.common.AdBanner
+import com.clevercorner.relic.ui.common.rememberAdBannerHeight
 import com.clevercorner.relic.ui.common.LocalAdsEnabled
 import com.clevercorner.relic.ui.adfree.LocalAdFreeUpsell
 import com.clevercorner.relic.ui.common.LocalAmbientMotionAllowed
@@ -166,7 +167,7 @@ fun RelicNavHost(
     val dark = RelicTheme.isDark
     LaunchedEffect(dark) {
         container.chrome.prewarm(ChromeAssets.home(dark))
-        container.chrome.prewarm(ChromeAssets.beyondHome(dark))
+        container.chrome.prewarm(ChromeAssets.beyondHome(dark), background = true)
     }
 
     // Provided at the root so the chrome cache outlives every screen in the
@@ -232,10 +233,13 @@ private fun RelicNavGraph(
         }
     }
 
-    // Painted *before* the insets are applied, so the strip behind the
-    // status bar is the app's own paper rather than the bare window. Going
-    // edge to edge means nothing fills that strip for you.
-    Box(modifier.background(RelicTheme.colors.background)) {
+    // No `background` here, on purpose. It used to paint the app's paper under
+    // everything "before the insets are applied", but every destination is a
+    // `fillMaxSize` opaque box *inside* this one (see the screen shell below),
+    // so it already covers the strips behind the system bars -- this fill was
+    // drawn on every frame and then painted over, which is pure overdraw. The
+    // ad rail paints its own opaque colour, so nothing shows through there.
+    Box(modifier) {
         // The Settings switch, read in this scope and not the `NavHost`
         // builder's, so that builder captures no preference values and is
         // not rebuilt every time one changes.
@@ -338,6 +342,8 @@ private fun RelicNavGraph(
                 val studioApps by container.studioApps.apps.collectAsStateWithLifecycle()
                 val upsell = LocalAdFreeUpsell.current
                 val activity = LocalContext.current.findActivity()
+                val privacyOptionsRequired by container.consent.privacyOptionsRequired
+                    .collectAsStateWithLifecycle()
                 // Picks up a sign-in that happened outside the app since launch.
                 LaunchedEffect(activity) { activity?.let(container.playGames::checkSignedIn) }
                 val reminders = rememberRemindersToggle(
@@ -411,6 +417,8 @@ private fun RelicNavGraph(
                     ),
                     onAbout = { navController.navigate(Routes.ABOUT) },
                     onPrivacy = { navController.navigate(Routes.PRIVACY) },
+                    privacyOptionsRequired = privacyOptionsRequired,
+                    onPrivacyOptions = { activity?.let(container.consent::showPrivacyOptions) },
                     onTerms = { navController.navigate(Routes.TERMS) },
                     onHowToPlay = { navController.navigate(Routes.TUTORIAL) },
                     onResetProgress = {
@@ -653,6 +661,10 @@ private fun RelicNavGraph(
             // Null only for the frame before the start destination is known;
             // treated as ad-free so Home never flashes a banner on launch.
             val showsAd = currentRoute != null && currentRoute !in AdFreeRoutes
+            // The rail is as tall as the ad that will land in it. Both come
+            // from one source (see rememberAdBannerHeight), so an adaptive
+            // banner on a tablet is not clipped by a phone-sized constant.
+            val slotHeight = rememberAdBannerHeight() + AdSlotPadding
             val fade by animateFloatAsState(
                 targetValue = if (showsAd) 1f else 0f,
                 animationSpec = if (animate) tween(ScreenTransitions.DurationMillis) else snap(),
@@ -679,21 +691,21 @@ private fun RelicNavGraph(
                     // banner on Home can never be tapped by accident.
                     .then(
                         if (showsAd || fade > 0f) {
-                            Modifier.navigationBarsPadding().height(AdSlotHeight)
+                            Modifier.navigationBarsPadding().height(slotHeight)
                         } else {
                             Modifier.height(0.dp)
                         }
                     )
                     .clipToBounds()
             ) {
-                AdBanner(Modifier.align(Alignment.Center))
+                AdBanner(analytics = analytics, modifier = Modifier.align(Alignment.Center))
             }
         }
     }
 }
 
-/** The ad rail's height: the 50dp banner plus the 6dp of breathing room around it. */
-private val AdSlotHeight = 62.dp
+/** The breathing room around the banner inside its rail. */
+private val AdSlotPadding = 12.dp
 
 /**
  * Screens with no ad of any kind: Home is where the player arrives and
@@ -758,8 +770,9 @@ private fun NavGraphBuilder.screen(
     // the current route, so it travels with the screen and cannot change
     // under one that is still sliding.
     val railBelow = LocalAdsEnabled.current && route !in AdFreeRoutes
+    val railHeight = rememberAdBannerHeight() + AdSlotPadding
     val railReserve = if (railBelow) {
-        Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = AdSlotHeight)
+        Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = railHeight)
     } else {
         Modifier
     }

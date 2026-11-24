@@ -5,15 +5,20 @@ import android.content.Context
 import android.content.res.Configuration
 import androidx.datastore.core.DataStore
 import androidx.datastore.core.DataStoreFactory
+import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.dataStoreFile
 import com.clevercorner.relic.ads.InterstitialPacer
 import com.clevercorner.relic.analytics.Telemetry
 import com.clevercorner.relic.analytics.describe
+import com.clevercorner.relic.consent.ConsentManager
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.ChromeImageCache
+import com.clevercorner.relic.data.art.thumbnailBudgetBytes
 import com.clevercorner.relic.data.content.ContentRepository
 import com.clevercorner.relic.data.games.PlayGamesSignIn
+import com.clevercorner.relic.data.purchase.EntitlementSync
+import com.clevercorner.relic.data.purchase.PlayBillingGateway
 import com.clevercorner.relic.data.purchase.PurchaseGateway
 import com.clevercorner.relic.data.purchase.SimulatedPurchaseGateway
 import com.clevercorner.relic.data.purchase.UnavailablePurchaseGateway
@@ -27,6 +32,7 @@ import com.clevercorner.relic.data.save.InterstitialRepository
 import com.clevercorner.relic.data.save.NudgeRepository
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.data.save.ReviewRepository
+import com.clevercorner.relic.data.save.SaveRecovery
 import com.clevercorner.relic.data.save.SaveRepository
 import com.clevercorner.relic.data.save.WalletRepository
 import com.clevercorner.relic.data.studio.FirebaseStudioList
@@ -42,10 +48,12 @@ import com.google.firebase.FirebaseApp
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.conflate
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
@@ -78,15 +86,42 @@ class AppContainer(context: Context) {
      */
     val background: CoroutineScope get() = scope
 
+    private val saveFile = applicationContext.dataStoreFile(SAVE_FILE)
+
+    /** Analytics and crash reporting behind two interfaces; see [Telemetry]. */
+    val telemetry = Telemetry.create(applicationContext)
+
+    /**
+     * Consent, gathered before the first ad request and before the first
+     * report. See [ConsentManager]; the form is shown from `MainActivity`,
+     * which is the only thing here that owns a window.
+     */
+    val consent = ConsentManager(applicationContext)
+
+    /**
+     * The safety net under the save file. Built before the store it protects,
+     * because the store takes it as its corruption handler.
+     */
+    val saveRecovery = SaveRecovery(saveFile, telemetry.crashReporter)
+
     private val saveStore: DataStore<GameSaveDto> = DataStoreFactory.create(
         serializer = GameSaveSerializer,
+        // An unreadable save is quarantined, restored from the mirror where
+        // possible, and always reported -- never silently swapped for an
+        // empty game. See [SaveRecovery].
+        corruptionHandler = ReplaceFileCorruptionHandler { cause -> saveRecovery.recover(cause) },
         scope = scope,
-        produceFile = { applicationContext.dataStoreFile(SAVE_FILE) },
+        produceFile = { saveFile },
     )
 
     val content = ContentRepository(applicationContext.assets)
 
-    val artwork = ArtImageCache(applicationContext.assets)
+    val artwork = ArtImageCache(
+        assets = applicationContext.assets,
+        // Sized to what this device can actually spare, not to one number
+        // that happened to suit the phone it was written on.
+        thumbnailBudgetBytes = applicationContext.thumbnailBudgetBytes(),
+    )
 
     val chrome = ChromeImageCache(applicationContext.resources)
 
@@ -104,19 +139,34 @@ class AppContainer(context: Context) {
     val wallet = WalletRepository(saveStore)
 
     /**
+     * The real till, or null in a debug build where the simulation stands in.
+     * Constructing it does no work and opens no connection; the first call
+     * does both.
+     */
+    private val billing: PlayBillingGateway? =
+        if (BuildConfig.DEBUG) null else PlayBillingGateway(applicationContext)
+
+    /**
      * Where the ad-free purchase is made.
      *
-     * Debug builds simulate a successful store so the whole flow can be
-     * played with; release builds fail closed until a real billing client
-     * replaces this line -- see [PurchaseGateway].
+     * Release takes real money through Play. Debug simulates a successful
+     * store so the whole flow can be played with without a Play Console
+     * listing or a test account -- and so an emulator image with no Play
+     * Services is not a dead end.
      */
     val purchases: PurchaseGateway =
-        if (BuildConfig.DEBUG) SimulatedPurchaseGateway() else UnavailablePurchaseGateway
+        if (BuildConfig.DEBUG) SimulatedPurchaseGateway() else billing ?: UnavailablePurchaseGateway
+
+    /**
+     * Play is the authority on what the player owns; the save file is only
+     * a cache of it. Null in debug, where the simulated store has nothing
+     * to reconcile against. See [EntitlementSync].
+     */
+    val entitlements: EntitlementSync? = billing?.let {
+        EntitlementSync(gateway = it, adFree = adFree, scope = scope)
+    }
 
     val playGames = PlayGamesSignIn()
-
-    /** Analytics and crash reporting behind two interfaces; see [Telemetry]. */
-    val telemetry = Telemetry.create(applicationContext)
 
     /**
      * The studio's other apps for Settings: bundled, then Remote Config when
@@ -188,6 +238,23 @@ class AppContainer(context: Context) {
 
     init {
         studioApps.refresh()
+        // One switch, two subjects: whatever the player told the consent
+        // form governs ads *and* reporting. Collection starts off, so a
+        // decline simply never turns it on.
+        scope.launch {
+            consent.canRequestAds.collect(telemetry::setCollectionEnabled)
+        }
+        // Keep a second copy of the last known-good save, rate-limited.
+        // `conflate` plus a trailing delay is the whole throttle: every
+        // intermediate value is dropped and only the newest is ever
+        // mirrored, so a frantic solving session costs one extra write a
+        // minute rather than one per tap.
+        scope.launch {
+            saveStore.data.conflate().collect { save ->
+                saveRecovery.mirror(save)
+                delay(MIRROR_INTERVAL_MS)
+            }
+        }
         // Every report can then be split by theme, ads on or off and so on.
         scope.launch { preferences.filterNotNull().collect(telemetry.analytics::describe) }
         scope.launch {
@@ -199,13 +266,23 @@ class AppContainer(context: Context) {
             chrome.prewarm(ChromeAssets.home(dark))
             catalog.state.first { !it.isLoading }
             _homeReady.value = true
-            // Then the rest, while the player reads Home.
-            chrome.prewarm(ChromeAssets.beyondHome(dark))
+            // Then the rest, while the player reads Home. Nobody is waiting on
+            // it, so it runs at background priority and stays out of the way
+            // of the first screen transition.
+            chrome.prewarm(ChromeAssets.beyondHome(dark), background = true)
         }
     }
 
     private companion object {
         const val SAVE_FILE = "relic_save.json"
+
+        /**
+         * The shortest gap between two mirror writes.
+         *
+         * A minute of lost work is an annoyance; the whole save is a
+         * catastrophe. This buys the second at the price of the first.
+         */
+        const val MIRROR_INTERVAL_MS = 60_000L
     }
 }
 

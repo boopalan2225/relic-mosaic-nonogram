@@ -1,5 +1,6 @@
 package com.clevercorner.relic.data.purchase
 
+import android.app.Activity
 import com.clevercorner.relic.domain.model.AdFreePerks
 import kotlinx.coroutines.delay
 
@@ -19,17 +20,16 @@ enum class PurchaseResult {
  * The seam between the game and whoever takes the money.
  *
  * Everything above this interface -- the paywall, the entitlement, the
- * perks -- is real and finished. Everything below it is the part that needs
- * a Play Console listing and API keys, so it is one small interface:
- * when billing is connected, a Play Billing implementation replaces the two
- * below and nothing else in the app changes.
+ * perks -- is real and finished. Below it sit three implementations: the
+ * real [PlayBillingGateway], a debug simulation, and a fail-closed stub for
+ * builds with no store at all.
  *
  * ### What a real implementation must also do
  *
- * Beyond [buyAdFree]: on every launch, ask the store what the player owns and
- * call `AdFreeRepository.grant()` / `revoke()` to match. That one sync is
- * what makes "restore purchases", reinstalls and refunds work without a
- * button.
+ * Beyond [buyAdFree]: on every launch, ask the store what the player owns
+ * and call `AdFreeRepository.grant()` / `revoke()` to match. That one sync
+ * is what makes "restore purchases", reinstalls and refunds work without a
+ * button. [EntitlementSync] is where it lives.
  */
 interface PurchaseGateway {
 
@@ -46,8 +46,15 @@ interface PurchaseGateway {
      */
     val priceLabel: String?
 
-    /** Runs the whole purchase flow for the ad-free product. */
-    suspend fun buyAdFree(): PurchaseResult
+    /**
+     * Runs the whole purchase flow for the ad-free product.
+     *
+     * Takes the [Activity] because Play's purchase sheet is launched on top
+     * of one; an application context cannot host it. The call site reads it
+     * from the composition rather than this object holding a reference that
+     * would outlive the screen.
+     */
+    suspend fun buyAdFree(activity: Activity): PurchaseResult
 }
 
 /**
@@ -60,23 +67,25 @@ interface PurchaseGateway {
 class SimulatedPurchaseGateway : PurchaseGateway {
     override val priceLabel: String? = AdFreePerks.PlaceholderPrice
 
-    override suspend fun buyAdFree(): PurchaseResult {
+    override suspend fun buyAdFree(activity: Activity): PurchaseResult {
         delay(SimulatedStoreMillis)
         return PurchaseResult.PURCHASED
     }
 }
 
 /**
- * Release builds until billing is connected: there is nothing to buy from.
+ * The last resort: there is no store to buy from.
  *
  * Failing closed is the point. The alternative -- granting the entitlement
- * anyway -- would ship a free ad-free tier the first time someone built a
- * release variant and forgot this was a stand-in.
+ * anyway -- would ship a free ad-free tier to anyone whose device has no
+ * Play Store. Now that [PlayBillingGateway] exists this should never be the
+ * release choice; it remains for previews and for any build that
+ * deliberately has no billing.
  */
 object UnavailablePurchaseGateway : PurchaseGateway {
     override val priceLabel: String? = null
 
-    override suspend fun buyAdFree(): PurchaseResult = PurchaseResult.UNAVAILABLE
+    override suspend fun buyAdFree(activity: Activity): PurchaseResult = PurchaseResult.UNAVAILABLE
 }
 
 private const val SimulatedStoreMillis = 1_200L

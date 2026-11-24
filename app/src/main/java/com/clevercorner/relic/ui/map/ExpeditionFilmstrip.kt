@@ -22,7 +22,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
@@ -39,6 +38,7 @@ import com.clevercorner.relic.ui.common.FrameWidth
 import com.clevercorner.relic.ui.common.LockGlyph
 import com.clevercorner.relic.ui.common.goldFrame
 import com.clevercorner.relic.ui.common.heroSurfaceGradient
+import com.clevercorner.relic.ui.common.LockedThumbnailWidthPx
 import com.clevercorner.relic.ui.common.rememberThumbnail
 import com.clevercorner.relic.ui.theme.RelicTheme
 
@@ -122,7 +122,8 @@ private fun FilmstripCard(
     val colors = RelicTheme.colors
     val shape = RoundedCornerShape(CardCorner)
     val targetPx = with(LocalDensity.current) { ThumbnailWidth.roundToPx() }
-    val image by rememberThumbnail(cache, sibling.art, targetPx)
+    // Locked art is decoded tiny: that is the "blur". See LockedThumbnailWidthPx.
+    val image by rememberThumbnail(cache, sibling.art, if (sibling.isOpen) targetPx else LockedThumbnailWidthPx)
     // Resolved here, not inside the semantics block: that block is not a
     // composable scope, and the alternative is an English string welded
     // into the source.
@@ -162,21 +163,13 @@ private fun FilmstripCard(
                 image = image,
                 asset = sibling.art,
                 placeholder = colors.plotCover,
-                // Locked ones keep their blur; open ones are as dug as they are.
+                // Locked ones keep their softness (a tiny decode, see
+                // LockedThumbnailWidthPx); open ones are as dug as they are.
                 revealed = { if (sibling.isOpen) sibling.progress else 1f },
                 shape = RoundedCornerShape(ThumbnailCorner),
                 modifier = Modifier
                     .width(ThumbnailWidth)
-                    .height(ThumbnailHeight)
-                    // Blurred, not just dimmed: a flat-alpha fade reads as
-                    // "disabled", which is the wrong message for something
-                    // the player has not unlocked yet rather than something
-                    // they cannot have. A blur says "not revealed" instead,
-                    // which is the whole point once a coin/unlock economy
-                    // exists and a locked card is there to be wanted. A
-                    // no-op below API 31 (RenderEffect's floor) -- the veil
-                    // below is what actually obscures on older devices.
-                    .then(if (!sibling.isOpen) Modifier.blur(LockedArtBlurRadius) else Modifier),
+                    .height(ThumbnailHeight),
             )
             if (!sibling.isOpen) {
                 // The veil: a warm, parchment-toned haze over the art,
@@ -290,9 +283,6 @@ private val ThumbnailCorner = 12.dp
 
 private val LockDiscSize = 38.dp
 private val LockGlyphSize = 21.dp
-
-/** Enough blur to lose detail, not enough to lose the painting's palette. */
-private val LockedArtBlurRadius = 9.dp
 
 /** Enough of the painting to tempt, not enough to spend the reveal. */
 private const val LockedVeilAlpha = 0.5f

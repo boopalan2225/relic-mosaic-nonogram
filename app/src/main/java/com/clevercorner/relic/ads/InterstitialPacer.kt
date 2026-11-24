@@ -2,6 +2,7 @@ package com.clevercorner.relic.ads
 
 import android.os.SystemClock
 import com.clevercorner.relic.data.save.InterstitialRepository
+import com.clevercorner.relic.domain.model.todayEpochDay
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
@@ -15,12 +16,19 @@ import kotlinx.coroutines.launch
  *
  * Both ad formats report here ([fullScreenAdShown]) so the breather covers
  * a rewarded ad as well as an interstitial.
+ *
+ * The daily cap and the new-player grace period both live in the save,
+ * because both have to survive a relaunch -- otherwise force-stopping the
+ * app would be a way to reset the cap, and a new player would be "new"
+ * again on every cold start.
  */
 class InterstitialPacer(
     private val repository: InterstitialRepository,
     private val scope: CoroutineScope,
     private val adsEnabled: () -> Boolean,
     private val clock: () -> Long = SystemClock::elapsedRealtime,
+    /** The game-day the daily cap counts against. Injected so it can be moved in tests. */
+    private val today: () -> Long = ::todayEpochDay,
 ) {
     @Volatile
     private var lastFullScreenAdAt: Long? = null
@@ -45,11 +53,17 @@ class InterstitialPacer(
     /** A between-levels ad went up: start the breather and the next four-level run. */
     fun interstitialShown() {
         fullScreenAdShown()
-        scope.launch { repository.adShown() }
+        scope.launch { repository.adShown(today()) }
     }
 
     suspend fun isDue(): Boolean {
         val since = lastFullScreenAdAt?.let { clock() - it }
-        return InterstitialPolicy.isDue(repository.levelsSinceAd(), since)
+        val counters = repository.counters(today())
+        return InterstitialPolicy.isDue(
+            levelsSinceAd = counters.levelsSinceAd,
+            msSinceFullScreenAd = since,
+            lifetimeLevelsCleared = counters.lifetimeLevelsCleared,
+            shownToday = counters.shownToday,
+        )
     }
 }

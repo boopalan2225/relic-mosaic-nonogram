@@ -16,7 +16,9 @@ import com.clevercorner.relic.analytics.PlayRun
 import com.clevercorner.relic.crash.CrashReporter
 import com.clevercorner.relic.data.art.ArtImageCache
 import com.clevercorner.relic.data.content.ContentRepository
+import com.clevercorner.relic.data.save.AdRewardResult
 import com.clevercorner.relic.data.save.SaveRepository
+import com.clevercorner.relic.data.save.ThrottledSaver
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.art.PlotCoord
 import com.clevercorner.relic.domain.model.Expedition
@@ -30,11 +32,13 @@ import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.domain.puzzle.PuzzleMarks
 import com.clevercorner.relic.domain.puzzle.PuzzleSession
 import com.clevercorner.relic.domain.puzzle.nextHint
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
 
@@ -70,6 +74,11 @@ class PuzzleViewModel(
     private val artworkCache: ArtImageCache,
     private val analytics: AnalyticsTracker,
     private val crashReporter: CrashReporter,
+    /**
+     * The application-lifetime scope, used for one thing: the final save
+     * when the player leaves. `viewModelScope` is already cancelled by then.
+     */
+    appScope: CoroutineScope,
     /** The funnel and frustration record for this puzzle; see [PlayRun]. */
     private val run: PlayRun,
 ) : ViewModel() {
@@ -95,6 +104,18 @@ class PuzzleViewModel(
 
     /** Whether this exact plot is today's featured dig, computed once at load. */
     private var isDailyFeature: Boolean = false
+
+    /**
+     * In-progress marks, written once the player pauses rather than once per
+     * mark. See [ThrottledSaver] for why that matters; the short version is
+     * that every write re-serialises the entire save document.
+     */
+    private val boardSaver = ThrottledSaver<PuzzleSession>(
+        scope = viewModelScope,
+        flushScope = appScope,
+    ) { session ->
+        saves.saveBoard(expeditionId, session.puzzleId, session.marks, session.hintsUsed)
+    }
 
     init {
         viewModelScope.launch { load() }
@@ -409,10 +430,28 @@ class PuzzleViewModel(
         _state.value = _state.value.copy(hint = null)
     }
 
-    private fun persist(session: PuzzleSession) {
+    /**
+     * The celebration's rewarded ad was watched to the end.
+     *
+     * Pays through the same `grantAdReward` as the Coins screen, so the daily
+     * cap is enforced once, in the save, however many places offer an ad.
+     * Ignored if it was already taken: a double tap during the ad's dismiss
+     * animation must not pay twice.
+     */
+    fun onBonusAdEarned() {
+        if (_state.value.bonusAdEarned > 0) return
         viewModelScope.launch {
-            saves.saveBoard(expeditionId, session.puzzleId, session.marks, session.hintsUsed)
+            when (val result = saves.grantAdReward(todayEpochDay())) {
+                is AdRewardResult.Granted ->
+                    _state.value = _state.value.copy(bonusAdEarned = result.amount, bonusAdAvailable = false)
+                AdRewardResult.DailyCapReached ->
+                    _state.value = _state.value.copy(bonusAdAvailable = false)
+            }
         }
+    }
+
+    private fun persist(session: PuzzleSession) {
+        boardSaver.post(session)
     }
 
     /**
@@ -423,6 +462,9 @@ class PuzzleViewModel(
      * was interrupted" and "the player solved it twice".
      */
     private fun completePlot(session: PuzzleSession) {
+        // The completion write discards the working board, so a queued copy
+        // of that board must not land afterwards and resurrect it.
+        boardSaver.cancelPending()
         viewModelScope.launch {
             val plot = _state.value.plot ?: return@launch
             val expedition = _state.value.expedition ?: return@launch
@@ -444,6 +486,7 @@ class PuzzleViewModel(
                 coinsAwarded = awarded,
                 dailyBonusAwarded = dailyClaim?.total ?: 0,
                 dailyStreakAfterClaim = dailyClaim?.newStreakCount,
+                bonusAdAvailable = saves.adRewardsRemainingToday(todayEpochDay()).first() > 0,
             )
             run.completed(_state.value.livesRemaining, mapOf(Params.DAILY_FEATURED to isDailyFeature))
             val finishedExpedition = saves.progress(expedition).firstOrNull()?.isComplete(expedition.plotCount)
@@ -453,6 +496,9 @@ class PuzzleViewModel(
 
     /** The player is leaving for good (not rotating): an unfinished puzzle is an abandoned one. */
     override fun onCleared() {
+        // Last chance: anything the throttle was still holding goes to disk
+        // now, on a scope that is not about to be cancelled.
+        boardSaver.flush()
         run.abandon(committed?.progress ?: 0f)
     }
 
@@ -471,6 +517,7 @@ class PuzzleViewModel(
                     artworkCache = container.artwork,
                     analytics = container.telemetry.analytics,
                     crashReporter = container.telemetry.crashReporter,
+                    appScope = container.background,
                     run = PlayRun(
                         PlayMode.EXPEDITION,
                         container.telemetry.analytics,

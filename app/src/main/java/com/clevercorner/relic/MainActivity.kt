@@ -9,6 +9,7 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
@@ -24,6 +25,7 @@ import com.clevercorner.relic.ui.RelicNavHost
 import com.clevercorner.relic.ui.adfree.ProvideAdFreeUpsell
 import com.clevercorner.relic.ui.common.ProvideFeedback
 import com.clevercorner.relic.ui.common.ProvideWallet
+import com.clevercorner.relic.ui.common.SaveRecoveryNotice
 import com.clevercorner.relic.ui.common.EnsureAdsSdkStarted
 import com.clevercorner.relic.ui.common.ProvideInterstitialAds
 import com.clevercorner.relic.ui.common.ProvideRewardedAds
@@ -46,6 +48,9 @@ class MainActivity : ComponentActivity() {
         splash.keepOnScreenUntil(container.homeReady)
         splash.popAndFade()
         container.playGames.checkSignedIn(this)
+        // Before the first ad request and before the first report: outside
+        // the EEA and the UK this shows nothing and resolves immediately.
+        container.consent.gather(this)
         // The reminder alarm exists only while the app is away: cancelled on
         // entry, set on exit. onStart/onStop rather than onResume/onPause so a
         // permission dialog or a system sheet does not count as leaving.
@@ -55,6 +60,10 @@ class MainActivity : ComponentActivity() {
                 // Whenever the app comes to the front: also how an update that
                 // finished downloading while it was away becomes "ready".
                 container.appUpdates.refresh()
+                // And how a purchase made elsewhere, a refund, or a restore
+                // onto a new device all arrive. Play is the authority; this
+                // is the app asking it. Costs nothing when nothing changed.
+                container.entitlements?.sync()
             }
             override fun onStop(owner: LifecycleOwner) = container.nudges.onBackground()
         })
@@ -65,25 +74,34 @@ class MainActivity : ComponentActivity() {
             // lets every screen below trust its preferences on frame one,
             // instead of rendering a guessed theme or ad slot and flipping.
             val preferences by container.preferences.collectAsStateWithLifecycle()
+            val adsPermitted by container.consent.canRequestAds.collectAsStateWithLifecycle()
             val current = preferences
             if (current != null) {
+                // From here on the app paints every pixel itself, so the window's
+                // own background is a full-screen layer drawn and then covered on
+                // every frame: pure overdraw, and on a mid-range GPU a measurable
+                // part of every frame's cost. It is still there for the splash and
+                // the first frame (that is what it is for); it is removed once there
+                // is real content over it. Keyed on Unit: once, not per recomposition.
+                LaunchedEffect(Unit) { window.setBackgroundDrawable(null) }
                 RelicTheme(themeMode = current.themeMode) {
                     SystemBarIcons(dark = RelicTheme.isDark)
-                    EnsureAdsSdkStarted()
+                    EnsureAdsSdkStarted(permitted = adsPermitted)
 
                     // One rewarded-ad controller for the whole app, stocked in
                     // the background, so a dialog opens with its ad already
                     // in hand instead of fetching it in front of the player.
-                    // It is always on: rewarded ads are the player's choice.
+                    // It is always on for the player, but not ahead of consent.
                     // The interstitial is the same idea for the break between
                     // levels, and is the one that follows the ad-free state;
                     // both report to one pacer so they never stack.
                     ProvideRewardedAds(
+                        permitted = adsPermitted,
                         analytics = container.telemetry.analytics,
                         pacer = container.interstitials,
                     ) {
                         ProvideInterstitialAds(
-                            enabled = current.adsEnabled,
+                            enabled = current.adsEnabled && adsPermitted,
                             analytics = container.telemetry.analytics,
                             pacer = container.interstitials,
                             // Never stack an ad on the rating sheet.
@@ -119,6 +137,9 @@ class MainActivity : ComponentActivity() {
 
                     // Once, at the root: a win on either board can raise it.
                     ReviewPromptEffect(container.reviews)
+                    // Also once, at the root: the save is read before any
+                    // screen exists, so the apology cannot belong to one.
+                    SaveRecoveryNotice(container.saveRecovery)
                     // Once per cold start, never mid-play.
                     ReminderPermissionEffect(container.nudges)
                 }

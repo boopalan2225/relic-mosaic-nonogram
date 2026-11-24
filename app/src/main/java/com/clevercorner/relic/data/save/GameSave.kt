@@ -1,5 +1,6 @@
 package com.clevercorner.relic.data.save
 
+import androidx.datastore.core.CorruptionException
 import androidx.datastore.core.Serializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
@@ -135,6 +136,21 @@ data class GameSaveDto(
      * save reads as zero.
      */
     val levelsSinceInterstitial: Int = 0,
+    /**
+     * Levels and digs finished over the lifetime of this install.
+     *
+     * Only the between-levels ad reads it, for one purpose: a brand new
+     * player gets a run of levels with no interstitial at all. The first
+     * session decides whether somebody comes back, and an ad placed into it
+     * costs far more in retention than the impression is worth. Additive:
+     * an older save reads as zero, so an existing player is briefly treated
+     * as new, which errs in their favour.
+     */
+    val lifetimeLevelsCleared: Int = 0,
+    /** Between-levels ads shown on [interstitialEpochDay], for the daily cap. */
+    val interstitialsToday: Int = 0,
+    /** The game-day [interstitialsToday] counts, or -1 if never. */
+    val interstitialEpochDay: Long = -1,
 )
 
 /**
@@ -190,6 +206,24 @@ const val CURRENT_SAVE_VERSION = 1
 const val MAX_TRANSACTIONS = 30
 
 /**
+ * The one JSON configuration the save is read and written with.
+ *
+ * Shared with [SaveRecovery], which has to parse the same bytes back out of
+ * the mirror file. Two configurations that drifted apart would mean a mirror
+ * this app wrote and could not read.
+ */
+internal val SaveJson: Json = Json {
+    ignoreUnknownKeys = true
+    encodeDefaults = true
+}
+
+internal fun decodeSave(bytes: ByteArray): GameSaveDto =
+    SaveJson.decodeFromString<GameSaveDto>(bytes.decodeToString())
+
+internal fun encodeSave(save: GameSaveDto): ByteArray =
+    SaveJson.encodeToString(save).encodeToByteArray()
+
+/**
  * DataStore serializer for the save.
  *
  * DataStore writes to a temporary file and renames it, so a save is either
@@ -197,25 +231,29 @@ const val MAX_TRANSACTIONS = 30
  * save, *then* animate the reveal" rule in section 5 rests on: killing the app
  * mid-animation can lose the animation, never the progress.
  *
- * A corrupt or unreadable save yields defaults rather than throwing. Losing
- * progress is bad; a launch crash loop with no way back is worse.
+ * An unreadable save throws [CorruptionException], and that is the one
+ * decision in this file worth arguing about. Returning defaults here was
+ * simpler and *looked* safer, but it silently handed the player a brand new
+ * game: every restored plot, every coin and the ad-free entitlement gone,
+ * nothing said, and the empty save written back over the evidence on the
+ * very next tap.
+ *
+ * Throwing hands the problem to [SaveRecovery] instead, which quarantines
+ * the unreadable file, tries the mirror, and reports what happened. The
+ * "never crash-loop on launch" rule still holds -- the corruption handler
+ * always returns something -- it just no longer lies about it.
  */
 object GameSaveSerializer : Serializer<GameSaveDto> {
-
-    private val json = Json {
-        ignoreUnknownKeys = true
-        encodeDefaults = true
-    }
 
     override val defaultValue: GameSaveDto = GameSaveDto()
 
     override suspend fun readFrom(input: InputStream): GameSaveDto = try {
-        json.decodeFromString<GameSaveDto>(input.readBytes().decodeToString())
-    } catch (_: Exception) {
-        defaultValue
+        decodeSave(input.readBytes())
+    } catch (error: Exception) {
+        throw CorruptionException("Save file could not be read", error)
     }
 
     override suspend fun writeTo(t: GameSaveDto, output: OutputStream) {
-        output.write(json.encodeToString(t).encodeToByteArray())
+        output.write(encodeSave(t))
     }
 }

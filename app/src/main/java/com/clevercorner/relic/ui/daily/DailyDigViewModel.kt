@@ -13,10 +13,13 @@ import com.clevercorner.relic.analytics.PlayMode
 import com.clevercorner.relic.analytics.PlayRun
 import com.clevercorner.relic.crash.CrashReporter
 import com.clevercorner.relic.data.content.ContentRepository
+import com.clevercorner.relic.data.save.AdRewardResult
 import com.clevercorner.relic.data.save.DailyRecordDto
 import com.clevercorner.relic.data.save.DailySaveRepository
 import com.clevercorner.relic.data.save.DailySessionCodec
+import com.clevercorner.relic.data.save.DailySessionDto
 import com.clevercorner.relic.data.save.SaveRepository
+import com.clevercorner.relic.data.save.ThrottledSaver
 import com.clevercorner.relic.data.save.dailySessionKey
 import com.clevercorner.relic.domain.art.CellCoord
 import com.clevercorner.relic.domain.daily.ChallengeKind
@@ -38,6 +41,7 @@ import com.clevercorner.relic.domain.puzzle.MarkChange
 import com.clevercorner.relic.ui.puzzle.LIFE_BUDGET
 import com.clevercorner.relic.ui.puzzle.PaintMode
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -96,6 +100,10 @@ data class DailyDigUiState(
     val coverTouched: Boolean = false,
     val record: DailyRecordDto? = null,
     val revealThisVisit: Boolean = false,
+    /** Whether the daily rewarded-ad allowance has room for the celebration's offer. */
+    val bonusAdAvailable: Boolean = false,
+    /** Coins already paid by that offer, so one win cannot be paid twice. */
+    val bonusAdEarned: Int = 0,
     val otherDigs: List<OtherDig> = emptyList(),
     val saveFailed: Boolean = false,
     /** The saved snapshot for this dig could not be read; offer a reset of it alone. */
@@ -139,6 +147,11 @@ class DailyDigViewModel(
     private val dailySaves: DailySaveRepository,
     private val saves: SaveRepository,
     private val crashReporter: CrashReporter,
+    /**
+     * The application-lifetime scope, used for one thing: the final save
+     * when the player leaves. `viewModelScope` is already cancelled by then.
+     */
+    appScope: CoroutineScope,
     /** The funnel and frustration record for the dig on screen; see [PlayRun]. */
     private val run: PlayRun,
 ) : ViewModel() {
@@ -155,6 +168,18 @@ class DailyDigViewModel(
 
     /** Serialises writes; each write takes the latest state, so an older one never wins. */
     private val saveLock = Mutex()
+
+    /**
+     * The in-progress dig, written once the player pauses rather than once
+     * per mark. See [ThrottledSaver]; every write re-serialises the whole
+     * save document, so a drag used to cost a dozen of them.
+     */
+    private val sessionSaver = ThrottledSaver<DailySessionDto>(
+        scope = viewModelScope,
+        flushScope = appScope,
+    ) { dto ->
+        saveLock.withLock { writing { dailySaves.saveSession(sessionKey, dto) } }
+    }
 
     init {
         viewModelScope.launch { load() }
@@ -568,16 +593,33 @@ class DailyDigViewModel(
 
     private fun persist() {
         if (previewing()) return
+        val session = committed ?: return
+        // Encoded now, written later: the snapshot has to describe the board
+        // as it is at this instant, but the disk does not have to hear about
+        // it until the player pauses. See [ThrottledSaver].
+        sessionSaver.post(
+            DailySessionCodec.encode(
+                session,
+                _state.value.scheduledEpochDay,
+                _state.value.paintMode.name,
+                startedAtMillis,
+            )
+        )
+    }
+
+    /**
+     * The celebration's rewarded ad was watched to the end. Same path, same
+     * daily cap and same double-tap guard as the expedition board's; see
+     * `PuzzleViewModel.onBonusAdEarned`.
+     */
+    fun onBonusAdEarned() {
+        if (_state.value.bonusAdEarned > 0) return
         viewModelScope.launch {
-            saveLock.withLock {
-                val session = committed ?: return@withLock
-                val dto = DailySessionCodec.encode(
-                    session,
-                    _state.value.scheduledEpochDay,
-                    _state.value.paintMode.name,
-                    startedAtMillis,
-                )
-                writing { dailySaves.saveSession(sessionKey, dto) }
+            when (val result = saves.grantAdReward(todayEpochDay())) {
+                is AdRewardResult.Granted ->
+                    _state.update { it.copy(bonusAdEarned = result.amount, bonusAdAvailable = false) }
+                AdRewardResult.DailyCapReached ->
+                    _state.update { it.copy(bonusAdAvailable = false) }
             }
         }
     }
@@ -594,13 +636,23 @@ class DailyDigViewModel(
             return
         }
         _state.update { it.copy(phase = DailyPhase.SAVING_COMPLETION) }
+        // The completion write replaces the session outright, so a queued
+        // snapshot of the in-progress board must not land after it.
+        sessionSaver.cancelPending()
         viewModelScope.launch {
             saveLock.withLock {
                 val saved = writing { dailySaves.complete(sessionKey, record) }
                 if (saved) {
                     run.completed(_state.value.livesRemaining)
+                    val adRoom = saves.adRewardsRemainingToday(todayEpochDay()).first() > 0
                     _state.update {
-                        it.copy(phase = DailyPhase.COMPLETED, record = record, revealThisVisit = true, focusedCell = null)
+                        it.copy(
+                            phase = DailyPhase.COMPLETED,
+                            record = record,
+                            revealThisVisit = true,
+                            focusedCell = null,
+                            bonusAdAvailable = adRoom,
+                        )
                     }
                 }
             }
@@ -632,6 +684,9 @@ class DailyDigViewModel(
 
     /** The player is leaving for good (not rotating): an unfinished dig is an abandoned one. */
     override fun onCleared() {
+        // Last chance: anything the throttle was still holding goes to disk
+        // now, on a scope that is not about to be cancelled.
+        sessionSaver.flush()
         run.abandon(committed?.fillProgress ?: 0f)
     }
 
@@ -643,6 +698,7 @@ class DailyDigViewModel(
                     dailySaves = container.dailySaves,
                     saves = container.saves,
                     crashReporter = container.telemetry.crashReporter,
+                    appScope = container.background,
                     run = PlayRun(
                         PlayMode.DAILY,
                         container.telemetry.analytics,

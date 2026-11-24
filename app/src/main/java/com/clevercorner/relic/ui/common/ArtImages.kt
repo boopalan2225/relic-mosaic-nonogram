@@ -102,6 +102,23 @@ val shaped = if (shape != null) modifier.clip(shape) else modifier
 private val FullyRevealed: () -> Float = { 1f }
 
 /**
+ * How wide to decode the art of something the player has not unlocked yet.
+ *
+ * A locked card used to be blurred with `Modifier.blur`, a live GPU
+ * `RenderEffect`. On a mid-range phone (measured on a Galaxy M31s) a few of
+ * those on the expedition map kept it re-rendering about 47 frames a second
+ * at ~34 ms each, 99% of them janky, against 11 frames with the blur removed.
+ * The blur also did nothing below API 31, which is why a veil sits over it.
+ *
+ * A bitmap this small, scaled up to card size with the canvas's bilinear
+ * filter, is already soft. It is the same "you can tell there is a painting
+ * and not what it shows" effect, done once at decode time instead of sixty
+ * times a second, and it works on every Android version. Being small, it is
+ * also a few KB rather than a few hundred.
+ */
+const val LockedThumbnailWidthPx = 40
+
+/**
  * The lamp's brightness: steady at 1, dipping slightly once per ambient beat.
  *
  * Only an artwork that is still being dug up gets a lamp at all. Without

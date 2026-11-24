@@ -140,6 +140,10 @@ fun SettingsScreen(
     progress: SettingsProgress,
     onAbout: () -> Unit,
     onPrivacy: () -> Unit,
+    /** Whether a consent form was shown here, and so must be reopenable. */
+    privacyOptionsRequired: Boolean,
+    /** Reopens Google's consent form so the player can change their mind. */
+    onPrivacyOptions: () -> Unit,
     onTerms: () -> Unit,
     onHowToPlay: () -> Unit,
     onResetProgress: () -> Unit,
@@ -279,6 +283,20 @@ fun SettingsScreen(
                     onClick = onPrivacy,
                     accentColor = colors.gold,
                 )
+                // Shown only where a consent form was shown, which is what
+                // AdMob policy requires: consent must be as easy to withdraw
+                // as it was to give. Outside the EEA and the UK there is
+                // nothing to withdraw, so there is no row.
+                if (privacyOptionsRequired) {
+                    SettingsDivider()
+                    NavRow(
+                        icon = { tint -> LockGlyph(tint) },
+                        title = stringResource(R.string.settings_privacy_choices),
+                        body = stringResource(R.string.settings_privacy_choices_body),
+                        onClick = onPrivacyOptions,
+                        accentColor = colors.gold,
+                    )
+                }
                 SettingsDivider()
                 NavRow(
                     icon = { tint -> LockGlyph(tint) },

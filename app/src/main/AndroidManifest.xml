@@ -29,18 +29,15 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.RelicMosaicNonograms">
 
-        <!-- Google's own published sample App ID, not Relic's. Every
-             official AdMob sample ships this exact value; it is what makes
-             test ad units load at all, and it must never be a real App ID
-             without the account behind it. Swap for Relic's real App ID
-             together with the real ad unit id in AdBanner.kt; neither works
-             without the other.
-
-             TODO(RELEASE-KEYS): swap for Relic's real AdMob App ID before
-             release. It is the same public test ID ArrowEscape uses. -->
+        <!-- The AdMob App ID, filled in per build type by the `admobAppId`
+             manifest placeholder in app/build.gradle.kts: Google's published
+             sample ID for debug and benchmark, Relic's real one for release.
+             The ad unit IDs travel the same way, through BuildConfig, and
+             the App ID and the units must come from the same account or no
+             ad will serve. -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713" />
+            android:value="${admobAppId}" />
 
         <!-- Play Games Services app ID, read by PlayGamesSdk for automatic
              sign-in. The value is a string resource, not inline, so it stays

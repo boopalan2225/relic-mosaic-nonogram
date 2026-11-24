@@ -111,7 +111,9 @@ fun PuzzleScreen(
             )
         }
 
-        if (state.isComplete) PuzzleCelebration(state, artBounds, onBackToMap)
+        if (state.isComplete) {
+            PuzzleCelebration(state, artBounds, onBackToMap, onBonusAdEarned = viewModel::onBonusAdEarned)
+        }
 
         if (state.isOutOfLives) {
             OutOfLivesDialog(

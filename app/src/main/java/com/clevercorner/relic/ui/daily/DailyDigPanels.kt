@@ -47,6 +47,7 @@ import com.clevercorner.relic.domain.daily.DailySession
 import com.clevercorner.relic.domain.puzzle.LineOrientation
 import com.clevercorner.relic.ui.puzzle.asRowText
 import com.clevercorner.relic.ui.common.CelebrationArt
+import com.clevercorner.relic.ui.common.CelebrationBonusAd
 import com.clevercorner.relic.ui.common.CompletionCelebration
 import com.clevercorner.relic.ui.common.DialogTone
 import com.clevercorner.relic.ui.common.InfoGlyph
@@ -315,6 +316,9 @@ internal fun DailyCelebration(
     showRecorded: Boolean,
     onDone: () -> Unit,
     onCalendar: () -> Unit,
+    bonusAdAvailable: Boolean,
+    bonusAdEarned: Int,
+    onBonusAdEarned: () -> Unit,
 ) {
     val composition = challenge.composition
     CompletionCelebration(
@@ -334,6 +338,13 @@ internal fun DailyCelebration(
         onSecondary = onCalendar,
         animate = animate,
         hapticsEnabled = hapticsEnabled,
+        bonus = {
+            CelebrationBonusAd(
+                available = bonusAdAvailable,
+                earned = bonusAdEarned,
+                onEarned = onBonusAdEarned,
+            )
+        },
     )
 }
 

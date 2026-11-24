@@ -1,13 +1,28 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What travels to the cloud, on API 30 and below.
+
+  An allowlist, not a blocklist: naming an include means *only* the named
+  paths are backed up. That is deliberate. The default (back up everything)
+  would also ship the ads SDK's shared preferences and the WorkManager Room
+  database that play-services-ads drags in: device-scoped bookkeeping that
+  means nothing on the new phone and can confuse the SDK that wrote it.
+
+  Backed up
+    datastore/relic_save.json   the player's progress, purse and settings.
+
+  Deliberately not backed up
+    *.bak       the local mirror (see SaveRecovery). It protects against a
+                bad read on *this* device; the restored save is already a
+                known-good copy, so a second one is dead weight.
+    *.corrupt   quarantined bytes. Evidence, not state.
+
+  On the ad-free entitlement: it rides along inside the save, because
+  file-level rules cannot split one JSON document. Play Billing is the
+  source of truth and reconciles it on launch (see PlayBillingGateway), so
+  a restored save claiming an entitlement the account does not own is
+  corrected rather than honoured.
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <include domain="file" path="datastore/relic_save.json" />
 </full-backup-content>

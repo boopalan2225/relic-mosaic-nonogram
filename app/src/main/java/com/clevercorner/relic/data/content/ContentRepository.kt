@@ -15,7 +15,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.decodeFromStream
 
 /**
  * Everything installed and playable.
@@ -32,7 +34,15 @@ data class Catalog(
     val expeditions: List<Expedition>,
 ) {
 
-    fun expedition(id: String): Expedition = expeditions.firstOrNull { it.id == id }
+    /**
+     * Built once rather than scanned per lookup. [expedition] sits on the
+     * path to every map, puzzle and card, and a linear scan there is the
+     * kind of thing that is free at 14 expeditions and quietly is not at
+     * 140.
+     */
+    private val byId: Map<String, Expedition> = expeditions.associateBy(Expedition::id)
+
+    fun expedition(id: String): Expedition = byId[id]
         ?: throw IllegalArgumentException("No installed expedition '$id'")
 
     val totalPuzzles: Int get() = expeditions.sumOf(Expedition::plotCount)
@@ -119,7 +129,7 @@ class ContentRepository(
         }
 
     private suspend fun loadCatalog(): Catalog = withContext(io) {
-        val dto = json.decodeFromString<ManifestDto>(readAsset(MANIFEST_PATH))
+        val dto = decodeAsset<ManifestDto>(MANIFEST_PATH)
         val categoriesById = dto.categories.associate { it.id to it.toDomain() }
         val expeditionsById = dto.expeditions.associate { expedition ->
             val category = categoriesById[expedition.category]
@@ -151,9 +161,7 @@ class ContentRepository(
 
     private suspend fun loadBank(expeditionId: String): Map<String, PuzzleSolution> =
         withContext(io) {
-            val dto = json.decodeFromString<PuzzleBankDto>(
-                readAsset("$PUZZLE_DIR/$expeditionId.json")
-            )
+            val dto = decodeAsset<PuzzleBankDto>("$PUZZLE_DIR/$expeditionId.json")
             check(dto.expeditionId == expeditionId) {
                 "Bank file for '$expeditionId' declares '${dto.expeditionId}'"
             }
@@ -177,12 +185,20 @@ class ContentRepository(
 
     private suspend fun loadDailyBank(): DailyBank {
         val artById = catalog().expeditions.associate { it.art.id to it.art }
-        val raw = withContext(io) { readAsset(DAILY_PATH) }
-        return json.decodeFromString<DailyBankDto>(raw).toDomain(artById)
+        return withContext(io) { decodeAsset<DailyBankDto>(DAILY_PATH) }.toDomain(artById)
     }
 
-    private fun readAsset(path: String): String =
-        assets.open(path).bufferedReader().use { it.readText() }
+    /**
+     * Parses an asset straight off the stream.
+     *
+     * Deliberately not `readText()` then `decodeFromString`: that holds the
+     * whole file as a `String` *and* as a `ByteArray` before parsing begins.
+     * The daily bank is 236 KB, so that was most of a megabyte of garbage
+     * created to read a file the parser could have consumed as it went.
+     */
+    @OptIn(ExperimentalSerializationApi::class)
+    private inline fun <reified T> decodeAsset(path: String): T =
+        assets.open(path).use { stream -> json.decodeFromStream<T>(stream) }
 
     private companion object {
         const val MANIFEST_PATH = "content/manifest.json"

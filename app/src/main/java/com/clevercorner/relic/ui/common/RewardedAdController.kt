@@ -15,6 +15,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.ads.InterstitialPacer
 import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.analytics.AnalyticsTracker
@@ -38,11 +39,11 @@ enum class RewardedAdState { IDLE, LOADING, READY, SHOWING, UNAVAILABLE }
  * full-screen unit with its own load/show/callback lifecycle, and the only
  * thing the two share is the SDK they come from.
  *
- * **Everything below is a dummy by request, exactly like [AdBanner]:**
- * [TEST_REWARDED_AD_UNIT_ID] is Google's own published test rewarded unit,
- * documented at https://developers.google.com/admob/android/test-ads. It
- * always serves a clearly-labelled test creative. Going live means buying a
- * real ad unit and swapping this one constant.
+ * **Which unit serves is decided per build type**, exactly like [AdBanner]:
+ * `BuildConfig.ADMOB_REWARDED_ID`, set from `AdIds` in `app/build.gradle.kts`.
+ * Release serves Relic's real rewarded unit; debug and benchmark serve
+ * Google's published test unit (https://developers.google.com/admob/android/test-ads),
+ * which always returns a clearly-labelled test creative.
  *
  * The reward is granted from exactly one place: [onEarned], which this class
  * only calls from the SDK's own `OnUserEarnedRewardListener` -- never from a
@@ -110,10 +111,24 @@ class RewardedAdController(
 
         RewardedAd.load(
             context,
-            TEST_REWARDED_AD_UNIT_ID,
+            BuildConfig.ADMOB_REWARDED_ID,
             AdRequest.Builder().build(),
             object : RewardedAdLoadCallback() {
                 override fun onAdLoaded(ad: RewardedAd) {
+                    // What the impression earns, if it is ever shown.
+                    // Rewarded is usually the highest-value format in the
+                    // app, so leaving it unreported would skew every
+                    // revenue-per-player number downwards.
+                    ad.setOnPaidEventListener { value ->
+                        analytics.log(
+                            Events.adRevenue(
+                                format = "rewarded",
+                                valueMicros = value.valueMicros,
+                                currency = value.currencyCode,
+                                precision = value.precisionType,
+                            )
+                        )
+                    }
                     loadedAd = ad
                     failure = null
                     playerRetrying = false
@@ -204,13 +219,20 @@ val LocalRewardedAdController = staticCompositionLocalOf<RewardedAdController> {
 /**
  * Owns the app's ad controller and keeps it stocked -- see [KeepAdStocked].
  *
- * Always on. Rewarded ads are the player's own choice -- a refill, coins, the
- * way to buy ad-free time -- so they stay available to everyone, including
- * an ad-free owner who wants coins. Only the *automatic* ads (banner and
- * between-levels video) follow [LocalAdsEnabled].
+ * Always on *for the player*: rewarded ads are their own choice -- a refill,
+ * coins, the way to buy ad-free time -- so an ad-free owner who wants coins
+ * still gets them. Only the *automatic* ads (banner and between-levels video)
+ * follow [LocalAdsEnabled].
+ *
+ * But it is never on ahead of **consent**. [permitted] is the consent
+ * answer (see `ConsentManager.canRequestAds`); until it is true no ad is
+ * requested, because a request is the thing consent is for. Before this
+ * parameter the rewarded unit was fetched at launch whatever the player had
+ * been asked, while the banner and the interstitial waited.
  */
 @Composable
 fun ProvideRewardedAds(
+    permitted: Boolean,
     analytics: AnalyticsTracker,
     pacer: InterstitialPacer,
     content: @Composable () -> Unit,
@@ -219,7 +241,7 @@ fun ProvideRewardedAds(
     val controller = remember { RewardedAdController(context, analytics, pacer) }
 
     KeepAdStocked(
-        enabled = true,
+        enabled = permitted,
         state = controller.state,
         needsLoad = controller.state == RewardedAdState.IDLE,
         failed = controller.state == RewardedAdState.UNAVAILABLE,
@@ -244,11 +266,3 @@ internal tailrec fun Context.findActivity(): Activity? = when (this) {
     is ContextWrapper -> baseContext.findActivity()
     else -> null
 }
-
-/**
- * Google's published test rewarded unit. See the class doc for why this is safe to ship.
- *
- * TODO(RELEASE-KEYS): replace with Relic's real rewarded ad unit id, together
- * with the AdMob App ID in AndroidManifest.xml.
- */
-private const val TEST_REWARDED_AD_UNIT_ID = "ca-app-pub-3940256099942544/5224354917"

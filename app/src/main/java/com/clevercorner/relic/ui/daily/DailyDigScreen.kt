@@ -139,6 +139,11 @@ fun DailyDigScreen(
                 showRecorded = state.devPreview == null,
                 onDone = onBack,
                 onCalendar = onCalendar,
+                // Only a fresh solve is offered the ad; reopening a finished
+                // dig from the calendar is a visit, not a win.
+                bonusAdAvailable = state.bonusAdAvailable && state.revealThisVisit,
+                bonusAdEarned = state.bonusAdEarned,
+                onBonusAdEarned = viewModel::onBonusAdEarned,
             )
             // Debug only: the celebration hides the header, so the DEV button is drawn again on top.
             DevMenu(

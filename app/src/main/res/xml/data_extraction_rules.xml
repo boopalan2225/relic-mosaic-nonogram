@@ -1,19 +1,24 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample data extraction rules file; uncomment and customize as necessary.
-   See https://developer.android.com/about/versions/12/backup-restore#xml-changes
-   for details.
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  What travels, on API 31 and above. Same allowlist as backup_rules.xml,
+  split by destination because the two have different trust properties.
+
+  cloud-backup    goes to Google's servers and can be restored onto any
+                  device signed into the account, at any later date.
+  device-transfer happens phone-to-phone during setup, under the player's
+                  eyes. Strictly safer than the cloud path, so anything
+                  allowed above is allowed here.
+
+  Only the save document is listed. Everything else the app writes (the
+  mirror, quarantined bytes, the ads SDK's preferences and the WorkManager
+  database that play-services-ads brings with it) is device-scoped and
+  stays on the device it belongs to.
 -->
 <data-extraction-rules>
     <cloud-backup>
-        <!-- TODO: Use <include> and <exclude> to control what is backed up.
-        <include .../>
-        <exclude .../>
-        -->
+        <include domain="file" path="datastore/relic_save.json" />
     </cloud-backup>
-    <!--
     <device-transfer>
-        <include .../>
-        <exclude .../>
+        <include domain="file" path="datastore/relic_save.json" />
     </device-transfer>
-    -->
 </data-extraction-rules>

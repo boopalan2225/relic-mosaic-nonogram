@@ -663,4 +663,18 @@
     <string name="daily_action_fill">Fill</string>
     <string name="daily_action_cross">Cross out</string>
     <string name="daily_action_clear">Clear</string>
+
+    <!-- Shown when the save file could not be read. See SaveRecovery. -->
+    <string name="save_recovery_title">We could not read your dig</string>
+    <string name="save_recovery_restored_body">Your save file was damaged, so we have restored the most recent copy we kept. You may need to redo the last few minutes of digging. Sorry about that.</string>
+    <string name="save_recovery_reset_body">Your save file was damaged and we could not repair it, so this dig starts fresh. Any purchase you have made is still yours and will be restored. Sorry about that.</string>
+    <string name="save_recovery_acknowledge">Carry on</string>
+
+    <!-- The rewarded-ad offer on a finished picture. See CelebrationBonusAd. -->
+    <string name="celebration_bonus_ad">Watch an ad for +%1$d coins</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bonus coins. Thank you!</string>
+
+    <!-- Shown only where a consent form was shown. See ConsentManager. -->
+    <string name="settings_privacy_choices">Privacy choices</string>
+    <string name="settings_privacy_choices_body">Change what you agreed to about ads and data</string>
 </resources>

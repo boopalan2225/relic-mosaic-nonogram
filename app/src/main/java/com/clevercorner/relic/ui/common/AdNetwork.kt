@@ -13,6 +13,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.RequestConfiguration
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -126,7 +127,7 @@ internal fun KeepAdStocked(
 private const val RETRY_DELAY_MS = 15_000L
 
 /**
- * Starts the ads SDK once, off the main thread.
+ * Starts the ads SDK once, off the main thread, and never before consent.
  *
  * It used to wait for the Settings switch, so an ad-free player's app never
  * talked to an ad network. Rewarded ads now stay available to everyone (they
@@ -135,11 +136,16 @@ private const val RETRY_DELAY_MS = 15_000L
  * call does real synchronous work (manifest, the ads module, `WebView` init)
  * that would otherwise land in a frame. Loads issued while it is still coming
  * up queue behind it.
+ *
+ * [permitted] is the consent answer. While it is false nothing is
+ * initialised and no request is made, which is the whole point: in the EEA
+ * an ad request before consent is the violation, not the ad itself.
  */
 @Composable
-internal fun EnsureAdsSdkStarted() {
+internal fun EnsureAdsSdkStarted(permitted: Boolean) {
     val context = LocalContext.current.applicationContext
-    LaunchedEffect(Unit) {
+    LaunchedEffect(permitted) {
+        if (!permitted) return@LaunchedEffect
         withContext(Dispatchers.IO) { AdsSdk.ensureStarted(context) }
     }
 }
@@ -158,6 +164,26 @@ private object AdsSdk {
     private val started = AtomicBoolean(false)
 
     fun ensureStarted(context: Context) {
-        if (started.compareAndSet(false, true)) MobileAds.initialize(context)
+        if (!started.compareAndSet(false, true)) return
+        // Declared before the first request, because both of these change
+        // which demand is eligible and a late change would apply to the
+        // second ad but not the first.
+        MobileAds.setRequestConfiguration(
+            RequestConfiguration.Builder()
+                // Relic is a general-audience puzzle game, not a children's
+                // app, and saying otherwise to Google is a legal statement
+                // rather than a setting. Declared explicitly all the same:
+                // the default is "unspecified", which leaves the question
+                // open on the Data Safety form.
+                .setTagForChildDirectedTreatment(
+                    RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE
+                )
+                // Teen. A mosaic puzzle about museum artefacts should not
+                // be serving gambling or dating creatives next to a player
+                // restoring a Roman floor. Costs some fill; worth it.
+                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T)
+                .build()
+        )
+        MobileAds.initialize(context)
     }
 }

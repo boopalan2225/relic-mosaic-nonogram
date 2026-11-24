@@ -98,6 +98,13 @@ fun CompletionCelebration(
     onSecondary: () -> Unit = {},
     animate: Boolean = true,
     hapticsEnabled: Boolean = true,
+    /**
+     * An optional offer shown above the leave buttons, such as
+     * [CelebrationBonusAd]. Unlike the buttons it does **not** go through the
+     * between-levels ad gate, because it does not leave the screen: it is
+     * something the player can take *and then* carry on from here.
+     */
+    bonus: @Composable (() -> Unit)? = null,
 ) {
     val colors = RelicTheme.colors
     val motion = rememberMotionEnabled()
@@ -219,6 +226,10 @@ fun CompletionCelebration(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
+                if (bonus != null) {
+                    bonus()
+                    Spacer(Modifier.height(8.dp))
+                }
                 PrimaryActionPill(
                     label = primaryLabel,
                     onClick = { interstitials.showIfDue(onPrimary) },

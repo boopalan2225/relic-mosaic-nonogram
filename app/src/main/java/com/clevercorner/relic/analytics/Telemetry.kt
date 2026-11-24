@@ -18,7 +18,21 @@ import com.google.firebase.FirebaseApp
 class Telemetry private constructor(
     val analytics: AnalyticsTracker,
     val crashReporter: CrashReporter,
+    private val firebaseAnalytics: FirebaseAnalyticsTracker?,
 ) {
+
+    /**
+     * Switches collection on or off to match what the player agreed to.
+     *
+     * Called by [com.clevercorner.relic.consent.ConsentManager]'s answer, so
+     * someone who declines in the EEA is not reported on. A no-op when there
+     * is no Firebase project behind it, which is the state this repository
+     * ships in.
+     */
+    fun setCollectionEnabled(enabled: Boolean) {
+        firebaseAnalytics?.setCollectionEnabled(enabled)
+        crashReporter.setCollectionEnabled(enabled)
+    }
 
     companion object {
 
@@ -38,19 +52,24 @@ class Telemetry private constructor(
 
             val crashReporter: CrashReporter =
                 if (firebaseReady) FirebaseCrashReporter() else NoOpCrashReporter
-            // The manifest ships with collection disabled; this is the single
-            // switch that turns it back on, and only for a real project.
-            crashReporter.setCollectionEnabled(firebaseReady)
+            // Collection starts OFF, as the manifest declares, and stays off
+            // until the consent layer says otherwise -- see
+            // [Telemetry.setCollectionEnabled]. It used to be switched on
+            // here, unconditionally, which asked the player nothing.
+            crashReporter.setCollectionEnabled(false)
+
+            val firebaseTracker = if (firebaseReady) FirebaseAnalyticsTracker(context) else null
+            firebaseTracker?.setCollectionEnabled(false)
 
             val sinks = buildList {
                 if (BuildConfig.DEBUG) add(DebugAnalyticsTracker())
                 if (firebaseReady) {
-                    add(FirebaseAnalyticsTracker(context).apply { setCollectionEnabled(true) })
+                    add(firebaseTracker!!)
                     add(CrashlyticsBreadcrumbTracker(crashReporter))
                 }
             }
             val analytics = if (sinks.isEmpty()) NoOpAnalyticsTracker else CompositeAnalyticsTracker(sinks)
-            return Telemetry(analytics, crashReporter)
+            return Telemetry(analytics, crashReporter, firebaseTracker)
         }
 
         /**

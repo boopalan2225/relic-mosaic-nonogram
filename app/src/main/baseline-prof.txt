@@ -1,0 +1,54 @@
+# Baseline profile for Relic Mosaic Nonograms.
+#
+# What this does: tells ART which classes and methods to compile ahead of
+# time at install, instead of interpreting them on the first launch and
+# waiting for the JIT to notice they are hot. For a Compose app that is the
+# difference between a first frame that stutters and one that does not --
+# Google's own numbers for typical apps are 15-30% off cold start.
+#
+# Hand-authored rather than recorded, on purpose, and that is a trade-off
+# worth stating. A recorded profile is more precise (it lists exactly what
+# a real session touched). This one is broader: it marks the app's own
+# startup and navigation path with wildcards, so it errs on the side of
+# compiling a little too much rather than a little too little. The cost is
+# some install-time dex2oat work and a slightly larger oat file; the
+# benefit is that it exists today and cannot go stale when a method is
+# renamed, which a recorded profile does the moment somebody refactors.
+#
+# Replace it with a recorded one by adding a :macrobenchmark module with a
+# BaselineProfileRule that walks Home -> Map -> Puzzle -> first marks.
+#
+# Flags: H = hot (compile), S = startup (layout it for fast load), P = post
+# startup. Wildcards: ** crosses package and descriptor boundaries.
+
+# --- The launch path ----------------------------------------------------
+HSPLcom/clevercorner/relic/RelicApplication;->**(**)**
+HSPLcom/clevercorner/relic/AppContainer;->**(**)**
+HSPLcom/clevercorner/relic/MainActivity;->**(**)**
+HSPLcom/clevercorner/relic/MainActivityKt;->**(**)**
+
+# --- Data: everything read before the first frame ------------------------
+HSPLcom/clevercorner/relic/data/save/**;->**(**)**
+HSPLcom/clevercorner/relic/data/content/**;->**(**)**
+HSPLcom/clevercorner/relic/data/art/**;->**(**)**
+
+# --- Domain: puzzle rules run on every mark -------------------------------
+HSPLcom/clevercorner/relic/domain/**;->**(**)**
+
+# --- UI: theme, navigation and the screens a player actually lands on -----
+HSPLcom/clevercorner/relic/ui/theme/**;->**(**)**
+HSPLcom/clevercorner/relic/ui/RelicNavHost**;->**(**)**
+HSPLcom/clevercorner/relic/ui/ScreenTransitions**;->**(**)**
+HSPLcom/clevercorner/relic/ui/home/**;->**(**)**
+HSPLcom/clevercorner/relic/ui/map/**;->**(**)**
+HSPLcom/clevercorner/relic/ui/puzzle/**;->**(**)**
+HSPLcom/clevercorner/relic/ui/common/**;->**(**)**
+HSPLcom/clevercorner/relic/ui/catalog/**;->**(**)**
+
+# --- Classes: preloaded so the class-load cost is not paid on the first frame
+Lcom/clevercorner/relic/RelicApplication;
+Lcom/clevercorner/relic/AppContainer;
+Lcom/clevercorner/relic/MainActivity;
+Lcom/clevercorner/relic/ui/**;
+Lcom/clevercorner/relic/data/**;
+Lcom/clevercorner/relic/domain/**;

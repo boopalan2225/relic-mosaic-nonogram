@@ -100,6 +100,14 @@ data class PuzzleUiState(
     val dailyBonusAwarded: Int = 0,
     /** The streak after claiming [dailyBonusAwarded], for the celebration line. Null when no bonus was claimed. */
     val dailyStreakAfterClaim: Int? = null,
+    /**
+     * Whether the daily rewarded-ad allowance still has room, decided once
+     * when the plot is finished. Only about whether the *offer* may be made;
+     * whether an ad is actually loaded is the controller's business.
+     */
+    val bonusAdAvailable: Boolean = false,
+    /** Coins already paid by the celebration's ad offer, so it cannot be taken twice. */
+    val bonusAdEarned: Int = 0,
     /** Feedback settings, mirrored the same way so the board can answer a touch. */
     val soundEnabled: Boolean = true,
     val hapticsEnabled: Boolean = true,

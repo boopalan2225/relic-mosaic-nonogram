@@ -1,5 +1,7 @@
 package com.clevercorner.relic.ui.adfree
 
+import android.app.Activity
+import androidx.activity.compose.LocalActivity
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -60,6 +62,12 @@ class AdFreeUpsell(
     private val analytics: AnalyticsTracker,
     private val scope: CoroutineScope,
     private val clock: DeviceClock,
+    /**
+     * The Activity to host Play's purchase sheet on, read at the moment of
+     * purchase rather than held: this object outlives configuration changes
+     * and a captured Activity would be a leak with a stale window.
+     */
+    private val host: () -> Activity? = { null },
 ) {
     /** Where the paywall was opened from, or `null` while it is closed. */
     var origin: String? by mutableStateOf(null)
@@ -142,9 +150,15 @@ class AdFreeUpsell(
     fun buy() {
         val from = origin ?: return
         if (phase == UpsellPhase.PURCHASING) return
+        val activity = host()
+        if (activity == null) {
+            // No window to put the store sheet on. Nothing was charged.
+            phase = UpsellPhase.UNAVAILABLE
+            return
+        }
         phase = UpsellPhase.PURCHASING
         scope.launch {
-            val result = gateway.buyAdFree()
+            val result = gateway.buyAdFree(activity)
             analytics.log(Events.adFreePurchaseResult(from, result.name.lowercase()))
             when (result) {
                 // Closing is left to ownership flipping; see the class doc.
@@ -218,7 +232,10 @@ fun ProvideAdFreeUpsell(
     clock: DeviceClock,
     content: @Composable () -> Unit,
 ) {
-    val upsell = remember(owned) { AdFreeUpsell(owned, repository, gateway, analytics, scope, clock) }
+    val activity = LocalActivity.current
+    val upsell = remember(owned, activity) {
+        AdFreeUpsell(owned, repository, gateway, analytics, scope, clock) { activity }
+    }
     LaunchedEffect(upsell) {
         repository.passDeadline.collect {
             upsell.passDeadline = it

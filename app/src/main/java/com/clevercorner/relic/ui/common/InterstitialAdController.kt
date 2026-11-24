@@ -13,6 +13,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import com.clevercorner.relic.BuildConfig
 import com.clevercorner.relic.ads.InterstitialPacer
 import com.clevercorner.relic.analytics.AdPlacement
 import com.clevercorner.relic.analytics.AnalyticsTracker
@@ -45,8 +46,8 @@ private enum class InterstitialState { IDLE, LOADING, READY, SHOWING, FAILED }
  * explain: the player never knew an ad was coming, so a missing one needs no
  * apology -- which is why this is a fraction of the size.
  *
- * Like every ad here, [TEST_INTERSTITIAL_AD_UNIT_ID] is Google's published
- * test unit; see [AdBanner] for what swapping in a real one involves.
+ * Which unit serves is decided per build type (`BuildConfig.ADMOB_INTERSTITIAL_ID`,
+ * set from `AdIds` in `app/build.gradle.kts`): real in release, Google's test unit elsewhere.
  */
 @Stable
 class InterstitialAdController internal constructor(
@@ -91,7 +92,7 @@ class InterstitialAdController internal constructor(
         state = InterstitialState.LOADING
         InterstitialAd.load(
             context,
-            TEST_INTERSTITIAL_AD_UNIT_ID,
+            BuildConfig.ADMOB_INTERSTITIAL_ID,
             AdRequest.Builder().build(),
             object : InterstitialAdLoadCallback() {
                 override fun onAdLoaded(ad: InterstitialAd) {
@@ -99,6 +100,19 @@ class InterstitialAdController internal constructor(
                     if (!enabled) {
                         state = InterstitialState.IDLE
                         return
+                    }
+                    // What the impression earns, if it is ever shown. The
+                    // only route this figure has into the app's own
+                    // analytics; see Events.adRevenue.
+                    ad.setOnPaidEventListener { value ->
+                        analytics.log(
+                            Events.adRevenue(
+                                format = "interstitial",
+                                valueMicros = value.valueMicros,
+                                currency = value.currencyCode,
+                                precision = value.precisionType,
+                            )
+                        )
                     }
                     loadedAd = ad
                     state = InterstitialState.READY
@@ -218,6 +232,3 @@ fun ProvideInterstitialAds(
         content = content,
     )
 }
-
-/** Google's published test interstitial unit. TODO(RELEASE-KEYS): swap for Relic's real one. */
-private const val TEST_INTERSTITIAL_AD_UNIT_ID = "ca-app-pub-3940256099942544/1033173712"
