@@ -167,7 +167,7 @@
     <string name="puzzle_lives_out_free">Refill hearts</string>
     <string name="puzzle_lives_out_note">A short ad, then your hearts are back.</string>
     <string name="puzzle_lives_out_restart">Restart plot</string>
-    <string name="puzzle_lives_out_dev">DEV \u00B7 Refill hearts (no ad)</string>
+    <string name="puzzle_lives_out_dev" translatable="false">DEV \u00B7 Refill hearts (no ad)</string>
     <string name="puzzle_hint_watch">Get one more hint</string>
 
     <!-- Hints. The deduction engine supplies the facts; these phrase them. -->
@@ -317,45 +317,45 @@
     <string name="settings_about_body">Relic presents modern illustrations in an ancient style. They are inspired by historical work rather than reproductions of it.</string>
 
     <!-- Developer Tools. Debug builds only; see SettingsScreen.kt. -->
-    <string name="settings_debug_section">Debug</string>
-    <string name="settings_developer_tools">Developer Tools</string>
-    <string name="settings_developer_tools_body">Tap to show</string>
-    <string name="settings_reset_progress">Reset all progress</string>
-    <string name="settings_reset_progress_body">Clears every expedition\'s restored plots, saved boards, coins and unlocks. Settings are kept.</string>
-    <string name="settings_grant_coins">Grant 1000 coins</string>
-    <string name="settings_grant_coins_body">Debug builds only. Tops up the purse so the unlock prices can be tried out.</string>
-    <string name="settings_debug_ad_free">Ad-free purchase (simulated)</string>
-    <string name="settings_debug_ad_free_on">Debug builds only. Owned. Tap to take it away and replay the offer.</string>
-    <string name="settings_debug_ad_free_off">Debug builds only. Not owned. Tap to grant it for free.</string>
-    <string name="settings_debug_short_pass">Ad-free pass: 20 seconds left</string>
-    <string name="settings_debug_short_pass_body">Debug builds only. Leaves a 20-second pass, so the time-up prompt can be seen.</string>
-    <string name="settings_reset_progress_dialog_title">Reset all progress?</string>
-    <string name="settings_reset_progress_dialog_body">Every expedition goes back to untouched ground. This cannot be undone.</string>
-    <string name="settings_reset_progress_confirm">Reset everything</string>
-    <string name="settings_reset_progress_cancel">Keep my progress</string>
+    <string name="settings_debug_section" translatable="false">Debug</string>
+    <string name="settings_developer_tools" translatable="false">Developer Tools</string>
+    <string name="settings_developer_tools_body" translatable="false">Tap to show</string>
+    <string name="settings_reset_progress" translatable="false">Reset all progress</string>
+    <string name="settings_reset_progress_body" translatable="false">Clears every expedition\'s restored plots, saved boards, coins and unlocks. Settings are kept.</string>
+    <string name="settings_grant_coins" translatable="false">Grant 1000 coins</string>
+    <string name="settings_grant_coins_body" translatable="false">Debug builds only. Tops up the purse so the unlock prices can be tried out.</string>
+    <string name="settings_debug_ad_free" translatable="false">Ad-free purchase (simulated)</string>
+    <string name="settings_debug_ad_free_on" translatable="false">Debug builds only. Owned. Tap to take it away and replay the offer.</string>
+    <string name="settings_debug_ad_free_off" translatable="false">Debug builds only. Not owned. Tap to grant it for free.</string>
+    <string name="settings_debug_short_pass" translatable="false">Ad-free pass: 20 seconds left</string>
+    <string name="settings_debug_short_pass_body" translatable="false">Debug builds only. Leaves a 20-second pass, so the time-up prompt can be seen.</string>
+    <string name="settings_reset_progress_dialog_title" translatable="false">Reset all progress?</string>
+    <string name="settings_reset_progress_dialog_body" translatable="false">Every expedition goes back to untouched ground. This cannot be undone.</string>
+    <string name="settings_reset_progress_confirm" translatable="false">Reset everything</string>
+    <string name="settings_reset_progress_cancel" translatable="false">Keep my progress</string>
 
-    <string name="settings_debug_progress_header">Per-expedition progress</string>
-    <string name="settings_debug_progress_body">Walk any expedition to any valid state: step its dig, jump it to complete, or force it open or shut.</string>
-    <string name="settings_debug_plots_restored">%1$d / %2$d plots restored</string>
-    <string name="settings_debug_status_locked">Locked</string>
-    <string name="settings_debug_status_unlocked">Unlocked</string>
-    <string name="settings_debug_status_complete">Complete</string>
-    <string name="settings_debug_minus_plot">\u22121 plot</string>
-    <string name="settings_debug_plus_plot">+1 plot</string>
-    <string name="settings_debug_complete_button">Complete</string>
-    <string name="settings_debug_unlock_button">Unlock</string>
-    <string name="settings_debug_lock_button">Lock</string>
+    <string name="settings_debug_progress_header" translatable="false">Per-expedition progress</string>
+    <string name="settings_debug_progress_body" translatable="false">Walk any expedition to any valid state: step its dig, jump it to complete, or force it open or shut.</string>
+    <string name="settings_debug_plots_restored" translatable="false">%1$d / %2$d plots restored</string>
+    <string name="settings_debug_status_locked" translatable="false">Locked</string>
+    <string name="settings_debug_status_unlocked" translatable="false">Unlocked</string>
+    <string name="settings_debug_status_complete" translatable="false">Complete</string>
+    <string name="settings_debug_minus_plot" translatable="false">\u22121 plot</string>
+    <string name="settings_debug_plus_plot" translatable="false">+1 plot</string>
+    <string name="settings_debug_complete_button" translatable="false">Complete</string>
+    <string name="settings_debug_unlock_button" translatable="false">Unlock</string>
+    <string name="settings_debug_lock_button" translatable="false">Lock</string>
 
     <!-- Developer Tools: the pretend app store. -->
-    <string name="settings_debug_update_header">In-app update (mock)</string>
-    <string name="settings_debug_update_body">Debug builds only. Pretends Play has an update, so both banners can be seen. Tap Update on the first banner to play the whole journey.</string>
-    <string name="settings_debug_update_status">Showing: %1$s</string>
-    <string name="settings_debug_update_status_mock">Showing: %1$s (mock)</string>
-    <string name="settings_debug_update_none">Nothing</string>
-    <string name="settings_debug_update_available">Available</string>
-    <string name="settings_debug_update_downloading">Downloading</string>
-    <string name="settings_debug_update_ready">Ready</string>
-    <string name="settings_debug_update_clear">Clear</string>
+    <string name="settings_debug_update_header" translatable="false">In-app update (mock)</string>
+    <string name="settings_debug_update_body" translatable="false">Debug builds only. Pretends Play has an update, so both banners can be seen. Tap Update on the first banner to play the whole journey.</string>
+    <string name="settings_debug_update_status" translatable="false">Showing: %1$s</string>
+    <string name="settings_debug_update_status_mock" translatable="false">Showing: %1$s (mock)</string>
+    <string name="settings_debug_update_none" translatable="false">Nothing</string>
+    <string name="settings_debug_update_available" translatable="false">Available</string>
+    <string name="settings_debug_update_downloading" translatable="false">Downloading</string>
+    <string name="settings_debug_update_ready" translatable="false">Ready</string>
+    <string name="settings_debug_update_clear" translatable="false">Clear</string>
 
     <!-- About screen -->
     <string name="about_title">About</string>
@@ -580,7 +580,7 @@
         <item quantity="other">%1$d ads</item>
     </plurals>
     <string name="adfree_done">Done</string>
-    <string name="adfree_dev_skip_ad">DEV \u00B7 count an ad as watched</string>
+    <string name="adfree_dev_skip_ad" translatable="false">DEV \u00B7 count an ad as watched</string>
     <string name="adfree_pass_full">You\'re at the 3-hour limit. Enjoy the quiet!</string>
     <string name="refill_skip_wait">Skip the wait \u00B7 %1$d coins</string>
     <string name="refill_coins_short">Need %1$d coins (you have %2$d)</string>
@@ -605,30 +605,30 @@
     <string name="coins_stipend_body">Thank you for going ad-free. Claim %1$d coins every day.</string>
     <string name="coins_stipend_claim">Claim %1$d coins</string>
     <string name="coins_stipend_claimed">Claimed. More tomorrow.</string>
-    <string name="daily_dev_label">DEV</string>
-    <string name="daily_dev_close">Close</string>
-    <string name="daily_dev_position">%1$s \u00B7 %2$d of %3$d</string>
-    <string name="daily_dev_preview">%1$s \u00B7 preview, not saved</string>
-    <string name="daily_dev_live">%1$s \u00B7 live dig</string>
-    <string name="daily_dev_section_jump">Jump to</string>
-    <string name="daily_dev_variant_all">All</string>
-    <string name="daily_dev_section_dig">This dig</string>
-    <string name="daily_dev_section_hearts">Hearts</string>
-    <string name="daily_dev_section_hints">Hints</string>
-    <string name="daily_dev_section_finish">Finish</string>
-    <string name="daily_dev_prev">Prev</string>
-    <string name="daily_dev_next">Next</string>
-    <string name="daily_dev_random">Random</string>
-    <string name="daily_dev_reset">Replay</string>
-    <string name="daily_dev_back_to_today">Today</string>
-    <string name="daily_dev_hearts_full">Full</string>
-    <string name="daily_dev_hearts_one">One left</string>
-    <string name="daily_dev_hearts_none">None</string>
-    <string name="daily_dev_hint_add">+1 hint</string>
-    <string name="daily_dev_hint_none">None left</string>
-    <string name="daily_dev_almost">Almost done</string>
-    <string name="daily_dev_solve">Solve</string>
-    <string name="daily_dev_reveal_liar">Reveal false clue</string>
+    <string name="daily_dev_label" translatable="false">DEV</string>
+    <string name="daily_dev_close" translatable="false">Close</string>
+    <string name="daily_dev_position" translatable="false">%1$s \u00B7 %2$d of %3$d</string>
+    <string name="daily_dev_preview" translatable="false">%1$s \u00B7 preview, not saved</string>
+    <string name="daily_dev_live" translatable="false">%1$s \u00B7 live dig</string>
+    <string name="daily_dev_section_jump" translatable="false">Jump to</string>
+    <string name="daily_dev_variant_all" translatable="false">All</string>
+    <string name="daily_dev_section_dig" translatable="false">This dig</string>
+    <string name="daily_dev_section_hearts" translatable="false">Hearts</string>
+    <string name="daily_dev_section_hints" translatable="false">Hints</string>
+    <string name="daily_dev_section_finish" translatable="false">Finish</string>
+    <string name="daily_dev_prev" translatable="false">Prev</string>
+    <string name="daily_dev_next" translatable="false">Next</string>
+    <string name="daily_dev_random" translatable="false">Random</string>
+    <string name="daily_dev_reset" translatable="false">Replay</string>
+    <string name="daily_dev_back_to_today" translatable="false">Today</string>
+    <string name="daily_dev_hearts_full" translatable="false">Full</string>
+    <string name="daily_dev_hearts_one" translatable="false">One left</string>
+    <string name="daily_dev_hearts_none" translatable="false">None</string>
+    <string name="daily_dev_hint_add" translatable="false">+1 hint</string>
+    <string name="daily_dev_hint_none" translatable="false">None left</string>
+    <string name="daily_dev_almost" translatable="false">Almost done</string>
+    <string name="daily_dev_solve" translatable="false">Solve</string>
+    <string name="daily_dev_reveal_liar" translatable="false">Reveal false clue</string>
     <string name="daily_restart">Restart dig</string>
     <string name="daily_restart_title">Restart this dig?</string>
     <string name="daily_restart_confirm">Every mark you have made on this dig is cleared and your hearts are restored.</string>

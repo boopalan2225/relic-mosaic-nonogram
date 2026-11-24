@@ -307,12 +307,22 @@ android {
         // Delivery art is already WebP. Re-compressing it in the APK wastes
         // build time and gains nothing.
         noCompress += "webp"
-        // The app ships one language, but every AndroidX and Play Services
-        // artifact brings its own ~80 translations along. Without this they
-        // are all packaged, for strings nothing in this app can ever show.
+        // Every AndroidX and Play Services artifact brings its own ~80
+        // translations along. Without this they are all packaged, for
+        // strings nothing in this app can ever show. Only the languages the
+        // app itself ships are kept.
         // Add a language here on the same commit that adds its values-xx
         // folder, or the translation will be built and then dropped.
-        localeFilters += "en"
+        // A language-only tag does NOT match a region-qualified folder: "pt"
+        // keeps values-pt but silently drops values-pt-rBR. So Brazilian
+        // Portuguese and Simplified Chinese are listed with their region,
+        // in resource-config syntax, exactly like the folder name.
+        // Indonesian is listed as both "id" and "in": Android's legacy code
+        // is "in" and the res folder is values-in.
+        localeFilters += listOf(
+            "en", "hi", "es", "pt", "pt-rBR", "id", "in", "fr", "de",
+            "ja", "ko", "ru", "tr", "ar", "th", "vi", "zh-rCN",
+        )
     }
 
     lint {
