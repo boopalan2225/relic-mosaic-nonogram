@@ -127,11 +127,65 @@ fun com.android.build.api.dsl.VariantDimension.applyAdIds(ids: AdIds) {
     buildConfigField("String", "ADMOB_REWARDED_ID", "\"${ids.rewarded}\"")
 }
 
+// --- Release signing ----------------------------------------------------
+// The upload keystore and its passwords are the only genuine secrets this
+// build has. Lose them and you can never update this listing again; leak
+// them and somebody else can. So they live nowhere in git: *.jks and
+// keystore.properties are both ignored, and keystore.properties.template
+// is the only tracked trace of them.
+//
+// Resolution order, first hit wins:
+//
+//   1. Environment -- RELIC_KEYSTORE_FILE and friends. What CI injects.
+//   2. /keystore.properties -- a local, ignored file. See the template.
+//   3. Nothing. The release build then comes out UNSIGNED, which fails
+//      loudly at install time. The outcome worth engineering against is a
+//      "successful" release quietly signed with the debug key: that
+//      artifact looks fine right up until Play rejects it.
+class SigningSecrets(
+    val storeFile: File,
+    val storePassword: String,
+    val keyAlias: String,
+    val keyPassword: String,
+)
+
+/** The four values from [read], or null when the first one is absent. */
+fun signingSecrets(source: String, read: (String) -> String?): SigningSecrets? {
+    val path = read("RELIC_KEYSTORE_FILE") ?: return null
+    fun required(key: String): String = requireNotNull(read(key)) {
+        "$source supplies RELIC_KEYSTORE_FILE but not $key. All four are needed."
+    }
+    return SigningSecrets(
+        storeFile = rootProject.file(path),
+        storePassword = required("RELIC_KEYSTORE_PASSWORD"),
+        keyAlias = required("RELIC_KEY_ALIAS"),
+        keyPassword = required("RELIC_KEY_PASSWORD"),
+    )
+}
+
+val releaseSigning: SigningSecrets? = signingSecrets("The environment") { name ->
+    providers.environmentVariable(name).orNull?.takeIf(String::isNotBlank)
+} ?: providers
+    .fileContents(rootProject.layout.projectDirectory.file("keystore.properties"))
+    .asText
+    .orNull
+    ?.let { text ->
+        val props = Properties().apply { load(text.reader()) }
+        signingSecrets("keystore.properties") { name ->
+            props.getProperty(name)?.trim()?.takeIf(String::isNotEmpty)
+        }
+    }
+
 android {
     namespace = "com.clevercorner.relic"
     compileSdk {
+        // 37.1, not 37.0: the Compose BOM's foundation, animation and
+        // ui-tooling artifacts declare it as their minimum compile target.
+        // Compiling against a newer API says nothing about which devices can
+        // install the app -- that is minSdk -- nor which runtime behaviours
+        // it opts into, which is targetSdk. Both are unchanged.
         version = release(37) {
-            minorApiLevel = 0
+            minorApiLevel = 1
         }
     }
 
@@ -149,6 +203,26 @@ android {
         // Every build starts on Google's published TEST ads. Only `release`
         // switches to Relic's real ones, below.
         applyAdIds(AdIds.Test)
+    }
+
+    signingConfigs {
+        // Created only when the secrets resolved. A missing keystore leaves
+        // `release` with no signing config at all, which is the loud
+        // failure the comment above argues for.
+        releaseSigning?.let { secrets ->
+            create("release") {
+                storeFile = secrets.storeFile
+                storePassword = secrets.storePassword
+                keyAlias = secrets.keyAlias
+                keyPassword = secrets.keyPassword
+                // minSdk is 26, so every device that can install this app
+                // verifies v2 or better. v1 is JAR signing: slower to
+                // verify, and the scheme the Janus-class attacks target.
+                enableV1Signing = false
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
     }
 
     buildTypes {
@@ -170,6 +244,8 @@ android {
             }
         }
         release {
+            // Unsigned when the keystore is absent -- see `releaseSigning`.
+            signingConfig = signingConfigs.findByName("release")
             // The one and only build type that serves real ads. Debug and
             // benchmark installs are the ones that end up on a developer's
             // own phone, where a stray tap on a live ad is an invalid-traffic
@@ -305,7 +381,7 @@ dependencies {
     // map takes 150 ms" becomes "this composable takes 40 of them". It adds
     // a trace section per composable, which is its own cost, so it ships in
     // the measurement build only -- never in release.
-    "benchmarkImplementation"("androidx.compose.runtime:runtime-tracing:1.0.0-beta01")
+    "benchmarkImplementation"(libs.androidx.compose.runtime.tracing)
     testImplementation(libs.junit)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)

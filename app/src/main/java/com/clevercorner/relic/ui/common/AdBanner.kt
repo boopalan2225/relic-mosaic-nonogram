@@ -135,13 +135,20 @@ fun AdBanner(
  * exists on every API level we support. An earlier version asked
  * `WindowManager.currentWindowMetrics` for the same number; that is API 30+
  * and would have thrown `NoSuchMethodError` on Android 8 to 10.
+ *
+ * `getLarge…` and not `getCurrentOrientation…`: ads SDK 25 deprecated the
+ * whole non-large anchored adaptive family. The large sizes are taller, so
+ * the banner now occupies more of the screen -- which costs nothing to
+ * follow here, because the reserved slot is measured from this same AdSize
+ * rather than from a constant. If that height ever crowds the board, this
+ * one call is the knob.
  */
 @Composable
 internal fun rememberAdaptiveAdSize(): AdSize {
     val context = LocalContext.current
     val widthDp = LocalConfiguration.current.screenWidthDp
     return remember(widthDp, context) {
-        AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(context, widthDp)
+        AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, widthDp)
     }
 }
 

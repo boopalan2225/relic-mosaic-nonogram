@@ -13,6 +13,7 @@ import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
+import com.google.android.gms.ads.AgeRestrictedTreatment
 import com.google.android.gms.ads.RequestConfiguration
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.Dispatchers
@@ -172,12 +173,17 @@ private object AdsSdk {
             RequestConfiguration.Builder()
                 // Relic is a general-audience puzzle game, not a children's
                 // app, and saying otherwise to Google is a legal statement
-                // rather than a setting. Declared explicitly all the same:
-                // the default is "unspecified", which leaves the question
-                // open on the Data Safety form.
-                .setTagForChildDirectedTreatment(
-                    RequestConfiguration.TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE
-                )
+                // rather than a setting.
+                //
+                // Ads SDK 25 replaced the two separate int flags
+                // (setTagForChildDirectedTreatment / setTagForUnderAgeOfConsent)
+                // with this one enum, and in doing so dropped the ability to
+                // say "explicitly not child-directed": the only values are
+                // UNSPECIFIED, CHILD and TEEN. UNSPECIFIED is what the old
+                // TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE now maps to. The
+                // declaration that matters legally is the one on the Play
+                // Data Safety form, not this call.
+                .setAgeRestrictedTreatment(AgeRestrictedTreatment.UNSPECIFIED)
                 // Teen. A mosaic puzzle about museum artefacts should not
                 // be serving gambling or dating creatives next to a player
                 // restoring a Roman floor. Costs some fill; worth it.

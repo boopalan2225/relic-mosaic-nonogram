@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Who the app is willing to talk to, and how.
+
+  Two rules, both of which Android would otherwise get wrong for us.
+
+  1. cleartextTrafficPermitted="false"
+     Plain HTTP is refused. Android already defaults to this for apps
+     targeting API 28+, but on API 26 and 27 devices that default is read
+     at runtime and comes out true. minSdk is 26, so those devices exist,
+     and this file is the only thing that covers them. Nothing in this app
+     requests an http:// URL today; the rule is here so nothing ever starts.
+
+  2. trust-anchors: system only.
+     The real reason this file exists. User-installed CAs have not been
+     trusted by default since API 24, but naming any trust anchor at all
+     means naming them explicitly, and writing "system" records the intent:
+     an mitmproxy certificate installed on a device cannot read the ad and
+     analytics traffic, so it cannot be used to forge the response behind an
+     ad reward or a Firebase Remote Config value.
+
+  The debug-overrides block puts user CAs back for debuggable builds only.
+  The platform ignores that block entirely in a release APK, so inspecting
+  ad traffic on a dev build stays possible without weakening what ships.
+
+  If AdMob fill ever drops on API 26 and 27 specifically, suspect rule 1: a
+  third-party creative served over http:// now fails instead of loading.
+  That is the trade this file makes, and it is the right way round.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+    <debug-overrides>
+        <trust-anchors>
+            <certificates src="system" />
+            <certificates src="user" />
+        </trust-anchors>
+    </debug-overrides>
+</network-security-config>

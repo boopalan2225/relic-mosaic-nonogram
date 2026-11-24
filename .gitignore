@@ -9,6 +9,17 @@
 .externalNativeBuild
 .cxx
 local.properties
+# --- Signing and secrets -----------------------------------------------
+# The upload key and anything that unlocks it. keystore.properties.template
+# is tracked and is the only one of these that should ever be.
+*.jks
+*.keystore
+*.p12
+*.pfx
+keystore.properties
+# Play Console service accounts (publishing API) and Google Cloud keys.
+*-service-account*.json
+service-account*.json
 # --- OS ----------------------------------------------------------------
 .DS_Store
 # --- Logs and build dumps ----------------------------------------------

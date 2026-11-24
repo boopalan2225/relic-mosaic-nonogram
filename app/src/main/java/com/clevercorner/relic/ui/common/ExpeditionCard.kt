@@ -177,7 +177,9 @@ fun ExpeditionCard(
                     ) {
                         CoinGlyph(colors.gold, size = 14.dp)
                         Text(
-                            text = stringResource(R.string.expedition_price_tag, unlockCost ?: 0),
+                            // `forSale` already established unlockCost is
+                            // not null, and the compiler now knows it too.
+                            text = stringResource(R.string.expedition_price_tag, unlockCost),
                             style = MaterialTheme.typography.labelMedium,
                             fontWeight = FontWeight.Bold,
                             color = colors.textPrimary,
