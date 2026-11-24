@@ -69,7 +69,7 @@ import com.clevercorner.relic.data.art.ChromeAssets
 import com.clevercorner.relic.data.art.LocalChromeCache
 import com.clevercorner.relic.data.save.Preferences
 import com.clevercorner.relic.ui.common.AdBanner
-import com.clevercorner.relic.ui.common.rememberAdBannerHeight
+import com.clevercorner.relic.ui.common.AdBannerHeight
 import com.clevercorner.relic.ui.common.LocalAdsEnabled
 import com.clevercorner.relic.ui.adfree.LocalAdFreeUpsell
 import com.clevercorner.relic.ui.common.LocalAmbientMotionAllowed
@@ -662,9 +662,9 @@ private fun RelicNavGraph(
             // treated as ad-free so Home never flashes a banner on launch.
             val showsAd = currentRoute != null && currentRoute !in AdFreeRoutes
             // The rail is as tall as the ad that will land in it. Both come
-            // from one source (see rememberAdBannerHeight), so an adaptive
-            // banner on a tablet is not clipped by a phone-sized constant.
-            val slotHeight = rememberAdBannerHeight() + AdSlotPadding
+            // from one source (see AdBannerHeight), so a
+            // banner can never be clipped by a stale constant.
+            val slotHeight = AdBannerHeight + AdSlotPadding
             val fade by animateFloatAsState(
                 targetValue = if (showsAd) 1f else 0f,
                 animationSpec = if (animate) tween(ScreenTransitions.DurationMillis) else snap(),
@@ -770,7 +770,7 @@ private fun NavGraphBuilder.screen(
     // the current route, so it travels with the screen and cannot change
     // under one that is still sliding.
     val railBelow = LocalAdsEnabled.current && route !in AdFreeRoutes
-    val railHeight = rememberAdBannerHeight() + AdSlotPadding
+    val railHeight = AdBannerHeight + AdSlotPadding
     val railReserve = if (railBelow) {
         Modifier.windowInsetsPadding(WindowInsets.navigationBars).padding(bottom = railHeight)
     } else {

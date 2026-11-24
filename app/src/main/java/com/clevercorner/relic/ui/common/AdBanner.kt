@@ -1,13 +1,10 @@
 package com.clevercorner.relic.ui.common
 
-import android.content.Context
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -33,18 +30,15 @@ import com.google.android.gms.ads.LoadAdError
  * reveal. [com.clevercorner.relic.ui.RelicNavHost] still owns both of those
  * rules; this composable only renders whatever the SDK gives it.
  *
- * ## Anchored adaptive, not 320x50
+ * ## Standard banner, on purpose
  *
- * The slot used to be a fixed `AdSize.BANNER`: 320dp wide whatever the
- * device, which on anything wider than a 2014 phone is a postage stamp in a
- * gutter. An anchored adaptive banner asks for the full available width and
- * an SDK-chosen height for that width, which Google's own demand prefers --
- * the same impression is simply worth more. It is also the format AdMob
- * recommends and the one most mediation partners bid hardest on.
+ * A fixed `AdSize.BANNER` (320x50). The large anchored adaptive family is
+ * 90dp+ tall and, on a puzzle screen, eats room the board needs; a standard
+ * banner is the size players expect and the one that leaves the game alone.
  *
- * The height comes from the SDK rather than a constant, so the reserved box
- * is exactly as tall as the ad that will land in it: no gap, no clipping,
- * no layout shift when the creative arrives.
+ * The size is one constant, [AdBannerSize], shared with the rail that
+ * reserves the space, so the slot and the ad cannot disagree: no gap, no
+ * clipping, no layout shift when the creative arrives.
  *
  * ## Paused with the app
  *
@@ -72,11 +66,10 @@ fun AdBanner(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val adSize = rememberAdaptiveAdSize()
 
-    val adView = remember(adSize) {
+    val adView = remember(context) {
         AdView(context).apply {
-            setAdSize(adSize)
+            setAdSize(AdBannerSize)
             adUnitId = BuildConfig.ADMOB_BANNER_ID
             adListener = object : AdListener() {
                 override fun onAdFailedToLoad(error: LoadAdError) {
@@ -113,47 +106,19 @@ fun AdBanner(
     }
 
     AndroidView(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(adSize.height.dp),
+        modifier = modifier.size(AdBannerSize.width.dp, AdBannerSize.height.dp),
         factory = { adView },
         onRelease = { it.destroy() },
     )
 }
 
 /**
- * The anchored adaptive size for this window, recomputed when the window
- * changes so a rotation or an unfolded device re-asks for the size that now
- * fits.
- *
- * Shared with the rail that reserves the space, which is the point: the
- * slot and the ad are sized from one source, so there is no constant to
- * keep in step and no gap or clipping when they disagree.
- *
- * The width is `Configuration.screenWidthDp`, which is the width of *this
- * window* (so split-screen and freeform get the width they really have) and
- * exists on every API level we support. An earlier version asked
- * `WindowManager.currentWindowMetrics` for the same number; that is API 30+
- * and would have thrown `NoSuchMethodError` on Android 8 to 10.
- *
- * `getLarge…` and not `getCurrentOrientation…`: ads SDK 25 deprecated the
- * whole non-large anchored adaptive family. The large sizes are taller, so
- * the banner now occupies more of the screen -- which costs nothing to
- * follow here, because the reserved slot is measured from this same AdSize
- * rather than from a constant. If that height ever crowds the board, this
- * one call is the knob.
+ * The one banner size, standard 320x50. `AdSize.BANNER` is not part of the
+ * family ads SDK 25 deprecated, so there is nothing to migrate here.
  */
-@Composable
-internal fun rememberAdaptiveAdSize(): AdSize {
-    val context = LocalContext.current
-    val widthDp = LocalConfiguration.current.screenWidthDp
-    return remember(widthDp, context) {
-        AdSize.getLargeAnchoredAdaptiveBannerAdSize(context, widthDp)
-    }
-}
+internal val AdBannerSize: AdSize = AdSize.BANNER
 
 /** The height to reserve for the banner, before any padding around it. */
-@Composable
-fun rememberAdBannerHeight(): Dp = rememberAdaptiveAdSize().height.dp
+val AdBannerHeight: Dp = AdBannerSize.height.dp
 
 private const val TAG = "AdBanner"
