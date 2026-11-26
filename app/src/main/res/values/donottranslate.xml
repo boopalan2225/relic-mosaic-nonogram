@@ -16,5 +16,5 @@
 
     Find every key that still needs swapping:  grep -rn "RELEASE-KEYS" app/
     -->
-    <string name="game_services_app_id" translatable="false">000000000000</string>
+    <string name="game_services_app_id" translatable="false">882895909028</string>
 </resources>
