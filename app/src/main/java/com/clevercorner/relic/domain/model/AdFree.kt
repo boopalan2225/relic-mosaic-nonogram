@@ -120,7 +120,7 @@ object AdFreePerks {
      * in a release build: real prices come from Play, per country.
      * Kept small on purpose: the purchase is a thank-you bonus, not the business.
      */
-    const val PlaceholderPrice = "$2.99"
+    const val PlaceholderPrice = "$4.99"
 
     /** The wait an ad-free player sits through to refill hearts, in place of an ad. */
     const val HeartsRefillWaitSeconds = 15

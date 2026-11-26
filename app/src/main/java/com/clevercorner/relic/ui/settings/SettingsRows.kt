@@ -198,13 +198,19 @@ fun ToggleRow(
  * the box owns the gesture and the `Role.Switch` semantics.
  */
 @Composable
-internal fun SettingsSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit, accentColor: Color) {
+internal fun SettingsSwitch(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    accentColor: Color,
+    enabled: Boolean = true,
+) {
     val colors = RelicTheme.colors
     Box(
         modifier = Modifier
             .size(width = SwitchTouchWidth, height = SwitchTouchHeight)
             .toggleable(
                 value = checked,
+                enabled = enabled,
                 onValueChange = onCheckedChange,
                 role = Role.Switch,
                 interactionSource = remember { MutableInteractionSource() },
@@ -215,6 +221,7 @@ internal fun SettingsSwitch(checked: Boolean, onCheckedChange: (Boolean) -> Unit
         Switch(
             checked = checked,
             onCheckedChange = null,
+            enabled = enabled,
             thumbContent = if (checked) {
                 { CheckGlyph(tint = accentColor, size = 12.dp) }
             } else {

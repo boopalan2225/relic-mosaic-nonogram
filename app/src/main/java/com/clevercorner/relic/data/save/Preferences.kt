@@ -37,13 +37,13 @@ internal fun GameSaveDto.toPreferences(now: ClockReading): Preferences {
     val passActive = passDeadline().isActive(now)
     return Preferences(
         themeMode = runCatching { ThemeMode.valueOf(themeMode) }.getOrDefault(ThemeMode.SYSTEM),
-        // Two ways to have no banner: own the purchase and switch ads off, or
+        // Two ways to have no banner: own the purchase (always ad-free) or
         // have pass time banked. Nobody else can. This is the single place the
         // rule lives, so an old save with the switch off, or a tampered one,
         // simply shows ads. Evaluated when the save changes, so the moment time
         // runs out is a write -- see `AdFreeRepository.settleExpired` -- and
         // not something this function can notice by itself.
-        adsEnabled = if (adFreeOwned) adsEnabled else !passActive,
+        adsEnabled = if (adFreeOwned) false else !passActive,
         adFreeOwned = adFreeOwned,
         passActive = passActive,
         soundEnabled = soundEnabled,

@@ -381,15 +381,12 @@ private fun RelicNavGraph(
                     adsEnabled = preferences.adsEnabled,
                     adFreeOwned = preferences.adFreeOwned,
                     adFreePassSecondsLeft = upsell?.passSecondsLeft ?: 0,
-                    onAdFreeChange = { on ->
-                        // The switch is the owner's. Anyone else -- asking for
-                        // ad-free, or for ads back during banked time -- is shown
-                        // the options instead of a flip that would do nothing,
+                    onAdFreeChange = { _ ->
+                        // The switch is locked on for owners. Anyone else -- asking
+                        // for ad-free, or for ads back during banked time -- is
+                        // shown the options instead of a flip that would do nothing,
                         // and the switch stays where it was.
-                        if (preferences.adFreeOwned) {
-                            scope.launch { container.saves.setAdsEnabled(!on) }
-                            analytics.log(Events.settingChanged("ads", !on))
-                        } else {
+                        if (!preferences.adFreeOwned) {
                             upsell?.open(SettingsUpsellOrigin)
                         }
                     },

@@ -338,6 +338,7 @@ internal fun DailyCelebration(
         onSecondary = onCalendar,
         animate = animate,
         hapticsEnabled = hapticsEnabled,
+        alwaysShowInterstitial = animate,
         bonus = {
             CelebrationBonusAd(
                 available = bonusAdAvailable,

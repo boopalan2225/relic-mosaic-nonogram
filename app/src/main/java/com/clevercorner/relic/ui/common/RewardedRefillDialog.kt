@@ -12,6 +12,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -100,12 +105,22 @@ fun RewardedRefillDialog(
     val upsell = LocalAdFreeUpsell.current
     val wallet = LocalWallet.current
     val offer = controller.offer
-    // Only a paying owner skips the ad. Someone with ad-free *time* earned it
-    // by watching ads, and still sees the ad here: refills are the most
-    // valuable ad we show, and the time they banked was for banners and
-    // between-level videos, not for these.
-    val adFree = upsell?.owned == true
+    // Both a paying owner and a player with active ad-free pass time get the
+    // short wait (or coin skip). Pass holders may also choose to watch an ad
+    // immediately instead of waiting; paying owners never see ads.
+    val owned = upsell?.owned == true
+    val passActive = !owned && (upsell?.passSecondsLeft ?: 0) > 0
+    val adFree = owned || passActive
     val waitLeft = if (adFree) rememberRefillCountdown(adFreeWaitSeconds) else 0
+    val currentOnGranted by rememberUpdatedState(onGranted)
+    var awaitingUpgradeRefill by remember { mutableStateOf(false) }
+    val paywallOpen = upsell?.isOpen == true
+    LaunchedEffect(awaitingUpgradeRefill, paywallOpen, adFree) {
+        if (awaitingUpgradeRefill && !paywallOpen) {
+            awaitingUpgradeRefill = false
+            if (adFree) currentOnGranted()
+        }
+    }
     LaunchedEffect(placement) { controller.promptShown(placement) }
 
     RelicDialog(
@@ -150,6 +165,14 @@ fun RewardedRefillDialog(
                 if (waitLeft > 0) SkipWaitOption(wallet, skipWaitCost, coinSource, onGranted)
             }
         }
+        // Pass holders can skip the wait by watching an ad immediately; paying
+        // owners never see ads (supports offline play).
+        if (passActive && waitLeft > 0 && offer == AdOffer.READY) {
+            DialogSecondaryButton(
+                label = watchLabel,
+                onClick = { controller.show(placement, onGranted) },
+            )
+        }
         // Debug builds only, and only for dialogs that opt in: the reward
         // with no ad and no restart, so a developer can keep playing a board
         // without sitting through an ad each time the hearts run out.
@@ -160,7 +183,10 @@ fun RewardedRefillDialog(
         if (!adFree && upsell != null) {
             DialogSecondaryButton(
                 label = stringResource(R.string.adfree_link),
-                onClick = { upsell.open(placement.reportingName) },
+                onClick = {
+                    awaitingUpgradeRefill = true
+                    upsell.open(placement.reportingName)
+                },
                 color = RelicTheme.colors.gold,
             )
         }

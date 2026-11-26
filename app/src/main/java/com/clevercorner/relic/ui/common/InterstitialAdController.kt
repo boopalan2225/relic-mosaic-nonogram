@@ -131,11 +131,11 @@ class InterstitialAdController internal constructor(
     }
 
     /**
-     * Shows the ad if one is due and ready, then runs [then] -- the thing the
-     * player was already doing, such as leaving the finish screen. Runs
-     * [then] exactly once, however this goes.
+     * Shows the ad if one is due (or [force] is true) and ready, then runs
+     * [then] -- the thing the player was already doing, such as leaving the
+     * finish screen. Runs [then] exactly once, however this goes.
      */
-    fun showIfDue(then: () -> Unit) {
+    fun showIfDue(force: Boolean = false, then: () -> Unit) {
         val ad = loadedAd
         val activity = context.findActivity()
         if (busy || !enabled || ad == null || activity == null) {
@@ -147,7 +147,7 @@ class InterstitialAdController internal constructor(
         scope.launch {
             // Decided only now, not when the level was cleared, so a rewarded
             // ad watched in between still counts towards the breather.
-            if (!pacer.isDue() || reviewPending()) {
+            if ((!force && !pacer.isDue()) || reviewPending()) {
                 busy = false
                 then()
                 return@launch
@@ -192,11 +192,11 @@ class InterstitialAdController internal constructor(
  * runs `then`, so a preview or a screen outside [ProvideInterstitialAds]
  * degrades to "no ad" instead of crashing.
  */
-val LocalInterstitialAds = staticCompositionLocalOf<InterstitialShower> { InterstitialShower { it() } }
+val LocalInterstitialAds = staticCompositionLocalOf<InterstitialShower> { InterstitialShower { _, then -> then() } }
 
 /** What the finish screen needs from the ad: the one method, so a fake is one line. */
 fun interface InterstitialShower {
-    fun showIfDue(then: () -> Unit)
+    fun showIfDue(force: Boolean, then: () -> Unit)
 }
 
 /** Owns the app's interstitial controller and keeps it stocked. See [KeepAdStocked]. */
@@ -225,7 +225,7 @@ fun ProvideInterstitialAds(
     )
 
     CompositionLocalProvider(
-        LocalInterstitialAds provides InterstitialShower(controller::showIfDue),
+        LocalInterstitialAds provides InterstitialShower { force, then -> controller.showIfDue(force, then) },
         // The same switch gates the banner, so it is provided here too: one
         // "automatic ads are on" answer for both.
         LocalAdsEnabled provides enabled,

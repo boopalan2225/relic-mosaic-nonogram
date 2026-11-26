@@ -98,6 +98,7 @@ fun CompletionCelebration(
     onSecondary: () -> Unit = {},
     animate: Boolean = true,
     hapticsEnabled: Boolean = true,
+    alwaysShowInterstitial: Boolean = false,
     /**
      * An optional offer shown above the leave buttons, such as
      * [CelebrationBonusAd]. Unlike the buttons it does **not** go through the
@@ -232,7 +233,7 @@ fun CompletionCelebration(
                 }
                 PrimaryActionPill(
                     label = primaryLabel,
-                    onClick = { interstitials.showIfDue(onPrimary) },
+                    onClick = { interstitials.showIfDue(alwaysShowInterstitial, onPrimary) },
                     modifier = Modifier.fillMaxWidth().widthIn(max = ButtonMaxWidth),
                     enabled = awake,
                     pulsing = false,
@@ -240,7 +241,10 @@ fun CompletionCelebration(
                     fill = PillFill.ACTION,
                 )
                 if (secondaryLabel != null) {
-                    TextButton(onClick = { interstitials.showIfDue(onSecondary) }, enabled = awake) {
+                    TextButton(
+                        onClick = { interstitials.showIfDue(alwaysShowInterstitial, onSecondary) },
+                        enabled = awake,
+                    ) {
                         Text(secondaryLabel, color = colors.gold, fontWeight = FontWeight.SemiBold)
                     }
                 }

@@ -89,9 +89,10 @@ fun AdFreeCard(
                 )
             }
             SettingsSwitch(
-                checked = !adsEnabled,
+                checked = owned || !adsEnabled,
                 onCheckedChange = onAdFreeChange,
                 accentColor = colors.gold,
+                enabled = !owned,
             )
         }
     }
