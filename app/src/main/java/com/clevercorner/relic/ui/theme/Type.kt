@@ -115,7 +115,7 @@ val RelicType = RelicTypography(
     actionLabel = TextStyle(
         fontFamily = Serif,
         fontWeight = FontWeight.Bold,
-        fontSize = 18.sp,
+        fontSize = 16.sp,
         lineHeight = 22.sp,
         letterSpacing = 0.2.sp,
     ),
