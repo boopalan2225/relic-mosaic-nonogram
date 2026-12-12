@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">हमारी अन्य रचनाएँ</string>
+    <string name="studio_apps_open_description">Google Play पर %1$s खुलता है।</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: टैप करें और हल करें</string>
+    <string name="studio_arrow_escape_pitch">किसी तीर पर टैप करें और वह बोर्ड से उड़कर बाहर निकल जाता है। सीधी ग्रिड हों या घुमावदार मोड़, हर बार एक संतुष्टि देने वाला बचाव।</string>
+
+</resources>

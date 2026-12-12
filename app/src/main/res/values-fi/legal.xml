@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Päivitetty viimeksi 23. marraskuuta 2026</string>
+    <string name="legal_footer">Kiitos, että luit pienen präntin. Lähes kukaan ei tee niin. Mene nyt kaivamaan jotain esiin.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TIETOSUOJAKÄYTÄNTÖ                                                    -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Lyhyt versio</string>
+    <string name="privacy_short_body">Relic on pulmapeli, ei tietojenimuri.\n\nEdistymisesi pysyy puhelimessasi. Pelissä ei ole tiliä eikä rekisteröitymistä, emmekä koskaan kysy nimeäsi, sähköpostiosoitettasi, puhelinnumeroasi, yhteystietojasi, valokuviasi, kameraasi, mikrofonia tai sijaintiasi.\n\nKäytämme kuitenkin Googlen palveluja mainosten näyttämiseen, kaatumisten havaitsemiseen ja sen selvittämiseen, mitkä pulmat ovat liian vaikeita. Tarkemmat tiedot ovat alla, eikä arkeologian tutkintoa tarvita.</string>
+
+    <string name="privacy_who_title">Keitä olemme</string>
+    <string name="privacy_who_body">Relicin on tehnyt Clever Corner (\"me\"). Tämä tietosuojakäytäntö koskee vain Androidille julkaistua Relic-sovellusta eikä mitään muuta.\n\nKun tekstissä puhutaan \"sinusta\", sillä tarkoitetaan puhelinta ja sivellintä pitelevää henkilöä.</string>
+
+    <string name="privacy_device_title">Mitä puhelimessasi säilytetään</string>
+    <string name="privacy_device_body">Relic tallentaa tallennustiedoston sovelluksen yksityiseen tallennustilaan. Se sisältää seuraavat tiedot:\n\n\u2022 Mitkä lohkot olet entisöinyt ja mitkä tutkimusretket ovat avattuina\n\u2022 Kolikkosi, sydämesi ja vihjeesi\n\u2022 Päivittäisen kaivauksen putkesi ja kalenterisi\n\u2022 Mainoksettoman tilasi ja jäljellä olevan mainoksettoman ajan\n\u2022 Asetuksesi, kuten teeman ja muistutukset\n\u2022 Milloin pelasit viimeksi, jotta muistutukset tietävät pysyä hiljaa\n\u2022 Onko sinulta jo kysytty ilmoituksista tai arvostelusta\n\nTätä tiedostoa ei lähetetä meille. Emme koskaan näe sitä.\n\nJos Android-varmuuskopiointi on päällä laitteellasi, Android saattaa kopioida tiedoston Google-tilillesi, jotta uusi puhelin voi jatkaa siitä, mihin jäit. Tätä kopiota käsittelee Google omien ehtojensa mukaisesti.</string>
+
+    <string name="privacy_collect_title">Käyttö- ja kaatumisraportit</string>
+    <string name="privacy_collect_body">Käytämme Google Firebasea ymmärtääksemme, miten Reliciä pelataan, ja korjataksemme sen, jos se menee rikki.\n\nFirebase Analytics tallentaa nimettömiä tapahtumia, kuten:\n\n\u2022 Mitä näkymiä avataan\n\u2022 Aloitetut ja ratkaistut pulmat, niihin kulunut aika, tehdyt virheet sekä käytetyt sydämet ja vihjeet\n\u2022 Ansaitut ja käytetyt kolikot\n\u2022 Näytettiinkö tai katsottiinko mainos\n\u2022 Valitsemasi asetukset, kuten teema tai mainokset päällä tai pois, sekä omistatko mainoksettoman version\n\nFirebase Crashlytics tallentaa kaatumisraportin, kun sovellus kaatuu: mitä sovellus oli tekemässä, laitemallisi, Android-versiosi ja sovellusversiosi.\n\nNämä raportit on yhdistetty satunnaiseen tunnisteeseen, jonka Firebase luo sovellukselle laitteessasi, ei koskaan nimeesi tai sähköpostiisi. Käytämme niitä vikojen korjaamiseen ja pulmien tekemiseen reilummiksi.\n\nRelicissä ei ole sovelluksen sisäistä kytkintä analytiikalle. Jos et halua osallistua, tapa poistua on poistaa sovelluksen asennus.</string>
+
+    <string name="privacy_ads_title">Mainokset</string>
+    <string name="privacy_ads_body">Relic on ilmainen mainosten ansiosta. Käytämme Google AdMobia kartta- ja pulmanäkymien banneriin, tasojen väliseen videoon sekä valinnaisiin videoihin, joita voit katsoa palkintoja vastaan.\n\nMainosten näyttämiseksi ja mittaamiseksi AdMob voi kerätä laitteesi mainostunnuksen, IP-osoitteen (ja sen osoittaman likimääräisen sijainnin), laite- ja Android-tietoja sekä tietoja siitä, miten toimit mainosten kanssa. Mainokset voivat olla personoituja, ellet rajoita sitä. Emme hallitse tai saa näitä tietoja. Googlen käytännöt kuvaavat tätä.\n\nKun käytössäsi on mainokseton tila, Relic ei näytä mainoksia.\n\nHallitaksesi asetuksia avaa Androidin Asetukset, sitten Google ja sen jälkeen Mainokset. Siellä voit nollata mainostunnuksesi tai poistaa personoidut mainokset käytöstä.</string>
+
+    <string name="privacy_google_title">Google Play -palvelut</string>
+    <string name="privacy_google_body">Sovellukseen on rakennettu muutamia Google Play -ominaisuuksia. Google ylläpitää niitä, ja Googlen tietosuojakäytäntö koskee niiden keräämiä tietoja.\n\n\u2022 Play Games: kirjautuminen on valinnaista ja tapahtuu vain, jos valitset sen. Google näyttää ensin oman suostumusnäkymänsä.\n\u2022 Play Billing: kertaluonteinen mainokseton ostos tehdään Google Playn kautta. Maksutietosi menevät Googlelle. Emme koskaan näe korttisi numeroa.\n\u2022 Play-sovelluksen sisäinen arvostelu ja päivitys: Google näyttää omat ikkunansa, joissa pyydetään arviota tai tarjotaan uutta versiota.</string>
+
+    <string name="privacy_reminders_title">Muistutukset</string>
+    <string name="privacy_reminders_body">Kaivausmuistutukset ovat ilmoituksia, jotka puhelimesi luo itse. Niiden taustalla ei ole palvelinta eikä push-palvelua, eikä mitään tietoa sinusta lähetetä minnekään niiden tuottamiseksi.\n\nRelic asettaa puhelimeesi yhden hiljaisen herätyksen, ja kun se laukeaa, sovellus tarkistaa tallennustiedostosi ja päättää, kannattaako muistutus lähettää. Enintään yksi muistutus ilmestyy päivässä, ja ne loppuvat kokonaan, jos et palaa.\n\nAndroid 13:ssa ja uudemmissa Relic pyytää lupaa kerran. Voit laittaa muistutukset pois päältä milloin tahansa Asetusten Kaivausmuistutukset-kytkimellä tai Androidin ilmoitusasetuksista.</string>
+
+    <string name="privacy_creations_title">Muut luomuksemme</string>
+    <string name="privacy_creations_body">Asetukset listaa muut sovelluksemme. Jotta luettelo pysyy ajan tasalla ilman sovelluspäivitystä, Relic pyytää sen Firebase Remote Configilta, kun avaat sovelluksen. Kyseessä on tavallinen verkkopyyntö: Google vastaanottaa IP-osoitteesi, edellä kuvatun satunnaisen Firebase-tunnisteen ja perustiedot laitteesta. Mitään siitä, miten pelaat, ei lähetetä sen mukana.\n\nKuvakkeet ladataan kyseisessä luettelossa olevasta verkko-osoitteesta, joten niitä isännöivä palvelin näkee myös IP-osoitteesi, kuten mikä tahansa verkkosivusto. Sovelluksen napauttaminen avaa sen sivun Google Playssa. Emme näe, mitä teet siellä.</string>
+
+    <string name="privacy_permissions_title">Luvat, joita Relic pyytää</string>
+    <string name="privacy_permissions_body">\u2022 Internet ja verkon tila: mainosten lataamiseen ja edellä mainittujen raporttien lähettämiseen sekä katkoksen erottamiseen epäonnistuneesta pyynnöstä\n\u2022 Ilmoitukset: kaivausmuistutuksia varten, vain jos sallit ne\n\u2022 Suorita käynnistyksessä: jotta yksi odottava muistutuksesi säilyy puhelimen uudelleenkäynnistyksen yli\n\u2022 Värinä: sormen alla tuntuvaa napautusta ja valmiin rivin tömähdystä varten\n\nSiinä koko lista. Ei sijaintia, ei yhteystietoja, ei tallennustilaa, ei kameraa, ei mikrofonia.</string>
+
+    <string name="privacy_never_title">Mitä emme tee</string>
+    <string name="privacy_never_body">\u2022 Emme myy henkilötietojasi\n\u2022 Emme kerää nimeäsi, sähköpostiosoitettasi, katuosoitettasi tai puhelinnumeroasi\n\u2022 Emme seuraa sijaintiasi\n\u2022 Emme lue yhteystietojasi, valokuviasi tai tiedostojasi\n\u2022 Emme ylläpidä omia palvelimia, jotka tallentaisivat pelaamistasi\n\nAinoat poikkeukset ovat edellä kuvatut Googlen palvelut, jotka käsittelevät omia tietojaan omien käytäntöjensä mukaisesti.</string>
+
+    <string name="privacy_keep_title">Kuinka kauan tietoja säilytetään</string>
+    <string name="privacy_keep_body">Tallennustiedostosi pysyy puhelimessasi, kunnes tyhjennät sovelluksen tiedot tai poistat Relicin asennuksen. Silloin se on poissa, ja koska meillä ei koskaan ollut kopiota, emme voi tuoda sitä takaisin.\n\nGoogle säilyttää analytiikka-, kaatumisraportti- ja mainostietoja rajoitetun ajan omien säilytysasetustensa mukaisesti.</string>
+
+    <string name="privacy_rights_title">Valintasi ja oikeutesi</string>
+    <string name="privacy_rights_body">Päätät itse seuraavista:\n\n\u2022 Ilmoitukset: kytke Kaivausmuistutukset pois päältä milloin tahansa\n\u2022 Mainokset: nollaa mainostunnuksesi tai rajoita personointia Androidin Asetuksissa\n\u2022 Play Games: älä kirjaudu sisään, tai kirjaudu ulos Play Games -sovelluksessa\n\u2022 Tallennuksesi: tyhjennä sovelluksen tiedot tai poista sovelluksen asennus\n\nAsuinpaikastasi riippuen (esimerkiksi GDPR:n, UK GDPR:n tai Kalifornian CCPA:n nojalla) sinulla voi olla oikeus kysyä, mitä tietoja meillä on, pyytää niiden oikaisemista tai poistamista, vastustaa niiden käyttöä tai siirtää ne mukanasi. Emme pidä nimeesi yhdistettyä profiilia, joten tarkistettavaa ei yleensä ole, mutta jos kysyt, teemme kaiken kohtuudella mahdollisen.</string>
+
+    <string name="privacy_children_title">Nuoret kaivajat</string>
+    <string name="privacy_children_body">Relic on tehty yleisölle yleisesti. Sitä ei ole suunnattu alle 13-vuotiaille tai alle 16-vuotiaille siellä, missä laki asettaa kyseisen ikärajan, emmekä tietoisesti kerää heiltä henkilötietoja.\n\nJos uskot, että lapsi on jakanut meille henkilötietoja, kerro meille, niin selvitämme asian.</string>
+
+    <string name="privacy_security_title">Asioiden pitäminen turvassa</string>
+    <string name="privacy_security_body">Tallennustiedostosi sijaitsee sovelluksen yksityisessä tallennustilassa, jonka Android eristää muista sovelluksista. Googlen palveluihin kulkevat tiedot ovat Googlen suojaamia, mukaan lukien tiedonsiirron salaus. Mikään järjestelmä ei ole täysin aukoton, emmekä olisi rehellisiä, jos lupaisimme toisin.</string>
+
+    <string name="privacy_world_title">Ympäri maailmaa</string>
+    <string name="privacy_world_body">Google voi käsitellä edellä kuvattuja tietoja muissa maissa kuin omassasi, mukaan lukien Yhdysvalloissa, käyttäen suojatoimia, jotka Google ottaa käyttöön näitä siirtoja varten.</string>
+
+    <string name="privacy_changes_title">Muutokset tähän käytäntöön</string>
+    <string name="privacy_changes_body">Jos Relic alkaa kerätä jotain uutta, päivitämme ensin tämän sivun ja sen päivämäärän. Jos muutos on merkittävä, kerromme siitä päivitystiedoissa.</string>
+
+    <string name="privacy_contact_title">Kysyttävää</string>
+    <string name="privacy_contact_body">Kysy pois. Kehittäjän yhteystiedot ovat Relicin sivulla Google Playssa. Napauta Arvostele Relic Asetuksissa avataksesi sen.</string>
+
+    <!-- ===================================================================== -->
+    <!-- KÄYTTÖEHDOT                                                           -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Lyhyt versio</string>
+    <string name="terms_short_body">Relic on peli, ja pelien kuuluu olla hauskoja.\n\nPelaa sitä itseäsi varten, käyttäydy asiallisesti, älä riko sitä tai kierrä mainoksia tai ostosta ja muista, että kolikot ovat leikkiä. Asentamalla Relicin tai pelaamalla sitä hyväksyt nämä ehdot. Jos et hyväksy, ei se haittaa. Poista vain asennus.</string>
+
+    <string name="terms_what_title">Mikä Relic on</string>
+    <string name="terms_what_body">Relic on Clever Cornerin (\"me\") tekemä nonogram-pulmapeli. Ratkaiset numerovihjeruudukoita, ja jokainen entisöimäsi lohko paljastaa palan kätketystä mosaiikista.\n\nNämä ehdot koskevat Androidille julkaistua Relic-sovellusta. Sinua sitovat myös Google Playn ehdot, jotka ovat meidän ehtojemme yläpuolella.</string>
+
+    <string name="terms_license_title">Käyttöoikeutesi</string>
+    <string name="terms_license_body">Annamme sinulle henkilökohtaisen, ei-yksinomaisen, siirtokelvottoman ja peruutettavissa olevan käyttöoikeuden asentaa Relic ja pelata sitä omilla laitteillasi omaan huviksesi, ei kaupalliseen käyttöön.\n\nSovellus lisensoidaan, ei myydä. Saat oikeuden pelata sitä, et omistusoikeutta siihen.\n\nVoidaksesi käyttää Reliciä sinun täytyy olla riittävän vanha hyväksymään nämä ehdot asuinpaikassasi tai sinulla täytyy olla vanhempi tai huoltaja, joka hyväksyy ne puolestasi, ja sinun täytyy täyttää Google Playn omat ikäsäännöt.</string>
+
+    <string name="terms_rules_title">Kaivauspaikan talon säännöt</string>
+    <string name="terms_rules_body">Älä tee seuraavia:\n\n\u2022 Takaisinmallinna, pura tai kopioi sovellusta, paitsi siltä osin kuin laki sen sallii\n\u2022 Peukaloi tallennustiedostoasi, kolikoitasi, sydämiäsi, vihjeitäsi tai mainoksetonta tilaasi tai väärennä ostosta\n\u2022 Kierrä mainoksia tai ostosta millään tempulla\n\u2022 Käytä botteja tai automaatiota palkintojen keräämiseen\n\u2022 Kopioi, jälleenmyy tai julkaise uudelleen sovellusta, sen pulmia tai sen kuvitusta\n\u2022 Käytä Reliciä mihinkään lainvastaiseen\n\nTämä on yksinpeli, joten omassa pulmassa huijaaminen on lähinnä itsensä huijaamista. Sen ympärillä olevien järjestelmien huijaamiseen vedämme rajan.</string>
+
+    <string name="terms_coins_title">Kolikot, sydämet ja vihjeet</string>
+    <string name="terms_coins_body">Kolikot, sydämet ja vihjeet ovat virtuaalisia peliesineitä. Ansaitset niitä pelaamalla ja käytät niitä Relicin sisällä.\n\nNiillä ei ole rahallista arvoa, ne eivät ole omaisuuttasi, eikä niitä voi myydä, vaihtaa, siirtää tai hyvittää. Saatamme muuttaa hintoja, palkintoja ja rajoja päivityksissä pitääksemme pelin tasapainossa.</string>
+
+    <string name="terms_ads_title">Mainokset ja mainoksettomuus</string>
+    <string name="terms_ads_body">Relic on ilmainen pelata ja rahoitetaan mainoksilla. Jotkin videot ovat valinnaisia ja antavat palkinnon, jos katsot ne loppuun.\n\nSinulla on kaksi tapaa hiljentää menoa:\n\n\u2022 Katso mainoksia kerätäksesi mainoksetonta aikaa, enintään sovelluksessa näytettyyn rajaan saakka\n\u2022 Tee kertaluonteinen ostos päästäksesi eroon mainoksista pysyvästi\n\nOstoksen käsittelee Google Play. Hinta näytetään omassa valuutassasi ennen ostoa, se ei ole tilaus, ja se on sidottu Google-tiliisi. Hyvitykset noudattavat Google Playn hyvityskäytäntöä. Mainoksettomuus muuttaa sitä, kuinka usein näet mainoksia ja kuinka nopeasti asiat täyttyvät. Se ei koskaan muuta itse pulmia.</string>
+
+    <string name="terms_progress_title">Edistymisesi</string>
+    <string name="terms_progress_body">Edistymisesi tallennetaan laitteellesi. Tilejä ei ole, joten jos tyhjennät sovelluksen tiedot tai poistat asennuksen ilman laitevarmuuskopiota, emme voi palauttaa sitä.\n\nTeemme parhaamme, ettemme koskaan pyyhi edistymistä päivityksessä, ja kerromme sinulle, jos joskus joudumme tekemään niin.</string>
+
+    <string name="terms_art_title">Kuvitus ja kaikki muu</string>
+    <string name="terms_art_body">Relicin koodi, pulmat, tekstit, suunnittelu ja kuvitukset kuuluvat Clever Cornerille tai tahoille, jotka lisensoivat ne meille. Relicin käyttäminen ei anna sinulle mitään oikeuksia niihin.\n\nMosaiikit ovat saaneet inspiraationsa muinaisten ja historiallisten kulttuurien taiteesta. Ne ovat omia tulkintojamme, eivät minkään tietyn museoesineen jäljennöksiä, eikä Relic ole yhteydessä mihinkään museoon tai minkään museon suosittelema. Pyrimme kohtelemaan jokaista kuvaamaamme kulttuuria kunnioittavasti.\n\nGoogle, Google Play ja Android ovat Google LLC:n tavaramerkkejä.</string>
+
+    <string name="terms_third_title">Muiden palvelut</string>
+    <string name="terms_third_body">Relic toimii yhdessä Googlen palvelujen, kuten AdMobin, Google Playn, Play Gamesin ja Firebasen, kanssa. Niillä on omat ehtonsa ja tietosuojakäytäntönsä, emmekä ole vastuussa siitä, miten ne toimivat.</string>
+
+    <string name="terms_notify_title">Muistutukset</string>
+    <string name="terms_notify_body">Kaivausmuistutukset ovat valinnaisia ja aina hallinnassasi. Salli ne tai älä salli, ja kytke ne pois päältä milloin tahansa Relicissä tai Androidin asetuksissa. Tietosuojakäytäntömme selittää, miten ne toimivat.</string>
+
+    <string name="terms_updates_title">Päivitykset ja saatavuus</string>
+    <string name="terms_updates_body">Saatamme päivittää Reliciä, lisätä tai poistaa ominaisuuksia, poistaa vanhoja versioita käytöstä tai jonain päivänä lopettaa pelin tarjoamisen. Relic on pääosin pelattavissa ilman verkkoyhteyttä, mutta mainokset, ostos ja Play-palvelut vaativat yhteyden.\n\nYritämme ilmoittaa suurista muutoksista reilusti etukäteen, mutta emme voi luvata, että Relic on aina saatavilla.</string>
+
+    <string name="terms_comfort_title">Pelaa mukavasti</string>
+    <string name="terms_comfort_body">Pidä taukoja, lepuuta silmiäsi ja venyttele peukaloitasi. Relic ei korvaa unta, vettä tai oikeaa arkeologian tutkintoa. Älä pelaa silloin, kun sinun pitäisi tehdä jotakin täyttä huomiota vaativaa, kuten ajaa autoa, ylittää tietä tai käyttää kaivauslastaa jonkin arvokkaan lähellä.</string>
+
+    <string name="terms_warranty_title">Ei takuita</string>
+    <string name="terms_warranty_body">Teemme kovasti töitä tehdäksemme Relicistä hyvän, mutta se tarjotaan \"sellaisena kuin se on\" ja \"sellaisena kuin se on saatavilla\". Emme lupaa, että se on virheetön, toimii aina keskeytyksettä tai sopii jokaiselle laitteelle.\n\nMikään tässä ei vie pois kuluttajanoikeuksia, joista et lain mukaan voi luopua.</string>
+
+    <string name="terms_liability_title">Vastuunrajoitukset</string>
+    <string name="terms_liability_body">Siltä osin kuin laki sallii, emme ole vastuussa välillisistä tai satunnaisista vahingoista emmekä edistymisen, tietojen tai virtuaaliesineiden menetyksestä. Kokonaisvastuumme sinulle mistä tahansa Reliciin liittyvästä rajoittuu siihen summaan, jonka maksoit meille siitä vaatimusta edeltäneiden 12 kuukauden aikana.\n\nMikään näissä ehdoissa ei rajoita vastuuta, jota ei voi lain mukaan rajoittaa, kuten vastuuta petoksesta tai huolimattomuudesta aiheutuneesta kuolemasta tai henkilövahingosta.</string>
+
+    <string name="terms_ending_title">Asioiden päättäminen</string>
+    <string name="terms_ending_body">Voit lopettaa milloin tahansa poistamalla Relicin asennuksen. Saatamme keskeyttää tai lopettaa pääsysi, jos rikot näitä ehtoja tai lakia. Kaikki näiden ehtojen kohdat, joiden tulisi kohtuudella jäädä voimaan sen jälkeenkin, kuten oikeutemme kuvitukseen ja vastuunrajoitukset, jäävät voimaan.</string>
+
+    <string name="terms_changes_title">Muutokset näihin ehtoihin</string>
+    <string name="terms_changes_body">Saatamme päivittää näitä ehtoja, ja kun teemme niin, yläreunan päivämäärä muuttuu. Jos jatkat pelaamista päivityksen jälkeen, hyväksyt uuden version. Jos muutos on merkittävä, kerromme siitä päivitystiedoissa.</string>
+
+    <string name="terms_law_title">Sovellettava laki</string>
+    <string name="terms_law_body">Näihin ehtoihin sovelletaan sen maan lakia, johon Clever Corner on sijoittautunut, ja riidat käsitellään siellä olevissa tuomioistuimissa. Tämä ei vie pois mitään suojaa, joka sinulla on asuinpaikkasi kuluttajalainsäädännön nojalla.</string>
+
+    <string name="terms_contact_title">Kysyttävää</string>
+    <string name="terms_contact_body">Kehittäjän yhteystiedot ovat Relicin sivulla Google Playssa. Napauta Arvostele Relic Asetuksissa avataksesi sen.</string>
+
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">その他の作品</string>
+    <string name="studio_apps_open_description">Google Playで%1$sを開きます。</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape：タップ＆解決</string>
+    <string name="studio_arrow_escape_pitch">矢印をタップすると盤面から飛び出します。まっすぐな格子でもなめらかな曲線でも、一つずつ爽快に脱出させましょう。</string>
+
+</resources>

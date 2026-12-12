@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d expediție</item>
+        <item quantity="few">%1$d expediții</item>
+        <item quantity="other">%1$d de expediții</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Muzeu</string>
+    <string name="nav_daily_dig">Săpătura zilnică</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Alege o expediție</string>
+    <string name="categories_subtitle">Fiecare expediție dezvăluie o operă de artă amplă prin puzzle-uri legate între ele.</string>
+    <string name="expedition_locked">Blocată</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d monedă</item>
+        <item quantity="few">%1$d monede</item>
+        <item quantity="other">%1$d de monede</item>
+    </plurals>
+    <string name="coins_earned">+%1$d monede</string>
+    <string name="unlock_title">Deschizi această săpătură mai devreme?</string>
+    <string name="unlock_free_path">Termină %1$s și aceasta se deschide gratuit.</string>
+    <string name="unlock_free_path_unknown">Termină expediția dinaintea acesteia și se deschide gratuit.</string>
+    <string name="unlock_price_label">Preț</string>
+    <string name="unlock_purse_label">Portofelul tău</string>
+    <string name="unlock_confirm">Deblochează pentru %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Îți lipsește %1$d monedă. Mai restaurează câteva fragmente.</item>
+        <item quantity="few">Îți lipsesc %1$d monede. Mai restaurează câteva fragmente.</item>
+        <item quantity="other">Îți lipsesc %1$d de monede. Mai restaurează câteva fragmente.</item>
+    </plurals>
+    <string name="unlock_earn_more">Câștigă mai multe monede</string>
+    <string name="unlock_dismiss">Nu încă</string>
+    <string name="expedition_price_tag">Deblochează pentru %1$d</string>
+    <string name="cd_open_wallet">Deschide portofelul</string>
+    <string name="settings_wallet_body">Sold, totaluri din totdeauna și moduri de a câștiga mai mult.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d bonus săpătura zilnică</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus săpătura zilnică — serie de %2$d zile!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Portofel</string>
+    <string name="coins_balance_label">Disponibile acum</string>
+    <string name="coins_lifetime_earned_label">Câștigate în total</string>
+    <string name="coins_lifetime_spent_label">Cheltuite în total</string>
+    <string name="coins_activity_title">Activitate recentă</string>
+    <string name="coins_activity_empty">Nimic aici încă — sapă un fragment pentru a începe registrul.</string>
+    <string name="coins_source_PLOT_RESTORED">Fragment restaurat</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Expediție finalizată</string>
+    <string name="coins_source_WELCOME_BONUS">Bonus de bun venit</string>
+    <string name="coins_source_DAILY_PUZZLE">Săpătura zilnică specială</string>
+    <string name="coins_source_STREAK_MILESTONE">Prag de serie atins</string>
+    <string name="coins_source_REFERRAL">Cod de invitație folosit</string>
+    <string name="coins_source_REWARDED_AD">Reclamă vizionată</string>
+    <string name="coins_source_PATRON_STIPEND">Monedele zilnice de susținător</string>
+    <string name="coins_source_HINT_REFILL">Indiciu cumpărat</string>
+    <string name="coins_source_HEARTS_REFILL">Inimi reîncărcate</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Expediție deblocată</string>
+    <string name="coins_source_DEBUG_GRANT">Acordare dezvoltator</string>
+
+    <string name="coins_earn_title">Moduri de a câștiga monede</string>
+
+    <string name="coins_ad_title">Vizionează o reclamă cu recompensă</string>
+    <string name="coins_ad_body">%1$d monede pentru o vizionare completă.</string>
+    <string name="coins_ad_remaining">%1$d din %2$d rămase azi</string>
+    <string name="coins_ad_exhausted">Monedele din reclame pe azi au fost revendicate. Mai multe mâine.</string>
+    <string name="coins_ad_watch">Vizionează acum</string>
+    <string name="ad_try_again">Încearcă din nou</string>
+    <string name="ad_status_preparing">Se pregătește o reclamă\u2026</string>
+    <string name="ad_status_playing">Reclama rulează\u2026</string>
+    <string name="ad_status_offline">Ești offline. Conectează-te la internet pentru a viziona o reclamă.</string>
+    <string name="ad_status_no_fill">Nicio reclamă nu este disponibilă acum. Încearcă din nou într-un moment.</string>
+    <string name="ad_status_unreachable">Serviciul de reclame nu poate fi contactat. Verifică conexiunea.</string>
+
+    <string name="coins_daily_title">Săpătura specială de azi</string>
+    <string name="coins_daily_body_available">Rezolvă azi o parcelă din %1$s pentru un bonus, pe lângă recompensa obișnuită.</string>
+    <string name="coins_daily_body_claimed">Revendicată pe azi. Mâine te așteaptă o nouă parcelă specială.</string>
+    <string name="coins_daily_body_none">Nimic de evidențiat acum — toate parcelele accesibile sunt deja restaurate.</string>
+    <string name="coins_daily_streak">Serie de %1$d zile</string>
+    <string name="coins_daily_go_dig">Mergi să sapi</string>
+
+    <string name="coins_referral_title">Invită un prieten</string>
+    <string name="coins_referral_your_code">Codul tău</string>
+    <string name="coins_referral_share">Distribuie codul</string>
+    <string name="coins_referral_redeem_label">Ai codul unui prieten?</string>
+    <string name="coins_referral_redeem_hint">Introdu codul</string>
+    <string name="coins_referral_redeem_action">Revendică</string>
+    <string name="coins_referral_redeemed">Deja revendicat — unul per instalare.</string>
+    <string name="coins_referral_success">+%1$d monede. Bun venit la bord!</string>
+    <string name="coins_referral_self">Acesta este propriul tău cod.</string>
+    <string name="coins_referral_already">Ai revendicat deja un cod.</string>
+    <string name="coins_referral_invalid">Introdu mai întâi un cod.</string>
+    <string name="coins_referral_honesty_note">Distribuit de pe un dispozitiv pe altul, fără verificare pe server — această aplicație nu păstrează conturi.</string>
+    <string name="coins_share_text">Descoperă artă antică alături de mine în Relic! Folosește codul meu %1$s pentru un bonus de monede.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Expediția curentă</string>
+    <string name="home_plots_progress">%1$d / %2$d parcele</string>
+    <string name="home_start_expedition">Începe expediția</string>
+    <string name="home_continue_expedition">Continuă expediția</string>
+    <string name="home_view_in_museum">Vezi în Muzeu</string>
+    <string name="home_daily_dig_tagline">Un puzzle nou în fiecare zi</string>
+    <string name="home_museum_tagline">Explorează toate expedițiile</string>
+    <string name="home_empty">Nicio expediție instalată încă.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d din %2$d fragmente restaurate</string>
+    <string name="museum_title">Muzeu</string>
+    <string name="museum_empty">Nicio expediție instalată încă.</string>
+    <string name="museum_lore">Știai că?</string>
+    <string name="museum_exhibit_position">%1$d din %2$d</string>
+    <string name="museum_exhibit_close">Închide galeria</string>
+    <string name="museum_coming_soon_title">Mai multe expediții în curând</string>
+    <string name="museum_coming_soon_body">Noi săpături sunt scoase la lumină chiar acum. Fii cu ochii pe noi, mai sunt multe de restaurat.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Săpătura zilnică</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Note de teren</string>
+    <string name="archive_empty">Nicio notă de teren încă. Începe o expediție pentru a-ți deschide jurnalul.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d parcele</string>
+    <string name="map_plots_cleared">Parcele finalizate</string>
+    <string name="map_start_digging">Începe săpătura</string>
+    <string name="map_continue_digging">Continuă săpătura</string>
+    <string name="map_expedition_complete">Expediție finalizată</string>
+    <string name="cd_more_expeditions">Mai multe expediții de săpat</string>
+    <string name="cd_locked_expedition">%1$s, blocată. Deschide Muzeul.</string>
+    <string name="cd_more_in_museum">Încă %1$d expediții în Muzeu</string>
+    <string name="museum_more_expeditions">Mai multe în Muzeu</string>
+    <string name="puzzle_plot">Parcela %1$d din %2$d</string>
+    <string name="puzzle_progress">%1$d%% din imagine restaurată</string>
+    <string name="puzzle_fill">Umple</string>
+    <string name="puzzle_cross">Taie</string>
+    <string name="puzzle_hint">Indiciu</string>
+    <string name="puzzle_how_to_play">Cum se joacă</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Fragment restaurat</string>
+    <string name="puzzle_restored_body">%1$d tesere din nou la locul lor.</string>
+    <string name="puzzle_back_to_map">Înapoi la hartă</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d viață rămasă</item>
+        <item quantity="few">%1$d vieți rămase</item>
+        <item quantity="other">%1$d de vieți rămase</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Fără inimi</string>
+    <string name="puzzle_lives_out_body">Trei tesere greșite și inimile s-au epuizat. Reîncarcă-le și păstrează ce ai lucrat, sau golește parcela și ia săpătura de la capăt.</string>
+    <string name="puzzle_lives_out_watch">Vizionează o reclamă pentru reîncărcare</string>
+    <string name="puzzle_lives_out_free">Reîncarcă inimile</string>
+    <string name="puzzle_lives_out_note">O reclamă scurtă, apoi inimile revin.</string>
+    <string name="puzzle_lives_out_restart">Reîncepe parcela</string>
+    <string name="puzzle_hint_watch">Obține încă un indiciu</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Rândul %1$d</string>
+    <string name="hint_line_column">Coloana %1$d</string>
+    <string name="hint_overlap">%1$s are indicația %2$s. Oricum ar aluneca aceste șiruri, ele acoperă mereu celulele evidențiate — așa că acestea trebuie umplute.</string>
+    <string name="hint_forced">În %1$s, cu indicația %2$s, ceea ce ai marcat deja lasă un singur loc unde pot sta șirurile. Celulele evidențiate urmează logic.</string>
+    <string name="hint_line_complete">%1$s arată deja toate celulele umplute cerute de indicația %2$s, deci celulele evidențiate trebuie să fie goale.</string>
+    <string name="hint_contradiction">Un marcaj de pe rândul %1$d, coloana %2$d contrazice răspunsul. Nu se mai poate deduce nimic până nu este schimbat.</string>
+    <string name="hint_nothing">Nicio deducție pe o singură linie nu este disponibilă acum.</string>
+    <string name="hint_dismiss">Am înțeles</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Expediție finalizată</string>
+    <string name="complete_body">%1$s este din nou întreagă și se odihnește acum în muzeu.</string>
+    <string name="complete_to_museum">Vezi în Muzeu</string>
+    <string name="complete_next">Următoarea expediție</string>
+    <string name="complete_to_home">Înapoi la Expediții</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Setări</string>
+    <string name="settings_account">Cont</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Conectat</string>
+    <string name="settings_play_games_connected_body">Conectat cu Google Play Games</string>
+    <string name="settings_play_games_sign_in">Conectare</string>
+    <string name="settings_play_games_signed_out_body">Conectează-te pentru a-ți salva progresul</string>
+    <string name="settings_play_games_checking">Se verifică…</string>
+    <string name="settings_play_games_checking_body">Se verifică contul tău Google Play Games</string>
+    <string name="settings_theme">Aspect</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Luminos</string>
+    <string name="settings_theme_dark">Întunecat</string>
+    <string name="settings_accessibility">Accesibilitate</string>
+    <string name="settings_solid_fill">Mod umplere uniformă</string>
+    <string name="settings_solid_fill_body">Afișează celulele rezolvate într-o culoare plată cât timp lucrezi. Opera de artă este dezvăluită complet când fragmentul e gata.</string>
+    <string name="settings_footer">Făcut cu \u2665 pentru iubitorii de puzzle-uri</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Sunet &amp; atingere</string>
+    <string name="settings_sound_effects">Efecte sonore</string>
+    <string name="settings_sound_effects_body">Un clic discret când marchezi o celulă.</string>
+    <string name="settings_haptics">Feedback haptic</string>
+    <string name="settings_haptics_body">O atingere ușoară pe ecran când marchezi o celulă.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Fără reclame</string>
+    <string name="settings_adfree_body">Joacă în liniște. Fără bannere, fără întreruperi.</string>
+    <string name="settings_adfree_body_pass">Modul liniștit este activ \u00B7 mai ai %1$s</string>
+    <string name="settings_adfree_body_owned">Îți mulțumim. Liniștea este a ta.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">%1$s fără reclame rămase. Deschide opțiunile fără reclame.</string>
+    <string name="cd_open_adfree">Deschide opțiunile fără reclame</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Progres</string>
+    <string name="settings_progress_current_label">Săpătură în curs</string>
+    <string name="settings_progress_none">Nicio expediție în desfășurare</string>
+    <string name="settings_progress_expeditions">Expediții</string>
+    <string name="settings_progress_plots">Parcele restaurate</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Evaluează Relic</string>
+    <string name="settings_rate_body">Lasă o recenzie pe Google Play</string>
+    <string name="settings_how_to_play">Cum se joacă</string>
+    <string name="settings_how_to_play_body">Învață nonogramele și cum să sapi</string>
+
+    <!-- Tutorial walkthrough -->
+    <string name="tutorial_step_of">%1$s · Pasul %2$d din %3$d</string>
+    <string name="tutorial_part_nonogram">Bazele nonogramelor</string>
+    <string name="tutorial_part_relic">Cum se joacă Relic</string>
+    <string name="tutorial_next">Înainte</string>
+    <string name="tutorial_skip">Sari peste</string>
+    <string name="tutorial_start">Începe săpătura</string>
+
+    <string name="tutorial_goal_title">Descoperă imaginea ascunsă</string>
+    <string name="tutorial_goal_body">Un nonogram este un puzzle cu imagini. Fiecare pătrat din grilă face parte din imagine sau este gol, iar numerele de pe margine îți spun care este care.</string>
+    <string name="tutorial_goal_cd">O tablă de cinci pe cinci cu primele două rânduri deja umplute. Un deget umple pătratele rămase unul câte unul până când apare forma unui inel.</string>
+    <string name="tutorial_goal_caption_1">Un nonogram ascunde o imagine într-o grilă.</string>
+    <string name="tutorial_goal_caption_2">Fiecare pătrat este fie umplut, fie lăsat gol.</string>
+    <string name="tutorial_goal_caption_3">Numerele de pe margine îți spun care este care.</string>
+    <string name="tutorial_goal_caption_4">Respectă fiecare indicație și imaginea apare!</string>
+
+    <string name="tutorial_lines_title">Rânduri și coloane</string>
+    <string name="tutorial_lines_body">Numerele din stânga dau indicația pentru rândul de lângă ele. Numerele de sus dau indicația pentru coloana de dedesubt. Fiecare pătrat stă într-un rând și o coloană, iar grila este gata doar când toate indicațiile de rând și coloană sunt îndeplinite simultan.</string>
+    <string name="tutorial_lines_cd">O tablă de cinci pe cinci. Al doilea rând, cu indicația 1 1, și prima coloană, cu indicația 3, sunt evidențiate. Un deget umple pătratul unde se intersectează, apoi restul coloanei, apoi ultimul pătrat al rândului.</string>
+    <string name="tutorial_lines_caption_1">Numerele din stânga sunt pentru rând. Cele de sus pentru coloană.</string>
+    <string name="tutorial_lines_caption_2">Fiecare pătrat e pe un rând și o coloană. Ambele trebuie să se potrivească.</string>
+    <string name="tutorial_lines_caption_3">Indicația coloanei 3: trei pătrate umplute, unul lângă altul.</string>
+    <string name="tutorial_lines_caption_4">Rândul și coloana sunt gata. O grilă completă respectă toate indicațiile deodată!</string>
+
+    <string name="tutorial_read_title">Citește numerele</string>
+    <string name="tutorial_read_body">Fiecare număr este un șir de pătrate umplute pe rândul sau coloana sa. Mai multe numere înseamnă mai multe șiruri, în ordine, cu cel puțin un pătrat gol între șirurile alăturate.</string>
+    <string name="tutorial_read_cd">O tablă de cinci pe cinci. Rândul din mijloc, cu indicația 1 1 1, se umple ca trei pătrate individuale cu un spațiu între ele.</string>
+    <string name="tutorial_read_caption_1">Acest rând are indicația 1 1 1: trei pătrate separate.</string>
+    <string name="tutorial_read_caption_2">Șirurile nu se ating niciodată: între ele stă cel puțin un pătrat gol.</string>
+    <string name="tutorial_read_caption_3">Trei pătrate și două spații fac exact cinci. Se potrivește perfect!</string>
+
+    <string name="tutorial_mark_title">Umple și taie</string>
+    <string name="tutorial_mark_body">Umple pătratele care fac parte din imagine. Taie cu X pătratele despre care știi că sunt goale, cum sunt cele dinaintea primului șir sau de după ultimul.</string>
+    <string name="tutorial_mark_tip">Trage degetul pentru a marca un șir. Atinge un pătrat marcat pentru a-l șterge. Ciupire pentru zoom.</string>
+    <string name="tutorial_mark_cd">Un deget umple trei pătrate pe primul rând, apoi trece pe Taie și marchează cele două pătrate de la capete.</string>
+    <string name="tutorial_mark_caption_1">Umple pătratele care aparțin imaginii.</string>
+    <string name="tutorial_mark_caption_2">Treci pe Taie. Pătratele dinaintea primului șir și de după ultimul sunt goale.</string>
+    <string name="tutorial_mark_caption_3">Rândul spune 3, iar trei pătrate sunt umplute. Rezolvat!</string>
+
+    <string name="tutorial_logic_title">Lasă logica să lucreze</string>
+    <string name="tutorial_logic_body">Nu trebuie să ghicești. Glisează un șir de-a lungul rândului și vezi unde încape. Orice pătrat pe care îl acoperă mereu este sigur.</string>
+    <string name="tutorial_logic_cd">Un șir de trei glisează la stânga și la dreapta pe primul rând de cinci. Pătratul din mijloc este acoperit de fiecare dată, așa că se umple.</string>
+    <string name="tutorial_logic_caption_1">Acest rând spune 3. Unde poate sta un șir de 3 în cinci pătrate?</string>
+    <string name="tutorial_logic_caption_2">La stânga sau la dreapta, pătratul din mijloc e mereu acoperit. Trebuie umplut.</string>
+
+    <string name="tutorial_hearts_title">Ai grijă de inimi</string>
+    <string name="tutorial_hearts_body">Un pătrat greșit costă o inimă, iar jocul îl corectează pentru tine. Dacă rămâi fără, le poți reîncărca și păstra munca făcută.</string>
+    <string name="tutorial_hearts_cd">Un deget umple un pătrat care ar trebui să fie gol. Clipește roșu, una dintre cele trei inimi se stinge, iar pătratul devine un X.</string>
+    <string name="tutorial_hearts_caption_1">Ce se întâmplă dacă atingi un pătrat care e de fapt gol?</string>
+    <string name="tutorial_hearts_caption_2">Ups! Se consumă o inimă, iar jocul corectează pătratul pentru tine.</string>
+    <string name="tutorial_hearts_caption_3">Pătratele corecte nu costă nimic. Gândește întâi, atinge apoi.</string>
+
+    <string name="tutorial_hint_title">Blocat? Cere un indiciu</string>
+    <string name="tutorial_hint_body">Un indiciu arată un pătrat de care poți fi sigur și explică de ce. Fiecare parcelă vine cu câteva, și poți câștiga altele.</string>
+    <string name="tutorial_hint_tip">Termină toate pătratele și acel fragment din opera de artă este restaurat.</string>
+    <string name="tutorial_hint_cd">Lampa Indiciu se aprinde și un inel auriu încercuiește un pătrat, care se umple. Urmează încă două pătrate, tabla este completă și o strălucire aurie o traversează.</string>
+    <string name="tutorial_hint_caption_1">Blocat? Atinge Indiciu.</string>
+    <string name="tutorial_hint_caption_2">Încercuiește un pătrat sigur. Umple-l.</string>
+    <string name="tutorial_hint_caption_3">Fiecare pătrat la locul lui. Fragmentul este restaurat!</string>
+    <string name="settings_about">Despre</string>
+    <string name="settings_about_relic">Despre Relic</string>
+    <string name="settings_about_relic_body">Ideea, regulile și aspectul</string>
+    <string name="settings_about_body">Relic prezintă ilustrații moderne într-un stil antic. Sunt inspirate din lucrări istorice, nu reproduceri ale acestora.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Despre</string>
+    <string name="about_tagline">O lume antică splendidă ascunsă sub un puzzle.</string>
+    <string name="about_version">Versiunea %1$s · Build %2$d</string>
+    <string name="about_privacy_policy">Politica de confidențialitate</string>
+    <string name="about_privacy_policy_body">Ce păstrăm și ce nu păstrăm</string>
+    <string name="about_terms_of_service">Termeni de utilizare</string>
+    <string name="about_terms_of_service_body">Regulile de utilizare a Relic</string>
+    <string name="about_section_museum">Din muzeu</string>
+    <string name="about_museum_empty">Termină o expediție și un fapt real despre ea va fi afișat aici.</string>
+
+    <string name="about_hero_cd">Un mic puzzle care se umple pătrat cu pătrat pentru a dezvălui o amforă.</string>
+    <string name="about_hero_replay">Sapă din nou</string>
+    <string name="about_hero_blurb">Fiecare imagine din Relic începe ca o mână de numere. Umple pătratele potrivite și lumea antică revine la viață, fragment cu fragment.</string>
+
+    <string name="about_section_collection">Colecția</string>
+    <string name="about_stat_expeditions">Expediții</string>
+    <string name="about_stat_plots">Parcele</string>
+    <string name="about_stat_cultures">Culturi</string>
+    <string name="about_dig_progress">%1$d din %2$d parcele restaurate</string>
+    <string name="about_dig_recovered_none">Prima ta operă de artă așteaptă să fie descoperită.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d operă de artă readusă la muzeu</item>
+        <item quantity="few">%1$d opere de artă readuse la muzeu</item>
+        <item quantity="other">%1$d de opere de artă readuse la muzeu</item>
+    </plurals>
+
+    <string name="about_section_how">Cum funcționează o săpătură</string>
+    <string name="about_how_numbers_title">Citește numerele</string>
+    <string name="about_how_numbers_body">Fiecare indicație enumeră șirurile de pătrate umplute de pe rândul sau coloana sa, în ordine, cu un spațiu între șiruri.</string>
+    <string name="about_how_mark_title">Umple și taie</string>
+    <string name="about_how_mark_body">Umple ce aparține imaginii și taie ce nu aparține. Termină un fragment și acea bucată din opera de artă este restaurată.</string>
+    <string name="about_how_hearts_title">Inimi, nu cronometre</string>
+    <string name="about_how_hearts_body">Fiecare săpătură îți oferă %1$d inimi. Un marcaj greșit costă una și este corectat pentru tine. Ai rămas fără inimi? Reîncarcă-le cu o reclamă scurtă.</string>
+    <string name="about_how_daily_title">Săpătura zilnică</string>
+    <string name="about_how_daily_body">O săpătură aleasă cu grijă în fiecare zi, fiecare cu propria ei întorsătură. Păstrează o serie pentru un bonus de %1$d monede la fiecare %2$d zile.</string>
+    <string name="about_how_coins_title">Monede</string>
+    <string name="about_how_coins_body">Câștigi %1$d monede pentru fiecare parcelă restaurată și încă %2$d când termini o expediție. Cheltuie-le pentru a deschide o expediție înainte de rândul ei.</string>
+
+    <string name="about_section_notes">Note de teren</string>
+    <string name="about_note_big_title">Începe cu numerele mari</string>
+    <string name="about_note_big_body">O indicație care aproape umple linia lasă foarte puțin loc de glisare, așa că unele pătrate sunt sigure de la prima privire.</string>
+    <string name="about_note_cross_title">Taie pe măsură ce înaintezi</string>
+    <string name="about_note_cross_body">Marcarea pătratelor pe care le știi goale face fiecare linie care le intersectează mai ușor de rezolvat.</string>
+    <string name="about_note_finish_title">Închide o linie când e gata</string>
+    <string name="about_note_finish_body">Odată ce o linie arată toate șirurile cerute de indicația ei, taie restul celulelor.</string>
+    <string name="about_note_hint_title">Blocat? Cere un indiciu</string>
+    <string name="about_note_hint_body">Un indiciu explică un pas de logică, astfel încât să înveți trucul, nu doar răspunsul.</string>
+
+    <string name="about_section_daily">Întorsăturile Săpăturii zilnice</string>
+    <string name="about_daily_intro">Fiecare zi aduce o săpătură aleasă manual, cu o provocare proprie.</string>
+    <string name="about_daily_restoration">Un studiu vechi este trasat în creion. O parte este corectă și o parte greșită, așa că verifică fiecare marcaj după numere.</string>
+    <string name="about_daily_sealed">Sediment tasat acoperă o parte din sit. Rezolvă linia încadrată și următorul strat se ridică.</string>
+    <string name="about_daily_lost">Unele indicații s-au șters și arată un semn de întrebare. Liniile care le intersectează decid totuși fiecare pătrat.</string>
+    <string name="about_daily_mirror">O relicvă simetrică: marchează un pătrat și geamănul lui de peste pliu este marcat automat.</string>
+    <string name="about_daily_corrupted">O indicație este falsă. Descoperă care, folosind doar indicațiile sincere.</string>
+
+    <string name="about_section_worlds">Lumi de săpat</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d expediție \u00B7 %2$d din %3$d parcele restaurate</item>
+        <item quantity="few">%1$d expediții \u00B7 %2$d din %3$d parcele restaurate</item>
+        <item quantity="other">%1$d de expediții \u00B7 %2$d din %3$d parcele restaurate</item>
+    </plurals>
+    <string name="about_section_good">Bine de știut</string>
+    <string name="about_good_free_title">Gratuit de jucat</string>
+    <string name="about_good_free_body">Relic este susținut de reclame: un banner și un scurt videoclip din când în când între niveluri.</string>
+    <string name="about_good_adfree_title">Fără reclame, în felul tău</string>
+    <string name="about_good_adfree_body">Cumpără o dată și păstrează, sau vizionează reclame ca să acumulezi câte %1$d minute de liniște. Jocul fără reclame reîncarcă inimile în %2$ds și indiciile în %3$ds și îți oferă %4$d monede gratuite pe zi. Nu blochează și nu vinde niciodată puzzle-uri.</string>
+    <string name="about_good_comfort_title">Joacă în felul tău</string>
+    <string name="about_good_comfort_body">Luminos, întunecat sau după telefon. Modul de umplere uniformă păstrează pătratele rezolvate plate cât timp lucrezi. Sunetul, vibrațiile și mementourile sunt toate opționale.</string>
+    <string name="about_good_saved_title">Salvat pe acest dispozitiv</string>
+    <string name="about_good_saved_body">Lasă o săpătură pe jumătate terminată și revino la ea. Progresul, monedele și setările tale sunt păstrate.</string>
+    <string name="about_good_pace_title">Fără cronometru</string>
+    <string name="about_good_pace_body">Ia-ți oricât timp dorești. Nu există limită de timp la niciun puzzle.</string>
+
+    <string name="about_credit">Creat de Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Actualizare nouă</string>
+    <string name="update_ribbon_ready">Gata de instalare</string>
+    <string name="update_available_title">Te așteaptă descoperiri noi</string>
+    <string name="update_available_body">Continuă să sapi cât se descarcă actualizarea.</string>
+    <string name="update_downloading_title">Împachetăm lada\u2026</string>
+    <string name="update_downloading_body">%1$d%% descărcat. Continuă să sapi între timp.</string>
+    <string name="update_downloading_body_unknown">Se descarcă. Continuă să sapi între timp.</string>
+    <string name="update_ready_title">Actualizarea ta a sosit</string>
+    <string name="update_ready_body">Repornește Relic pentru a o despacheta. Progresul tău este salvat.</string>
+    <string name="update_action_update">Actualizează</string>
+    <string name="update_action_downloading">Se descarcă\u2026</string>
+    <string name="update_action_later">Mai târziu</string>
+    <string name="update_action_restart">Repornește</string>
+    <string name="update_action_play_later">Joacă mai târziu</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d din %2$d parcele restaurate</string>
+    <string name="cd_dig_bonus">Finalizarea acestei săpături oferă un bonus de %1$d monede</string>
+    <string name="cd_dig_bonus_earned">Săpătură finalizată. Ai câștigat un bonus de %1$d monede.</string>
+    <string name="cd_back">Înapoi</string>
+    <string name="cd_settings">Setări</string>
+    <string name="cd_cell">Rândul %1$d, coloana %2$d. Indicația rândului %3$s, indicația coloanei %4$s</string>
+    <string name="cd_cell_filled">Umplut</string>
+    <string name="cd_cell_crossed">Tăiat</string>
+    <string name="cd_cell_unknown">Nemarcat</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Arhivele săpăturii de azi nu au putut fi deschise.</string>
+    <string name="daily_retry">Încearcă din nou</string>
+    <string name="daily_kind_restoration">Ziua restaurării</string>
+    <string name="daily_kind_sealed">Descoperire sigilată</string>
+    <string name="daily_kind_lost">Arhive pierdute</string>
+    <string name="daily_kind_mirror">Relicvă în oglindă</string>
+    <string name="daily_kind_corrupted">Tăbliță coruptă</string>
+    <string name="daily_composition">Compoziție: %1$s</string>
+    <string name="daily_earlier_dig">Continuă %1$s</string>
+    <string name="daily_today_ready">Săpătura de azi e gata</string>
+    <string name="daily_status_sealed">Rezolvă linia marcată (%1$s) pentru a desprinde următorul strat.</string>
+    <string name="daily_status_sealed_open">Toate straturile au fost ridicate.</string>
+    <string name="daily_status_twin">Indicația pentru %1$s spune \u201C%2$s\u201D sau \u201C%3$s\u201D. Doar una este adevărată. Lasă tabla să decidă, apoi atinge-o pentru a alege.</string>
+    <string name="daily_status_seal">Sigiliul spune %1$d pătrate. Adună rândurile și coloanele: partea care nu se potrivește ascunde indicația falsă.</string>
+    <string name="daily_status_smudged">Au rămas %1$d indicații pătate, iar una este falsă. Atinge-o pe cea care crezi că minte.</string>
+    <string name="daily_status_corrupted_found">Indicația falsă a fost găsită și restaurată.</string>
+    <string name="daily_flag_title">Marchezi această indicație?</string>
+    <string name="daily_flag_confirm">Este indicația pentru %1$s cea falsă? O marcare greșită costă o inimă.</string>
+    <string name="daily_flag_keep">Nu încă</string>
+    <string name="daily_flag_action">Marcheaz-o</string>
+    <string name="daily_flag_found">Acea indicație pentru %1$s era falsă. Indicația adevărată s-a întors.</string>
+    <string name="daily_flag_wrong">Indicația pentru %1$s este autentică. Ai pierdut o inimă, iar cerneala ei este acum curată.</string>
+    <string name="daily_reading_title">Care variantă este adevărată?</string>
+    <string name="daily_reading_body">Indicația pentru %1$s a fost scrisă de două ori. O alegere greșită costă o inimă, dar indicația adevărată revine oricum.</string>
+    <string name="daily_reading_keep">Nu încă</string>
+    <string name="daily_reading_found">Acea variantă pentru %1$s este adevărată. Cealaltă era un fals.</string>
+    <string name="daily_reading_wrong">Acea variantă pentru %1$s era falsul. Ai pierdut o inimă, iar indicația adevărată s-a întors.</string>
+    <string name="daily_clue_twin_spoken">%1$s sau %2$s, doar una este adevărată</string>
+    <string name="daily_action_flag_row">Marchează indicația pentru rândul %1$d ca falsă</string>
+    <string name="daily_action_flag_column">Marchează indicația pentru coloana %1$d ca falsă</string>
+    <string name="daily_clue_mirrored">la fel ca coloana ei în oglindă</string>
+    <string name="daily_line_row">rândul %1$d</string>
+    <string name="daily_line_column">coloana %1$d</string>
+    <string name="daily_covered_notice">Sediment tasat. Rezolvă linia marcată din tranșeea deschisă pentru a-l desprinde.</string>
+    <string name="daily_intro_title">Săpătura de azi are o surpriză</string>
+    <string name="daily_intro_start">Începe săpătura</string>
+    <string name="daily_intro_restoration">Pătratele trasate în creion sunt un studiu vechi. Unele sunt greșite, așa că verifică-le pe fiecare după numere.</string>
+    <string name="daily_intro_sealed">Sedimentul ascunde o parte din tablă. Rezolvă linia încadrată pentru a ridica următorul strat.</string>
+    <string name="daily_intro_lost">Indicațiile șterse arată \u201C?\u201D. Acea linie nu are indicație, așa că bazează-te pe liniile care o intersectează.</string>
+    <string name="daily_intro_mirror">Marchează un pătrat și geamănul lui de peste pliu este marcat și el. Indicațiile din dreapta lipsesc.</string>
+    <string name="daily_intro_corrupted_twin">O indicație este scrisă de două ori și doar o variantă este adevărată. Atinge-o pentru a alege.</string>
+    <string name="daily_intro_corrupted_seal">O indicație este falsă. Sigiliul arată totalul real, așa că adună rândurile și coloanele.</string>
+    <string name="daily_intro_corrupted_smudged">O indicație pătată este falsă. Este cea care își contrazice coloanele.</string>
+    <string name="daily_help_title">Cum se joacă</string>
+    <string name="daily_help_got_it">Am înțeles</string>
+    <string name="daily_help_read_title">Citește numerele</string>
+    <string name="daily_help_read_1">Fiecare număr reprezintă un șir de pătrate umplute pe rândul sau coloana sa.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D înseamnă un pătrat umplut, un spațiu, apoi încă unul.</string>
+    <string name="daily_help_read_3">Un \u201C5\u201D într-un rând de cinci umple fiecare pătrat.</string>
+    <string name="daily_help_mark_title">Marchează pătratele</string>
+    <string name="daily_help_fill_body">Atinge sau trage peste pătratele care fac parte din imagine.</string>
+    <string name="daily_help_cross_body">Marchează pătratele despre care știi că sunt goale.</string>
+    <string name="daily_help_clear">Atinge din nou un pătrat marcat pentru a-l șterge.</string>
+    <string name="daily_help_care_title">Inimi și indicii</string>
+    <string name="daily_help_hearts_title">3 inimi</string>
+    <string name="daily_help_hearts_body">Un marcaj greșit costă o inimă, iar jocul corectează pătratul pentru tine. Fără inimi? Vizionează o reclamă pentru reîncărcare.</string>
+    <string name="daily_help_hints_title">2 indicii</string>
+    <string name="daily_help_hints_body">Indiciul explică un pas de logică. Fără indicii? Vizionează o reclamă pentru încă unul.</string>
+    <string name="daily_help_twist_title">Provocarea de azi</string>
+    <string name="daily_help_restoration">Pătratele în creion (contur punctat) sunt un studiu vechi. Unele sunt corecte, altele greșite. Verifică-le după numere, apoi păstrează-le, schimbă-le sau șterge-le.</string>
+    <string name="daily_help_sealed">Sediment tasat acoperă o parte din sit. Un chenar auriu punctat marchează linia de rezolvat mai întâi. Termin-o și următorul strat se ridică.</string>
+    <string name="daily_help_lost">Unele indicații s-au șters și arată \u201C?\u201D. Acea linie nu are indicație, ceea ce nu înseamnă zero. Indicațiile care o intersectează decid totuși fiecare pătrat.</string>
+    <string name="daily_help_mirror">Această relicvă este simetrică: jumătatea dreaptă o oglindește pe cea stângă. Marchează un pătrat și geamănul lui de peste pliul punctat este marcat automat. Indicațiile coloanelor din dreapta lipsesc pentru că coincid cu cele din stânga.</string>
+    <string name="daily_help_corrupted_twin">O indicație este scrisă de două ori și doar o variantă este adevărată. Rezolvă restul tablei: doar o variantă se poate potrivi cu celelalte indicații. Marcajele pe acea linie nu costă nimic până alegi. Atinge-o pentru a alege o variantă.</string>
+    <string name="daily_help_corrupted_seal">O indicație este falsă, iar un sigiliu din colț îți spune numărul real de pătrate. Adună rândurile, apoi coloanele. Partea care contrazice sigiliul conține indicația falsă. Atinge o indicație pentru a o marca.</string>
+    <string name="daily_help_corrupted_smudged">Cerneala s-a întins pe câteva indicații, iar una dintre ele este falsă. Toate celelalte sunt sincere. Marcajele pe liniile pătate nu costă nimic până te hotărăști. Atinge indicația pătată care crezi că minte.</string>
+    <string name="daily_help_mirror_caption">Linia punctată este pliul. Doar coloanele din stânga au indicații; săgețile reprezintă indicațiile corespondente din dreapta.</string>
+    <string name="daily_help_corrupted_twin_caption">Rândul încadrat ar putea fi 4 sau 3. Doar una dintre variante lasă coloanele să iasă corect.</string>
+    <string name="daily_help_corrupted_seal_caption">Sigiliul spune 14 pătrate. Rândurile adunate dau 14, dar coloanele doar 13, deci o indicație de coloană este falsă.</string>
+    <string name="daily_help_corrupted_smudged_caption">Rândul încadrat este pătat. Încearcă fiecare indicație pătată: cea falsă este singura care își contrazice coloanele.</string>
+    <string name="daily_help_cd_mirror">O tablă de patru pe cinci împărțită de un pliu punctat. Coloanele din stânga arată indicații; coloanele din dreapta arată săgeți în oglindă.</string>
+    <string name="daily_help_cd_corrupted">Aceeași tablă de cinci pe cinci, cu al patrulea rând încadrat în auriu deoarece indicația lui este incertă.</string>
+    <string name="daily_help_restoration_caption">Aici rândul are indicația 5, deci fiecare pătrat trebuie umplut. X-ul în creion este greșit: atinge-l pentru a-l corecta.</string>
+    <string name="daily_help_sealed_caption">Rândurile maronii sunt acoperite. Termină rândul încadrat și stratul de dedesubt se deschide.</string>
+    <string name="daily_help_lost_caption">Două indicații de coloană lipsesc. Indicațiile rândurilor și celelalte coloane sunt suficiente pentru a deduce restul.</string>
+    <string name="daily_help_cd_basics">O tablă de cinci pe cinci cu numere pe rânduri și coloane, complet umplută.</string>
+    <string name="daily_help_cd_restoration">Aceeași tablă cu marcaje în creion. Un X în creion stă pe un rând cu indicația cinci, ceea ce este greșit.</string>
+    <string name="daily_help_cd_sealed">Aceeași tablă cu ultimele două rânduri acoperite de sediment și al treilea rând încadrat în auriu.</string>
+    <string name="daily_help_cd_lost">Aceeași tablă cu două indicații de coloană înlocuite cu semne de întrebare.</string>
+    <string name="daily_lives_out_body">Un marcaj a încălcat o indicație vizibilă, iar ultima ta inimă s-a consumat. Reîncarcă inimile și păstrează munca făcută, sau ia această săpătură de la capăt.</string>
+    <string name="daily_hints_left">%1$d rămase</string>
+    <string name="daily_hints_get_more">Obține mai multe</string>
+    <string name="hints_out_title">Fără indicii</string>
+    <string name="hints_out_body">Un indiciu explică un pas de logică. Câștigă încă unul sau continuă să sapi pe cont propriu.</string>
+    <string name="hints_out_watch">Vizionează o reclamă pentru un indiciu</string>
+    <string name="hints_out_free">Obține un indiciu</string>
+    <string name="hints_out_note">O reclamă scurtă, apoi încă un indiciu.</string>
+    <string name="hints_out_dismiss">Continuă să sapi</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Joacă fără reclame</string>
+    <string name="adfree_title_time_up">Timpul fără reclame a expirat</string>
+    <string name="adfree_body_time_up">Îți lipsește liniștea? Fă-o permanentă cu o mică achiziție, sau vizionează reclame pentru încă puțin timp.</string>
+    <string name="adfree_ad_ready">Reclamă pregătită \u00B7 urmărește mai multe, adună mai mult</string>
+    <string name="adfree_ad_ready_banked">%1$d min adunate \u00B7 urmărește mai multe pentru a adăuga</string>
+    <string name="adfree_ad_ready_progress">Reclama %1$d din %2$d gata \u00B7 termină pentru +%3$d min bonus</string>
+    <string name="adfree_pack_next">Urmărește reclama %1$d din %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Urmărește %1$s pentru %2$d minute fără reclame</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d reclamă</item>
+        <item quantity="few">%1$d reclame</item>
+        <item quantity="other">%1$d de reclame</item>
+    </plurals>
+    <string name="adfree_done">Gata</string>
+    <string name="adfree_pass_full">Ai atins limita de 3 ore. Bucură-te de liniște!</string>
+    <string name="refill_skip_wait">Sari peste așteptare \u00B7 %1$d monede</string>
+    <string name="refill_coins_short">Ai nevoie de %1$d monede (ai %2$d)</string>
+    <string name="adfree_forever_title">Fără reclame, pentru totdeauna</string>
+    <string name="adfree_forever_tag">O singură achiziție</string>
+    <string name="adfree_pass_title">Fără reclame, temporar</string>
+    <string name="adfree_pass_tag">Gratuit cu reclame</string>
+    <string name="adfree_pass_body">Urmărește reclame, strânge timp liniștit. Fără bannere sau videoclipuri între niveluri până expiră.</string>
+    <string name="adfree_or">SAU</string>
+    <string name="adfree_perk_no_ads">Fără banner și fără videoclipuri între niveluri.</string>
+    <string name="adfree_perk_quick_refills">Reîncărcări rapide: inimi în %1$ds și indicii în %2$ds în loc de reclamă. Funcționează și offline.</string>
+    <string name="adfree_perk_stipend">%1$d monede gratuite în fiecare zi.</string>
+    <string name="adfree_buy">Fără reclame \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Fără reclame</string>
+    <string name="adfree_buying">Se deschide magazinul\u2026</string>
+    <string name="adfree_keep_ads">Păstrează reclamele</string>
+    <string name="adfree_unavailable">Magazinul nu este disponibil acum. Te rugăm să încerci mai târziu.</string>
+    <string name="adfree_link">Obosit de reclame? Elimină reclamele</string>
+    <string name="refill_wait_running">Se pregătește reîncărcarea\u2026 %1$ds</string>
+    <string name="refill_wait_done">Gata</string>
+    <string name="coins_stipend_title">Monedele zilnice de susținător</string>
+    <string name="coins_stipend_body">Îți mulțumim că ai eliminat reclamele. Revendică %1$d monede în fiecare zi.</string>
+    <string name="coins_stipend_claim">Revendică %1$d monede</string>
+    <string name="coins_stipend_claimed">Revendicat. Mai multe mâine.</string>
+    <string name="daily_restart">Reîncepe săpătura</string>
+    <string name="daily_restart_title">Reîncepi această săpătură?</string>
+    <string name="daily_restart_confirm">Toate marcajele făcute pe această săpătură sunt șterse, iar inimile tale sunt refăcute.</string>
+    <string name="daily_restart_keep">Continuă să sapi</string>
+    <string name="daily_save_failed">Ultima ta mutare nu a putut fi salvată încă.</string>
+    <string name="daily_save_retry">Reîncearcă salvarea</string>
+    <string name="daily_unreadable">Progresul salvat al acestei săpături nu a putut fi citit. Restul progresului tău este în siguranță.</string>
+    <string name="daily_unreadable_reset">Ia această săpătură de la capăt</string>
+    <string name="daily_recording">Se înregistrează descoperirea\u2026</string>
+    <string name="daily_recorded">Adăugat în calendarul tău</string>
+    <string name="daily_hints_used">Indicii folosite: %1$d</string>
+    <string name="daily_calendar">Calendarul săpăturilor</string>
+    <string name="daily_calendar_button">Calendar</string>
+    <string name="daily_calendar_empty">Termină o săpătură și ziua ei se aprinde aici.</string>
+    <string name="daily_calendar_pick">Atinge o zi aurie pentru a vedea acea săpătură.</string>
+    <string name="daily_calendar_previous">Luna anterioară</string>
+    <string name="daily_calendar_next">Luna următoare</string>
+    <string name="daily_calendar_day_done">%1$s, săpătură finalizată</string>
+    <string name="daily_calendar_day_started">%1$s, săpătură începută, dar neterminată</string>
+    <string name="daily_calendar_legend_done">Finalizată</string>
+    <string name="daily_calendar_legend_started">Începută</string>
+    <string name="daily_calendar_legend_today">Azi</string>
+    <string name="daily_streak_current">Serie curentă</string>
+    <string name="daily_streak_best">Cea mai lungă serie</string>
+    <string name="daily_streak_total">Săpături făcute</string>
+    <string name="daily_dig_done">Gata</string>
+    <string name="daily_celebration_kicker">Descoperire</string>
+    <string name="daily_hint_nothing">Niciun pas pe o singură linie nu este disponibil din marcajele tale actuale. Dacă ești blocat, un marcaj recent ar putea fi greșit.</string>
+    <string name="daily_clue_missing">lipsă</string>
+    <string name="daily_cell_pencilled">%1$s, trasat în creion de studiul vechi</string>
+    <string name="daily_cell_covered">Acoperit de sediment</string>
+    <string name="daily_action_fill">Umple</string>
+    <string name="daily_action_cross">Taie cu X</string>
+    <string name="daily_action_clear">Șterge</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">Nu am putut citi săpătura ta</string>
+    <string name="save_recovery_restored_body">Fișierul tău de salvare a fost deteriorat, așa că am restaurat cea mai recentă copie păstrată. S-ar putea să fie nevoie să refaci ultimele câteva minute de săpat. Ne cerem scuze pentru asta.</string>
+    <string name="save_recovery_reset_body">Fișierul tău de salvare a fost deteriorat și nu l-am putut repara, așa că această săpătură pornește de la zero. Orice achiziție făcută rămâne a ta și va fi restaurată. Ne cerem scuze pentru asta.</string>
+    <string name="save_recovery_acknowledge">Continuă</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">Vizionează o reclamă pentru +%1$d monede</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d monede bonus. Mulțumim!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">Opțiuni de confidențialitate</string>
+    <string name="settings_privacy_choices_body">Schimbă ce ai acceptat în privința reclamelor și a datelor</string>
+</resources>

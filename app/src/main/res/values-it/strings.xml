@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d spedizione</item>
+        <item quantity="many">%1$d spedizioni</item>
+        <item quantity="other">%1$d spedizioni</item>
+    </plurals>
+
+    <string name="nav_museum">Museo</string>
+    <string name="nav_daily_dig">Scavo del giorno</string>
+
+    <string name="categories_title">Scegli una spedizione</string>
+    <string name="categories_subtitle">Ogni spedizione svela una grande opera d\'arte attraverso rompicapi collegati.</string>
+    <string name="expedition_locked">Bloccata</string>
+
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d moneta</item>
+        <item quantity="many">%1$d monete</item>
+        <item quantity="other">%1$d monete</item>
+    </plurals>
+    <string name="coins_earned">+%1$d monete</string>
+    <string name="unlock_title">Aprire questo scavo in anticipo?</string>
+    <string name="unlock_free_path">Completa %1$s e questa si aprirà gratis.</string>
+    <string name="unlock_free_path_unknown">Completa la spedizione precedente e si aprirà gratis.</string>
+    <string name="unlock_price_label">Prezzo</string>
+    <string name="unlock_purse_label">Il tuo borsello</string>
+    <string name="unlock_confirm">Sblocca per %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Ti manca %1$d moneta. Restaura qualche altra sezione.</item>
+        <item quantity="many">Ti mancano %1$d monete. Restaura qualche altra sezione.</item>
+        <item quantity="other">Ti mancano %1$d monete. Restaura qualche altra sezione.</item>
+    </plurals>
+    <string name="unlock_earn_more">Guadagna più monete</string>
+    <string name="unlock_dismiss">Non ancora</string>
+    <string name="expedition_price_tag">Sblocca per %1$d</string>
+    <string name="cd_open_wallet">Apri il tuo portafoglio</string>
+    <string name="settings_wallet_body">Saldo, totali complessivi e modi per guadagnarne altre.</string>
+
+    <string name="daily_bonus_earned">+%1$d bonus scavo del giorno</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus scavo del giorno — serie di %2$d giorni!</string>
+
+    <string name="coins_title">Portafoglio</string>
+    <string name="coins_balance_label">Disponibili ora</string>
+    <string name="coins_lifetime_earned_label">Guadagnate in totale</string>
+    <string name="coins_lifetime_spent_label">Spese in totale</string>
+    <string name="coins_activity_title">Attività recente</string>
+    <string name="coins_activity_empty">Ancora nulla qui — scava una sezione per iniziare il registro.</string>
+    <string name="coins_source_PLOT_RESTORED">Sezione restaurata</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Spedizione completata</string>
+    <string name="coins_source_WELCOME_BONUS">Bonus di benvenuto</string>
+    <string name="coins_source_DAILY_PUZZLE">Scavo in evidenza del giorno</string>
+    <string name="coins_source_STREAK_MILESTONE">Traguardo della serie</string>
+    <string name="coins_source_REFERRAL">Codice invito riscattato</string>
+    <string name="coins_source_REWARDED_AD">Annuncio guardato</string>
+    <string name="coins_source_PATRON_STIPEND">Monete giornaliere del mecenate</string>
+    <string name="coins_source_HINT_REFILL">Suggerimento acquistato</string>
+    <string name="coins_source_HEARTS_REFILL">Cuori ricaricati</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Spedizione sbloccata</string>
+    <string name="coins_source_DEBUG_GRANT">Assegnazione sviluppatore</string>
+
+    <string name="coins_earn_title">Modi per guadagnare monete</string>
+
+    <string name="coins_ad_title">Guarda un annuncio premio</string>
+    <string name="coins_ad_body">%1$d monete per ogni visualizzazione completata.</string>
+    <string name="coins_ad_remaining">%1$d di %2$d rimasti oggi</string>
+    <string name="coins_ad_exhausted">Le monete degli annunci di oggi sono esaurite. Altre domani.</string>
+    <string name="coins_ad_watch">Guarda ora</string>
+    <string name="ad_try_again">Riprova</string>
+    <string name="ad_status_preparing">Preparazione dell\'annuncio\u2026</string>
+    <string name="ad_status_playing">Annuncio in riproduzione\u2026</string>
+    <string name="ad_status_offline">Sei offline. Connettiti a internet per guardare un annuncio.</string>
+    <string name="ad_status_no_fill">Nessun annuncio disponibile al momento. Riprova tra poco.</string>
+    <string name="ad_status_unreachable">Impossibile raggiungere il servizio annunci. Controlla la connessione.</string>
+
+    <string name="coins_daily_title">Scavo in evidenza di oggi</string>
+    <string name="coins_daily_body_available">Risolvi oggi un settore in %1$s per ottenere un bonus oltre alla solita ricompensa.</string>
+    <string name="coins_daily_body_claimed">Riscattato per oggi. Domani ci sarà un nuovo settore in evidenza.</string>
+    <string name="coins_daily_body_none">Nulla da mettere in evidenza al momento — ogni settore raggiungibile è già stato restaurato.</string>
+    <string name="coins_daily_streak">Serie di %1$d giorni</string>
+    <string name="coins_daily_go_dig">Vai a scavare</string>
+
+    <string name="coins_referral_title">Invita un amico</string>
+    <string name="coins_referral_your_code">Il tuo codice</string>
+    <string name="coins_referral_share">Condividi codice</string>
+    <string name="coins_referral_redeem_label">Hai il codice di un amico?</string>
+    <string name="coins_referral_redeem_hint">Inserisci il suo codice</string>
+    <string name="coins_referral_redeem_action">Riscatta</string>
+    <string name="coins_referral_redeemed">Già riscattato — uno per installazione.</string>
+    <string name="coins_referral_success">+%1$d monete. Benvenuto a bordo!</string>
+    <string name="coins_referral_self">Questo è il tuo stesso codice.</string>
+    <string name="coins_referral_already">Hai già riscattato un codice.</string>
+    <string name="coins_referral_invalid">Inserisci prima un codice.</string>
+    <string name="coins_referral_honesty_note">Condiviso da un dispositivo all\'altro, senza verifiche su server — questa app non usa account.</string>
+    <string name="coins_share_text">Scava opere d\'arte antiche con me in Relic! Usa il mio codice %1$s per ricevere un bonus di monete.</string>
+
+    <string name="home_current_expedition">Spedizione attuale</string>
+    <string name="home_plots_progress">%1$d / %2$d settori</string>
+    <string name="home_start_expedition">Inizia spedizione</string>
+    <string name="home_continue_expedition">Continua spedizione</string>
+    <string name="home_view_in_museum">Vedi nel Museo</string>
+    <string name="home_daily_dig_tagline">Un nuovo rompicapo ogni giorno</string>
+    <string name="home_museum_tagline">Esplora tutte le spedizioni</string>
+    <string name="home_empty">Nessuna spedizione installata al momento.</string>
+
+    <string name="collection_overall">%1$d di %2$d sezioni restaurate</string>
+    <string name="museum_title">Museo</string>
+    <string name="museum_empty">Nessuna spedizione installata al momento.</string>
+    <string name="museum_lore">Lo sapevi?</string>
+    <string name="museum_exhibit_position">%1$d di %2$d</string>
+    <string name="museum_exhibit_close">Chiudi galleria</string>
+    <string name="museum_coming_soon_title">Altre spedizioni in arrivo</string>
+    <string name="museum_coming_soon_body">Nuovi scavi stanno emergendo proprio ora. Tieni gli occhi aperti, c\'è ancora molto da restaurare.</string>
+
+    <string name="daily_dig_title">Scavo del giorno</string>
+
+    <string name="archive_title">Appunti di campo</string>
+    <string name="archive_empty">Ancora nessun appunto di campo. Inizia una spedizione per cominciare il tuo registro.</string>
+
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d settori</string>
+    <string name="map_plots_cleared">Settori completati</string>
+    <string name="map_start_digging">Inizia a scavare</string>
+    <string name="map_continue_digging">Continua a scavare</string>
+    <string name="map_expedition_complete">Spedizione completata</string>
+    <string name="cd_more_expeditions">Altre spedizioni da scavare</string>
+    <string name="cd_locked_expedition">%1$s, bloccata. Apre il Museo.</string>
+    <string name="cd_more_in_museum">Altre %1$d spedizioni nel Museo</string>
+    <string name="museum_more_expeditions">Altro nel Museo</string>
+    <string name="puzzle_plot">Settore %1$d di %2$d</string>
+    <string name="puzzle_progress">%1$d%% dell\'opera restaurato</string>
+    <string name="puzzle_fill">Riempi</string>
+    <string name="puzzle_cross">Barra</string>
+    <string name="puzzle_hint">Suggerimento</string>
+    <string name="puzzle_how_to_play">Come si gioca</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Sezione restaurata</string>
+    <string name="puzzle_restored_body">%1$d tessere tornate al loro posto.</string>
+    <string name="puzzle_back_to_map">Torna alla mappa</string>
+
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">Rimane %1$d vita</item>
+        <item quantity="many">Rimangono %1$d vite</item>
+        <item quantity="other">Rimangono %1$d vite</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Cuori esauriti</string>
+    <string name="puzzle_lives_out_body">Tre tessere sbagliate e i cuori finiscono. Ricaricali per conservare il lavoro fatto, oppure ripulisci il settore e ricomincia lo scavo.</string>
+    <string name="puzzle_lives_out_watch">Guarda un annuncio per ricaricare</string>
+    <string name="puzzle_lives_out_free">Ricarica cuori</string>
+    <string name="puzzle_lives_out_note">Un breve annuncio e i tuoi cuori torneranno.</string>
+    <string name="puzzle_lives_out_restart">Ricomincia settore</string>
+    <string name="puzzle_hint_watch">Ottieni un altro suggerimento</string>
+
+    <string name="hint_line_row">Riga %1$d</string>
+    <string name="hint_line_column">Colonna %1$d</string>
+    <string name="hint_overlap">%1$s ha come indizio %2$s. In qualunque modo scorrano quelle sequenze, coprono sempre le caselle evidenziate — quindi vanno riempite.</string>
+    <string name="hint_forced">In %1$s, con indizio %2$s, ciò che hai già segnato lascia un solo posto possibile per le sequenze. Le caselle evidenziate ne conseguono.</string>
+    <string name="hint_line_complete">%1$s mostra già tutte le caselle piene richieste dal suo indizio %2$s, quindi le caselle evidenziate devono restare vuote.</string>
+    <string name="hint_contradiction">Un segno alla riga %1$d, colonna %2$d è in contrasto con la soluzione. Non si può dedurre altro finché non lo cambi.</string>
+    <string name="hint_nothing">Nessuna deduzione su una singola linea è disponibile al momento.</string>
+    <string name="hint_dismiss">Capito</string>
+
+    <string name="complete_title">Spedizione completata</string>
+    <string name="complete_body">%1$s è di nuovo integra e ora riposa nel museo.</string>
+    <string name="complete_to_museum">Vedi nel Museo</string>
+    <string name="complete_next">Prossima spedizione</string>
+    <string name="complete_to_home">Torna alle spedizioni</string>
+
+    <string name="settings_title">Impostazioni</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Connesso</string>
+    <string name="settings_play_games_connected_body">Accesso effettuato con Google Play Games</string>
+    <string name="settings_play_games_sign_in">Accedi</string>
+    <string name="settings_play_games_signed_out_body">Accedi per salvare i tuoi progressi</string>
+    <string name="settings_play_games_checking">Verifica…</string>
+    <string name="settings_play_games_checking_body">Verifica del tuo account Google Play Games</string>
+    <string name="settings_theme">Aspetto</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Chiaro</string>
+    <string name="settings_theme_dark">Scuro</string>
+    <string name="settings_accessibility">Accessibilità</string>
+    <string name="settings_solid_fill">Modalità riempimento uniforme</string>
+    <string name="settings_solid_fill_body">Mostra le caselle risolte come colore piatto mentre lavori. L\'opera verrà comunque svelata per intero al completamento della sezione.</string>
+    <string name="settings_footer">Creato con \u2665 per chi ama i rompicapi</string>
+
+    <string name="settings_sound_touch">Suono e tocco</string>
+    <string name="settings_sound_effects">Effetti sonori</string>
+    <string name="settings_sound_effects_body">Un clic leggero quando segni una casella.</string>
+    <string name="settings_haptics">Feedback aptico</string>
+    <string name="settings_haptics_body">Un leggero tocco sullo schermo quando segni una casella.</string>
+
+    <string name="settings_adfree">Senza pubblicità</string>
+    <string name="settings_adfree_body">Gioca in pace. Niente banner, niente interruzioni.</string>
+    <string name="settings_adfree_body_pass">Modalità tranquilla attiva \u00B7 %1$s rimasti</string>
+    <string name="settings_adfree_body_owned">Grazie. La tranquillità è tutta tua.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">%1$s di gioco senza pubblicità rimasti. Apre le opzioni senza pubblicità.</string>
+    <string name="cd_open_adfree">Apri opzioni senza pubblicità</string>
+
+    <string name="settings_progress">Progressi</string>
+    <string name="settings_progress_current_label">Scavo in corso</string>
+    <string name="settings_progress_none">Nessuna spedizione in corso</string>
+    <string name="settings_progress_expeditions">Spedizioni</string>
+    <string name="settings_progress_plots">Settori restaurati</string>
+
+    <string name="settings_rate">Valuta Relic</string>
+    <string name="settings_rate_body">Lascia una recensione su Google Play</string>
+    <string name="settings_how_to_play">Come si gioca</string>
+    <string name="settings_how_to_play_body">Impara i nonogrammi e come scavare</string>
+
+    <string name="tutorial_step_of">%1$s · Passaggio %2$d di %3$d</string>
+    <string name="tutorial_part_nonogram">Basi del nonogramma</string>
+    <string name="tutorial_part_relic">Giocare a Relic</string>
+    <string name="tutorial_next">Avanti</string>
+    <string name="tutorial_skip">Salta</string>
+    <string name="tutorial_start">Inizia a scavare</string>
+
+    <string name="tutorial_goal_title">Svela l\'immagine nascosta</string>
+    <string name="tutorial_goal_body">Un nonogramma è un rompicapo illustrato. Ogni casella della griglia fa parte dell\'immagine oppure è vuota, e i numeri lungo i bordi ti dicono quali riempire.</string>
+    <string name="tutorial_goal_cd">Una griglia cinque per cinque con le prime due righe già riempite. Un dito riempie le caselle rimanenti una alla volta finché non appare la forma di un anello.</string>
+    <string name="tutorial_goal_caption_1">Un nonogramma nasconde un\'immagine dentro una griglia.</string>
+    <string name="tutorial_goal_caption_2">Ogni casella va riempita oppure lasciata vuota.</string>
+    <string name="tutorial_goal_caption_3">I numeri lungo i bordi ti dicono quali sono piene.</string>
+    <string name="tutorial_goal_caption_4">Soddisfa ogni indizio e l\'immagine apparirà!</string>
+
+    <string name="tutorial_lines_title">Righe e colonne</string>
+    <string name="tutorial_lines_body">I numeri a sinistra forniscono gli indizi per la riga accanto. Quelli in alto per la colonna sottostante. Ogni casella appartiene a entrambe e la griglia è completa solo quando tutti gli indizi di righe e colonne sono soddisfatti insieme.</string>
+    <string name="tutorial_lines_cd">Una griglia cinque per cinque. La seconda riga, con indizio 1 1, e la prima colonna, con indizio 3, sono evidenziate. Un dito riempie la casella all\'incrocio, poi il resto della colonna e infine l\'ultima casella della riga.</string>
+    <string name="tutorial_lines_caption_1">I numeri a sinistra indicano la riga. Quelli in alto la colonna.</string>
+    <string name="tutorial_lines_caption_2">Ogni casella è in una riga e in una colonna. Entrambe devono coincidere.</string>
+    <string name="tutorial_lines_caption_3">Indizio di colonna 3: tre caselle piene, una accanto all\'altra.</string>
+    <string name="tutorial_lines_caption_4">Riga e colonna completate. Una griglia finita soddisfa tutti gli indizi insieme!</string>
+
+    <string name="tutorial_read_title">Leggi i numeri</string>
+    <string name="tutorial_read_body">Ogni numero indica una sequenza di caselle piene nella riga o colonna. Più numeri indicano più sequenze, in ordine, con almeno una casella vuota tra sequenze vicine.</string>
+    <string name="tutorial_read_cd">Una griglia cinque per cinque. La riga centrale, con indizio 1 1 1, si riempie con tre caselle singole separate da uno spazio.</string>
+    <string name="tutorial_read_caption_1">Questa riga ha indizio 1 1 1: tre caselle singole.</string>
+    <string name="tutorial_read_caption_2">Le sequenze non si toccano mai: c\'è almeno una casella vuota tra loro.</string>
+    <string name="tutorial_read_caption_3">Tre caselle e due spazi fanno esattamente cinque. Combacia alla perfezione!</string>
+
+    <string name="tutorial_mark_title">Riempi e barra</string>
+    <string name="tutorial_mark_body">Riempi le caselle che fanno parte dell\'immagine. Barra quelle che sai essere vuote, come quelle prima della prima sequenza o dopo l\'ultima.</string>
+    <string name="tutorial_mark_tip">Trascina per segnare un tratto. Tocca una casella segnata per cancellarla. Pizzica per ingrandire.</string>
+    <string name="tutorial_mark_cd">Un dito riempie tre caselle nella prima riga, poi passa a Barra e segna le due caselle alle estremità.</string>
+    <string name="tutorial_mark_caption_1">Riempi le caselle che appartengono all\'immagine.</string>
+    <string name="tutorial_mark_caption_2">Passa a Barra. Le caselle prima della prima sequenza e dopo l\'ultima sono vuote.</string>
+    <string name="tutorial_mark_caption_3">La riga dice 3, e tre caselle sono piene. Risolta!</string>
+
+    <string name="tutorial_logic_title">Lascia fare alla logica</string>
+    <string name="tutorial_logic_body">Non serve tirare a indovinare. Fai scorrere una sequenza lungo la sua riga e guarda dove può stare. Qualsiasi casella che copre sempre è certa.</string>
+    <string name="tutorial_logic_cd">Una sequenza di tre scorre a sinistra e a destra lungo la prima riga di cinque. La casella centrale è coperta in entrambi i casi, quindi viene riempita.</string>
+    <string name="tutorial_logic_caption_1">Questa riga dice 3. Dove può stare una sequenza di 3 in cinque caselle?</string>
+    <string name="tutorial_logic_caption_2">A sinistra o a destra, la casella centrale è sempre coperta. Va riempita.</string>
+
+    <string name="tutorial_hearts_title">Attento ai cuori</string>
+    <string name="tutorial_hearts_body">Una casella sbagliata costa un cuore e il gioco la corregge per te. Se finiscono, puoi ricaricarli e tenere i progressi.</string>
+    <string name="tutorial_hearts_cd">Un dito riempie una casella che dovrebbe essere vuota. Lampeggia in rosso, uno dei tre cuori si spegne e la casella diventa una croce.</string>
+    <string name="tutorial_hearts_caption_1">Cosa succede se tocchi una casella che in realtà è vuota?</string>
+    <string name="tutorial_hearts_caption_2">Ops! Perdi un cuore e il gioco corregge la casella per te.</string>
+    <string name="tutorial_hearts_caption_3">Le caselle giuste non costano nulla. Prima pensa, poi tocca.</string>
+
+    <string name="tutorial_hint_title">Bloccato? Chiedi un suggerimento</string>
+    <string name="tutorial_hint_body">Un suggerimento indica una casella di cui puoi avere certezza e spiega perché. Ogni settore include un paio di suggerimenti e puoi guadagnarne altri.</string>
+    <string name="tutorial_hint_tip">Completa ogni casella e quella sezione dell\'opera sarà restaurata.</string>
+    <string name="tutorial_hint_cd">La lampada del suggerimento si illumina e un cerchio dorato circonda una casella, che viene riempita. Seguono altre due caselle, la griglia è completa e un bagliore dorato la attraversa.</string>
+    <string name="tutorial_hint_caption_1">Bloccato? Tocca Suggerimento.</string>
+    <string name="tutorial_hint_caption_2">Cerchia una casella di cui puoi avere certezza. Riempila.</string>
+    <string name="tutorial_hint_caption_3">Ogni casella al suo posto. La sezione è restaurata!</string>
+    <string name="settings_about">Informazioni</string>
+    <string name="settings_about_relic">Informazioni su Relic</string>
+    <string name="settings_about_relic_body">L\'idea, le regole e lo stile</string>
+    <string name="settings_about_body">Relic propone illustrazioni moderne in stile antico. Sono ispirate a opere storiche piuttosto che riproduzioni fedeli.</string>
+
+    <string name="about_title">Informazioni</string>
+    <string name="about_tagline">Un meraviglioso mondo antico nascosto sotto un rompicapo.</string>
+    <string name="about_version">Versione %1$s · Build %2$d</string>
+    <string name="about_privacy_policy">Informativa sulla privacy</string>
+    <string name="about_privacy_policy_body">Cosa conserviamo e cosa no</string>
+    <string name="about_terms_of_service">Termini di servizio</string>
+    <string name="about_terms_of_service_body">Le regole per usare Relic</string>
+    <string name="about_section_museum">Dal museo</string>
+    <string name="about_museum_empty">Completa una spedizione e qui verrà appuntata una curiosità reale che la riguarda.</string>
+
+    <string name="about_hero_cd">Un piccolo rompicapo che si riempie casella dopo casella per svelare un\'anfora.</string>
+    <string name="about_hero_replay">Scava di nuovo</string>
+    <string name="about_hero_blurb">Ogni immagine in Relic inizia come una manciata di numeri. Riempi le caselle giuste e il mondo antico torna alla luce, una sezione alla volta.</string>
+
+    <string name="about_section_collection">La collezione</string>
+    <string name="about_stat_expeditions">Spedizioni</string>
+    <string name="about_stat_plots">Settori</string>
+    <string name="about_stat_cultures">Culture</string>
+    <string name="about_dig_progress">%1$d di %2$d settori restaurati</string>
+    <string name="about_dig_recovered_none">La tua prima opera d\'arte aspetta di essere riportata alla luce.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d opera d\'arte riportata al museo</item>
+        <item quantity="many">%1$d opere d\'arte riportate al museo</item>
+        <item quantity="other">%1$d opere d\'arte riportate al museo</item>
+    </plurals>
+
+    <string name="about_section_how">Come funziona uno scavo</string>
+    <string name="about_how_numbers_title">Leggi i numeri</string>
+    <string name="about_how_numbers_body">Ogni indizio elenca le sequenze di caselle piene nella sua riga o colonna, in ordine, con uno spazio tra l\'una e l\'altra.</string>
+    <string name="about_how_mark_title">Riempi e barra</string>
+    <string name="about_how_mark_body">Riempi ciò che appartiene all\'immagine e barra ciò che non le appartiene. Completa una sezione e quel frammento dell\'opera sarà restaurato.</string>
+    <string name="about_how_hearts_title">Cuori, non cronometri</string>
+    <string name="about_how_hearts_body">Ogni scavo ti dà %1$d cuori. Un segno sbagliato ne costa uno e viene corretto per te. Cuori finiti? Ricaricali con un breve annuncio.</string>
+    <string name="about_how_daily_title">Scavo del giorno</string>
+    <string name="about_how_daily_body">Uno scavo selezionato ogni giorno, ciascuno con una particolarità tutta sua. Mantieni una serie attiva per ricevere un bonus di %1$d monete ogni %2$d giorni.</string>
+    <string name="about_how_coins_title">Monete</string>
+    <string name="about_how_coins_body">Guadagna %1$d monete per ogni settore restaurato e altre %2$d completando una spedizione. Spendile per aprire una spedizione prima del suo turno.</string>
+
+    <string name="about_section_notes">Appunti di campo</string>
+    <string name="about_note_big_title">Parti dai numeri grandi</string>
+    <string name="about_note_big_body">Un indizio che quasi riempie la sua linea lascia pochissimo spazio per scorrere, quindi alcune caselle sono certe fin dal primo sguardo.</string>
+    <string name="about_note_cross_title">Barra man mano che procedi</string>
+    <string name="about_note_cross_body">Segnare le caselle che sai essere vuote rende più semplice ogni linea che le incrocia.</string>
+    <string name="about_note_finish_title">Chiudi una linea quando è finita</string>
+    <string name="about_note_finish_body">Quando una linea mostra già tutte le sequenze richieste dal suo indizio, barra tutto il resto.</string>
+    <string name="about_note_hint_title">Bloccato? Chiedi un suggerimento</string>
+    <string name="about_note_hint_body">Un suggerimento spiega un passaggio logico, così impari il trucco e non solo la risposta.</string>
+
+    <string name="about_section_daily">Varianti dello Scavo del giorno</string>
+    <string name="about_daily_intro">Ogni giorno porta uno scavo scelto a mano con una particolarità unica.</string>
+    <string name="about_daily_restoration">Un vecchio rilievo è tracciato a matita. In parte è giusto e in parte sbagliato, quindi verifica ogni segno con i numeri.</string>
+    <string name="about_daily_sealed">Sedimenti compatti coprono parte del sito. Risolvi la linea riquadrata e la copertura successiva si solleverà.</string>
+    <string name="about_daily_lost">Alcuni indizi si sono consumati e mostrano un punto interrogativo. Le linee che li incrociano determinano comunque ogni casella.</string>
+    <string name="about_daily_mirror">Una reliquia simmetrica: segna una casella e anche la sua gemella oltre la piega verrà segnata.</string>
+    <string name="about_daily_corrupted">Un indizio è falso. Scopri qual è usando solo gli indizi sinceri.</string>
+
+    <string name="about_section_worlds">Mondi da scavare</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d spedizione \u00B7 %2$d di %3$d settori restaurati</item>
+        <item quantity="many">%1$d spedizioni \u00B7 %2$d di %3$d settori restaurati</item>
+        <item quantity="other">%1$d spedizioni \u00B7 %2$d di %3$d settori restaurati</item>
+    </plurals>
+    <string name="about_section_good">Buono a sapersi</string>
+    <string name="about_good_free_title">Gratuito</string>
+    <string name="about_good_free_body">Relic è sostenuto dalla pubblicità: un banner e ogni tanto un breve video tra un livello e l\'altro.</string>
+    <string name="about_good_adfree_title">Senza pubblicità, a modo tuo</string>
+    <string name="about_good_adfree_body">Acquistalo una volta e tienilo per sempre, oppure guarda annunci per accumulare %1$d minuti di tranquillità ciascuno. Giocare senza pubblicità ricarica anche i cuori in %2$ds e i suggerimenti in %3$ds, e assegna %4$d monete gratis al giorno. Non blocca né vende mai rompicapi.</string>
+    <string name="about_good_comfort_title">Gioca a modo tuo</string>
+    <string name="about_good_comfort_body">Chiaro, scuro o come il tuo telefono. La modalità riempimento uniforme mantiene piatte le caselle risolte mentre lavori. Suono, feedback tattile e promemoria sono tutti facoltativi.</string>
+    <string name="about_good_saved_title">Salvato su questo dispositivo</string>
+    <string name="about_good_saved_body">Lascia uno scavo a metà e tornaci quando vuoi. I tuoi progressi, le monete e le impostazioni restano al sicuro.</string>
+    <string name="about_good_pace_title">Nessun orologio da battere</string>
+    <string name="about_good_pace_body">Prenditi tutto il tempo che vuoi. Non c\'è alcun timer sui rompicapi.</string>
+
+    <string name="about_credit">Creato da Clever Corner</string>
+
+    <string name="update_ribbon_available">Nuovo aggiornamento</string>
+    <string name="update_ribbon_ready">Pronto per l\'installazione</string>
+    <string name="update_available_title">Nuovi reperti ti aspettano</string>
+    <string name="update_available_body">Continua a scavare mentre l\'aggiornamento viene scaricato.</string>
+    <string name="update_downloading_title">Imballaggio della cassa\u2026</string>
+    <string name="update_downloading_body">%1$d%% scaricato. Nel frattempo continua a scavare.</string>
+    <string name="update_downloading_body_unknown">Download in corso. Nel frattempo continua a scavare.</string>
+    <string name="update_ready_title">Il tuo aggiornamento è arrivato</string>
+    <string name="update_ready_body">Riavvia Relic per aprirlo. I tuoi progressi sono salvati.</string>
+    <string name="update_action_update">Aggiorna</string>
+    <string name="update_action_downloading">Download\u2026</string>
+    <string name="update_action_later">Più tardi</string>
+    <string name="update_action_restart">Riavvia</string>
+    <string name="update_action_play_later">Gioca dopo</string>
+
+    <string name="cd_progress">%1$d di %2$d settori restaurati</string>
+    <string name="cd_dig_bonus">Completare questo scavo assegna un bonus di %1$d monete</string>
+    <string name="cd_dig_bonus_earned">Scavo completato. Bonus di %1$d monete guadagnato.</string>
+    <string name="cd_back">Indietro</string>
+    <string name="cd_settings">Impostazioni</string>
+    <string name="cd_cell">Riga %1$d, colonna %2$d. Indizio riga %3$s, indizio colonna %4$s</string>
+    <string name="cd_cell_filled">Riempita</string>
+    <string name="cd_cell_crossed">Barrata</string>
+    <string name="cd_cell_unknown">Indecisa</string>
+
+    <string name="daily_dig_unavailable">Impossibile aprire i registri di scavo di oggi.</string>
+    <string name="daily_retry">Riprova</string>
+    <string name="daily_kind_restoration">Giorno del restauro</string>
+    <string name="daily_kind_sealed">Scoperta sigillata</string>
+    <string name="daily_kind_lost">Registri perduti</string>
+    <string name="daily_kind_mirror">Reliquia speculare</string>
+    <string name="daily_kind_corrupted">Tavoletta alterata</string>
+    <string name="daily_composition">Composizione: %1$s</string>
+    <string name="daily_earlier_dig">Continua %1$s</string>
+    <string name="daily_today_ready">Lo scavo di oggi è pronto</string>
+    <string name="daily_status_sealed">Risolvi la linea contrassegnata (%1$s) per smuovere la copertura successiva.</string>
+    <string name="daily_status_sealed_open">Tutte le coperture sono state sollevate.</string>
+    <string name="daily_status_twin">L\'indizio per %1$s riporta \u201C%2$s\u201D oppure \u201C%3$s\u201D. Solo uno è vero. Lascia che sia la griglia a deciderlo, poi toccalo per scegliere.</string>
+    <string name="daily_status_seal">Il sigillo indica %1$d caselle. Somma le righe e le colonne: il lato che non coincide contiene l\'indizio falso.</string>
+    <string name="daily_status_smudged">Restano %1$d indizi sbavati, e uno è falso. Tocca quello che pensi menta.</string>
+    <string name="daily_status_corrupted_found">L\'indizio falso è stato trovato e ripristinato.</string>
+    <string name="daily_flag_title">Segnalare questo indizio?</string>
+    <string name="daily_flag_confirm">L\'indizio per %1$s è quello falso? Una segnalazione sbagliata costa un cuore.</string>
+    <string name="daily_flag_keep">Non ancora</string>
+    <string name="daily_flag_action">Segnala</string>
+    <string name="daily_flag_found">Quell\'indizio (%1$s) era falso. Quello vero è tornato.</string>
+    <string name="daily_flag_wrong">L\'indizio per %1$s è autentico. Un cuore perso, e ora il suo inchiostro è sincero.</string>
+    <string name="daily_reading_title">Quale lettura è vera?</string>
+    <string name="daily_reading_body">L\'indizio per %1$s è stato trascritto due volte. Una scelta sbagliata costa un cuore, ma l\'indizio vero torna in ogni caso.</string>
+    <string name="daily_reading_keep">Non ancora</string>
+    <string name="daily_reading_found">Quella lettura di %1$s è vera. L\'altra era una falsificazione.</string>
+    <string name="daily_reading_wrong">Quella lettura di %1$s era la falsificazione. Un cuore perso, e l\'indizio vero è tornato.</string>
+    <string name="daily_clue_twin_spoken">%1$s o %2$s, solo uno è vero</string>
+    <string name="daily_action_flag_row">Segnala l\'indizio della riga %1$d come falso</string>
+    <string name="daily_action_flag_column">Segnala l\'indizio della colonna %1$d come falso</string>
+    <string name="daily_clue_mirrored">uguale alla sua colonna speculare</string>
+    <string name="daily_line_row">riga %1$d</string>
+    <string name="daily_line_column">colonna %1$d</string>
+    <string name="daily_covered_notice">Sedimenti compatti. Risolvi la linea contrassegnata nella trincea aperta per smuoverli.</string>
+    <string name="daily_intro_title">Lo scavo di oggi ha una particolarità</string>
+    <string name="daily_intro_start">Inizia a scavare</string>
+    <string name="daily_intro_restoration">Le caselle a matita sono un vecchio rilievo. Alcune sono sbagliate, quindi verifica ognuna con i numeri.</string>
+    <string name="daily_intro_sealed">I sedimenti nascondono parte della griglia. Risolvi la linea riquadrata per sollevare lo strato successivo.</string>
+    <string name="daily_intro_lost">Gli indizi consumati mostrano \u201C?\u201D. Quella linea non ha indizio, quindi affidati alle linee che la incrociano.</string>
+    <string name="daily_intro_mirror">Segna una casella e anche la sua gemella oltre la piega verrà segnata. Gli indizi a destra sono omessi.</string>
+    <string name="daily_intro_corrupted_twin">Un indizio è scritto due volte e solo una lettura è vera. Toccalo per scegliere.</string>
+    <string name="daily_intro_corrupted_seal">Un indizio è falso. Il sigillo mostra il totale vero, quindi somma righe e colonne.</string>
+    <string name="daily_intro_corrupted_smudged">Un indizio sbavato è falso. È quello che contraddice le sue colonne.</string>
+    <string name="daily_help_title">Come si gioca</string>
+    <string name="daily_help_got_it">Capito</string>
+    <string name="daily_help_read_title">Leggi i numeri</string>
+    <string name="daily_help_read_1">Ogni numero indica una sequenza di caselle piene nella sua riga o colonna.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D significa una casella piena, uno spazio, poi un\'altra.</string>
+    <string name="daily_help_read_3">Un \u201C5\u201D in una riga da cinque riempie tutte le caselle.</string>
+    <string name="daily_help_mark_title">Segna le caselle</string>
+    <string name="daily_help_fill_body">Tocca o trascina sulle caselle che fanno parte dell\'immagine.</string>
+    <string name="daily_help_cross_body">Segna le caselle che sai essere vuote.</string>
+    <string name="daily_help_clear">Tocca di nuovo una casella segnata per ripulirla.</string>
+    <string name="daily_help_care_title">Cuori e suggerimenti</string>
+    <string name="daily_help_hearts_title">3 cuori</string>
+    <string name="daily_help_hearts_body">Un segno sbagliato costa un cuore e il gioco corregge la casella per te. Cuori finiti? Guarda un annuncio per ricaricare.</string>
+    <string name="daily_help_hints_title">2 suggerimenti</string>
+    <string name="daily_help_hints_body">Suggerimento spiega un passaggio logico. Suggerimenti finiti? Guarda un annuncio per averne un altro.</string>
+    <string name="daily_help_twist_title">La particolarità di oggi</string>
+    <string name="daily_help_restoration">Le caselle a matita (bordi tratteggiati) sono un vecchio rilievo. Alcune sono giuste, altre sbagliate. Controllale rispetto ai numeri, poi tienile, cambiale o cancellale.</string>
+    <string name="daily_help_sealed">Sedimenti compatti coprono parte del sito. Un riquadro dorato tratteggiato indica la linea da risolvere dopo. Completala e la copertura successiva si solleva.</string>
+    <string name="daily_help_lost">Alcuni indizi si sono consumati e mostrano \u201C?\u201D. Quella linea è priva di indizio, che non equivale a zero. Gli indizi che la incrociano determinano comunque ogni casella.</string>
+    <string name="daily_help_mirror">Questa reliquia è simmetrica: la metà destra rispecchia quella sinistra. Segna una casella e anche la sua gemella oltre la piega tratteggiata verrà segnata. Gli indizi delle colonne di destra sono omessi perché coincidono con la sinistra.</string>
+    <string name="daily_help_corrupted_twin">Un indizio è scritto due volte e solo una lettura è vera. Risolvi il resto della griglia: solo una lettura può accordarsi con gli altri indizi. I segni su quella linea sono liberi finché non scegli. Toccalo per scegliere una lettura.</string>
+    <string name="daily_help_corrupted_seal">Un indizio è falso e un sigillo nell\'angolo indica il numero esatto di caselle. Somma le righe, poi le colonne. Il lato che non coincide con il sigillo contiene l\'indizio falso. Tocca un indizio per segnalarlo.</string>
+    <string name="daily_help_corrupted_smudged">L\'inchiostro è colato su alcuni indizi e uno di essi è falso. Tutti gli altri indizi sono sinceri. I segni sulle linee sbavate sono liberi finché non decidi. Tocca l\'indizio sbavato che pensi menta.</string>
+    <string name="daily_help_mirror_caption">La linea tratteggiata è la piega. Solo le colonne di sinistra hanno indizi; le frecce indicano gli indizi corrispondenti a destra.</string>
+    <string name="daily_help_corrupted_twin_caption">La riga riquadrata si legge come 4 o 3. Solo uno dei due permette alle sue colonne di tornare.</string>
+    <string name="daily_help_corrupted_seal_caption">Il sigillo dice 14 caselle. Le righe sommano 14 ma le colonne solo 13, quindi un indizio di colonna è falso.</string>
+    <string name="daily_help_corrupted_smudged_caption">La riga riquadrata è sbavata. Prova ogni indizio sbavato: quello falso è l\'unico che contraddice le sue colonne.</string>
+    <string name="daily_help_cd_mirror">Una griglia quattro per cinque divisa da una piega tratteggiata. Le colonne di sinistra mostrano indizi; quelle di destra mostrano invece frecce speculari.</string>
+    <string name="daily_help_cd_corrupted">La stessa griglia cinque per cinque con la quarta riga riquadrata in oro perché il suo indizio è dubbio.</string>
+    <string name="daily_help_restoration_caption">Qui la riga ha indizio 5, quindi tutte le sue caselle vanno riempite. La croce a matita è sbagliata: toccala per correggerla.</string>
+    <string name="daily_help_sealed_caption">Le righe marroni sono coperte. Completa la riga riquadrata e la copertura sottostante si aprirà.</string>
+    <string name="daily_help_lost_caption">Mancano due indizi di colonna. Gli indizi di riga e le altre colonne bastano per dedurre il resto.</string>
+    <string name="daily_help_cd_basics">Una griglia cinque per cinque con numeri su righe e colonne, completamente riempita.</string>
+    <string name="daily_help_cd_restoration">La stessa griglia con segni a matita. C\'è una croce a matita in una riga con indizio cinque, il che è sbagliato.</string>
+    <string name="daily_help_cd_sealed">La stessa griglia con le ultime due righe coperte da sedimenti e la terza riga riquadrata in oro.</string>
+    <string name="daily_help_cd_lost">La stessa griglia con due indizi di colonna sostituiti da punti interrogativi.</string>
+    <string name="daily_lives_out_body">Un segno ha violato un indizio visibile e il tuo ultimo cuore si è esaurito. Ricarica i cuori e conserva il lavoro fatto, oppure ricomincia questo scavo.</string>
+    <string name="daily_hints_left">%1$d rimasti</string>
+    <string name="daily_hints_get_more">Ottieni altri</string>
+    <string name="hints_out_title">Suggerimenti esauriti</string>
+    <string name="hints_out_body">Un suggerimento spiega un passaggio logico. Guadagnane un altro oppure continua a scavare per conto tuo.</string>
+    <string name="hints_out_watch">Guarda un annuncio per un suggerimento</string>
+    <string name="hints_out_free">Ottieni un suggerimento</string>
+    <string name="hints_out_note">Un breve annuncio, poi un altro suggerimento.</string>
+    <string name="hints_out_dismiss">Continua a scavare</string>
+
+    <string name="adfree_title">Passa a senza pubblicità</string>
+    <string name="adfree_title_time_up">Tempo senza pubblicità scaduto</string>
+    <string name="adfree_body_time_up">Ti manca la tranquillità? Rendila permanente con un piccolo acquisto, oppure guarda annunci per averne ancora un po\'.</string>
+    <string name="adfree_ad_ready">Annuncio pronto \u00B7 guarda di più, accumula di più</string>
+    <string name="adfree_ad_ready_banked">%1$d min accumulati \u00B7 guarda di più per aggiungerne</string>
+    <string name="adfree_ad_ready_progress">Annuncio %1$d di %2$d pronto \u00B7 completa per +%3$d min bonus</string>
+    <string name="adfree_pack_next">Guarda annuncio %1$d di %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Guarda %1$s per %2$d minuti senza pubblicità</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d annuncio</item>
+        <item quantity="many">%1$d annunci</item>
+        <item quantity="other">%1$d annunci</item>
+    </plurals>
+    <string name="adfree_done">Fatto</string>
+    <string name="adfree_pass_full">Hai raggiunto il limite di 3 ore. Goditi la tranquillità!</string>
+    <string name="refill_skip_wait">Salta l\'attesa \u00B7 %1$d monete</string>
+    <string name="refill_coins_short">Servono %1$d monete (ne hai %2$d)</string>
+    <string name="adfree_forever_title">Senza pubblicità, per sempre</string>
+    <string name="adfree_forever_tag">Acquisto unico</string>
+    <string name="adfree_pass_title">Senza pubblicità, per un po\'</string>
+    <string name="adfree_pass_tag">Gratis con annunci</string>
+    <string name="adfree_pass_body">Guarda annunci, accumula tempo tranquillo. Niente banner né video tra i livelli finché non si esaurisce.</string>
+    <string name="adfree_or">OPPURE</string>
+    <string name="adfree_perk_no_ads">Nessun banner e nessun video tra i livelli.</string>
+    <string name="adfree_perk_quick_refills">Ricariche rapide: cuori in %1$ds e suggerimenti in %2$ds invece di un annuncio. Funziona anche offline.</string>
+    <string name="adfree_perk_stipend">%1$d monete gratis ogni giorno.</string>
+    <string name="adfree_buy">Rimuovi pubblicità \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Rimuovi pubblicità</string>
+    <string name="adfree_buying">Apertura dello store\u2026</string>
+    <string name="adfree_keep_ads">Mantieni gli annunci</string>
+    <string name="adfree_unavailable">Lo store non è disponibile al momento. Riprova più tardi.</string>
+    <string name="adfree_link">Stanco della pubblicità? Rimuovila</string>
+    <string name="refill_wait_running">Preparazione ricarica\u2026 %1$ds</string>
+    <string name="refill_wait_done">Pronto</string>
+    <string name="coins_stipend_title">Monete giornaliere del mecenate</string>
+    <string name="coins_stipend_body">Grazie per aver rimosso la pubblicità. Riscatta %1$d monete ogni giorno.</string>
+    <string name="coins_stipend_claim">Riscatta %1$d monete</string>
+    <string name="coins_stipend_claimed">Riscattate. Altre domani.</string>
+    <string name="daily_restart">Ricomincia scavo</string>
+    <string name="daily_restart_title">Ricominciare questo scavo?</string>
+    <string name="daily_restart_confirm">Ogni segno fatto in questo scavo verrà cancellato e i tuoi cuori saranno ripristinati.</string>
+    <string name="daily_restart_keep">Continua a scavare</string>
+    <string name="daily_save_failed">Non è stato ancora possibile salvare la tua ultima mossa.</string>
+    <string name="daily_save_retry">Riprova salvataggio</string>
+    <string name="daily_unreadable">Impossibile leggere i progressi salvati di questo scavo. Gli altri progressi sono al sicuro.</string>
+    <string name="daily_unreadable_reset">Ricomincia questo scavo</string>
+    <string name="daily_recording">Registrazione della scoperta\u2026</string>
+    <string name="daily_recorded">Aggiunto al tuo calendario</string>
+    <string name="daily_hints_used">Suggerimenti usati: %1$d</string>
+    <string name="daily_calendar">Calendario degli scavi</string>
+    <string name="daily_calendar_button">Calendario</string>
+    <string name="daily_calendar_empty">Completa uno scavo e il suo giorno si illuminerà qui.</string>
+    <string name="daily_calendar_pick">Tocca un giorno dorato per vedere quello scavo.</string>
+    <string name="daily_calendar_previous">Mese precedente</string>
+    <string name="daily_calendar_next">Mese successivo</string>
+    <string name="daily_calendar_day_done">%1$s, scavo completato</string>
+    <string name="daily_calendar_day_started">%1$s, scavo iniziato ma non completato</string>
+    <string name="daily_calendar_legend_done">Completato</string>
+    <string name="daily_calendar_legend_started">Iniziato</string>
+    <string name="daily_calendar_legend_today">Oggi</string>
+    <string name="daily_streak_current">Serie attuale</string>
+    <string name="daily_streak_best">Serie migliore</string>
+    <string name="daily_streak_total">Scavi completati</string>
+    <string name="daily_dig_done">Completato</string>
+    <string name="daily_celebration_kicker">Scoperta</string>
+    <string name="daily_hint_nothing">Nessun passaggio su una singola linea è disponibile dai tuoi segni attuali. Se sei bloccato, un segno recente potrebbe essere errato.</string>
+    <string name="daily_clue_missing">mancante</string>
+    <string name="daily_cell_pencilled">%1$s, tracciata a matita dal vecchio rilievo</string>
+    <string name="daily_cell_covered">Coperta da sedimenti</string>
+    <string name="daily_action_fill">Riempi</string>
+    <string name="daily_action_cross">Barra</string>
+    <string name="daily_action_clear">Cancella</string>
+
+    <string name="save_recovery_title">Impossibile leggere il tuo scavo</string>
+    <string name="save_recovery_restored_body">Il file di salvataggio era danneggiato, quindi abbiamo ripristinato la copia più recente che avevamo conservato. Potresti dover rifare gli ultimi minuti di scavo. Ci scusiamo per l\'inconveniente.</string>
+    <string name="save_recovery_reset_body">Il file di salvataggio era danneggiato e non siamo riusciti a ripararlo, quindi questo scavo riparte da zero. Ogni acquisto effettuato resta tuo e verrà ripristinato. Ci scusiamo per l\'inconveniente.</string>
+    <string name="save_recovery_acknowledge">Continua</string>
+
+    <string name="celebration_bonus_ad">Guarda un annuncio per +%1$d monete</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d monete bonus. Grazie!</string>
+
+    <string name="settings_privacy_choices">Scelte sulla privacy</string>
+    <string name="settings_privacy_choices_body">Modifica ciò che hai accettato riguardo a annunci e dati</string>
+</resources>

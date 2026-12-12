@@ -1,0 +1,592 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories. Names, descriptions and badges live in the manifest, same as
+         every other piece of content; only the count wording is chrome. -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d výprava</item>
+        <item quantity="few">%1$d výpravy</item>
+        <item quantity="many">%1$d výpravy</item>
+        <item quantity="other">%1$d výprav</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Muzeum</string>
+    <string name="nav_daily_dig">Denní výkop</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Vyberte si výpravu</string>
+    <string name="categories_subtitle">Každá výprava odhaluje velký obraz v propojených hádankách.</string>
+    <string name="expedition_locked">Zamčeno</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d mince</item>
+        <item quantity="few">%1$d mince</item>
+        <item quantity="many">%1$d mince</item>
+        <item quantity="other">%1$d mincí</item>
+    </plurals>
+    <string name="coins_earned">+%1$d mincí</string>
+    <string name="unlock_title">Otevřít tento výkop předčasně?</string>
+    <string name="unlock_free_path">Dokončete výpravu %1$s a tato se otevře zdarma.</string>
+    <string name="unlock_free_path_unknown">Dokončete předchozí výpravu a tato se otevře zdarma.</string>
+    <string name="unlock_price_label">Cena</string>
+    <string name="unlock_purse_label">Váš měšec</string>
+    <string name="unlock_confirm">Odemknout za %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Chybí %1$d mince. Obnovte ještě pár částí.</item>
+        <item quantity="few">Chybí %1$d mince. Obnovte ještě pár částí.</item>
+        <item quantity="many">Chybí %1$d mince. Obnovte ještě pár částí.</item>
+        <item quantity="other">Chybí %1$d mincí. Obnovte ještě pár částí.</item>
+    </plurals>
+    <string name="unlock_earn_more">Získat více mincí</string>
+    <string name="unlock_dismiss">Ještě ne</string>
+    <string name="expedition_price_tag">Odemknout za %1$d</string>
+    <string name="cd_open_wallet">Otevřít peněženku</string>
+    <string name="settings_wallet_body">Zůstatek, celkové výdělky a způsoby, jak získat další mince.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d bonus za denní výkop</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus za denní výkop — %2$ddenní série!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Peněženka</string>
+    <string name="coins_balance_label">K dispozici</string>
+    <string name="coins_lifetime_earned_label">Celkem získáno</string>
+    <string name="coins_lifetime_spent_label">Celkem utraceno</string>
+    <string name="coins_activity_title">Nedávná aktivita</string>
+    <string name="coins_activity_empty">Zatím tu nic není — vykopejte kousek a začněte záznam.</string>
+    <string name="coins_source_PLOT_RESTORED">Úsek obnoven</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Výprava dokončena</string>
+    <string name="coins_source_WELCOME_BONUS">Uvítací bonus</string>
+    <string name="coins_source_DAILY_PUZZLE">Hlavní denní výkop</string>
+    <string name="coins_source_STREAK_MILESTONE">Milník série</string>
+    <string name="coins_source_REFERRAL">Uplatněné doporučení</string>
+    <string name="coins_source_REWARDED_AD">Zhlédnutá reklama</string>
+    <string name="coins_source_PATRON_STIPEND">Denní mince patrona</string>
+    <string name="coins_source_HINT_REFILL">Koupena nápověda</string>
+    <string name="coins_source_HEARTS_REFILL">Doplněná srdíčka</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Výprava odemčena</string>
+    <string name="coins_source_DEBUG_GRANT">Vývojářský příděl</string>
+
+    <string name="coins_earn_title">Jak získat mince</string>
+
+    <string name="coins_ad_title">Sledovat reklamu za odměnu</string>
+    <string name="coins_ad_body">%1$d mincí za jedno celé zhlédnutí.</string>
+    <string name="coins_ad_remaining">Dnes zbývá %1$d z %2$d</string>
+    <string name="coins_ad_exhausted">Dnešní mince za reklamy jsou vybrané. Další zítra.</string>
+    <string name="coins_ad_watch">Přehrát</string>
+    <string name="ad_try_again">Zkusit znovu</string>
+    <string name="ad_status_preparing">Připravuji reklamu\u2026</string>
+    <string name="ad_status_playing">Reklama se přehrává\u2026</string>
+    <string name="ad_status_offline">Jste offline. Pro zhlédnutí reklamy se připojte k internetu.</string>
+    <string name="ad_status_no_fill">Momentálně není k dispozici žádná reklama. Zkuste to za chvilku znovu.</string>
+    <string name="ad_status_unreachable">Nepodařilo se spojit s reklamní službou. Zkontrolujte připojení.</string>
+
+    <string name="coins_daily_title">Dnešní hlavní výkop</string>
+    <string name="coins_daily_body_available">Vyřešte dnes úsek ve výpravě %1$s a získejte bonus navíc k běžné odměně.</string>
+    <string name="coins_daily_body_claimed">Pro dnešek vybráno. Zítra bude vybrán nový úsek.</string>
+    <string name="coins_daily_body_none">Momentálně není co vybrat — všechny dostupné úseky už jsou obnovené.</string>
+    <string name="coins_daily_streak">%1$ddenní série</string>
+    <string name="coins_daily_go_dig">Jít kopat</string>
+
+    <string name="coins_referral_title">Pozvat přítele</string>
+    <string name="coins_referral_your_code">Váš kód</string>
+    <string name="coins_referral_share">Sdílet kód</string>
+    <string name="coins_referral_redeem_label">Máte kód od přítele?</string>
+    <string name="coins_referral_redeem_hint">Zadejte jeho kód</string>
+    <string name="coins_referral_redeem_action">Uplatnit</string>
+    <string name="coins_referral_redeemed">Již uplatněno — platí jednou na instalaci.</string>
+    <string name="coins_referral_success">+%1$d mincí. Vítejte na nalezišti!</string>
+    <string name="coins_referral_self">To je váš vlastní kód.</string>
+    <string name="coins_referral_already">Kód jste už jednou uplatnili.</string>
+    <string name="coins_referral_invalid">Nejprve zadejte kód.</string>
+    <string name="coins_referral_honesty_note">Sdílí se z jednoho zařízení na druhé, bez ověření na serveru — tato aplikace nevede žádné účty.</string>
+    <string name="coins_share_text">Odkrývej se mnou starověké umění ve hře Relic! Použij můj kód %1$s a získej bonusové mince.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Aktuální výprava</string>
+    <string name="home_plots_progress">%1$d / %2$d úseků</string>
+    <string name="home_start_expedition">Zahájit výpravu</string>
+    <string name="home_continue_expedition">Pokračovat ve výpravě</string>
+    <string name="home_view_in_museum">Zobrazit v muzeu</string>
+    <string name="home_daily_dig_tagline">Nová hádanka každý den</string>
+    <string name="home_museum_tagline">Prozkoumat všechny výpravy</string>
+    <string name="home_empty">Zatím nejsou nainstalovány žádné výpravy.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d z %2$d částí obnoveno</string>
+    <string name="museum_title">Muzeum</string>
+    <string name="museum_empty">Zatím nejsou nainstalovány žádné výpravy.</string>
+    <string name="museum_lore">Věděli jste?</string>
+    <string name="museum_exhibit_position">%1$d z %2$d</string>
+    <string name="museum_exhibit_close">Zavřít galerii</string>
+    <string name="museum_coming_soon_title">Další výpravy již brzy</string>
+    <string name="museum_coming_soon_body">Právě odkrýváme nová naleziště. Zůstaňte na příjmu, čeká toho na obnovu ještě víc.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Denní výkop</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Terénní zápisky</string>
+    <string name="archive_empty">Zatím žádné terénní zápisky. Začněte výpravu a založte si záznamy.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d úseků</string>
+    <string name="map_plots_cleared">Vyčištěné úseky</string>
+    <string name="map_start_digging">Začít kopat</string>
+    <string name="map_continue_digging">Pokračovat v kopání</string>
+    <string name="map_expedition_complete">Výprava dokončena</string>
+    <string name="cd_more_expeditions">Další výpravy k vykopání</string>
+    <string name="cd_locked_expedition">%1$s, zamčeno. Otevře Muzeum.</string>
+    <string name="cd_more_in_museum">Dalších %1$d výprav v Muzeu</string>
+    <string name="museum_more_expeditions">Více v Muzeu</string>
+    <string name="puzzle_plot">Úsek %1$d z %2$d</string>
+    <string name="puzzle_progress">%1$d%% obrazu obnoveno</string>
+    <string name="puzzle_fill">Vyplnit</string>
+    <string name="puzzle_cross">Křížek</string>
+    <string name="puzzle_hint">Nápověda</string>
+    <string name="puzzle_how_to_play">Jak hrát</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Část obnovena</string>
+    <string name="puzzle_restored_body">%1$d kamínků mozaiky zpět na svém místě.</string>
+    <string name="puzzle_back_to_map">Zpět na mapu</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">Zbývá %1$d život</item>
+        <item quantity="few">Zbývají %1$d životy</item>
+        <item quantity="many">Zbývá %1$d života</item>
+        <item quantity="other">Zbývá %1$d životů</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Došla srdíčka</string>
+    <string name="puzzle_lives_out_body">Tři chybné kamínky mozaiky a srdíčka jsou pryč. Doplňte je a ponechte si dosavadní práci, nebo úsek vyčistěte a začněte výkop znovu.</string>
+    <string name="puzzle_lives_out_watch">Doplnit za reklamu</string>
+    <string name="puzzle_lives_out_free">Doplnit srdíčka</string>
+    <string name="puzzle_lives_out_note">Krátká reklama a srdíčka budou zpět.</string>
+    <string name="puzzle_lives_out_restart">Začít úsek znovu</string>
+    <string name="puzzle_hint_watch">Získat další nápovědu</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Řádek %1$d</string>
+    <string name="hint_line_column">Sloupec %1$d</string>
+    <string name="hint_overlap">%1$s má zadání %2$s. Ať už tyto bloky posunete jakkoli, vždy zakryjí zvýrazněná políčka — ta proto musí být vyplněná.</string>
+    <string name="hint_forced">%1$s se zadáním %2$s: to, co jste už označili, nechává pro bloky jediné možné místo. Zvýrazněná políčka z toho jednoznačně plynou.</string>
+    <string name="hint_line_complete">%1$s už obsahuje všechna vyplněná políčka podle zadání %2$s, takže zvýrazněná políčka musí být prázdná.</string>
+    <string name="hint_contradiction">Značka v řádku %1$d, sloupci %2$d neodpovídá řešení. Dokud ji nezměníte, nelze odvodit nic dalšího.</string>
+    <string name="hint_nothing">Momentálně není dostupný žádný jednořádkový logický krok.</string>
+    <string name="hint_dismiss">Rozumím</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Výprava dokončena</string>
+    <string name="complete_body">Dílo %1$s je opět celé a nyní spočívá v muzeu.</string>
+    <string name="complete_to_museum">Zobrazit v muzeu</string>
+    <string name="complete_next">Další výprava</string>
+    <string name="complete_to_home">Zpět na výpravy</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Nastavení</string>
+    <string name="settings_account">Účet</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Připojeno</string>
+    <string name="settings_play_games_connected_body">Přihlášeno přes Google Play Games</string>
+    <string name="settings_play_games_sign_in">Přihlásit se</string>
+    <string name="settings_play_games_signed_out_body">Přihlaste se a uložte si postup</string>
+    <string name="settings_play_games_checking">Kontroluji…</string>
+    <string name="settings_play_games_checking_body">Kontroluji váš účet Google Play Games</string>
+    <string name="settings_theme">Vzhled</string>
+    <string name="settings_theme_system">Systémový</string>
+    <string name="settings_theme_light">Světlý</string>
+    <string name="settings_theme_dark">Tmavý</string>
+    <string name="settings_accessibility">Usnadnění</string>
+    <string name="settings_solid_fill">Jednolitá výplň</string>
+    <string name="settings_solid_fill_body">Zobrazí vyřešená políčka při práci jednolitou barvou. Po dokončení úseku se obraz přesto odhalí v plné kráse.</string>
+    <string name="settings_footer">Vytvořeno s \u2665 pro milovníky hádanek</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Zvuk a hmatová odezva</string>
+    <string name="settings_sound_effects">Zvukové efekty</string>
+    <string name="settings_sound_effects_body">Jemné cvaknutí při označení políčka.</string>
+    <string name="settings_haptics">Hmatová odezva</string>
+    <string name="settings_haptics_body">Lehké klepnutí na displej při označení políčka.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Bez reklam</string>
+    <string name="settings_adfree_body">Hrajte v klidu. Žádné bannery, žádné přestávky.</string>
+    <string name="settings_adfree_body_pass">Tichý režim je zapnutý \u00B7 zbývá %1$s</string>
+    <string name="settings_adfree_body_owned">Děkujeme. Klid na hru je váš.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">Zbývá %1$s času bez reklam. Otevře možnosti režimu bez reklam.</string>
+    <string name="cd_open_adfree">Otevřít možnosti režimu bez reklam</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Postup</string>
+    <string name="settings_progress_current_label">Právě vykopáváte</string>
+    <string name="settings_progress_none">Žádná rozehraná výprava</string>
+    <string name="settings_progress_expeditions">Výpravy</string>
+    <string name="settings_progress_plots">Obnovené úseky</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Ohodnotit Relic</string>
+    <string name="settings_rate_body">Napsat recenzi na Google Play</string>
+    <string name="settings_how_to_play">Jak hrát</string>
+    <string name="settings_how_to_play_body">Naučte se nonogramy a jak kopat</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · Krok %2$d z %3$d</string>
+    <string name="tutorial_part_nonogram">Základy nonogramu</string>
+    <string name="tutorial_part_relic">Hraní hry Relic</string>
+    <string name="tutorial_next">Další</string>
+    <string name="tutorial_skip">Přeskočit</string>
+    <string name="tutorial_start">Začít kopat</string>
+
+    <string name="tutorial_goal_title">Odhalte skrytý obraz</string>
+    <string name="tutorial_goal_body">Nonogram je obrázková hádanka. Každé políčko v mřížce je buď součástí obrazu, nebo prázdné, a čísla po okrajích vám napoví které.</string>
+    <string name="tutorial_goal_cd">Mřížka pět krát pět se dvěma horními řádky už vyplněnými. Prst postupně vyplňuje zbývající políčka, až se objeví tvar prstenu.</string>
+    <string name="tutorial_goal_caption_1">Nonogram skrývá v mřížce obrázek.</string>
+    <string name="tutorial_goal_caption_2">Každé políčko je buď vyplněné, nebo prázdné.</string>
+    <string name="tutorial_goal_caption_3">Čísla po okrajích určují, které z nich.</string>
+    <string name="tutorial_goal_caption_4">Splňte všechna zadání a obraz se objeví!</string>
+
+    <string name="tutorial_lines_title">Řádky a sloupce</string>
+    <string name="tutorial_lines_body">Čísla vlevo udávají řádek vedle nich. Čísla nahoře udávají sloupec pod nimi. Každé políčko leží v jednom řádku i sloupci a mřížka je hotová až tehdy, když platí všechna zadání řádků i sloupců najednou.</string>
+    <string name="tutorial_lines_cd">Mřížka pět krát pět. Druhý řádek se zadáním 1 1 a první sloupec se zadáním 3 jsou zvýrazněné. Prst vyplní políčko, kde se kříží, poté zbytek sloupce a nakonec poslední políčko řádku.</string>
+    <string name="tutorial_lines_caption_1">Čísla vlevo určují řádek. Čísla nahoře určují sloupec.</string>
+    <string name="tutorial_lines_caption_2">Každé políčko patří do řádku i sloupce. Obojí se musí shodovat.</string>
+    <string name="tutorial_lines_caption_3">Zadání sloupce 3: tři vyplněná políčka těsně vedle sebe.</string>
+    <string name="tutorial_lines_caption_4">Řádek i sloupec hotové. Dokončená mřížka splňuje všechna zadání najednou!</string>
+
+    <string name="tutorial_read_title">Čtěte čísla</string>
+    <string name="tutorial_read_body">Každé číslo značí blok vyplněných políček v řádku nebo sloupci. Více čísel znamená více bloků v daném pořadí, s alespoň jedním prázdným políčkem mezi sousedními bloky.</string>
+    <string name="tutorial_read_cd">Mřížka pět krát pět. Prostřední řádek se zadáním 1 1 1 se vyplní jako tři jednotlivá políčka s mezerou mezi nimi.</string>
+    <string name="tutorial_read_caption_1">Tento řádek má zadání 1 1 1: tři jednotlivá políčka.</string>
+    <string name="tutorial_read_caption_2">Bloky se nikdy nedotýkají: mezi nimi leží alespoň jedno prázdné políčko.</string>
+    <string name="tutorial_read_caption_3">Tři políčka a dvě mezery dávají dohromady přesně pět. Sedí to přesně!</string>
+
+    <string name="tutorial_mark_title">Vyplnit a škrtnout</string>
+    <string name="tutorial_mark_body">Vyplňujte políčka, která patří k obrazu. Škrtněte ta, o kterých víte, že jsou prázdná — třeba před prvním nebo za posledním blokem.</string>
+    <string name="tutorial_mark_tip">Tažením označíte souvislý úsek. Klepnutím na označené políčko jej vymažete. Roztažením prstů přiblížíte.</string>
+    <string name="tutorial_mark_cd">Prst vyplní tři políčka v horním řádku, pak přepne na Křížek a označí obě krajní políčka.</string>
+    <string name="tutorial_mark_caption_1">Vyplňte políčka, která patří k obrazu.</string>
+    <string name="tutorial_mark_caption_2">Přepněte na Křížek. Políčka před prvním a za posledním blokem jsou prázdná.</string>
+    <string name="tutorial_mark_caption_3">Řádek říká 3 a tři políčka jsou vyplněná. Vyřešeno!</string>
+
+    <string name="tutorial_logic_title">Nechte pracovat logiku</string>
+    <string name="tutorial_logic_body">Žádné hádání není potřeba. Posuňte blok po řádku a podívejte se, kam se vejde. Každé políčko, které zakryje v každé poloze, je jisté.</string>
+    <string name="tutorial_logic_cd">Blok o délce tři se posouvá doleva a doprava po horním řádku o pěti políčkách. Prostřední políčko je zakryto v obou případech, takže se vyplní.</string>
+    <string name="tutorial_logic_caption_1">Tento řádek říká 3. Kam se může blok 3 v pěti políčkách vejít?</string>
+    <string name="tutorial_logic_caption_2">Vlevo i vpravo je prostřední políčko vždy zakryté. Musí být vyplněné.</string>
+
+    <string name="tutorial_hearts_title">Šetřete srdíčka</string>
+    <string name="tutorial_hearts_body">Chybné políčko stojí srdíčko a hra ho za vás opraví. Když dojdou, můžete je doplnit a pokračovat ve své práci.</string>
+    <string name="tutorial_hearts_cd">Prst vyplní políčko, které má být prázdné. Zabliká červeně, jedno ze tří srdíček ztmavne a políčko se změní v křížek.</string>
+    <string name="tutorial_hearts_caption_1">Co když klepnete na políčko, které je ve skutečnosti prázdné?</string>
+    <string name="tutorial_hearts_caption_2">Jejda! Srdíčko je pryč a hra políčko opraví za vás.</string>
+    <string name="tutorial_hearts_caption_3">Správná políčka nestojí nic. Nejdřív přemýšlejte, pak klepněte.</string>
+
+    <string name="tutorial_hint_title">Nevíte si rady? Použijte nápovědu</string>
+    <string name="tutorial_hint_body">Nápověda ukáže políčko, kterým si můžete být jistí, a vysvětlí proč. Každý úsek má pár nápověd do začátku a další můžete získat.</string>
+    <string name="tutorial_hint_tip">Dokončete všechna políčka a tato část obrazu bude obnovena.</string>
+    <string name="tutorial_hint_cd">Žárovka nápovědy se rozsvítí a zlatý kroužek označí jedno políčko, které se vyplní. Následují další dvě políčka, mřížka je hotová a přeběhne přes ni zlatý lesk.</string>
+    <string name="tutorial_hint_caption_1">Nevíte si rady? Klepněte na Nápověda.</string>
+    <string name="tutorial_hint_caption_2">Označí políčko, které je jisté. Vyplňte ho.</string>
+    <string name="tutorial_hint_caption_3">Všechna políčka na svém místě. Část obrazu je obnovena!</string>
+    <string name="settings_about">O hře</string>
+    <string name="settings_about_relic">O hře Relic</string>
+    <string name="settings_about_relic_body">Myšlenka, pravidla a vzhled</string>
+    <string name="settings_about_body">Relic přináší moderní ilustrace ve starověkém stylu. Jsou inspirovány historickými díly, nejde však o jejich kopie.</string>
+
+    <!-- About screen -->
+    <string name="about_title">O hře</string>
+    <string name="about_tagline">Krásný starověký svět ukrytý pod hádankou.</string>
+    <string name="about_version">Verze %1$s · Sestavení %2$d</string>
+    <string name="about_privacy_policy">Zásady ochrany osobních údajů</string>
+    <string name="about_privacy_policy_body">Co ukládáme a co ne</string>
+    <string name="about_terms_of_service">Podmínky služby</string>
+    <string name="about_terms_of_service_body">Pravidla používání hry Relic</string>
+    <string name="about_section_museum">Z muzea</string>
+    <string name="about_museum_empty">Dokončete výpravu a připne se sem zajímavý skutečný fakt o ní.</string>
+
+    <!-- About: the hero -->
+    <string name="about_hero_cd">Malá hádanka, která se políčko po políčku vyplňuje a odhaluje amforu.</string>
+    <string name="about_hero_replay">Vykopat znovu</string>
+    <string name="about_hero_blurb">Každý obraz ve hře Relic začíná jako hrstka čísel. Vyplňte správná políčka a starověký svět ožije, kousek po kousku.</string>
+
+    <!-- About: the collection -->
+    <string name="about_section_collection">Sbírka</string>
+    <string name="about_stat_expeditions">Výpravy</string>
+    <string name="about_stat_plots">Úseky</string>
+    <string name="about_stat_cultures">Kultury</string>
+    <string name="about_dig_progress">%1$d z %2$d úseků obnoveno</string>
+    <string name="about_dig_recovered_none">Vaše první umělecké dílo čeká na odkrytí.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d dílo vráceno do muzea</item>
+        <item quantity="few">%1$d díla vrácena do muzea</item>
+        <item quantity="many">%1$d díla vráceno do muzea</item>
+        <item quantity="other">%1$d děl vráceno do muzea</item>
+    </plurals>
+
+    <!-- About: how a dig works -->
+    <string name="about_section_how">Jak výkop funguje</string>
+    <string name="about_how_numbers_title">Čtěte čísla</string>
+    <string name="about_how_numbers_body">Každé zadání uvádí v pořadí délky bloků vyplněných políček v řádku nebo sloupci, s mezerou mezi nimi.</string>
+    <string name="about_how_mark_title">Vyplnit a škrtnout</string>
+    <string name="about_how_mark_body">Vyplňte to, co patří k obrazu, a škrtněte to, co ne. Dokončete úsek a tato část díla se obnoví.</string>
+    <string name="about_how_hearts_title">Srdíčka místo stopek</string>
+    <string name="about_how_hearts_body">Každý výkop vám dává %1$d srdíčka. Chybná značka jedno stojí a sama se za vás opraví. Došla srdíčka? Doplňte je krátkou reklamou.</string>
+    <string name="about_how_daily_title">Denní výkop</string>
+    <string name="about_how_daily_body">Jeden pečlivě vybraný výkop každý den, každý s vlastním zpestřením. Udržujte sérii a získejte bonus %1$d mincí každých %2$d dní.</string>
+    <string name="about_how_coins_title">Mince</string>
+    <string name="about_how_coins_body">Získejte %1$d mincí za každý obnovený úsek a dalších %2$d za dokončení výpravy. Utraťte je za předčasné otevření výpravy.</string>
+
+    <!-- About: field notes -->
+    <string name="about_section_notes">Terénní zápisky</string>
+    <string name="about_note_big_title">Začněte velkými čísly</string>
+    <string name="about_note_big_body">Zadání, které skoro zaplní celý řádek či sloupec, nenechává téměř žádný prostor k posunu, takže některá políčka jsou jistá na první pohled.</string>
+    <string name="about_note_cross_title">Škrtejte průběžně</string>
+    <string name="about_note_cross_body">Označení políček, o kterých víte, že jsou prázdná, usnadní řešení každé kolmé řady, která je protíná.</string>
+    <string name="about_note_finish_title">Uzavřete hotovou řadu</string>
+    <string name="about_note_finish_body">Jakmile řádek nebo sloupec obsahuje všechny bloky ze zadání, zbytek políček přeškrtněte.</string>
+    <string name="about_note_hint_title">Nevíte si rady? Požádejte o nápovědu</string>
+    <string name="about_note_hint_body">Nápověda vysvětlí jeden krok logiky, abyste se naučili postup, nejen výsledek.</string>
+
+    <!-- About: the Daily Dig twists -->
+    <string name="about_section_daily">Zpestření Denního výkopu</string>
+    <string name="about_daily_intro">Každý den přináší jeden ručně vybraný výkop se zvláštním prvkem.</string>
+    <string name="about_daily_restoration">Předkreslený je starý průzkum. Část je správně a část špatně, proto každou značku ověřte podle čísel.</string>
+    <string name="about_daily_sealed">Část naleziště pokrývá udusaný sediment. Vyřešte orámovanou řadu a odkryje se další vrstva.</string>
+    <string name="about_daily_lost">Některá zadání se smazala a ukazují otazník. Křížící se řady však stále jednoznačně určí každé políčko.</string>
+    <string name="about_daily_mirror">Symetrická relikvie: označte políčko a jeho dvojče na druhé straně osy se označí také.</string>
+    <string name="about_daily_corrupted">Jedno zadání je falešné. Odhalte, které to je, pouze s pomocí zadání, jež nelžou.</string>
+
+    <!-- About: the worlds -->
+    <string name="about_section_worlds">Světy k vykopání</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d výprava \u00B7 %2$d z %3$d úseků obnoveno</item>
+        <item quantity="few">%1$d výpravy \u00B7 %2$d z %3$d úseků obnoveno</item>
+        <item quantity="many">%1$d výpravy \u00B7 %2$d z %3$d úseků obnoveno</item>
+        <item quantity="other">%1$d výprav \u00B7 %2$d z %3$d úseků obnoveno</item>
+    </plurals>
+    <string name="about_section_good">Dobré vědět</string>
+    <string name="about_good_free_title">Hra zdarma</string>
+    <string name="about_good_free_body">Relic je financován reklamami: bannerem a občasným krátkým videem mezi úrovněmi.</string>
+    <string name="about_good_adfree_title">Bez reklam po svém</string>
+    <string name="about_good_adfree_body">Kupte si ho jednou a mějte ho napořád, nebo zhlédněte reklamy a nasbírejte po %1$d minutách klidu. Hraní bez reklam také doplní srdíčka za %2$d s a nápovědy za %3$d s a denně vám přinese %4$d mincí zdarma. Nikdy nezamyká ani neprodává hádanky.</string>
+    <string name="about_good_comfort_title">Hrajte podle sebe</string>
+    <string name="about_good_comfort_body">Světlý režim, tmavý režim nebo podle telefonu. Jednolitá výplň udržuje vyřešená políčka při práci v jedné barvě. Zvuky, hmatová odezva i připomínky jsou zcela volitelné.</string>
+    <string name="about_good_saved_title">Uloženo v tomto zařízení</string>
+    <string name="about_good_saved_body">Nechte výkop rozdělaný a vraťte se k němu později. Váš postup, mince i nastavení zůstanou zachovány.</string>
+    <string name="about_good_pace_title">Žádný spěch</string>
+    <string name="about_good_pace_body">Dejte si tolik času, kolik chcete. Žádná hádanka nemá časový limit.</string>
+
+    <!-- About: the footer -->
+    <string name="about_credit">Vytvořilo studio Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Nová aktualizace</string>
+    <string name="update_ribbon_ready">Připraveno k instalaci</string>
+    <string name="update_available_title">Čekají nové nálezy</string>
+    <string name="update_available_body">Kopejte dál, zatímco se aktualizace stahuje.</string>
+    <string name="update_downloading_title">Balíme bednu\u2026</string>
+    <string name="update_downloading_body">Staženo %1$d%%. Mezitím kopejte dál.</string>
+    <string name="update_downloading_body_unknown">Stahuji. Mezitím kopejte dál.</string>
+    <string name="update_ready_title">Aktualizace dorazila</string>
+    <string name="update_ready_body">Restartujte Relic a rozbalte ji. Váš postup je uložen.</string>
+    <string name="update_action_update">Aktualizovat</string>
+    <string name="update_action_downloading">Stahuji\u2026</string>
+    <string name="update_action_later">Později</string>
+    <string name="update_action_restart">Restartovat</string>
+    <string name="update_action_play_later">Hrát později</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d z %2$d úseků obnoveno</string>
+    <string name="cd_dig_bonus">Dokončení tohoto výkopu vynese bonus %1$d mincí</string>
+    <string name="cd_dig_bonus_earned">Výkop dokončen. Získán bonus %1$d mincí.</string>
+    <string name="cd_back">Zpět</string>
+    <string name="cd_settings">Nastavení</string>
+    <string name="cd_cell">Řádek %1$d, sloupec %2$d. Zadání řádku %3$s, zadání sloupce %4$s</string>
+    <string name="cd_cell_filled">Vyplněno</string>
+    <string name="cd_cell_crossed">Přeškrtnuto</string>
+    <string name="cd_cell_unknown">Nerozhodnuto</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Dnešní záznamy vykopávek se nepodařilo otevřít.</string>
+    <string name="daily_retry">Zkusit znovu</string>
+    <string name="daily_kind_restoration">Den restaurování</string>
+    <string name="daily_kind_sealed">Zapečetěný nález</string>
+    <string name="daily_kind_lost">Ztracené záznamy</string>
+    <string name="daily_kind_mirror">Zrcadlová relikvie</string>
+    <string name="daily_kind_corrupted">Poškozená tabulka</string>
+    <string name="daily_composition">Kompozice: %1$s</string>
+    <string name="daily_earlier_dig">Pokračovat: %1$s</string>
+    <string name="daily_today_ready">Dnešní výkop je připraven</string>
+    <string name="daily_status_sealed">Vyřešte označený %1$s, aby se uvolnila další vrstva.</string>
+    <string name="daily_status_sealed_open">Všechny vrstvy jsou odkryty.</string>
+    <string name="daily_status_twin">Zadání pro %1$s zní \u201C%2$s\u201D nebo \u201C%3$s\u201D. Jen jedno je pravdivé. Nechte rozhodnout hrací plochu a pak na něj klepnutím vyberte.</string>
+    <string name="daily_status_seal">Pečeť udává %1$d políček. Sečtěte řádky a sloupce: strana, která nesouhlasí, skrývá falešné zadání.</string>
+    <string name="daily_status_smudged">Zbývá %1$d rozmazaných zadání a jedno je falešné. Klepněte na to, které podle vás lže.</string>
+    <string name="daily_status_corrupted_found">Falešné zadání bylo nalezeno a obnoveno.</string>
+    <string name="daily_flag_title">Označit toto zadání?</string>
+    <string name="daily_flag_confirm">Je zadání pro %1$s to falešné? Chybné označení stojí srdíčko.</string>
+    <string name="daily_flag_keep">Ještě ne</string>
+    <string name="daily_flag_action">Označit</string>
+    <string name="daily_flag_found">Zadání pro %1$s bylo falešné. Správné zadání je zpět.</string>
+    <string name="daily_flag_wrong">Zadání pro %1$s je pravé. Jedno srdíčko ztraceno, ale inkoust je teď spolehlivý.</string>
+    <string name="daily_reading_title">Které čtení je pravdivé?</string>
+    <string name="daily_reading_body">Zadání pro %1$s bylo zapsáno dvakrát. Špatná volba stojí srdíčko, ale správné zadání se vrátí v obou případech.</string>
+    <string name="daily_reading_keep">Ještě ne</string>
+    <string name="daily_reading_found">Tento zápis pro %1$s je pravdivý. Ten druhý byl podvrh.</string>
+    <string name="daily_reading_wrong">Tento zápis pro %1$s byl podvrh. Jedno srdíčko ztraceno a správné zadání je zpět.</string>
+    <string name="daily_clue_twin_spoken">%1$s nebo %2$s, jen jedno je pravdivé</string>
+    <string name="daily_action_flag_row">Označit zadání pro řádek %1$d jako falešné</string>
+    <string name="daily_action_flag_column">Označit zadání pro sloupec %1$d jako falešné</string>
+    <string name="daily_clue_mirrored">stejné jako zrcadlový sloupec</string>
+    <string name="daily_line_row">řádek %1$d</string>
+    <string name="daily_line_column">sloupec %1$d</string>
+    <string name="daily_covered_notice">Udusaný sediment. Vyřešte označenou řadu v otevřeném výkopu, aby se uvolnil.</string>
+    <string name="daily_intro_title">Dnešní výkop má zpestření</string>
+    <string name="daily_intro_start">Začít kopat</string>
+    <string name="daily_intro_restoration">Políčka načrtnutá tužkou jsou ze starého průzkumu. Některá jsou chybně, takže každé ověřte podle čísel.</string>
+    <string name="daily_intro_sealed">Část plochy zakrývá sediment. Vyřešte orámovanou řadu a odkryje se další vrstva.</string>
+    <string name="daily_intro_lost">Smazaná zadání ukazují \u201C?\u201D. Tato řada nemá zadání, opřete se tedy o řady, které ji kříží.</string>
+    <string name="daily_intro_mirror">Označte políčko a jeho dvojče přes osu přeložení se označí také. Pravá zadání sloupců jsou vynechána.</string>
+    <string name="daily_intro_corrupted_twin">Jedno zadání je zapsáno dvakrát a jen jedno čtení je pravdivé. Klepnutím na něj vyberte.</string>
+    <string name="daily_intro_corrupted_seal">Jedno zadání je falešné. Pečeť ukazuje skutečný součet, sečtěte proto řádky a sloupce.</string>
+    <string name="daily_intro_corrupted_smudged">Jedno rozmazané zadání je falešné. Je to to, které si protiřečí se sloupci.</string>
+    <string name="daily_help_title">Jak hrát</string>
+    <string name="daily_help_got_it">Rozumím</string>
+    <string name="daily_help_read_title">Čtěte čísla</string>
+    <string name="daily_help_read_1">Každé číslo je blok vyplněných políček v řádku nebo sloupci.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D znamená jedno vyplněné políčko, mezera a pak ještě jedno.</string>
+    <string name="daily_help_read_3">\u201C5\u201D v řádku o pěti políčkách vyplní každé políčko.</string>
+    <string name="daily_help_mark_title">Označujte políčka</string>
+    <string name="daily_help_fill_body">Klepněte nebo přetáhněte přes políčka, která patří k obrazu.</string>
+    <string name="daily_help_cross_body">Označte políčka, o kterých víte, že jsou prázdná.</string>
+    <string name="daily_help_clear">Opětovným klepnutím na označené políčko jej vymažete.</string>
+    <string name="daily_help_care_title">Srdíčka a nápovědy</string>
+    <string name="daily_help_hearts_title">3 srdíčka</string>
+    <string name="daily_help_hearts_body">Chybná značka stojí srdíčko a hra políčko za vás opraví. Došla srdíčka? Zhlédněte reklamu pro doplnění.</string>
+    <string name="daily_help_hints_title">2 nápovědy</string>
+    <string name="daily_help_hints_body">Nápověda vysvětlí jeden logický krok. Došly nápovědy? Zhlédněte reklamu pro další.</string>
+    <string name="daily_help_twist_title">Dnešní zpestření</string>
+    <string name="daily_help_restoration">Políčka načrtnutá tužkou (přerušovaný obrys) jsou ze starého průzkumu. Některá jsou správně, jiná špatně. Ověřte každé podle čísel a pak ho ponechte, změňte nebo vymažte.</string>
+    <string name="daily_help_sealed">Část naleziště pokrývá udusaný sediment. Zlatý přerušovaný rámeček označuje řadu, kterou máte vyřešit jako další. Dokončete ji a odkryje se další vrstva.</string>
+    <string name="daily_help_lost">Některá zadání se smazala a ukazují \u201C?\u201D. Taková řada nemá zadání, což neznamená nulu. Křížící se zadání stále jednoznačně určí každé políčko.</string>
+    <string name="daily_help_mirror">Tato relikvie je symetrická: její pravá polovina zrcadlí levou. Označte políčko a jeho dvojče přes přerušovanou osu se označí také. Pravá zadání sloupců jsou vynechána, protože odpovídají levým.</string>
+    <string name="daily_help_corrupted_twin">Jedno zadání je zapsáno dvakrát a jen jedno čtení je pravdivé. Vyřešte zbytek plochy: jen jedno čtení může vyhovět ostatním zadáním. Značky v této řadě jsou bez postihu, dokud se nerozhodnete. Klepnutím na zadání vyberte.</string>
+    <string name="daily_help_corrupted_seal">Jedno zadání je falešné a pečeť v rohu udává skutečný počet políček. Sečtěte řádky a pak sloupce. Strana, která nesouhlasí s pečetí, obsahuje falešné zadání. Klepnutím na zadání ho označte.</string>
+    <string name="daily_help_corrupted_smudged">Na několika zadáních se rozpil inkoust a jedno z nich je falešné. Všechna ostatní zadání jsou pravdivá. Značky na rozmazaných řadách jsou bez postihu, dokud se nerozhodnete. Klepněte na rozmazané zadání, o kterém si myslíte, že lže.</string>
+    <string name="daily_help_mirror_caption">Přerušovaná čára je osa přeložení. Zadání mají jen levé sloupce; šipky zastupují shodná zadání vpravo.</string>
+    <string name="daily_help_corrupted_twin_caption">Orámovaný řádek má čtení 4 nebo 3. Jen jedno z nich umožní, aby správně vyšly sloupce.</string>
+    <string name="daily_help_corrupted_seal_caption">Pečeť říká 14 políček. Řádky dávají dohromady 14, ale sloupce jen 13, takže je falešné některé zadání sloupce.</string>
+    <string name="daily_help_corrupted_smudged_caption">Orámovaný řádek je rozmazaný. Vyzkoušejte každé rozmazané zadání: to falešné je jediné, které odporuje svým sloupcům.</string>
+    <string name="daily_help_cd_mirror">Mřížka čtyři krát pět rozdělená přerušovanou osou. Levé sloupce zobrazují zadání; pravé sloupce místo nich ukazují zrcadlové šipky.</string>
+    <string name="daily_help_cd_corrupted">Stejná mřížka pět krát pět se čtvrtým řádkem orámovaným zlatě, protože o jeho zadání je pochybnost.</string>
+    <string name="daily_help_restoration_caption">Zde má řádek zadání 5, takže každé políčko v něm musí být vyplněné. Křížek tužkou je chybný: klepnutím ho opravte.</string>
+    <string name="daily_help_sealed_caption">Hnědé řádky jsou zakryté. Dokončete orámovaný řádek a vrstva pod ním se otevře.</string>
+    <string name="daily_help_lost_caption">Chybí zadání dvou sloupců. Zadání řádků a ostatních sloupců stačí k dopočítání zbytku.</string>
+    <string name="daily_help_cd_basics">Mřížka pět krát pět s čísly řádků a sloupců, zcela vyplněná.</string>
+    <string name="daily_help_cd_restoration">Stejná mřížka se značkami tužkou. V řádku se zadáním pět je křížek tužkou, což je chyba.</string>
+    <string name="daily_help_cd_sealed">Stejná mřížka se spodními dvěma řádky zakrytými sedimentem a třetím řádkem orámovaným zlatě.</string>
+    <string name="daily_help_cd_lost">Stejná mřížka se dvěma zadáními sloupců nahrazenými otazníky.</string>
+    <string name="daily_lives_out_body">Značka porušila viditelné zadání a vaše poslední srdíčko je pryč. Doplňte srdíčka a ponechte si svou práci, nebo začněte tento výkop znovu.</string>
+    <string name="daily_hints_left">Zbývá %1$d</string>
+    <string name="daily_hints_get_more">Získat další</string>
+    <string name="hints_out_title">Došly nápovědy</string>
+    <string name="hints_out_body">Nápověda vysvětlí jeden krok logiky. Získejte další, nebo pokračujte v kopání sami.</string>
+    <string name="hints_out_watch">Zhlédnout reklamu pro nápovědu</string>
+    <string name="hints_out_free">Získat nápovědu</string>
+    <string name="hints_out_note">Krátká reklama a získáte další nápovědu.</string>
+    <string name="hints_out_dismiss">Kopat dál</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Hrát bez reklam</string>
+    <string name="adfree_title_time_up">Čas bez reklam vypršel</string>
+    <string name="adfree_body_time_up">Chybí vám ten klid? Zajistěte si ho natrvalo jedním malým nákupem, nebo zhlédněte reklamy pro další chvilku.</string>
+    <string name="adfree_ad_ready">Reklama připravena \u00B7 sledujte víc, nasbírejte víc</string>
+    <string name="adfree_ad_ready_banked">Nasbíráno %1$d min \u00B7 sledujte dál a přidejte další</string>
+    <string name="adfree_ad_ready_progress">Reklama %1$d z %2$d připravena \u00B7 dokončete pro +%3$d bonusových min</string>
+    <string name="adfree_pack_next">Sledovat reklamu %1$d z %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">%1$s pro %2$d minut bez reklam</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d reklama</item>
+        <item quantity="few">%1$d reklamy</item>
+        <item quantity="many">%1$d reklamy</item>
+        <item quantity="other">%1$d reklam</item>
+    </plurals>
+    <string name="adfree_done">Hotovo</string>
+    <string name="adfree_pass_full">Dosáhli jste 3hodinového limitu. Užijte si klid!</string>
+    <string name="refill_skip_wait">Přeskočit čekání \u00B7 %1$d mincí</string>
+    <string name="refill_coins_short">Potřebujete %1$d mincí (máte %2$d)</string>
+    <string name="adfree_forever_title">Bez reklam, napořád</string>
+    <string name="adfree_forever_tag">Jednorázový nákup</string>
+    <string name="adfree_pass_title">Bez reklam, na chvíli</string>
+    <string name="adfree_pass_tag">Zdarma za reklamy</string>
+    <string name="adfree_pass_body">Sledujte reklamy, sbírejte klidný čas. Žádné bannery ani videa mezi úrovněmi, dokud nevyprší.</string>
+    <string name="adfree_or">NEBO</string>
+    <string name="adfree_perk_no_ads">Žádný banner a žádná videa mezi úrovněmi.</string>
+    <string name="adfree_perk_quick_refills">Rychlé doplnění: srdíčka za %1$d s a nápovědy za %2$d s místo reklamy. Funguje i offline.</string>
+    <string name="adfree_perk_stipend">%1$d mincí zdarma každý den.</string>
+    <string name="adfree_buy">Bez reklam \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Bez reklam</string>
+    <string name="adfree_buying">Otevírám obchod\u2026</string>
+    <string name="adfree_keep_ads">Ponechat reklamy</string>
+    <string name="adfree_unavailable">Obchod není momentálně dostupný. Zkuste to prosím později.</string>
+    <string name="adfree_link">Už vás nebaví reklamy? Hrajte bez reklam</string>
+    <string name="refill_wait_running">Připravuji doplnění\u2026 %1$ds</string>
+    <string name="refill_wait_done">Připraveno</string>
+    <string name="coins_stipend_title">Denní mince patrona</string>
+    <string name="coins_stipend_body">Děkujeme, že hrajete bez reklam. Vyzvedněte si %1$d mincí každý den.</string>
+    <string name="coins_stipend_claim">Vyzvednout %1$d mincí</string>
+    <string name="coins_stipend_claimed">Vyzvednuto. Další zítra.</string>
+    <string name="daily_restart">Začít výkop znovu</string>
+    <string name="daily_restart_title">Začít tento výkop znovu?</string>
+    <string name="daily_restart_confirm">Všechny značky, které jste na tomto výkopu udělali, se vymažou a srdíčka se obnoví.</string>
+    <string name="daily_restart_keep">Kopat dál</string>
+    <string name="daily_save_failed">Váš poslední tah se zatím nepodařilo uložit.</string>
+    <string name="daily_save_retry">Zkusit uložit znovu</string>
+    <string name="daily_unreadable">Uložený postup tohoto výkopu se nepodařilo přečíst. Váš ostatní postup je v bezpečí.</string>
+    <string name="daily_unreadable_reset">Začít tento výkop znovu</string>
+    <string name="daily_recording">Zaznamenávám objev\u2026</string>
+    <string name="daily_recorded">Přidáno do kalendáře</string>
+    <string name="daily_hints_used">Použité nápovědy: %1$d</string>
+    <string name="daily_calendar">Kalendář výkopů</string>
+    <string name="daily_calendar_button">Kalendář</string>
+    <string name="daily_calendar_empty">Dokončete výkop a jeho den se zde rozsvítí.</string>
+    <string name="daily_calendar_pick">Klepnutím na zlatý den zobrazíte daný výkop.</string>
+    <string name="daily_calendar_previous">Předchozí měsíc</string>
+    <string name="daily_calendar_next">Další měsíc</string>
+    <string name="daily_calendar_day_done">%1$s, výkop dokončen</string>
+    <string name="daily_calendar_day_started">%1$s, výkop rozehrán, ale nedokončen</string>
+    <string name="daily_calendar_legend_done">Hotovo</string>
+    <string name="daily_calendar_legend_started">Rozehráno</string>
+    <string name="daily_calendar_legend_today">Dnes</string>
+    <string name="daily_streak_current">Aktuální série</string>
+    <string name="daily_streak_best">Nejdelší série</string>
+    <string name="daily_streak_total">Dokončené výkopy</string>
+    <string name="daily_dig_done">Hotovo</string>
+    <string name="daily_celebration_kicker">Objev</string>
+    <string name="daily_hint_nothing">Z vašich současných značek nevyplývá žádný jednořádkový krok. Pokud jste uvízli, některá nedávná značka může být chybná.</string>
+    <string name="daily_clue_missing">chybí</string>
+    <string name="daily_cell_pencilled">%1$s, načrtnuto starým průzkumem</string>
+    <string name="daily_cell_covered">Zakryto sedimentem</string>
+    <string name="daily_action_fill">Vyplnit</string>
+    <string name="daily_action_cross">Přeškrtnout</string>
+    <string name="daily_action_clear">Vymazat</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">Nepodařilo se nám načíst váš výkop</string>
+    <string name="save_recovery_restored_body">Soubor s uložením byl poškozen, proto jsme obnovili poslední uchovanou kopii. Možná budete muset zopakovat posledních několik minut kopání. Omlouváme se za to.</string>
+    <string name="save_recovery_reset_body">Soubor s uložením byl poškozen a nepodařilo se ho opravit, takže tento výkop začíná od začátku. Případné provedené nákupy zůstávají vaše a budou obnoveny. Omlouváme se za to.</string>
+    <string name="save_recovery_acknowledge">Pokračovat</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">Zhlédnout reklamu za +%1$d mincí</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bonusových mincí. Děkujeme!</string>
+
+    <!-- Consent -->
+    <string name="settings_privacy_choices">Volby ochrany soukromí</string>
+    <string name="settings_privacy_choices_body">Změnit, s čím jste souhlasili ohledně reklam a dat</string>
+</resources>

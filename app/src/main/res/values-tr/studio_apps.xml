@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Diğer yapımlarımız</string>
+    <string name="studio_apps_open_description">%1$s uygulamasını Google Play\'de açar.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Dokun ve Çöz</string>
+    <string name="studio_arrow_escape_pitch">Bir oka dokun, tahtadan uçup gitsin. Düz ızgaralar ya da akıcı kıvrımlar; her seferinde tatmin edici bir kaçış.</string>
+
+</resources>

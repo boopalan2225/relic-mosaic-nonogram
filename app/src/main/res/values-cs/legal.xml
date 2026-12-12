@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Poslední aktualizace: 23. listopadu 2026</string>
+    <string name="legal_footer">Děkujeme, že jste si přečetli drobné písmo. Skoro nikdo to nedělá. Teď běžte něco vykopat.</string>
+
+    <!-- ===================================================================== -->
+    <!-- ZÁSADY OCHRANY SOUKROMÍ                                               -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Stručná verze</string>
+    <string name="privacy_short_body">Relic je logická hra, ne vysavač na data.\n\nVáš postup zůstává ve vašem telefonu. Neexistují žádné účty ani registrace a nikdy po vás nechceme jméno, e-mail, telefonní číslo, kontakty, fotky, fotoaparát, mikrofon ani polohu.\n\nPoužíváme služby Google k zobrazování reklam, zachytávání pádů aplikace a zjišťování, které hádanky jsou příliš těžké. Podrobnosti jsou níže a není k nim potřeba diplom z archeologie.</string>
+
+    <string name="privacy_who_title">Kdo jsme</string>
+    <string name="privacy_who_body">Hru Relic vytváří Clever Corner (\"my\", \"nás\"). Tyto zásady se vztahují na aplikaci Relic pro Android a na nic jiného.\n\nKdyž se v textu mluví o \"vás\", myslí se tím člověk, který drží telefon a štěteček.</string>
+
+    <string name="privacy_device_title">Co zůstává ve vašem telefonu</string>
+    <string name="privacy_device_body">Relic ukládá soubor s postupem do soukromého úložiště aplikace. Obsahuje:\n\n\u2022 Které sektory jste zrestaurovali a které expedice jsou odemčené\n\u2022 Vaše mince, srdíčka a nápovědy\n\u2022 Vaši sérii a kalendář Denního výkopu\n\u2022 Váš stav bez reklam a případný zbývající čas bez reklam\n\u2022 Vaše nastavení, například motiv a připomínky\n\u2022 Kdy jste naposledy hráli, aby připomínky věděly, kdy zůstat zticha\n\u2022 Zda jste již byli požádáni o povolení oznámení nebo o hodnocení\n\nTento soubor se nám neodesílá. Nikdy ho nevidíme.\n\nPokud máte na zařízení zapnuté zálohování systému Android, může Android tento soubor zkopírovat na váš účet Google, aby nový telefon mohl navázat tam, kde jste skončili. Tuto kopii spravuje Google podle vlastních podmínek.</string>
+
+    <string name="privacy_collect_title">Údaje o používání a hlášení o pádech</string>
+    <string name="privacy_collect_body">Používáme službu Google Firebase, abychom pochopili, jak se Relic hraje, a dokázali ho opravit, když se něco pokazí.\n\nFirebase Analytics zaznamenává anonymní události, například:\n\n\u2022 Které obrazovky jsou otevřeny\n\u2022 Spuštěné a dokončené hádanky, jak dlouho trvaly, počet chyb a použitá srdíčka a nápovědy\n\u2022 Získané a utracené mince\n\u2022 Zda byla reklama zobrazena nebo zhlédnuta\n\u2022 Zvolená nastavení, například motiv, zapnutí či vypnutí reklam a zda vlastníte verzi bez reklam\n\nFirebase Crashlytics zaznamená hlášení o pádu, když aplikace spadne: co aplikace dělala, model vašeho zařízení, verzi Androidu a verzi aplikace.\n\nTato hlášení jsou svázána s náhodným identifikátorem, který Firebase vytvoří pro aplikaci ve vašem zařízení, nikdy ne s vaším jménem nebo e-mailem. Používáme je k opravám chyb a k tomu, aby hádanky byly vyváženější.\n\nRelic nemá v aplikaci přepínač pro vypnutí analytiky. Pokud se nechcete zapojit, řešením je aplikaci odinstalovat.</string>
+
+    <string name="privacy_ads_title">Reklamy</string>
+    <string name="privacy_ads_body">Relic je zdarma díky reklamám. Používáme Google AdMob pro banner na obrazovce mapy a hádanky, video mezi úrovněmi a volitelná videa, která můžete sledovat za odměnu.\n\nK zobrazování a měření reklam může AdMob shromažďovat reklamní ID vašeho zařízení, IP adresu (a přibližnou polohu, kterou naznačuje), údaje o zařízení a Androidu a informace o tom, jak s reklamami interagujete. Reklamy mohou být personalizované, pokud to neomezíte. Tyto údaje nemáme pod kontrolou ani je nedostáváme. Popisují je zásady společnosti Google.\n\nPo dobu, kdy máte režim bez reklam, Relic žádné reklamy nezobrazuje.\n\nChcete-li to mít pod kontrolou, otevřete Nastavení Androidu, potom Google a následně Reklamy. Tam můžete resetovat své reklamní ID nebo odhlásit personalizované reklamy.</string>
+
+    <string name="privacy_google_title">Služby Google Play</string>
+    <string name="privacy_google_body">V aplikaci je zabudováno několik funkcí Google Play. Provozuje je Google a to, co shromažďují, upravují zásady ochrany soukromí společnosti Google.\n\n\u2022 Hry Play: přihlášení je volitelné a proběhne pouze tehdy, pokud se tak rozhodnete. Google nejprve zobrazí vlastní obrazovku se souhlasem.\n\u2022 Fakturace Play: jednorázový nákup verze bez reklam probíhá přes Google Play. Vaše platební údaje jdou společnosti Google. Číslo vaší karty nikdy nevidíme.\n\u2022 Hodnocení a aktualizace v aplikaci Play: Google zobrazuje vlastní okna s žádostí o hodnocení nebo s nabídkou nové verze.</string>
+
+    <string name="privacy_reminders_title">Připomínky</string>
+    <string name="privacy_reminders_body">Připomínky vykopávek jsou oznámení, která si váš telefon vytváří sám. Nestojí za nimi žádný server ani push služba a k jejich vytvoření se nikam neodesílají žádné údaje o vás.\n\nRelic v telefonu nastaví jeden tichý budík, a když se spustí, aplikace se podívá do vašeho souboru s postupem a rozhodne, zda má smysl připomínku poslat. Objeví se maximálně jedna denně a úplně přestanou, pokud se nevrátíte.\n\nV Androidu 13 a novějším si Relic vyžádá oprávnění jednou. Připomínky můžete kdykoli vypnout přepínačem Připomínky vykopávek v Nastavení nebo v nastavení oznámení systému Android.</string>
+
+    <string name="privacy_creations_title">Naše další výtvory</string>
+    <string name="privacy_creations_body">V Nastavení najdete seznam našich dalších aplikací. Aby mohl zůstat aktuální bez nutnosti aktualizovat aplikaci, vyžádá si ho Relic při spuštění přes Firebase Remote Config. Jedná se o běžný internetový požadavek: Google obdrží vaši IP adresu, výše popsané náhodné Firebase ID a základní údaje o zařízení. Žádné informace o tom, jak hrajete, se s ním neodesílají.\n\nIkony se stahují z webové adresy uvedené v tomto seznamu, takže server, který je hostuje, rovněž vidí vaši IP adresu, stejně jako u každé webové stránky. Klepnutím na aplikaci se otevře její stránka na Google Play. Nevidíme, co tam děláte.</string>
+
+    <string name="privacy_permissions_title">Oprávnění, o která Relic žádá</string>
+    <string name="privacy_permissions_body">\u2022 Internet a stav sítě: k načítání reklam, odesílání výše uvedených hlášení a rozlišení výpadku od neúspěšného požadavku\n\u2022 Oznámení: pro připomínky vykopávek, pouze pokud je povolíte\n\u2022 Spuštění po startu: aby vaše jedna čekající připomínka přežila restart telefonu\n\u2022 Vibrace: pro jemné cvaknutí pod prstem a klepnutí při dokončení řady\n\nTo je celý seznam. Žádná poloha, žádné kontakty, žádné úložiště, žádný fotoaparát, žádný mikrofon.</string>
+
+    <string name="privacy_never_title">Co neděláme</string>
+    <string name="privacy_never_body">\u2022 Neprodáváme vaše osobní údaje\n\u2022 Neshromažďujeme vaše jméno, e-mail, adresu ani telefonní číslo\n\u2022 Nesledujeme vaši polohu\n\u2022 Nečteme vaše kontakty, fotky ani soubory\n\u2022 Neprovozujeme vlastní servery, které by ukládaly vaše hraní\n\nJedinou výjimkou jsou výše popsané služby Google, které nakládají se svými údaji podle vlastních zásad.</string>
+
+    <string name="privacy_keep_title">Jak dlouho jsou údaje uchovávány</string>
+    <string name="privacy_keep_body">Váš soubor s postupem zůstává v telefonu, dokud nevymažete data aplikace nebo Relic neodinstalujete. Pak zmizí, a protože jsme nikdy neměli jeho kopii, nemůžeme ho obnovit.\n\nAnalytiku, hlášení o pádech a reklamní údaje uchovává Google po omezenou dobu podle svého nastavení uchovávání dat.</string>
+
+    <string name="privacy_rights_title">Vaše možnosti a práva</string>
+    <string name="privacy_rights_body">Máte pod kontrolou:\n\n\u2022 Oznámení: Připomínky vykopávek můžete kdykoli vypnout\n\u2022 Reklamy: v Nastavení Androidu můžete resetovat reklamní ID nebo omezit personalizaci\n\u2022 Hry Play: jednoduše se nepřihlašujte, nebo se odhlaste v aplikaci Hry Play\n\u2022 Váš postup: vymažte data aplikace nebo ji odinstalujte\n\nPodle toho, kde žijete (například podle GDPR, UK GDPR nebo kalifornského zákona CCPA), můžete mít právo zeptat se, jaké údaje uchováváme, požádat o jejich opravu nebo výmaz, vznést námitku proti jejich používání nebo si je odnést s sebou. Nevedeme žádný profil spojený s vaším jménem, takže obvykle není co vyhledat, ale pokud se zeptáte, uděláme vše, co je v našich rozumných silách.</string>
+
+    <string name="privacy_children_title">Mladí archeologové</string>
+    <string name="privacy_children_body">Relic je určen pro široké publikum. Není navržen pro děti mladší 13 let, případně 16 let tam, kde tuto hranici stanoví zákon, a vědomě od nich neshromažďujeme osobní údaje.\n\nPokud se domníváte, že s námi dítě sdílelo osobní údaje, dejte nám vědět a vyřešíme to.</string>
+
+    <string name="privacy_security_title">Bezpečí na prvním místě</string>
+    <string name="privacy_security_body">Váš soubor s postupem je uložen v soukromém úložišti aplikace, které Android odděluje od ostatních aplikací. Údaje putující ke službám Google chrání Google, včetně šifrování při přenosu. Žádný systém není stoprocentně bezpečný a nebyli bychom upřímní, kdybychom slibovali opak.</string>
+
+    <string name="privacy_world_title">Kolem světa</string>
+    <string name="privacy_world_body">Google může výše popsané údaje zpracovávat i v jiných zemích než ve vaší zemi, včetně Spojených států, s využitím záruk, které Google pro tyto přenosy zavádí.</string>
+
+    <string name="privacy_changes_title">Změny těchto zásad</string>
+    <string name="privacy_changes_body">Pokud Relic začne shromažďovat něco nového, nejprve aktualizujeme tuto stránku a její datum. Pokud bude změna významná, zmíníme ji v poznámkách k aktualizaci.</string>
+
+    <string name="privacy_contact_title">Dotazy</string>
+    <string name="privacy_contact_body">Klidně se ptejte. Kontaktní údaje vývojáře najdete na stránce hry Relic na Google Play. Otevřete ji klepnutím na Ohodnotit Relic v Nastavení.</string>
+
+    <!-- ===================================================================== -->
+    <!-- PODMÍNKY POUŽITÍ                                                      -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Stručná verze</string>
+    <string name="terms_short_body">Relic je hra a hry mají být zábavné.\n\nHrajte pro radost, buďte fér, nerozbíjejte hru ani neobcházejte reklamy či nákup a mějte na paměti, že mince jsou jen herní. Instalací nebo hraním hry Relic s těmito podmínkami souhlasíte. Pokud ne, nic se neděje. Stačí hru odinstalovat.</string>
+
+    <string name="terms_what_title">Co je Relic</string>
+    <string name="terms_what_body">Relic je logická hra s nonogramy od Clever Corner (\"my\", \"nás\"). Luštíte mřížky s číselnými nápovědami a každý sektor, který zrestaurujete, odkryje kousek skryté mozaiky.\n\nTyto podmínky se vztahují na aplikaci Relic pro Android. Zároveň jste nadále vázáni podmínkami Google Play, které jsou těm našim nadřazeny.</string>
+
+    <string name="terms_license_title">Vaše licence</string>
+    <string name="terms_license_body">Udělujeme vám osobní, nevýhradní, nepřenosnou a odvolatelnou licenci k instalaci a hraní hry Relic na vašich vlastních zařízeních pro vaši vlastní zábavu, nikoli pro obchodní účely.\n\nAplikace je licencována, nikoli prodávána. Získáváte právo ji hrát, nikoli ji vlastnit.\n\nAbyste mohli Relic používat, musíte být dostatečně staří na to, abyste mohli s těmito podmínkami ve své zemi souhlasit, nebo musí souhlasit váš rodič či zákonný zástupce, a musíte splňovat vlastní věková pravidla služby Google Play.</string>
+
+    <string name="terms_rules_title">Domácí řád na vykopávkách</string>
+    <string name="terms_rules_body">Prosíme, nedělejte toto:\n\n\u2022 Zpětně neanalyzujte, nedekompilujte ani nekopírujte aplikaci, s výjimkou případů, kdy to zákon dovoluje\n\u2022 Nemanipulujte se souborem postupu, mincemi, srdíčky, nápovědami ani stavem bez reklam a nepředstírejte nákup\n\u2022 Neobcházejte reklamy ani nákup žádným trikem\n\u2022 Nepoužívejte boty ani automatizaci ke sbírání odměn\n\u2022 Nekopírujte, neprodávejte ani znovu nezveřejňujte aplikaci, její hádanky ani grafiku\n\u2022 Nepoužívejte Relic k ničemu protiprávnímu\n\nJe to hra pro jednoho hráče, takže podvádět u vlastní hádanky znamená hlavně šidit sám sebe. Podvádění systémů kolem hry je ale hranice, kterou nepřekračujeme.</string>
+
+    <string name="terms_coins_title">Mince, srdíčka a nápovědy</string>
+    <string name="terms_coins_body">Mince, srdíčka a nápovědy jsou virtuální herní předměty. Získáváte je hraním a utrácíte je uvnitř hry Relic.\n\nNemají žádnou peněžní hodnotu, nejsou vaším majetkem a nelze je prodat, vyměnit, převést ani za ně vrátit peníze. V aktualizacích můžeme upravovat ceny, odměny a limity, aby hra zůstala vyvážená.</string>
+
+    <string name="terms_ads_title">Reklamy a režim bez reklam</string>
+    <string name="terms_ads_body">Relic je zdarma a financují ho reklamy. Některá videa jsou volitelná a za jejich zhlédnutí do konce získáte odměnu.\n\nMáte dva způsoby, jak si dopřát klid:\n\n\u2022 Sledovat reklamy a nastřádat si čas bez reklam, až do limitu zobrazeného v aplikaci\n\u2022 Provést jednorázový nákup a zbavit se reklam natrvalo\n\nNákup zpracovává Google Play. Cena se před nákupem zobrazí ve vaší měně, nejde o předplatné a nákup je vázán na váš účet Google. Vrácení peněz se řídí pravidly služby Google Play pro vrácení plateb. Režim bez reklam mění, jak často vidíte reklamy a jak rychle se doplňují zásoby. Nikdy nemění samotné hádanky.</string>
+
+    <string name="terms_progress_title">Váš postup</string>
+    <string name="terms_progress_body">Váš postup je uložen ve vašem zařízení. Neexistují žádné účty, takže pokud vymažete data aplikace nebo ji odinstalujete bez zálohy zařízení, nemůžeme postup obnovit.\n\nUděláme maximum pro to, abychom v aktualizaci postup nikdy nesmazali, a pokud by k tomu někdy muselo dojít, dáme vám vědět.</string>
+
+    <string name="terms_art_title">Grafika a všechno ostatní</string>
+    <string name="terms_art_body">Kód, hádanky, texty, design a ilustrace hry Relic patří Clever Corner nebo těm, kteří nám je licencují. Používáním hry Relic k nim nezískáváte žádná práva.\n\nMozaiky jsou inspirovány uměním starověkých a historických kultur. Jde o naše vlastní interpretace, nikoli o reprodukce konkrétních muzejních exponátů, a Relic není spojen s žádným muzeem ani jím není schválen. Snažíme se ke každé zobrazované kultuře přistupovat s úctou.\n\nGoogle, Google Play a Android jsou ochranné známky společnosti Google LLC.</string>
+
+    <string name="terms_third_title">Služby jiných stran</string>
+    <string name="terms_third_body">Relic spolupracuje se službami Google, jako jsou AdMob, Google Play, Hry Play a Firebase. Ty mají vlastní podmínky a zásady ochrany soukromí a my neneseme odpovědnost za jejich chování.</string>
+
+    <string name="terms_notify_title">Připomínky</string>
+    <string name="terms_notify_body">Připomínky vykopávek jsou volitelné a vždy pod vaší kontrolou. Můžete je povolit nebo ne a kdykoli je vypnout v aplikaci Relic nebo v nastavení Androidu. Jak fungují, vysvětlují naše Zásady ochrany soukromí.</string>
+
+    <string name="terms_updates_title">Aktualizace a dostupnost</string>
+    <string name="terms_updates_body">Můžeme Relic aktualizovat, přidávat nebo odebírat funkce, ukončovat staré verze nebo jednoho dne přestat hru nabízet. Relic lze většinou hrát offline, ale reklamy, nákup a služby Play vyžadují připojení.\n\nVelké změny se budeme snažit oznámit s předstihem, ale nemůžeme slíbit, že Relic bude vždy dostupný.</string>
+
+    <string name="terms_comfort_title">Hrajte v pohodě</string>
+    <string name="terms_comfort_body">Dělejte si přestávky, nechte odpočinout oči a protáhněte si palce. Relic nenahrazuje spánek, vodu ani skutečný titul z archeologie. Prosím nehrajte ve chvílích, kdy se musíte plně soustředit, například při řízení, přecházení silnice nebo při práci se zednickou lžící poblíž čehokoli cenného.</string>
+
+    <string name="terms_warranty_title">Žádné záruky</string>
+    <string name="terms_warranty_body">Snažíme se, aby byl Relic kvalitní, ale poskytujeme ho \"tak, jak je\" a \"podle dostupnosti\". Neslibujeme, že bude bez chyb, že vždy poběží bez přerušení nebo že bude vyhovovat každému zařízení.\n\nNic z toho neomezuje spotřebitelská práva, kterých se podle zákona nelze vzdát.</string>
+
+    <string name="terms_liability_title">Omezení naší odpovědnosti</string>
+    <string name="terms_liability_body">V rozsahu povoleném zákonem neneseme odpovědnost za nepřímé nebo vedlejší škody ani za ztrátu postupu, dat či virtuálních předmětů. Naše celková odpovědnost vůči vám za cokoli spojeného s hrou Relic je omezena na částku, kterou jste nám za ni zaplatili v posledních 12 měsících před uplatněním nároku.\n\nNic v těchto podmínkách neomezuje odpovědnost, kterou nelze ze zákona omezit, například odpovědnost za podvod nebo za smrt či zranění způsobené nedbalostí.</string>
+
+    <string name="terms_ending_title">Konec vykopávek</string>
+    <string name="terms_ending_body">Přestat můžete kdykoli odinstalováním hry Relic. Pokud porušíte tyto podmínky nebo zákon, můžeme váš přístup pozastavit nebo ukončit. Vše v těchto podmínkách, co by mělo přetrvat i poté – například naše práva ke grafice a omezení naší odpovědnosti – zůstává v platnosti.</string>
+
+    <string name="terms_changes_title">Změny těchto podmínek</string>
+    <string name="terms_changes_body">Tyto podmínky můžeme aktualizovat a v takovém případě se změní datum v horní části. Pokud budete po aktualizaci pokračovat ve hře, přijímáte novou verzi. Pokud bude změna významná, uvedeme ji v poznámkách k aktualizaci.</string>
+
+    <string name="terms_law_title">Rozhodné právo</string>
+    <string name="terms_law_body">Tyto podmínky se řídí zákony země, ve které má Clever Corner sídlo, a případné spory řeší tamní soudy. Tím není dotčena žádná ochrana, kterou vám poskytuje spotřebitelské právo v místě, kde žijete.</string>
+
+    <string name="terms_contact_title">Dotazy</string>
+    <string name="terms_contact_body">Kontaktní údaje vývojáře najdete na stránce hry Relic na Google Play. Otevřete ji klepnutím na Ohodnotit Relic v Nastavení.</string>
+
+</resources>

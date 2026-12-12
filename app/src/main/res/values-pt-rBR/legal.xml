@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Última atualização em 23 de novembro de 2026</string>
+    <string name="legal_footer">Obrigado por ler as letras miúdas. Quase ninguém lê. Agora vá desenterrar alguma coisa.</string>
+
+    <!-- ===================================================================== -->
+    <!-- POLÍTICA DE PRIVACIDADE                                               -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">A versão resumida</string>
+    <string name="privacy_short_body">O Relic é um jogo de quebra-cabeça, não um aspirador de dados.\n\nSeu progresso fica no seu celular. Não há conta, não há cadastro, e nunca pedimos seu nome, e-mail, número de telefone, contatos, fotos, câmera, microfone ou localização.\n\nUsamos serviços do Google para exibir anúncios, registrar falhas e entender quais quebra-cabeças são difíceis demais. Os detalhes estão abaixo, e não é preciso diploma de arqueologia.</string>
+
+    <string name="privacy_who_title">Quem somos</string>
+    <string name="privacy_who_body">O Relic é feito pela Clever Corner (\"nós\"). Esta política cobre o aplicativo Relic para Android e nada mais.\n\nQuando ela diz \"você\", refere-se à pessoa segurando o celular e segurando o pincel.</string>
+
+    <string name="privacy_device_title">O que fica no seu celular</string>
+    <string name="privacy_device_body">O Relic guarda um arquivo de progresso no armazenamento privado do aplicativo. Ele contém:\n\n\u2022 Quais parcelas você restaurou e quais expedições estão desbloqueadas\n\u2022 Suas moedas, corações e dicas\n\u2022 Sua sequência e calendário da Escavação diária\n\u2022 Seu status sem anúncios e eventual tempo sem anúncios restante\n\u2022 Suas configurações, como aparência e lembretes\n\u2022 Quando você jogou pela última vez, para os lembretes saberem quando ficar em silêncio\n\u2022 Se já perguntamos a você sobre notificações ou uma avaliação\n\nEsse arquivo não é enviado para nós. Nós nunca o vemos.\n\nSe o backup do Android estiver ativado no seu dispositivo, o Android pode copiar o arquivo para a sua conta Google para que um celular novo continue de onde você parou. Essa cópia é gerenciada pelo Google sob os próprios termos do Google.</string>
+
+    <string name="privacy_collect_title">Relatórios de uso e falhas</string>
+    <string name="privacy_collect_body">Usamos o Google Firebase para entender como o Relic é jogado e para consertá-lo quando algo quebra.\n\nO Firebase Analytics registra eventos anônimos, por exemplo:\n\n\u2022 Quais telas são abertas\n\u2022 Quebra-cabeças iniciados e concluídos, quanto tempo levaram, erros cometidos e corações e dicas usados\n\u2022 Moedas ganhas e gastas\n\u2022 Se um anúncio foi exibido ou assistido\n\u2022 Configurações que você escolheu, como aparência ou anúncios ativados ou desativados, e se você tem o modo sem anúncios\n\nO Firebase Crashlytics registra um relatório de falha quando o aplicativo trava: o que o aplicativo estava fazendo, o modelo do seu dispositivo, a versão do Android e a versão do aplicativo.\n\nEsses relatórios são vinculados a um ID aleatório que o Firebase cria para o aplicativo no seu dispositivo, nunca ao seu nome ou e-mail. Nós os usamos para corrigir bugs e tornar os quebra-cabeças mais justos.\n\nO Relic não tem uma chave interna no aplicativo para desativar análises. Se preferir não participar, a saída é desinstalar o aplicativo.</string>
+
+    <string name="privacy_ads_title">Anúncios</string>
+    <string name="privacy_ads_body">O Relic é gratuito por causa dos anúncios. Usamos o Google AdMob para um banner nas telas de mapa e de quebra-cabeça, um vídeo entre fases e vídeos opcionais que você pode assistir para ganhar recompensas.\n\nPara exibir e medir anúncios, o AdMob pode coletar o ID de publicidade do seu dispositivo, o endereço IP (e a localização aproximada que ele indica), detalhes do dispositivo e do Android e como você interage com os anúncios. Os anúncios podem ser personalizados, a menos que você limite isso. Nós não controlamos nem recebemos esses dados. As políticas do Google descrevem isso.\n\nEnquanto você estiver sem anúncios, o Relic não exibe nenhum anúncio.\n\nPara assumir o controle, abra as Configurações do Android, depois Google e depois Anúncios. Lá você pode redefinir seu ID de publicidade ou desativar anúncios personalizados.</string>
+
+    <string name="privacy_google_title">Serviços do Google Play</string>
+    <string name="privacy_google_body">Alguns recursos do Google Play vêm integrados. O Google os opera, e a política de privacidade do Google cobre o que eles coletam.\n\n\u2022 Play Games: entrar é opcional e só acontece se você escolher. O Google mostra sua própria tela de consentimento primeiro.\n\u2022 Play Billing: a compra única para ficar sem anúncios passa pelo Google Play. Seus dados de pagamento vão para o Google. Nós nunca vemos o número do seu cartão.\n\u2022 Avaliação e atualização no app do Play: o Google mostra suas próprias janelas pedindo uma avaliação ou oferecendo uma nova versão.</string>
+
+    <string name="privacy_reminders_title">Lembretes</string>
+    <string name="privacy_reminders_body">Os lembretes de escavação são notificações que o seu próprio celular gera. Não há servidor nem serviço de push por trás deles, e nada sobre você é enviado a lugar nenhum para produzir um.\n\nO Relic define um alarme silencioso no seu celular e, quando ele dispara, o aplicativo olha o seu arquivo de progresso e decide se vale a pena enviar um lembrete. No máximo um aparece por dia, e eles param de vez se você não voltar.\n\nNo Android 13 e mais recentes, o Relic pede permissão uma vez. Você pode desativar os lembretes a qualquer momento com a chave Lembretes de escavação em Configurações ou nas configurações de notificação do Android.</string>
+
+    <string name="privacy_creations_title">Nossas outras criações</string>
+    <string name="privacy_creations_body">As Configurações listam nossos outros aplicativos. Para que a lista continue atualizada sem precisar atualizar o aplicativo, o Relic solicita essa lista ao Firebase Remote Config quando você abre o app. Essa é uma requisição comum de internet: o Google recebe seu endereço IP, o ID aleatório do Firebase descrito acima e detalhes básicos do dispositivo. Nada sobre como você joga é enviado junto.\n\nOs ícones são baixados de um endereço da web presente nessa lista, portanto o servidor que os hospeda também vê seu endereço IP, como qualquer site veria. Tocar em um aplicativo abre a página dele no Google Play. Nós não vemos o que você faz lá.</string>
+
+    <string name="privacy_permissions_title">Permissões que o Relic pede</string>
+    <string name="privacy_permissions_body">\u2022 Internet e estado da rede: para carregar anúncios e enviar os relatórios acima, e para diferenciar uma queda de conexão de uma requisição com falha\n\u2022 Notificações: para lembretes de escavação, somente se você permitir\n\u2022 Executar na inicialização: para que seu único lembrete pendente sobreviva a uma reinicialização do celular\n\u2022 Vibração: para o toque sob o seu dedo e a batida de uma linha concluída\n\nEssa é a lista inteira. Sem localização, sem contatos, sem armazenamento, sem câmera, sem microfone.</string>
+
+    <string name="privacy_never_title">O que não fazemos</string>
+    <string name="privacy_never_body">\u2022 Não vendemos suas informações pessoais\n\u2022 Não coletamos seu nome, e-mail, endereço ou número de telefone\n\u2022 Não rastreamos sua localização\n\u2022 Não lemos seus contatos, fotos ou arquivos\n\u2022 Não mantemos servidores próprios que armazenem o que você joga\n\nAs únicas exceções são os serviços do Google descritos acima, que tratam seus próprios dados sob suas próprias políticas.</string>
+
+    <string name="privacy_keep_title">Por quanto tempo os dados são mantidos</string>
+    <string name="privacy_keep_body">Seu arquivo de progresso permanece no seu celular até você limpar os dados do aplicativo ou desinstalar o Relic. Aí ele se vai e, como nunca tivemos uma cópia, não podemos trazê-lo de volta.\n\nAnálises, relatórios de falha e dados de anúncios são mantidos pelo Google por um tempo limitado, de acordo com as configurações de retenção dele.</string>
+
+    <string name="privacy_rights_title">Suas escolhas e direitos</string>
+    <string name="privacy_rights_body">Você está no comando de:\n\n\u2022 Notificações: desative os Lembretes de escavação a qualquer momento\n\u2022 Anúncios: redefina seu ID de publicidade ou limite a personalização nas Configurações do Android\n\u2022 Play Games: basta não entrar, ou sair no aplicativo Play Games\n\u2022 Seu progresso: limpe os dados do aplicativo ou desinstale\n\nDependendo de onde você mora (por exemplo, sob o GDPR, o UK GDPR ou a CCPA da Califórnia), você pode ter o direito de perguntar quais dados mantemos, corrigi-los ou excluí-los, opor-se ao seu uso ou levá-los com você. Não mantemos um perfil vinculado ao seu nome, então normalmente não há nada para consultar, mas, se você pedir, faremos tudo o que estiver razoavelmente ao nosso alcance.</string>
+
+    <string name="privacy_children_title">Jovens escavadores</string>
+    <string name="privacy_children_body">O Relic é feito para o público geral. Ele não foi projetado para menores de 13 anos, ou menores de 16 onde a lei define essa idade, e não coletamos intencionalmente informações pessoais deles.\n\nSe você achar que uma criança compartilhou informações pessoais conosco, avise-nos e resolveremos isso.</string>
+
+    <string name="privacy_security_title">Mantendo tudo seguro</string>
+    <string name="privacy_security_body">Seu arquivo de progresso fica no armazenamento privado do aplicativo, que o Android isola de outros aplicativos. Os dados que trafegam para os serviços do Google são protegidos pelo Google, incluindo criptografia em trânsito. Nenhum sistema é perfeitamente seguro, e não seríamos honestos se prometêssemos o contrário.</string>
+
+    <string name="privacy_world_title">Pelo mundo</string>
+    <string name="privacy_world_body">O Google pode processar os dados descritos acima em países diferentes do seu, incluindo os Estados Unidos, usando as salvaguardas que o Google adota para essas transferências.</string>
+
+    <string name="privacy_changes_title">Alterações nesta política</string>
+    <string name="privacy_changes_body">Se o Relic começar a coletar algo novo, atualizaremos esta página e a data dela primeiro. Se a mudança for relevante, avisaremos nas notas de atualização.</string>
+
+    <string name="privacy_contact_title">Dúvidas</string>
+    <string name="privacy_contact_body">Pode perguntar. Os dados de contato do desenvolvedor estão na página do Relic no Google Play. Toque em Avaliar o Relic em Configurações para abri-la.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMOS DE SERVIÇO                                                     -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">A versão resumida</string>
+    <string name="terms_short_body">O Relic é um jogo, e jogos devem ser divertidos.\n\nJogue para você, seja decente, não quebre o jogo nem burle os anúncios ou a compra, e lembre-se de que as moedas são de mentira. Ao instalar ou jogar o Relic, você concorda com estes termos. Se não concordar, sem ressentimentos. Basta desinstalar.</string>
+
+    <string name="terms_what_title">O que é o Relic</string>
+    <string name="terms_what_body">O Relic é um jogo de quebra-cabeça de nonograma da Clever Corner (\"nós\"). Você resolve grades com pistas numéricas, e cada parcela que restaura revela um pedaço de um mosaico escondido.\n\nEstes termos cobrem o aplicativo Relic para Android. Você também continua sujeito aos termos do Google Play, que estão acima dos nossos.</string>
+
+    <string name="terms_license_title">Sua licença</string>
+    <string name="terms_license_body">Concedemos a você uma licença pessoal, não exclusiva, intransferível e revogável para instalar o Relic e jogá-lo nos seus próprios dispositivos, para sua própria diversão e não para uso comercial.\n\nO aplicativo é licenciado, não vendido. Você recebe o direito de jogá-lo, não de ser dono dele.\n\nPara usar o Relic, você precisa ter idade suficiente para concordar com estes termos onde mora, ou ter um pai ou responsável que concorde por você, e precisa atender às próprias regras de idade do Google Play.</string>
+
+    <string name="terms_rules_title">Regras da casa no sítio de escavação</string>
+    <string name="terms_rules_body">Por favor, não faça isto:\n\n\u2022 Fazer engenharia reversa, descompilar ou copiar o aplicativo, exceto onde a lei permitir\n\u2022 Adulterar seu arquivo de progresso, moedas, corações, dicas ou status sem anúncios, ou falsificar uma compra\n\u2022 Burlar anúncios ou a compra por qualquer truque\n\u2022 Usar bots ou automação para acumular recompensas\n\u2022 Copiar, revender ou republicar o aplicativo, seus quebra-cabeças ou suas ilustrações\n\u2022 Usar o Relic para qualquer coisa ilegal\n\nÉ um jogo para um jogador, então trapacear no seu próprio quebra-cabeça é principalmente enganar a si mesmo. Trapacear nos sistemas ao redor dele é onde traçamos o limite.</string>
+
+    <string name="terms_coins_title">Moedas, corações e dicas</string>
+    <string name="terms_coins_body">Moedas, corações e dicas são itens virtuais do jogo. Você os ganha jogando e os gasta dentro do Relic.\n\nEles não têm valor em dinheiro, não são sua propriedade e não podem ser vendidos, trocados, transferidos ou reembolsados. Podemos ajustar preços, recompensas e limites em atualizações para manter o jogo equilibrado.</string>
+
+    <string name="terms_ads_title">Anúncios e modo sem anúncios</string>
+    <string name="terms_ads_body">O Relic é gratuito para jogar e pago pelos anúncios. Alguns vídeos são opcionais e dão uma recompensa se você assistir até o fim.\n\nVocê tem duas formas de deixar tudo mais silencioso:\n\n\u2022 Assistir a anúncios para acumular tempo sem anúncios, até o limite mostrado no aplicativo\n\u2022 Fazer uma compra única para ficar sem anúncios de vez\n\nA compra é processada pelo Google Play. O preço é mostrado na sua moeda antes de comprar, não é uma assinatura e fica vinculado à sua conta Google. Reembolsos seguem a política de reembolsos do Google Play. O modo sem anúncios altera com que frequência você vê anúncios e quão rápido os recursos recarregam. Ele nunca altera os quebra-cabeças em si.</string>
+
+    <string name="terms_progress_title">Seu progresso</string>
+    <string name="terms_progress_body">Seu progresso é salvo no seu dispositivo. Não há contas, portanto, se você limpar os dados do aplicativo ou desinstalar sem um backup do dispositivo, não poderemos restaurá-lo.\n\nFaremos o possível para nunca apagar o progresso em uma atualização e avisaremos se algum dia precisarmos fazer isso.</string>
+
+    <string name="terms_art_title">As ilustrações e todo o resto</string>
+    <string name="terms_art_body">O código, os quebra-cabeças, os textos, o design e as ilustrações do Relic pertencem à Clever Corner ou a quem os licencia para nós. Usar o Relic não dá a você nenhum direito sobre eles.\n\nOs mosaicos são inspirados na arte de culturas antigas e históricas. São interpretações próprias nossas, não reproduções de qualquer objeto específico de museu, e o Relic não é vinculado nem endossado por nenhum museu. Buscamos tratar cada cultura que retratamos com respeito.\n\nGoogle, Google Play e Android são marcas registradas da Google LLC.</string>
+
+    <string name="terms_third_title">Serviços de terceiros</string>
+    <string name="terms_third_body">O Relic funciona com serviços do Google como AdMob, Google Play, Play Games e Firebase. Eles têm seus próprios termos e políticas de privacidade, e não somos responsáveis por como eles se comportam.</string>
+
+    <string name="terms_notify_title">Lembretes</string>
+    <string name="terms_notify_body">Os lembretes de escavação são opcionais e estão sempre sob seu controle. Permita-os ou não, e desative-os a qualquer momento no Relic ou nas configurações do Android. Nossa Política de Privacidade explica como eles funcionam.</string>
+
+    <string name="terms_updates_title">Atualizações e disponibilidade</string>
+    <string name="terms_updates_body">Podemos atualizar o Relic, adicionar ou remover recursos, encerrar versões antigas ou, um dia, parar de oferecer o jogo. O Relic pode ser jogado offline na maior parte do tempo, mas anúncios, a compra e os serviços do Play precisam de conexão.\n\nTentaremos avisar com antecedência justa sobre mudanças grandes, mas não podemos prometer que o Relic estará sempre disponível.</string>
+
+    <string name="terms_comfort_title">Jogue com conforto</string>
+    <string name="terms_comfort_body">Faça pausas, descanse os olhos e alongue os polegares. O Relic não substitui sono, água nem um diploma de arqueologia de verdade. Por favor, não jogue enquanto deveria fazer algo que exige sua atenção total, como dirigir, atravessar a rua ou manusear uma espátula perto de algo valioso.</string>
+
+    <string name="terms_warranty_title">Sem garantias</string>
+    <string name="terms_warranty_body">Trabalhamos duro para deixar o Relic bom, mas ele é fornecido \"como está\" e \"conforme disponível\". Não prometemos que estará livre de bugs, que sempre funcionará sem interrupções ou que servirá em todos os dispositivos.\n\nNada aqui retira direitos do consumidor aos quais a lei diz que você não pode renunciar.</string>
+
+    <string name="terms_liability_title">Limites da nossa responsabilidade</string>
+    <string name="terms_liability_body">Até onde a lei permitir, não somos responsáveis por perdas indiretas ou incidentais, nem pela perda de progresso, dados ou itens virtuais. Nossa responsabilidade total perante você por qualquer coisa ligada ao Relic é limitada ao que você nos pagou por ele nos 12 meses anteriores à reclamação.\n\nNada nestes termos limita responsabilidade que não possa ser limitada por lei, como responsabilidade por fraude, ou por morte ou lesão corporal causada por negligência.</string>
+
+    <string name="terms_ending_title">Encerrando as coisas</string>
+    <string name="terms_ending_body">Você pode parar a qualquer momento desinstalando o Relic. Podemos suspender ou encerrar seu acesso se você violar estes termos ou a lei. Tudo nestes termos que deva razoavelmente sobreviver a isso, como nossos direitos sobre as ilustrações e os limites da nossa responsabilidade, permanece válido.</string>
+
+    <string name="terms_changes_title">Alterações nestes termos</string>
+    <string name="terms_changes_body">Podemos atualizar estes termos e, quando o fazemos, a data no topo muda. Se você continuar jogando após uma atualização, aceita a nova versão. Se uma mudança for relevante, avisaremos nas notas de atualização.</string>
+
+    <string name="terms_law_title">Quais leis se aplicam</string>
+    <string name="terms_law_body">Estes termos seguem as leis do país onde a Clever Corner está estabelecida, e eventuais disputas vão para os tribunais de lá. Isso não retira nenhuma proteção que você tenha sob a lei de defesa do consumidor do lugar onde mora.</string>
+
+    <string name="terms_contact_title">Dúvidas</string>
+    <string name="terms_contact_body">Os dados de contato do desenvolvedor estão na página do Relic no Google Play. Toque em Avaliar o Relic em Configurações para abri-la.</string>
+
+</resources>

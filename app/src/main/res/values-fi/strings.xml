@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Luokat -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d tutkimusmatka</item>
+        <item quantity="other">%1$d tutkimusmatkaa</item>
+    </plurals>
+
+    <!-- Pääkohteet -->
+    <string name="nav_museum">Museo</string>
+    <string name="nav_daily_dig">Päivän kaivaus</string>
+
+    <!-- Tutkimusmatkat-välilehti -->
+    <string name="categories_title">Valitse tutkimusmatka</string>
+    <string name="categories_subtitle">Jokainen tutkimusmatka paljastaa suuren taideteoksen toisiinsa liittyvien pulmien kautta.</string>
+    <string name="expedition_locked">Lukittu</string>
+
+    <!-- Kolikot -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d kolikko</item>
+        <item quantity="other">%1$d kolikkoa</item>
+    </plurals>
+    <string name="coins_earned">+%1$d kolikkoa</string>
+    <string name="unlock_title">Avataanko tämä kaivaus etuajassa?</string>
+    <string name="unlock_free_path">Suorita %1$s loppuun, niin tämä avautuu ilmaiseksi.</string>
+    <string name="unlock_free_path_unknown">Suorita edellinen tutkimusmatka loppuun, niin tämä avautuu ilmaiseksi.</string>
+    <string name="unlock_price_label">Hinta</string>
+    <string name="unlock_purse_label">Oma kukkarosi</string>
+    <string name="unlock_confirm">Avaa hintaan %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">%1$d kolikko puuttuu. Entisöi vielä muutama osa.</item>
+        <item quantity="other">%1$d kolikkoa puuttuu. Entisöi vielä muutama osa.</item>
+    </plurals>
+    <string name="unlock_earn_more">Ansaitse lisää kolikoita</string>
+    <string name="unlock_dismiss">Ei vielä</string>
+    <string name="expedition_price_tag">Avaa hintaan %1$d</string>
+    <string name="cd_open_wallet">Avaa lompakkosi</string>
+    <string name="settings_wallet_body">Saldo, kokonaistulot ja tavat ansaita lisää.</string>
+
+    <!-- Päivittäinen erikoiskaivaus -->
+    <string name="daily_bonus_earned">+%1$d päivän kaivausbonus</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d päivän kaivausbonus — %2$d päivän putki!</string>
+
+    <!-- Lompakko -->
+    <string name="coins_title">Lompakko</string>
+    <string name="coins_balance_label">Käytettävissä nyt</string>
+    <string name="coins_lifetime_earned_label">Ansaittu yhteensä</string>
+    <string name="coins_lifetime_spent_label">Käytetty yhteensä</string>
+    <string name="coins_activity_title">Viimeaikainen toiminta</string>
+    <string name="coins_activity_empty">Täällä ei ole vielä mitään — kaiva yksi osa esiin aloittaaksesi kirjanpidon.</string>
+    <string name="coins_source_PLOT_RESTORED">Osa entisöity</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Tutkimusmatka valmis</string>
+    <string name="coins_source_WELCOME_BONUS">Tervetuliaisbonus</string>
+    <string name="coins_source_DAILY_PUZZLE">Päivän erikoiskaivaus</string>
+    <string name="coins_source_STREAK_MILESTONE">Putken virstanpylväs</string>
+    <string name="coins_source_REFERRAL">Kutsu lunastettu</string>
+    <string name="coins_source_REWARDED_AD">Mainos katsottu</string>
+    <string name="coins_source_PATRON_STIPEND">Tukijan päivittäiset kolikot</string>
+    <string name="coins_source_HINT_REFILL">Vihje ostettu</string>
+    <string name="coins_source_HEARTS_REFILL">Sydämet täytetty</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Tutkimusmatka avattu</string>
+    <string name="coins_source_DEBUG_GRANT">Kehittäjän lisäys</string>
+
+    <string name="coins_earn_title">Tapoja ansaita kolikoita</string>
+
+    <string name="coins_ad_title">Katso palkkiomainos</string>
+    <string name="coins_ad_body">%1$d kolikkoa yhdestä loppuun katsotusta mainoksesta.</string>
+    <string name="coins_ad_remaining">%1$d / %2$d jäljellä tänään</string>
+    <string name="coins_ad_exhausted">Tämän päivän mainoskolikot on kerätty. Lisää huomenna.</string>
+    <string name="coins_ad_watch">Katso nyt</string>
+    <string name="ad_try_again">Yritä uudelleen</string>
+    <string name="ad_status_preparing">Valmistellaan mainosta\u2026</string>
+    <string name="ad_status_playing">Mainosta toistetaan\u2026</string>
+    <string name="ad_status_offline">Olet offline-tilassa. Yhdistä verkkoon katsoaksesi mainoksen.</string>
+    <string name="ad_status_no_fill">Mainosta ei ole juuri nyt saatavilla. Yritä hetken kuluttua uudelleen.</string>
+    <string name="ad_status_unreachable">Mainospalveluun ei saada yhteyttä. Tarkista verkkoyhteytesi.</string>
+
+    <string name="coins_daily_title">Tämän päivän erikoiskaivaus</string>
+    <string name="coins_daily_body_available">Ratkaise tänään alue kohteessa %1$s ja saat bonuksen tavallisen palkkion päälle.</string>
+    <string name="coins_daily_body_claimed">Lunastettu tältä päivältä. Uusi alue on vuorossa huomenna.</string>
+    <string name="coins_daily_body_none">Ei esiteltävää juuri nyt — kaikki saavutettavissa olevat alueet on jo entisöity.</string>
+    <string name="coins_daily_streak">%1$d päivän putki</string>
+    <string name="coins_daily_go_dig">Mene kaivamaan</string>
+
+    <string name="coins_referral_title">Kutsu ystävä</string>
+    <string name="coins_referral_your_code">Oma koodisi</string>
+    <string name="coins_referral_share">Jaa koodi</string>
+    <string name="coins_referral_redeem_label">Onko sinulla ystävän koodi?</string>
+    <string name="coins_referral_redeem_hint">Syötä hänen koodinsa</string>
+    <string name="coins_referral_redeem_action">Lunasta</string>
+    <string name="coins_referral_redeemed">Jo lunastettu — yksi per asennus.</string>
+    <string name="coins_referral_success">+%1$d kolikkoa. Tervetuloa kaivauksille!</string>
+    <string name="coins_referral_self">Tuo on oma koodisi.</string>
+    <string name="coins_referral_already">Olet jo lunastanut koodin.</string>
+    <string name="coins_referral_invalid">Syötä koodi ensin.</string>
+    <string name="coins_referral_honesty_note">Jaetaan laitteelta toiselle ilman palvelintarkistusta — tässä sovelluksessa ei ole käyttäjätilejä.</string>
+    <string name="coins_share_text">Kaiva kanssani esiin muinaista taidetta Relicissä! Käytä koodiani %1$s ja nappaa kolikkobonus.</string>
+
+    <!-- Etusivu -->
+    <string name="home_current_expedition">Nykyinen tutkimusmatka</string>
+    <string name="home_plots_progress">%1$d / %2$d aluetta</string>
+    <string name="home_start_expedition">Aloita tutkimusmatka</string>
+    <string name="home_continue_expedition">Jatka tutkimusmatkaa</string>
+    <string name="home_view_in_museum">Katso museossa</string>
+    <string name="home_daily_dig_tagline">Uusi pulma joka päivä</string>
+    <string name="home_museum_tagline">Tutki kaikkia tutkimusmatkoja</string>
+    <string name="home_empty">Tutkimusmatkoja ei ole vielä asennettu.</string>
+
+    <!-- Kokoelma ja museo -->
+    <string name="collection_overall">%1$d / %2$d osaa entisöity</string>
+    <string name="museum_title">Museo</string>
+    <string name="museum_empty">Tutkimusmatkoja ei ole vielä asennettu.</string>
+    <string name="museum_lore">Tiesitkö?</string>
+    <string name="museum_exhibit_position">%1$d / %2$d</string>
+    <string name="museum_exhibit_close">Sulje galleria</string>
+    <string name="museum_coming_soon_title">Lisää tutkimusmatkoja tulossa pian</string>
+    <string name="museum_coming_soon_body">Uusia kaivauksia valmistellaan parhaillaan. Pidä silmät auki — entisöitävää riittää vielä.</string>
+
+    <!-- Päivän kaivaus -->
+    <string name="daily_dig_title">Päivän kaivaus</string>
+
+    <!-- Arkisto / Kenttämuistiinpanot -->
+    <string name="archive_title">Kenttämuistiinpanot</string>
+    <string name="archive_empty">Ei kenttämuistiinpanoja vielä. Aloita tutkimusmatka ja kartuta merkintöjäsi.</string>
+
+    <!-- Kartta ja pulma -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d aluetta</string>
+    <string name="map_plots_cleared">Alueet selvitetty</string>
+    <string name="map_start_digging">Aloita kaivaminen</string>
+    <string name="map_continue_digging">Jatka kaivamista</string>
+    <string name="map_expedition_complete">Tutkimusmatka valmis</string>
+    <string name="cd_more_expeditions">Lisää kaivettavia tutkimusmatkoja</string>
+    <string name="cd_locked_expedition">%1$s, lukittu. Avaa museon.</string>
+    <string name="cd_more_in_museum">%1$d muuta tutkimusmatkaa museossa</string>
+    <string name="museum_more_expeditions">Lisää museossa</string>
+    <string name="puzzle_plot">Alue %1$d / %2$d</string>
+    <string name="puzzle_progress">%1$d %% kuvasta entisöity</string>
+    <string name="puzzle_fill">Täytä</string>
+    <string name="puzzle_cross">Rastita</string>
+    <string name="puzzle_hint">Vihje</string>
+    <string name="puzzle_how_to_play">Näin pelaat</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Osa entisöity</string>
+    <string name="puzzle_restored_body">%1$d mosaiikkipalaa palautettu paikoilleen.</string>
+    <string name="puzzle_back_to_map">Takaisin karttaan</string>
+
+    <!-- Elämät / sydämet -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d elämä jäljellä</item>
+        <item quantity="other">%1$d elämää jäljellä</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Sydämet loppu</string>
+    <string name="puzzle_lives_out_body">Kolme väärää mosaiikkipalaa, ja sydämet on käytetty. Täytä ne uudelleen ja pidä tähänastinen työsi, tai tyhjennä alue ja aloita kaivaus alusta.</string>
+    <string name="puzzle_lives_out_watch">Täytä katsomalla mainos</string>
+    <string name="puzzle_lives_out_free">Täytä sydämet</string>
+    <string name="puzzle_lives_out_note">Lyhyt mainos, ja sydämesi ovat taas täynnä.</string>
+    <string name="puzzle_lives_out_restart">Aloita alue alusta</string>
+    <string name="puzzle_hint_watch">Hanki vielä yksi vihje</string>
+
+    <!-- Vihjeet -->
+    <string name="hint_line_row">Rivi %1$d</string>
+    <string name="hint_line_column">Sarake %1$d</string>
+    <string name="hint_overlap">%1$s saa vihjeen %2$s. Riippumatta siitä, miten jaksot asettuvat, ne peittävät aina korostetut ruudut — niiden täytyy siis olla täytettyjä.</string>
+    <string name="hint_forced">Kohteessa %1$s (vihje %2$s) olemassa olevat merkinnät jättävät jaksoille vain yhden mahdollisen paikan. Korostetut ruudut seuraavat tästä.</string>
+    <string name="hint_line_complete">%1$s sisältää jo kaikki vihjeen %2$s vaatimat täytetyt ruudut, joten korostettujen ruutujen on oltava tyhjiä.</string>
+    <string name="hint_contradiction">Merkintä rivillä %1$d, sarakkeessa %2$d on ristiriidassa ratkaisun kanssa. Mitään muuta ei voida päätellä, ennen kuin se muutetaan.</string>
+    <string name="hint_nothing">Yksittäisen rivin tai sarakkeen päättelyä ei ole juuri nyt saatavilla.</string>
+    <string name="hint_dismiss">Selvä</string>
+
+    <!-- Tutkimusmatka valmis -->
+    <string name="complete_title">Tutkimusmatka valmis</string>
+    <string name="complete_body">%1$s on taas kokonainen ja lepää nyt museossa.</string>
+    <string name="complete_to_museum">Katso museossa</string>
+    <string name="complete_next">Seuraava tutkimusmatka</string>
+    <string name="complete_to_home">Takaisin tutkimusmatkoihin</string>
+
+    <!-- Asetukset -->
+    <string name="settings_title">Asetukset</string>
+    <string name="settings_account">Tili</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Yhdistetty</string>
+    <string name="settings_play_games_connected_body">Kirjauduttu Google Play Games -palveluun</string>
+    <string name="settings_play_games_sign_in">Kirjaudu sisään</string>
+    <string name="settings_play_games_signed_out_body">Kirjaudu sisään tallentaaksesi edistymisesi</string>
+    <string name="settings_play_games_checking">Tarkistetaan\u2026</string>
+    <string name="settings_play_games_checking_body">Tarkistetaan Google Play Games -tiliäsi</string>
+    <string name="settings_theme">Ulkoasu</string>
+    <string name="settings_theme_system">Järjestelmä</string>
+    <string name="settings_theme_light">Vaalea</string>
+    <string name="settings_theme_dark">Tumma</string>
+    <string name="settings_accessibility">Esteettömyys</string>
+    <string name="settings_solid_fill">Tasaväritila</string>
+    <string name="settings_solid_fill_body">Näytä ratkaistut ruudut tasaisena värinä työskennellessäsi. Koko taideteos paljastuu silti täysin, kun osa valmistuu.</string>
+    <string name="settings_footer">Tehty \u2665:lla pulmien ystäville</string>
+
+    <!-- Ääni ja kosketuspalaute -->
+    <string name="settings_sound_touch">Ääni &amp; kosketus</string>
+    <string name="settings_sound_effects">Äänitehosteet</string>
+    <string name="settings_sound_effects_body">Pehmeä napsahdus, kun merkitset ruudun.</string>
+    <string name="settings_haptics">Tuntovaste</string>
+    <string name="settings_haptics_body">Kevyt värähdys lasilla, kun merkitset ruudun.</string>
+
+    <!-- Mainokseton kortti -->
+    <string name="settings_adfree">Ilman mainoksia</string>
+    <string name="settings_adfree_body">Pelaa rauhassa. Ei bannereita, ei katkoksia.</string>
+    <string name="settings_adfree_body_pass">Rauhallinen tila päällä \u00B7 %1$s jäljellä</string>
+    <string name="settings_adfree_body_owned">Kiitos. Kaivausrauha on nyt sinun.</string>
+    <string name="adfree_time_minutes">%1$d min</string>
+    <string name="adfree_time_hours">%1$d t %2$02d min</string>
+    <string name="adfree_timer_description">%1$s mainoksetonta aikaa jäljellä. Avaa mainoksettomat vaihtoehdot.</string>
+    <string name="cd_open_adfree">Avaa mainoksettomat vaihtoehdot</string>
+
+    <!-- Edistyminen -->
+    <string name="settings_progress">Edistyminen</string>
+    <string name="settings_progress_current_label">Parhaillaan kaivetaan</string>
+    <string name="settings_progress_none">Ei keskeneräistä tutkimusmatkaa</string>
+    <string name="settings_progress_expeditions">Tutkimusmatkat</string>
+    <string name="settings_progress_plots">Alueita entisöity</string>
+
+    <!-- Ohje ja arvostelu -->
+    <string name="settings_rate">Arvostele Relic</string>
+    <string name="settings_rate_body">Jätä arvostelu Google Playssa</string>
+    <string name="settings_how_to_play">Näin pelaat</string>
+    <string name="settings_how_to_play_body">Opi nonogrammit ja kaivamisen perusteet</string>
+
+    <!-- Animoitu opastus -->
+    <string name="tutorial_step_of">%1$s \u00B7 Vaihe %2$d / %3$d</string>
+    <string name="tutorial_part_nonogram">Nonogrammin perusteet</string>
+    <string name="tutorial_part_relic">Relicin pelaaminen</string>
+    <string name="tutorial_next">Seuraava</string>
+    <string name="tutorial_skip">Ohita</string>
+    <string name="tutorial_start">Aloita kaivaminen</string>
+
+    <string name="tutorial_goal_title">Paljasta kätketty kuva</string>
+    <string name="tutorial_goal_body">Nonogrammi on kuvapulma. Jokainen ruudukon ruutu joko kuuluu kuvaan tai on tyhjä, ja reunojen numerot kertovat kumpi.</string>
+    <string name="tutorial_goal_cd">Viisi kertaa viisi -lauta, jonka kaksi ylintä riviä on jo täytetty. Sormi täyttää loput ruudut yksi kerrallaan, kunnes esiin piirtyy sormuskuvio.</string>
+    <string name="tutorial_goal_caption_1">Nonogrammi kätkee kuvan ruudukon sisään.</string>
+    <string name="tutorial_goal_caption_2">Jokainen ruutu joko täytetään tai jätetään tyhjäksi.</string>
+    <string name="tutorial_goal_caption_3">Reunojen numerot kertovat, mitkä ruudut täytetään.</string>
+    <string name="tutorial_goal_caption_4">Täytä kaikki vihjeet, ja kuva ilmestyy!</string>
+
+    <string name="tutorial_lines_title">Rivit ja sarakkeet</string>
+    <string name="tutorial_lines_body">Vasemmalla olevat numerot vihjaavat viereisestä rivistä. Ylhäällä olevat numerot vihjaavat alla olevasta sarakkeesta. Jokainen ruutu kuuluu sekä riviin että sarakkeeseen, ja ruudukko on valmis vasta, kun molempien vihjeet toteutuvat yhtä aikaa.</string>
+    <string name="tutorial_lines_cd">Viisi kertaa viisi -lauta. Toinen rivi (vihje 1 1) ja ensimmäinen sarake (vihje 3) on korostettu. Sormi täyttää niiden risteyskohdan, sitten loput sarakkeesta ja lopulta rivin viimeisen ruudun.</string>
+    <string name="tutorial_lines_caption_1">Vasemman reunan numerot koskevat riviä, yläreunan saraketta.</string>
+    <string name="tutorial_lines_caption_2">Jokainen ruutu on sekä rivissä että sarakkeessa. Molempien on täsmättävä.</string>
+    <string name="tutorial_lines_caption_3">Sarakkeen vihje 3: kolme täytettyä ruutua vierekkäin.</string>
+    <string name="tutorial_lines_caption_4">Rivi ja sarake molemmat valmiit. Valmis ruudukko toteuttaa joka vihjeen kerralla!</string>
+
+    <string name="tutorial_read_title">Lue numerot</string>
+    <string name="tutorial_read_body">Jokainen numero on peräkkäisten täytettyjen ruutujen jakso rivillä tai sarakkeessa. Useampi numero tarkoittaa useampaa jaksoa järjestyksessä niin, että vierekkäisten jaksojen välissä on vähintään yksi tyhjä ruutu.</string>
+    <string name="tutorial_read_cd">Viisi kertaa viisi -lauta. Keskimmäinen rivi (vihje 1 1 1) täyttyy kolmeksi yksittäiseksi ruuduksi, joiden välissä on tyhjä väli.</string>
+    <string name="tutorial_read_caption_1">Tämän rivin vihje on 1 1 1: kolme yksittäistä ruutua.</string>
+    <string name="tutorial_read_caption_2">Jaksot eivät koskaan kosketa toisiaan: välissä on vähintään yksi tyhjä ruutu.</string>
+    <string name="tutorial_read_caption_3">Kolme ruutua ja kaksi väliä tekevät yhteensä tasan viisi. Sopii täydellisesti!</string>
+
+    <string name="tutorial_mark_title">Täytä ja rastita</string>
+    <string name="tutorial_mark_body">Täytä kuvaan kuuluvat ruudut. Rastita ruudut, joiden tiedät olevan tyhjiä, kuten ensimmäistä jaksoa edeltävät tai viimeisen jälkeiset ruudut.</string>
+    <string name="tutorial_mark_tip">Vedä sormella merkitäksesi useamman ruudun. Kosketa merkittyä ruutua poistaaksesi merkinnän. Nipistä zoomataksesi.</string>
+    <string name="tutorial_mark_cd">Sormi täyttää kolme ruutua yläriviltä, vaihtaa sitten rastitukseen ja merkitsee kaksi päätyruutua.</string>
+    <string name="tutorial_mark_caption_1">Täytä ruudut, jotka kuuluvat kuvaan.</string>
+    <string name="tutorial_mark_caption_2">Vaihda rastitukseen. Ensimmäistä jaksoa ennen ja viimeisen jälkeen olevat ruudut ovat tyhjiä.</string>
+    <string name="tutorial_mark_caption_3">Rivissä lukee 3, ja kolme ruutua on täytetty. Ratkaistu!</string>
+
+    <string name="tutorial_logic_title">Anna logiikan tehdä työ</string>
+    <string name="tutorial_logic_body">Arvaamista ei tarvita. Liu\'uta jaksoa riviä pitkin ja katso, minne se mahtuu. Jokainen ruutu, jonka se peittää aina, on varma.</string>
+    <string name="tutorial_logic_cd">Kolmen ruudun jakso liukuu vasemmalle ja oikealle viiden ruudun ylärivillä. Keskimmäinen ruutu peittyy molemmilla kerroilla, joten se täytetään.</string>
+    <string name="tutorial_logic_caption_1">Tällä rivillä lukee 3. Minne kolmen jakso mahtuu viiteen ruutuun?</string>
+    <string name="tutorial_logic_caption_2">Vasemmalla tai oikealla, keskimmäinen ruutu peittyy aina. Se on täytettävä.</string>
+
+    <string name="tutorial_hearts_title">Pidä huolta sydämistäsi</string>
+    <string name="tutorial_hearts_body">Väärä ruutu maksaa yhden sydämen, ja peli korjaa sen puolestasi. Jos ne loppuvat, voit täyttää ne uudelleen ja pitää työsi.</string>
+    <string name="tutorial_hearts_cd">Sormi täyttää ruudun, jonka pitäisi olla tyhjä. Se välähtää punaisena, yksi kolmesta sydämestä pimenee ja ruutu muuttuu rastiksi.</string>
+    <string name="tutorial_hearts_caption_1">Entä jos napautat ruutua, joka onkin tyhjä?</string>
+    <string name="tutorial_hearts_caption_2">Hups! Yksi sydän kuluu, ja peli korjaa ruudun puolestasi.</string>
+    <string name="tutorial_hearts_caption_3">Oikeat ruudut eivät maksa mitään. Mieti ensin, napauta sitten.</string>
+
+    <string name="tutorial_hint_title">Jäitkö jumiin? Pyydä vihje</string>
+    <string name="tutorial_hint_body">Vihje osoittaa varman ruudun ja selittää miksi. Jokaiseen alueeseen kuuluu muutama vihje, ja voit ansaita lisää.</string>
+    <string name="tutorial_hint_tip">Viimeistele kaikki ruudut, niin tuo osa taideteoksesta entisöityy.</string>
+    <string name="tutorial_hint_cd">Vihjelamppu syttyy ja kultainen rengas ympäröi yhden ruudun, joka täyttyy. Kaksi ruutua seuraa perässä, lauta valmistuu ja kultainen hohde pyyhkäisee sen yli.</string>
+    <string name="tutorial_hint_caption_1">Jäitkö jumiin? Napauta Vihje.</string>
+    <string name="tutorial_hint_caption_2">Se ympyröi ruudun, josta voit olla varma. Täytä se.</string>
+    <string name="tutorial_hint_caption_3">Kaikki ruudut paikoillaan. Osa on entisöity!</string>
+    <string name="settings_about">Tietoja</string>
+    <string name="settings_about_relic">Tietoja Relicistä</string>
+    <string name="settings_about_relic_body">Idea, säännöt ja ulkoasu</string>
+    <string name="settings_about_body">Relic esittelee moderneja kuvituksia muinaisessa tyylissä. Ne ovat saaneet inspiraationsa historiallisista teoksista niiden jäljennösten sijaan.</string>
+
+    <!-- Tietoja-näkymä -->
+    <string name="about_title">Tietoja</string>
+    <string name="about_tagline">Kaunis muinainen maailma kätkeytyneenä pulman alle.</string>
+    <string name="about_version">Versio %1$s \u00B7 Koontiversio %2$d</string>
+    <string name="about_privacy_policy">Tietosuojakäytäntö</string>
+    <string name="about_privacy_policy_body">Mitä säilytämme ja mitä emme</string>
+    <string name="about_terms_of_service">Käyttöehdot</string>
+    <string name="about_terms_of_service_body">Relicin käytön säännöt</string>
+    <string name="about_section_museum">Museosta</string>
+    <string name="about_museum_empty">Suorita tutkimusmatka loppuun, niin sitä koskeva tosiasia kiinnitetään tähän.</string>
+
+    <string name="about_hero_cd">Pieni pulma, joka täyttyy ruutu ruudulta paljastaen amforan.</string>
+    <string name="about_hero_replay">Kaiva uudelleen</string>
+    <string name="about_hero_blurb">Jokainen Relicin kuva alkaa kourallisena numeroita. Täytä oikeat ruudut, ja muinainen maailma palaa esiin pala palalta.</string>
+
+    <string name="about_section_collection">Kokoelma</string>
+    <string name="about_stat_expeditions">Tutkimusmatkat</string>
+    <string name="about_stat_plots">Alueet</string>
+    <string name="about_stat_cultures">Kulttuurit</string>
+    <string name="about_dig_progress">%1$d / %2$d aluetta entisöity</string>
+    <string name="about_dig_recovered_none">Ensimmäinen taideteoksesi odottaa paljastamistaan.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d taideteos tuotu takaisin museoon</item>
+        <item quantity="other">%1$d taideteosta tuotu takaisin museoon</item>
+    </plurals>
+
+    <string name="about_section_how">Näin kaivaus toimii</string>
+    <string name="about_how_numbers_title">Lue numerot</string>
+    <string name="about_how_numbers_body">Jokainen vihje luettelee rivin tai sarakkeen täytettyjen ruutujen jaksot järjestyksessä niin, että jaksojen välissä on tyhjä väli.</string>
+    <string name="about_how_mark_title">Täytä ja rastita</string>
+    <string name="about_how_mark_body">Täytä kuvaan kuuluvat ruudut ja rastita siihen kuulumattomat. Kun saat osan valmiiksi, tuo pala taideteoksesta entisöityy.</string>
+    <string name="about_how_hearts_title">Sydämiä, ei ajastimia</string>
+    <string name="about_how_hearts_body">Jokaisessa kaivauksessa on %1$d sydäntä. Väärä merkintä maksaa yhden ja korjataan puolestasi. Sydämet loppu? Täytä ne lyhyellä mainoksella.</string>
+    <string name="about_how_daily_title">Päivän kaivaus</string>
+    <string name="about_how_daily_body">Yksi kuratoitu kaivaus joka päivä, jokaisessa oma käänteensä. Pidä putkea yllä ja ansaitse %1$d kolikon bonus joka %2$d. päivä.</string>
+    <string name="about_how_coins_title">Kolikot</string>
+    <string name="about_how_coins_body">Ansaitse %1$d kolikkoa jokaisesta entisöidystä alueesta ja %2$d lisää tutkimusmatkan valmistumisesta. Käytä niitä avataksesi tutkimusmatkoja etuajassa.</string>
+
+    <string name="about_section_notes">Kenttämuistiinpanot</string>
+    <string name="about_note_big_title">Aloita suurista numeroista</string>
+    <string name="about_note_big_body">Vihje, joka lähes täyttää rivinsä tai sarakkeensa, jättää vain vähän liikkumavaraa, joten osa ruuduista on varmoja ensisilmäyksellä.</string>
+    <string name="about_note_cross_title">Rastita edetessäsi</string>
+    <string name="about_note_cross_body">Tyhjiksi tietämiesi ruutujen merkitseminen helpottaa jokaista niiden poikki kulkevaa riviä ja saraketta.</string>
+    <string name="about_note_finish_title">Sulje valmis rivi tai sarake</string>
+    <string name="about_note_finish_body">Kun rivi tai sarake sisältää kaikki vihjeensä vaatimat jaksot, rastita sen loput ruudut.</string>
+    <string name="about_note_hint_title">Jäitkö jumiin? Pyydä vihje</string>
+    <string name="about_note_hint_body">Vihje selittää yhden päättelyaskeleen, jotta opit niksin etkä vain vastausta.</string>
+
+    <string name="about_section_daily">Päivän kaivauksen käänteet</string>
+    <string name="about_daily_intro">Jokainen päivä tuo mukanaan yhden käsin poimitun kaivauksen omalla käänteellään.</string>
+    <string name="about_daily_restoration">Vanha kartoitus on luonnosteltu ruudukkoon. Osa siitä on oikein ja osa väärin, joten tarkista jokainen merkintä numeroita vasten.</string>
+    <string name="about_daily_sealed">Tiivis maakerros peittää osan kaivauksesta. Ratkaise kehystetty rivi tai sarake, niin seuraava peite nousee.</string>
+    <string name="about_daily_lost">Osa vihjeistä on kulunut pois ja näyttää kysymysmerkin. Niiden poikki kulkevat rivit ja sarakkeet ratkaisevat silti jokaisen ruudun.</string>
+    <string name="about_daily_mirror">Symmetrinen reliikki: merkitse ruutu, niin sen pari taitoksen toisella puolella merkitään myös.</string>
+    <string name="about_daily_corrupted">Yksi vihje valehtelee. Selvitä mikä niistä pelkästään rehellisten vihjeiden avulla.</string>
+
+    <string name="about_section_worlds">Kaivettavat maailmat</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d tutkimusmatka \u00B7 %2$d / %3$d aluetta entisöity</item>
+        <item quantity="other">%1$d tutkimusmatkaa \u00B7 %2$d / %3$d aluetta entisöity</item>
+    </plurals>
+    <string name="about_section_good">Hyvä tietää</string>
+    <string name="about_good_free_title">Ilmainen pelata</string>
+    <string name="about_good_free_body">Reliciä tuetaan mainoksilla: bannerilla ja silloin tällöin tasojen välissä näytettävällä lyhyellä videolla.</string>
+    <string name="about_good_adfree_title">Mainokseton, omalla tavallasi</string>
+    <string name="about_good_adfree_body">Osta se kerran pysyvästi tai katso mainoksia kerätäksesi %1$d minuuttia rauhallista peliaikaa kerrallaan. Mainokseton pelaaminen täyttää myös sydämet %2$d sekunnissa ja vihjeet %3$d sekunnissa sekä antaa %4$d ilmaista kolikkoa päivässä. Se ei koskaan lukitse tai myy pulmia.</string>
+    <string name="about_good_comfort_title">Pelaa omalla tavallasi</string>
+    <string name="about_good_comfort_body">Vaalea, tumma tai puhelimesi teema. Tasaväritila pitää ratkaistut ruudut tasaisina työskennellessäsi. Äänet, kosketuspalaute ja muistutukset ovat kaikki valinnaisia.</string>
+    <string name="about_good_saved_title">Tallennettu tälle laitteelle</string>
+    <string name="about_good_saved_body">Jätä kaivaus kesken ja palaa siihen myöhemmin. Edistymisesi, kolikkosi ja asetuksesi säilyvät.</string>
+    <string name="about_good_pace_title">Ei aikarajaa voitettavana</string>
+    <string name="about_good_pace_body">Käytä niin paljon aikaa kuin haluat. Yhdessäkään pulmassa ei ole ajastinta.</string>
+
+    <string name="about_credit">Tekijä: Clever Corner</string>
+
+    <!-- Sovelluksen sisäiset päivitysbannerit -->
+    <string name="update_ribbon_available">Uusi päivitys</string>
+    <string name="update_ribbon_ready">Valmis asennettavaksi</string>
+    <string name="update_available_title">Tuoreita löytöjä odottaa</string>
+    <string name="update_available_body">Jatka kaivamista sillä aikaa kun päivitys latautuu.</string>
+    <string name="update_downloading_title">Pakataan laatikkoa\u2026</string>
+    <string name="update_downloading_body">%1$d %% ladattu. Jatka kaivamista sillä välin.</string>
+    <string name="update_downloading_body_unknown">Ladataan. Jatka kaivamista sillä välin.</string>
+    <string name="update_ready_title">Päivityksesi on saapunut</string>
+    <string name="update_ready_body">Käynnistä Relic uudelleen purkaaksesi sen. Edistymisesi on tallessa.</string>
+    <string name="update_action_update">Päivitä</string>
+    <string name="update_action_downloading">Ladataan\u2026</string>
+    <string name="update_action_later">Myöhemmin</string>
+    <string name="update_action_restart">Käynnistä uudelleen</string>
+    <string name="update_action_play_later">Pelaa myöhemmin</string>
+
+    <!-- Esteettömyys -->
+    <string name="cd_progress">%1$d / %2$d aluetta entisöity</string>
+    <string name="cd_dig_bonus">Tämän kaivauksen suorittaminen tuo %1$d kolikon bonuksen</string>
+    <string name="cd_dig_bonus_earned">Kaivaus suoritettu. %1$d kolikon bonus ansaittu.</string>
+    <string name="cd_back">Takaisin</string>
+    <string name="cd_settings">Asetukset</string>
+    <string name="cd_cell">Rivi %1$d, sarake %2$d. Rivivihje %3$s, sarakevihje %4$s</string>
+    <string name="cd_cell_filled">Täytetty</string>
+    <string name="cd_cell_crossed">Rastittu</string>
+    <string name="cd_cell_unknown">Merkitsemätön</string>
+
+    <!-- Päivän kaivaus v2 -->
+    <string name="daily_dig_unavailable">Tämän päivän kaivausmerkintöjä ei saatu auki.</string>
+    <string name="daily_retry">Yritä uudelleen</string>
+    <string name="daily_kind_restoration">Entisöintipäivä</string>
+    <string name="daily_kind_sealed">Sinetöity löytö</string>
+    <string name="daily_kind_lost">Kadonneet merkinnät</string>
+    <string name="daily_kind_mirror">Peilireliikki</string>
+    <string name="daily_kind_corrupted">Turmeltunut taulu</string>
+    <string name="daily_composition">Sommitelma: %1$s</string>
+    <string name="daily_earlier_dig">Jatka kohdetta %1$s</string>
+    <string name="daily_today_ready">Tämän päivän kaivaus on valmis</string>
+    <string name="daily_status_sealed">Ratkaise merkitty %1$s irrottaaksesi seuraavan maakerroksen.</string>
+    <string name="daily_status_sealed_open">Kaikki peitteet on nostettu.</string>
+    <string name="daily_status_twin">Kohteen %1$s vihje kuuluu \u201C%2$s\u201D tai \u201C%3$s\u201D. Vain toinen on totta. Anna laudan ratkaista ja napauta sitten valitaksesi.</string>
+    <string name="daily_status_seal">Sinetti sanoo %1$d ruutua. Laske rivit ja sarakkeet yhteen: se puoli, joka ei täsmää, pitää sisällään väärän vihjeen.</string>
+    <string name="daily_status_smudged">%1$d tahriintunutta vihjettä jäljellä, ja yksi niistä valehtelee. Napauta sitä, jonka uskot valehtelevan.</string>
+    <string name="daily_status_corrupted_found">Väärä vihje on löytynyt ja korjattu.</string>
+    <string name="daily_flag_title">Merkitäänkö tämä vihje?</string>
+    <string name="daily_flag_confirm">Onko kohteen %1$s vihje se väärä? Väärä merkintä maksaa yhden sydämen.</string>
+    <string name="daily_flag_keep">Ei vielä</string>
+    <string name="daily_flag_action">Merkitse se</string>
+    <string name="daily_flag_found">Tuo %1$s-vihje oli väärä. Oikea vihje on palautettu.</string>
+    <string name="daily_flag_wrong">Kohteen %1$s vihje on aito. Yksi sydän menetettiin, ja sen muste on nyt varmistettu.</string>
+    <string name="daily_reading_title">Kumpi tulkinta on totta?</string>
+    <string name="daily_reading_body">Kohteen %1$s vihje kirjoitettiin kahdesti. Väärä valinta maksaa sydämen, mutta oikea vihje palaa joka tapauksessa.</string>
+    <string name="daily_reading_keep">Ei vielä</string>
+    <string name="daily_reading_found">Tämä tulkinta kohteelle %1$s on totta. Toinen oli väärennös.</string>
+    <string name="daily_reading_wrong">Tuo tulkinta kohteelle %1$s oli väärennös. Yksi sydän menetettiin, ja oikea vihje on palautettu.</string>
+    <string name="daily_clue_twin_spoken">%1$s tai %2$s, vain toinen on totta</string>
+    <string name="daily_action_flag_row">Merkitse rivin %1$d vihje vääräksi</string>
+    <string name="daily_action_flag_column">Merkitse sarakkeen %1$d vihje vääräksi</string>
+    <string name="daily_clue_mirrored">sama kuin sen peilisarake</string>
+    <string name="daily_line_row">rivi %1$d</string>
+    <string name="daily_line_column">sarake %1$d</string>
+    <string name="daily_covered_notice">Tiivis maakerros. Ratkaise merkitty linja avoimessa kaivannossa irrottaaksesi sen.</string>
+    <string name="daily_intro_title">Tämän päivän kaivauksessa on käänne</string>
+    <string name="daily_intro_start">Aloita kaivaminen</string>
+    <string name="daily_intro_restoration">Lyijykynällä merkityt ruudut ovat vanha kartoitus. Osa niistä on väärin, joten tarkista jokainen numeroita vasten.</string>
+    <string name="daily_intro_sealed">Maakerros kätkee osan laudasta. Ratkaise kehystetty rivi tai sarake nostaaksesi seuraavan kerroksen.</string>
+    <string name="daily_intro_lost">Kuluneet vihjeet näyttävät \u201C?\u201D. Tuolla linjalla ei ole vihjettä, joten nojaa sen poikki kulkeviin riveihin ja sarakkeisiin.</string>
+    <string name="daily_intro_mirror">Merkitse ruutu, niin sen pari taitoksen toisella puolella merkitään myös. Oikean puolen vihjeet on jätetty pois.</string>
+    <string name="daily_intro_corrupted_twin">Yksi vihje on kirjoitettu kahdesti, ja vain toinen tulkinta on totta. Napauta sitä valitaksesi.</string>
+    <string name="daily_intro_corrupted_seal">Yksi vihje on väärä. Sinetti näyttää oikean kokonaismäärän, joten laske rivit ja sarakkeet yhteen.</string>
+    <string name="daily_intro_corrupted_smudged">Yksi tahriintunut vihje on väärä. Se on se, joka on ristiriidassa sarakkeidensa kanssa.</string>
+    <string name="daily_help_title">Näin pelaat</string>
+    <string name="daily_help_got_it">Selvä</string>
+    <string name="daily_help_read_title">Lue numerot</string>
+    <string name="daily_help_read_1">Jokainen numero on peräkkäisten täytettyjen ruutujen jakso rivillä tai sarakkeessa.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D tarkoittaa yhtä täytettyä ruutua, väliä ja sitten vielä yhtä.</string>
+    <string name="daily_help_read_3">\u201C5\u201D viiden ruudun rivillä täyttää kaikki ruudut.</string>
+    <string name="daily_help_mark_title">Merkitse ruudut</string>
+    <string name="daily_help_fill_body">Napauta tai vedä sormella kuvaan kuuluvien ruutujen yli.</string>
+    <string name="daily_help_cross_body">Merkitse ruudut, joiden tiedät olevan tyhjiä.</string>
+    <string name="daily_help_clear">Kosketa merkittyä ruutua uudelleen tyhjentääksesi sen.</string>
+    <string name="daily_help_care_title">Sydämet ja vihjeet</string>
+    <string name="daily_help_hearts_title">3 sydäntä</string>
+    <string name="daily_help_hearts_body">Väärä merkintä maksaa yhden sydämen, ja peli korjaa ruudun puolestasi. Sydämet loppu? Täytä ne katsomalla mainos.</string>
+    <string name="daily_help_hints_title">2 vihjettä</string>
+    <string name="daily_help_hints_body">Vihje selittää yhden päättelyaskeleen. Vihjeet loppu? Hanki toinen katsomalla mainos.</string>
+    <string name="daily_help_twist_title">Tämän päivän käänne</string>
+    <string name="daily_help_restoration">Lyijykynällä merkityt ruudut (katkoviivakehys) ovat vanha kartoitus. Osa on oikein, osa väärin. Tarkista jokainen numeroita vasten ja pidä, muuta tai tyhjennä merkintä.</string>
+    <string name="daily_help_sealed">Tiivis maakerros peittää osan kohteesta. Kultainen katkoviivakehys merkitsee seuraavaksi ratkaistavan linjan. Viimeistele se, niin seuraava peite nousee.</string>
+    <string name="daily_help_lost">Osa vihjeistä on kulunut pois ja näyttää \u201C?\u201D. Tuolla linjalla ei ole vihjettä, mikä ei tarkoita nollaa. Sen poikki kulkevat vihjeet ratkaisevat silti jokaisen ruudun.</string>
+    <string name="daily_help_mirror">Tämä reliikki on symmetrinen: sen oikea puoli peilaa vasenta. Merkitse ruutu, niin sen pari katkoviivataitoksen toisella puolella merkitään myös. Oikean puolen sarakevihjeet on jätetty pois, koska ne vastaavat vasenta.</string>
+    <string name="daily_help_corrupted_twin">Yksi vihje on kirjoitettu kahdesti, ja vain toinen tulkinta on totta. Ratkaise muu lauta: vain toinen tulkinta sopii muihin vihjeisiin. Merkinnät tuolla linjalla ovat ilmaisia, kunnes valitset. Napauta sitä valitaksesi tulkinnan.</string>
+    <string name="daily_help_corrupted_seal">Yksi vihje on väärä, ja nurkassa oleva sinetti kertoo ruutujen todellisen määrän. Laske rivit yhteen ja sitten sarakkeet. Se puoli, joka ei täsmää sinetin kanssa, pitää sisällään väärän vihjeen. Napauta vihjettä merkitäksesi sen.</string>
+    <string name="daily_help_corrupted_smudged">Muste on levinnyt muutamassa vihjeessä, ja yksi niistä valehtelee. Kaikki muut vihjeet ovat rehellisiä. Merkinnät tahriintuneilla linjoilla ovat ilmaisia, kunnes päätät. Napauta tahriintunutta vihjettä, jonka uskot valehtelevan.</string>
+    <string name="daily_help_mirror_caption">Katkoviiva on taitos. Vain vasemmilla sarakkeilla on vihjeet; nuolet tarkoittavat vastaavia vihjeitä oikealla.</string>
+    <string name="daily_help_corrupted_twin_caption">Kehystetty rivi olisi joko 4 tai 3. Vain toinen niistä antaa sarakkeiden mennä oikein.</string>
+    <string name="daily_help_corrupted_seal_caption">Sinetti sanoo 14 ruutua. Rivien summaksi tulee 14 mutta sarakkeiden vain 13, joten yksi sarakevihje on väärä.</string>
+    <string name="daily_help_corrupted_smudged_caption">Kehystetty rivi on tahriintunut. Kokeile kutakin tahriintunutta vihjettä: väärä on se ainoa, joka on ristiriidassa sarakkeidensa kanssa.</string>
+    <string name="daily_help_cd_mirror">Neljä kertaa viisi -lauta katkoviivataitoksen jakamana. Vasemmilla sarakkeilla näkyy vihjeet; oikeilla sarakkeilla näkyy niiden sijaan peilinuolet.</string>
+    <string name="daily_help_cd_corrupted">Sama viisi kertaa viisi -lauta, jossa neljäs rivi on kehystetty kullalla, koska sen vihje on epävarma.</string>
+    <string name="daily_help_restoration_caption">Tässä rivin vihje on 5, joten joka ruudun on oltava täytetty. Lyijykynärasti on väärin: korjaa se napauttamalla.</string>
+    <string name="daily_help_sealed_caption">Ruskeat rivit ovat peitossa. Viimeistele kehystetty rivi, niin sen alla oleva peite avautuu.</string>
+    <string name="daily_help_lost_caption">Kaksi sarakevihjettä puuttuu. Rivivihjeet ja muut sarakkeet riittävät lopun selvittämiseen.</string>
+    <string name="daily_help_cd_basics">Viisi kertaa viisi -lauta rivi- ja sarakenumeroineen täysin täytettynä.</string>
+    <string name="daily_help_cd_restoration">Sama lauta lyijykynämerkinnöillä. Lyijykynärasti on rivillä, jonka vihje on viisi, mikä on väärin.</string>
+    <string name="daily_help_cd_sealed">Sama lauta, jonka kaksi alinta riviä on maakerroksen peitossa ja kolmas rivi on kehystetty kullalla.</string>
+    <string name="daily_help_cd_lost">Sama lauta, jossa kaksi sarakevihjettä on korvattu kysymysmerkeillä.</string>
+    <string name="daily_lives_out_body">Merkintä rikkoi näkyvissä olevan vihjeen, ja viimeinen sydämesi kului. Täytä sydämet ja pidä työsi, tai aloita tämä kaivaus alusta.</string>
+    <string name="daily_hints_left">%1$d jäljellä</string>
+    <string name="daily_hints_get_more">Hanki lisää</string>
+    <string name="hints_out_title">Vihjeet loppu</string>
+    <string name="hints_out_body">Vihje selittää yhden päättelyaskeleen. Ansaitse uusi tai jatka kaivamista itse.</string>
+    <string name="hints_out_watch">Hanki vihje katsomalla mainos</string>
+    <string name="hints_out_free">Hanki vihje</string>
+    <string name="hints_out_note">Lyhyt mainos, ja saat yhden vihjeen lisää.</string>
+    <string name="hints_out_dismiss">Jatka kaivamista</string>
+
+    <!-- Mainokseton osto -->
+    <string name="adfree_title">Poista mainokset</string>
+    <string name="adfree_title_time_up">Mainokseton aika on päättynyt</string>
+    <string name="adfree_body_time_up">Kaipaatko hiljaisuutta? Tee siitä pysyvää yhdellä pienellä ostolla tai katso mainoksia saadaksesi hieman lisää aikaa.</string>
+    <string name="adfree_ad_ready">Mainos valmis \u00B7 katso lisää, kerää lisää</string>
+    <string name="adfree_ad_ready_banked">%1$d min säästössä \u00B7 katso lisää lisätäksesi</string>
+    <string name="adfree_ad_ready_progress">Mainos %1$d / %2$d valmis \u00B7 viimeistele ja saat +%3$d bonusminuuttia</string>
+    <string name="adfree_pack_next">Katso mainos %1$d / %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Katso %1$s saadaksesi %2$d minuuttia ilman mainoksia</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d mainos</item>
+        <item quantity="other">%1$d mainosta</item>
+    </plurals>
+    <string name="adfree_done">Valmis</string>
+    <string name="adfree_pass_full">Olet 3 tunnin ylärajassa. Nauti rauhasta!</string>
+    <string name="refill_skip_wait">Ohita odotus \u00B7 %1$d kolikkoa</string>
+    <string name="refill_coins_short">Tarvitset %1$d kolikkoa (sinulla on %2$d)</string>
+    <string name="adfree_forever_title">Mainokseton, pysyvästi</string>
+    <string name="adfree_forever_tag">Kertaostos</string>
+    <string name="adfree_pass_title">Mainokseton, hetkeksi</string>
+    <string name="adfree_pass_tag">Ilmainen mainoksilla</string>
+    <string name="adfree_pass_body">Katso mainoksia ja kerää rauhallista aikaa. Ei bannereita tai tasovideoita, ennen kuin aika kuluu loppuun.</string>
+    <string name="adfree_or">TAI</string>
+    <string name="adfree_perk_no_ads">Ei banneria eikä videoita tasojen välissä.</string>
+    <string name="adfree_perk_quick_refills">Nopeat täytöt: sydämet %1$d sekunnissa ja vihjeet %2$d sekunnissa mainoksen sijaan. Toimii myös offline-tilassa.</string>
+    <string name="adfree_perk_stipend">%1$d ilmaista kolikkoa joka päivä.</string>
+    <string name="adfree_buy">Poista mainokset \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Poista mainokset</string>
+    <string name="adfree_buying">Avataan kauppaa\u2026</string>
+    <string name="adfree_keep_ads">Pidä mainokset</string>
+    <string name="adfree_unavailable">Kauppa ei ole juuri nyt käytettävissä. Yritä myöhemmin uudelleen.</string>
+    <string name="adfree_link">Väsynyt mainoksiin? Poista mainokset</string>
+    <string name="refill_wait_running">Valmistellaan täyttöä\u2026 %1$d s</string>
+    <string name="refill_wait_done">Valmis</string>
+    <string name="coins_stipend_title">Tukijan päivittäiset kolikot</string>
+    <string name="coins_stipend_body">Kiitos mainosten poistamisesta. Lunasta %1$d kolikkoa joka päivä.</string>
+    <string name="coins_stipend_claim">Lunasta %1$d kolikkoa</string>
+    <string name="coins_stipend_claimed">Lunastettu. Lisää huomenna.</string>
+    <string name="daily_restart">Aloita kaivaus alusta</string>
+    <string name="daily_restart_title">Aloitetaanko tämä kaivaus alusta?</string>
+    <string name="daily_restart_confirm">Kaikki tähän kaivaukseen tekemäsi merkinnät pyyhitään pois ja sydämesi palautetaan.</string>
+    <string name="daily_restart_keep">Jatka kaivamista</string>
+    <string name="daily_save_failed">Viimeisintä siirtoasi ei voitu vielä tallentaa.</string>
+    <string name="daily_save_retry">Yritä tallennusta uudelleen</string>
+    <string name="daily_unreadable">Tämän kaivauksen tallennettua edistymistä ei voitu lukea. Muu edistymisesi on turvassa.</string>
+    <string name="daily_unreadable_reset">Aloita tämä kaivaus alusta</string>
+    <string name="daily_recording">Tallennetaan löytöä\u2026</string>
+    <string name="daily_recorded">Lisätty kalenteriisi</string>
+    <string name="daily_hints_used">Käytetyt vihjeet: %1$d</string>
+    <string name="daily_calendar">Kaivauskalenteri</string>
+    <string name="daily_calendar_button">Kalenteri</string>
+    <string name="daily_calendar_empty">Suorita kaivaus, niin sen päivä syttyy tähän.</string>
+    <string name="daily_calendar_pick">Napauta kultaista päivää nähdäksesi sen kaivauksen.</string>
+    <string name="daily_calendar_previous">Edellinen kuukausi</string>
+    <string name="daily_calendar_next">Seuraava kuukausi</string>
+    <string name="daily_calendar_day_done">%1$s, kaivaus suoritettu</string>
+    <string name="daily_calendar_day_started">%1$s, kaivaus aloitettu mutta kesken</string>
+    <string name="daily_calendar_legend_done">Valmis</string>
+    <string name="daily_calendar_legend_started">Aloitettu</string>
+    <string name="daily_calendar_legend_today">Tänään</string>
+    <string name="daily_streak_current">Nykyinen putki</string>
+    <string name="daily_streak_best">Paras putki</string>
+    <string name="daily_streak_total">Kaivauksia tehty</string>
+    <string name="daily_dig_done">Valmis</string>
+    <string name="daily_celebration_kicker">Löytö</string>
+    <string name="daily_hint_nothing">Nykyisistä merkinnöistäsi ei löydy yksittäisen linjan siirtoa. Jos olet jumissa, äskeinen merkintä saattaa olla virheellinen.</string>
+    <string name="daily_clue_missing">puuttuu</string>
+    <string name="daily_cell_pencilled">%1$s, vanhan kartoituksen lyijykynämerkintä</string>
+    <string name="daily_cell_covered">Maakerroksen peitossa</string>
+    <string name="daily_action_fill">Täytä</string>
+    <string name="daily_action_cross">Rastita</string>
+    <string name="daily_action_clear">Tyhjennä</string>
+
+    <!-- Tallennuksen palautus -->
+    <string name="save_recovery_title">Emme voineet lukea kaivaustasi</string>
+    <string name="save_recovery_restored_body">Tallennustiedostosi oli vaurioitunut, joten palautimme uusimman säilyttämämme kopion. Saatat joutua tekemään viimeisten minuuttien kaivaukset uudelleen. Pahoittelut siitä.</string>
+    <string name="save_recovery_reset_body">Tallennustiedostosi oli vaurioitunut emmekä voineet korjata sitä, joten tämä kaivaus alkaa alusta. Kaikki tekemäsi ostokset ovat silti sinun ja ne palautetaan. Pahoittelut siitä.</string>
+    <string name="save_recovery_acknowledge">Jatka</string>
+
+    <!-- Juhlabonusmainos -->
+    <string name="celebration_bonus_ad">Katso mainos ja saat +%1$d kolikkoa</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bonuskolikkoa. Kiitos!</string>
+
+    <!-- Tietosuojavalinnat -->
+    <string name="settings_privacy_choices">Tietosuojavalinnat</string>
+    <string name="settings_privacy_choices_body">Muuta mainoksia ja tietoja koskevia valintojasi</string>
+</resources>

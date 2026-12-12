@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Alte creații ale noastre</string>
+    <string name="studio_apps_open_description">Deschide %1$s în Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Atinge și rezolvă</string>
+    <string name="studio_arrow_escape_pitch">Atinge o săgeată și ea zboară de pe tablă. Grile drepte sau curbe fluide, câte o evadare satisfăcătoare pe rând.</string>
+
+</resources>

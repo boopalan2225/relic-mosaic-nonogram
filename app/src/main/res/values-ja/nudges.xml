@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">発掘リマインダー</string>
+    <string name="nudge_channel_description">ときどき発掘現場へお誘いする、やさしいお知らせです。1日1回を超えることはありません。</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">%2$d日連続記録がそわそわしています</string>
+    <string name="nudge_streak_1_body">今日のデイリー発掘はまだ手つかずで、連続記録が時計ばかり気にしています。ひと掘りすれば安心しますよ。</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d日連続中。ここで落とすのは惜しい！</string>
+    <string name="nudge_streak_2_body">今日の石板は数分で解けます。連続記録も、博物館の展示品にはまだなりたくないようです。</string>
+    <string name="nudge_streak_3_title">速報：新しい石板が見つかりました</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">今日のデイリー発掘が開いています。日付が変わる前に解き明かせば、%2$d日連続の記録は明日へつながります。</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">あと少しで砂ぼこりの向こう側</string>
+    <string name="nudge_almost_1_body">%1$sはもう少しで修復完了です。残りの区画が、玄関で飼い主を待つ犬のようにこちらを見つめています。</string>
+    <string name="nudge_almost_2_title">ゴール地点にウェルカムマットが</string>
+    <string name="nudge_almost_2_body">%1$sはあと数区画だけ。終われば集まりで「これ、私が修復したんです」と自慢できます。きっと大盛り上がりですよ。</string>
+    <string name="nudge_almost_3_title">掘りかけのままにしないで！</string>
+    <string name="nudge_almost_3_body">%1$sはほぼ完全な姿に戻っています。考古学者もあなたと同じくらい、続きが気になる展開は苦手なんです。</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">ブラシから捜索願いが出ています</string>
+    <string name="nudge_unfinished_1_body">%1$sはあなたが置いたままの姿で待っています。数マス塗れば、絵の新しい一片が姿を現しますよ。</string>
+    <string name="nudge_unfinished_2_title">まさかの展開：次の区画が待っています</string>
+    <string name="nudge_unfinished_2_body">数分掘るだけで%1$sがさらに姿を現します。この区画、掘れば掘るほど奥が深いんです。</string>
+    <string name="nudge_unfinished_3_title">砂があなたの名前をささやいています</string>
+    <string name="nudge_unfinished_3_body">正確には「もっとマスを」とささやいている気がします。区画を修復するたびに、%1$sが少しずつ見えてきますよ。</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">最初の遺物がうずうずしています</string>
+    <string name="nudge_fresh_1_body">2,000年も埋まっていたので、もう少し待つことはできます。でも数マスだけでも塗ってあげたら大喜びしますよ。</string>
+    <string name="nudge_fresh_2_title">発掘って、したことはありますか？</string>
+    <string name="nudge_fresh_2_body">経験はいりません。ブラシを手に取って、隠された芸術の最初の一片を掘り出してみましょう。</string>
+    <string name="nudge_fresh_3_title">こっそり…このほこりの下に絵があります</string>
+    <string name="nudge_fresh_3_body">数マス塗るだけで絵が浮かび上がります。不思議と気持ちよくて、ちょっとクセになりますよ。</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">発掘現場にほこりが積もっています</string>
+    <string name="nudge_dusty_1_body">考古学者が本当に戦う相手はほこりだけです。数分ほどブラシをかければすっきり片づきます。</string>
+    <string name="nudge_dusty_2_title">砂は眠りません</string>
+    <string name="nudge_dusty_2_body">あなたの探検はそのままの場所で、うっすらと砂をかぶって出番を待っています。ひと掘りしませんか？</string>
+    <string name="nudge_dusty_3_title">道具たちがさみしがっています</string>
+    <string name="nudge_dusty_3_body">ブラシはぽつんとしていて、マスたちもそわそわしています。ちょっと顔を出してみませんか？</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">テントの入り口はいつでも開いています</string>
+    <string name="nudge_farewell_1_body">ノックするのはここまでにしますね。現場も進行状況も、あなたの準備ができたときにいつでもここにあります。</string>
+    <string name="nudge_farewell_2_title">発掘現場からの最後の手紙</string>
+    <string name="nudge_farewell_2_body">もうお知らせは送りません、約束します。進行状況は安全ですし、マスたちも待っていてくれます。とても、とても辛抱強いんです。</string>
+    <string name="nudge_farewell_3_title">次の探検まで、またいつか</string>
+    <string name="nudge_farewell_3_body">ここからは静かにしておきますね。遺物はどこにも行きません。何しろ、それが彼らの得意技ですから。</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">通知</string>
+    <string name="settings_reminders">発掘リマインダー</string>
+    <string name="settings_reminders_body">ときどきやさしいお知らせを送ります。1日1回を超えることはありません。</string>
+    <string name="settings_reminders_blocked_body">Relicの通知がブロックされています。スイッチを切り替えて端末の設定で許可してください。</string>
+
+</resources>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Terakhir dikemas kini pada 23 November 2026</string>
+    <string name="legal_footer">Terima kasih kerana membaca cetakan halus ini. Hampir tiada siapa yang membacanya. Sekarang pergilah menggali sesuatu.</string>
+
+    <!-- ===================================================================== -->
+    <!-- PRIVACY POLICY                                                        -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Versi ringkas</string>
+    <string name="privacy_short_body">Relic ialah permainan teka-teki, bukan penyedut data.\n\nKemajuan anda disimpan di dalam telefon anda. Tiada akaun, tiada pendaftaran, dan kami tidak pernah meminta nama, e-mel, nombor telefon, kenalan, foto, kamera, mikrofon atau lokasi anda.\n\nKami menggunakan perkhidmatan Google untuk memaparkan iklan, mengesan kerosakan aplikasi dan mengetahui teka-teki mana yang terlalu sukar. Butirannya ada di bawah, dan tiada ijazah arkeologi diperlukan.</string>
+
+    <string name="privacy_who_title">Siapa kami</string>
+    <string name="privacy_who_body">Relic dihasilkan oleh Clever Corner (\"kami\"). Dasar ini hanya meliputi aplikasi Relic untuk Android dan tiada yang lain.\n\nApabila dasar ini menyebut \"anda\", ia merujuk kepada orang yang sedang memegang telefon dan memegang berus itu.</string>
+
+    <string name="privacy_device_title">Apa yang kekal di telefon anda</string>
+    <string name="privacy_device_body">Relic menyimpan fail simpanan dalam storan peribadi aplikasi. Ia menyimpan:\n\n\u2022 Plot yang telah anda pulihkan dan ekspedisi yang telah dibuka\n\u2022 Syiling, hati dan petunjuk anda\n\u2022 Rentetan Penggalian Harian dan kalendar anda\n\u2022 Status bebas iklan anda dan sebarang baki masa bebas iklan\n\u2022 Tetapan anda, seperti tema dan peringatan\n\u2022 Kali terakhir anda bermain, supaya peringatan tahu bila perlu berdiam diri\n\u2022 Sama ada anda telah ditanya tentang pemberitahuan atau ulasan\n\nFail ini tidak dihantar kepada kami. Kami tidak pernah melihatnya.\n\nJika sandaran Android dihidupkan pada peranti anda, Android mungkin menyalin fail tersebut ke akaun Google anda supaya telefon baharu boleh menyambung dari tempat anda berhenti. Salinan itu diuruskan oleh Google di bawah terma Google sendiri.</string>
+
+    <string name="privacy_collect_title">Laporan penggunaan dan kerosakan</string>
+    <string name="privacy_collect_body">Kami menggunakan Google Firebase untuk memahami cara Relic dimainkan dan membaikinya apabila ia rosak.\n\nFirebase Analytics merekodkan peristiwa tanpa nama, contohnya:\n\n\u2022 Skrin yang dibuka\n\u2022 Teka-teki yang dimulakan dan diselesaikan, tempoh masa yang diambil, kesilapan yang dibuat, serta hati dan petunjuk yang digunakan\n\u2022 Syiling yang diperoleh dan dibelanjakan\n\u2022 Sama ada iklan dipaparkan atau ditonton\n\u2022 Tetapan yang anda pilih, seperti tema atau iklan hidup atau mati, dan sama ada anda memiliki mod bebas iklan\n\nFirebase Crashlytics merekodkan laporan kerosakan apabila aplikasi terhenti secara tiba-tiba: apa yang sedang dilakukan oleh aplikasi, model peranti anda, versi Android dan versi aplikasi.\n\nLaporan ini dipautkan kepada ID rawak yang dicipta oleh Firebase untuk aplikasi pada peranti anda, bukan kepada nama atau e-mel anda. Kami menggunakannya untuk membaiki pepijat dan menjadikan teka-teki lebih adil.\n\nRelic tidak mempunyai suis dalam aplikasi untuk analitik. Jika anda lebih suka tidak mengambil bahagian, caranya adalah dengan menyahpasang aplikasi ini.</string>
+
+    <string name="privacy_ads_title">Iklan</string>
+    <string name="privacy_ads_body">Relic adalah percuma kerana iklan. Kami menggunakan Google AdMob untuk sepanduk pada skrin peta dan teka-teki, video di antara tahap, dan video pilihan yang boleh anda tonton untuk mendapatkan ganjaran.\n\nUntuk menyiarkan dan mengukur iklan, AdMob mungkin mengumpul ID pengiklanan peranti anda, alamat IP (serta anggaran lokasi yang dibayangkan), butiran peranti dan Android, dan cara anda berinteraksi dengan iklan. Iklan boleh diperibadikan melainkan anda mengehadkannya. Kami tidak mengawal atau menerima data tersebut. Dasar Google menerangkannya.\n\nSemasa anda berada dalam mod bebas iklan, Relic tidak memaparkan iklan.\n\nUntuk mengawalnya, buka Tetapan Android, kemudian Google, kemudian Iklan. Di situ anda boleh menetapkan semula ID pengiklanan anda atau menarik diri daripada iklan diperibadikan.</string>
+
+    <string name="privacy_google_title">Perkhidmatan Google Play</string>
+    <string name="privacy_google_body">Beberapa ciri Google Play terbina di dalamnya. Google mengendalikannya, dan dasar privasi Google meliputi apa yang dikumpulkan oleh ciri tersebut.\n\n\u2022 Play Games: log masuk adalah pilihan dan hanya berlaku jika anda memilihnya. Google memaparkan skrin persetujuannya sendiri terlebih dahulu.\n\u2022 Play Billing: pembelian bebas iklan sekali sahaja diproses melalui Google Play. Butiran pembayaran anda pergi kepada Google. Kami tidak pernah melihat nombor kad anda.\n\u2022 Play In-App Review dan Update: Google memaparkan helaiannya sendiri untuk meminta penilaian atau menawarkan versi baharu.</string>
+
+    <string name="privacy_reminders_title">Peringatan</string>
+    <string name="privacy_reminders_body">Peringatan penggalian ialah pemberitahuan yang dibuat sendiri oleh telefon anda. Tiada pelayan dan tiada perkhidmatan tolak di belakangnya, dan tiada apa-apa tentang anda dihantar ke mana-mana untuk menghasilkannya.\n\nRelic menetapkan satu penggera senyap pada telefon anda, dan apabila ia berbunyi, aplikasi akan melihat fail simpanan anda dan memutuskan sama ada peringatan wajar dihantar. Paling banyak satu sahaja yang muncul sehari, dan ia akan berhenti sepenuhnya jika anda tidak kembali.\n\nPada Android 13 dan yang lebih baharu, Relic meminta kebenaran sekali sahaja. Anda boleh mematikan peringatan pada bila-bila masa dengan suis Peringatan penggalian dalam Tetapan atau dalam tetapan pemberitahuan Android.</string>
+
+    <string name="privacy_creations_title">Ciptaan kami yang lain</string>
+    <string name="privacy_creations_body">Tetapan menyenaraikan aplikasi kami yang lain. Supaya senarai ini kekal segar tanpa kemas kini aplikasi, Relic meminta senarai tersebut daripada Firebase Remote Config apabila anda membuka aplikasi. Itu ialah permintaan internet biasa: Google menerima alamat IP anda, ID Firebase rawak yang diterangkan di atas dan butiran peranti asas. Tiada apa-apa tentang cara anda bermain dihantar bersamanya.\n\nIkon dimuat turun daripada alamat web dalam senarai itu, jadi pelayan yang mengehoskannya turut melihat alamat IP anda, seperti mana-mana laman web. Mengetik aplikasi akan membuka halamannya di Google Play. Kami tidak melihat apa yang anda lakukan di sana.</string>
+
+    <string name="privacy_permissions_title">Kebenaran yang diminta oleh Relic</string>
+    <string name="privacy_permissions_body">\u2022 Internet dan keadaan rangkaian: untuk memuatkan iklan dan menghantar laporan di atas, serta membezakan gangguan sambungan daripada permintaan yang gagal\n\u2022 Pemberitahuan: untuk peringatan penggalian, hanya jika anda membenarkannya\n\u2022 Jalankan semasa permulaan: supaya satu peringatan anda yang belum selesai kekal selepas telefon dimulakan semula\n\u2022 Getaran: untuk detik di bawah jari anda dan hentakan garisan yang telah siap\n\nItulah keseluruhan senarainya. Tiada lokasi, tiada kenalan, tiada storan, tiada kamera, tiada mikrofon.</string>
+
+    <string name="privacy_never_title">Apa yang tidak kami lakukan</string>
+    <string name="privacy_never_body">\u2022 Kami tidak menjual maklumat peribadi anda\n\u2022 Kami tidak mengumpul nama, e-mel, alamat atau nombor telefon anda\n\u2022 Kami tidak menjejaki lokasi anda\n\u2022 Kami tidak membaca kenalan, foto atau fail anda\n\u2022 Kami tidak mengendalikan pelayan sendiri yang menyimpan permainan anda\n\nSatu-satunya pengecualian ialah perkhidmatan Google yang diterangkan di atas, yang mengendalikan data mereka sendiri di bawah dasar mereka sendiri.</string>
+
+    <string name="privacy_keep_title">Berapa lama data disimpan</string>
+    <string name="privacy_keep_body">Fail simpanan anda kekal di telefon anda sehingga anda mengosongkan data aplikasi atau menyahpasang Relic. Selepas itu ia hilang, dan memandangkan kami tidak pernah mempunyai salinannya, kami tidak dapat mengembalikannya.\n\nAnalitik, laporan kerosakan dan data iklan disimpan oleh Google untuk tempoh masa terhad di bawah tetapan pengekalan datanya.</string>
+
+    <string name="privacy_rights_title">Pilihan dan hak anda</string>
+    <string name="privacy_rights_body">Anda bertanggungjawab ke atas:\n\n\u2022 Pemberitahuan: matikan Peringatan penggalian pada bila-bila masa\n\u2022 Iklan: tetapkan semula ID pengiklanan anda atau hadkan pemperibadian dalam Tetapan Android\n\u2022 Play Games: jangan log masuk sahaja, atau log keluar dalam aplikasi Play Games\n\u2022 Simpanan anda: kosongkan data aplikasi atau nyahpasang\n\nBergantung pada tempat tinggal anda (contohnya di bawah GDPR, UK GDPR atau CCPA California), anda mungkin berhak untuk bertanya apakah data yang kami simpan, membetulkan atau memadamkannya, membantah penggunaannya, atau membawanya bersama anda. Kami tidak menyimpan profil yang dipautkan kepada nama anda, jadi biasanya tiada apa yang perlu dicari, tetapi jika anda bertanya, kami akan melakukan segala yang munasabah untuk membantu.</string>
+
+    <string name="privacy_children_title">Penggali muda</string>
+    <string name="privacy_children_body">Relic dibuat untuk khalayak umum. Ia tidak direka untuk kanak-kanak di bawah umur 13 tahun, atau di bawah umur 16 tahun di tempat undang-undang menetapkan umur tersebut, dan kami tidak secara sedar mengumpul maklumat peribadi daripada mereka.\n\nJika anda berpendapat seorang kanak-kanak telah berkongsi maklumat peribadi dengan kami, beritahu kami dan kami akan menguruskannya.</string>
+
+    <string name="privacy_security_title">Menjaga keselamatan</string>
+    <string name="privacy_security_body">Fail simpanan anda terletak dalam storan peribadi aplikasi, yang diasingkan oleh Android daripada aplikasi lain. Data yang dihantar ke perkhidmatan Google dilindungi oleh Google, termasuk penyulitan semasa penghantaran. Tiada sistem yang selamat sepenuhnya, dan kami tidak akan jujur jika kami menjanjikan sebaliknya.</string>
+
+    <string name="privacy_world_title">Di seluruh dunia</string>
+    <string name="privacy_world_body">Google mungkin memproses data yang diterangkan di atas di negara selain negara anda, termasuk Amerika Syarikat, menggunakan langkah perlindungan yang disediakan oleh Google untuk pemindahan tersebut.</string>
+
+    <string name="privacy_changes_title">Perubahan pada dasar ini</string>
+    <string name="privacy_changes_body">Jika Relic mula mengumpul sesuatu yang baharu, kami akan mengemas kini halaman ini dan tarikhnya terlebih dahulu. Jika perubahan itu penting, kami akan menyatakannya dalam nota kemas kini.</string>
+
+    <string name="privacy_contact_title">Soalan</string>
+    <string name="privacy_contact_body">Silakan bertanya. Butiran hubungan pembangun ada di halaman Relic di Google Play. Ketik Nilai Relic dalam Tetapan untuk membukanya.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMS OF SERVICE                                                      -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Versi ringkas</string>
+    <string name="terms_short_body">Relic ialah sebuah permainan, dan permainan sepatutnya menyeronokkan.\n\nMainlah untuk diri anda sendiri, bersikap wajar, jangan merosakkannya atau mengelat iklan atau pembelian, dan ingat bahawa syiling itu sekadar maya. Dengan memasang atau bermain Relic, anda bersetuju dengan terma ini. Jika tidak, tiada masalah. Nyahpasang sahaja.</string>
+
+    <string name="terms_what_title">Apa itu Relic</string>
+    <string name="terms_what_body">Relic ialah permainan teka-teki nonogram daripada Clever Corner (\"kami\"). Anda menyelesaikan grid petunjuk nombor, dan setiap plot yang anda pulihkan mendedahkan sebahagian daripada mozek tersembunyi.\n\nTerma ini meliputi aplikasi Relic untuk Android. Anda juga kekal terikat dengan terma Google Play, yang berada di atas terma kami.</string>
+
+    <string name="terms_license_title">Lesen anda</string>
+    <string name="terms_license_body">Kami memberi anda lesen peribadi, tidak eksklusif, tidak boleh dipindah milik dan boleh dibatalkan untuk memasang Relic serta memainkannya pada peranti anda sendiri, untuk keseronokan anda sendiri dan bukan untuk kegunaan perniagaan.\n\nAplikasi ini dilesenkan, bukan dijual. Anda mendapat hak untuk memainkannya, bukan untuk memilikinya.\n\nUntuk menggunakan Relic, anda mestilah cukup umur untuk bersetuju dengan terma ini di tempat tinggal anda, atau mempunyai ibu bapa atau penjaga yang bersetuju bagi pihak anda, dan anda mesti mematuhi peraturan umur Google Play sendiri.</string>
+
+    <string name="terms_rules_title">Peraturan di tapak penggalian</string>
+    <string name="terms_rules_body">Tolong jangan:\n\n\u2022 Kejuruteraan balik, nyahkompil atau menyalin aplikasi, kecuali di tempat yang dibenarkan oleh undang-undang\n\u2022 Mengusik fail simpanan, syiling, hati, petunjuk atau status bebas iklan anda, atau memalsukan pembelian\n\u2022 Mengelak iklan atau pembelian dengan sebarang helah\n\u2022 Menggunakan bot atau automasi untuk mengumpul ganjaran\n\u2022 Menyalin, menjual semula atau menerbitkan semula aplikasi, teka-teki atau karya seninya\n\u2022 Menggunakan Relic untuk sebarang tujuan yang menyalahi undang-undang\n\nIni permainan pemain tunggal, jadi menipu teka-teki anda sendiri kebanyakannya menipu diri sendiri. Menipu sistem di sekelilingnya adalah batas yang kami tetapkan.</string>
+
+    <string name="terms_coins_title">Syiling, hati dan petunjuk</string>
+    <string name="terms_coins_body">Syiling, hati dan petunjuk ialah item permainan maya. Anda memperolehnya dengan bermain, dan anda membelanjakannya di dalam Relic.\n\nIa tidak mempunyai nilai tunai, ia bukan harta anda, dan ia tidak boleh dijual, ditukar, dipindahkan atau dipulangkan wang. Kami mungkin melaraskan harga, ganjaran dan had dalam kemas kini untuk memastikan permainan kekal seimbang.</string>
+
+    <string name="terms_ads_title">Iklan dan bebas iklan</string>
+    <string name="terms_ads_body">Relic percuma untuk dimainkan dan dibiayai oleh iklan. Sesetengah video adalah pilihan dan memberi ganjaran jika anda menontonnya hingga tamat.\n\nAnda ada dua cara untuk menenangkan keadaan:\n\n\u2022 Tonton iklan untuk menyimpan masa bebas iklan, sehingga had yang ditunjukkan dalam aplikasi\n\u2022 Buat pembelian sekali sahaja untuk bebas iklan selama-lamanya\n\nPembelian dikendalikan oleh Google Play. Harga ditunjukkan dalam mata wang anda sebelum anda membeli, ia bukan langganan, dan ia dipautkan kepada akaun Google anda. Bayaran balik mengikut dasar bayaran balik Google Play. Mod bebas iklan mengubah kekerapan anda melihat iklan dan kelajuan pengisian semula. Ia tidak pernah mengubah teka-teki itu sendiri.</string>
+
+    <string name="terms_progress_title">Kemajuan anda</string>
+    <string name="terms_progress_body">Kemajuan anda disimpan pada peranti anda. Tiada akaun, jadi jika anda mengosongkan data aplikasi atau menyahpasang tanpa sandaran peranti, kami tidak dapat memulihkannya.\n\nKami akan berusaha sebaik mungkin untuk tidak memadamkan kemajuan dalam kemas kini, dan kami akan memberitahu anda jika kami terpaksa berbuat demikian.</string>
+
+    <string name="terms_art_title">Karya seni dan segala-galanya</string>
+    <string name="terms_art_body">Kod, teka-teki, teks, reka bentuk dan ilustrasi Relic adalah milik Clever Corner atau pihak yang melesenkannya kepada kami. Menggunakan Relic tidak memberi anda sebarang hak ke atasnya.\n\nMozek-mozek tersebut diilhamkan oleh seni budaya purba dan bersejarah. Ia adalah tafsiran kami sendiri, bukan penghasilan semula mana-mana objek muzium tertentu, dan Relic tidak berkaitan dengan atau disahkan oleh mana-mana muzium. Kami berhasrat untuk melayan setiap budaya yang kami paparkan dengan penuh hormat.\n\nGoogle, Google Play dan Android ialah tanda dagangan Google LLC.</string>
+
+    <string name="terms_third_title">Perkhidmatan pihak lain</string>
+    <string name="terms_third_body">Relic berfungsi dengan perkhidmatan Google seperti AdMob, Google Play, Play Games dan Firebase. Mereka mempunyai terma dan dasar privasi mereka sendiri, dan kami tidak bertanggungjawab terhadap cara mereka beroperasi.</string>
+
+    <string name="terms_notify_title">Peringatan</string>
+    <string name="terms_notify_body">Peringatan penggalian adalah pilihan dan sentiasa di bawah kawalan anda. Benarkannya atau tidak, dan matikannya pada bila-bila masa dalam Relic atau dalam tetapan Android. Dasar Privasi kami menerangkan cara ia berfungsi.</string>
+
+    <string name="terms_updates_title">Kemas kini dan ketersediaan</string>
+    <string name="terms_updates_body">Kami mungkin mengemas kini Relic, menambah atau membuang ciri, menamatkan versi lama atau, suatu hari nanti, berhenti menawarkan permainan ini. Relic kebanyakannya boleh dimainkan di luar talian, tetapi iklan, pembelian dan perkhidmatan Play memerlukan sambungan internet.\n\nKami akan cuba memberi notis yang munasabah bagi perubahan besar, tetapi kami tidak dapat menjanjikan Relic akan sentiasa tersedia.</string>
+
+    <string name="terms_comfort_title">Bermain dengan selesa</string>
+    <string name="terms_comfort_body">Berehatlah sebentar, rehatkan mata dan regangkan ibu jari anda. Relic bukanlah pengganti tidur, air atau ijazah arkeologi sebenar. Tolong jangan bermain semasa anda sepatutnya melakukan sesuatu yang memerlukan tumpuan penuh, seperti memandu, melintas jalan atau menggunakan kulir berhampiran sesuatu yang berharga.</string>
+
+    <string name="terms_warranty_title">Tiada jaminan</string>
+    <string name="terms_warranty_body">Kami bekerja keras untuk menjadikan Relic bagus, tetapi ia disediakan \"seadanya\" dan \"sebagaimana tersedia\". Kami tidak menjanjikan bahawa ia akan bebas daripada pepijat, sentiasa berjalan tanpa gangguan, atau sesuai untuk setiap peranti.\n\nTiada apa-apa di sini yang mengambil hak pengguna yang menurut undang-undang tidak boleh anda lepaskan.</string>
+
+    <string name="terms_liability_title">Had tanggungjawab kami</string>
+    <string name="terms_liability_body">Setakat yang dibenarkan oleh undang-undang, kami tidak bertanggungjawab terhadap kerugian tidak langsung atau sampingan, atau kehilangan kemajuan, data atau item maya. Jumlah tanggungjawab kami kepada anda untuk apa-apa yang berkaitan dengan Relic adalah terhad kepada jumlah yang telah anda bayar kepada kami dalam tempoh 12 bulan sebelum tuntutan dibuat.\n\nTiada apa-apa dalam terma ini yang mengehadkan tanggungjawab yang tidak boleh dihadkan oleh undang-undang, seperti liabiliti bagi penipuan, atau kematian atau kecederaan peribadi yang disebabkan oleh kecuaian.</string>
+
+    <string name="terms_ending_title">Mengakhiri perkara</string>
+    <string name="terms_ending_body">Anda boleh berhenti pada bila-bila masa dengan menyahpasang Relic. Kami mungkin menggantung atau menamatkan akses anda jika anda melanggar terma ini atau undang-undang. Apa-apa dalam terma ini yang wajar kekal selepas itu, seperti hak kami terhadap karya seni dan had tanggungjawab kami, akan terus berkuat kuasa.</string>
+
+    <string name="terms_changes_title">Perubahan pada terma ini</string>
+    <string name="terms_changes_body">Kami mungkin mengemas kini terma ini, dan apabila kami melakukannya, tarikh di bahagian atas akan berubah. Jika anda terus bermain selepas kemas kini, anda menerima versi baharu tersebut. Jika perubahan itu penting, kami akan menyatakannya dalam nota kemas kini.</string>
+
+    <string name="terms_law_title">Undang-undang yang terpakai</string>
+    <string name="terms_law_body">Terma ini mengikut undang-undang negara tempat Clever Corner ditubuhkan, dan pertikaian akan dibawa ke mahkamah di sana. Ini tidak mengambil sebarang perlindungan yang anda miliki di bawah undang-undang pengguna di tempat tinggal anda.</string>
+
+    <string name="terms_contact_title">Soalan</string>
+    <string name="terms_contact_body">Butiran hubungan pembangun ada di halaman Relic di Google Play. Ketik Nilai Relic dalam Tetapan untuk membukanya.</string>
+
+</resources>

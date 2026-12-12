@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Przypomnienia o wykopaliskach</string>
+    <string name="nudge_channel_description">Okazjonalne, przyjazne zachęty do powrotu na wykopaliska. Nigdy częściej niż raz dziennie.</string>
+
+    <!-- Seria warta podtrzymania zaraz wygaśnie. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Twoja %2$d-dniowa seria się poci</string>
+    <string name="nudge_streak_1_body">Dzisiejszy Codzienny Wykop wciąż jest zamknięty, a seria nerwowo zerka na zegarek. Jedno szybkie kopanie ją uspokoi.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d dni z rzędu. Nie wypuść tego!</string>
+    <string name="nudge_streak_2_body">Dzisiejsza tabliczka zajmie tylko kilka minut. Twoja seria wolałaby nie zostać jeszcze eksponatem w muzeum.</string>
+    <string name="nudge_streak_3_title">Z ostatniej chwili: znaleziono tabliczkę</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Dzisiejszy Codzienny Wykop jest otwarty. Rozwiąż go przed północą, a Twoja %2$d-dniowa seria przetrwa do jutra.</string>
+
+    <!-- Ekspedycja jest prawie ukończona. -->
+    <string name="nudge_almost_1_title">Tak blisko, że czuć pył w powietrzu</string>
+    <string name="nudge_almost_1_body">Wykopaliska %1$s są już prawie ukończone. Ostatnie sektory patrzą na Ciebie jak pies czekający pod drzwiami.</string>
+    <string name="nudge_almost_2_title">Na mecie czeka już wycieraczka</string>
+    <string name="nudge_almost_2_body">Zostało kilka sektorów w ekspedycji %1$s, a potem możesz mówić na imprezach: \"Udało mi się to odrestaurować\". Wszyscy będą zachwyceni.</string>
+    <string name="nudge_almost_3_title">Nie zostawiaj tego w połowie!</string>
+    <string name="nudge_almost_3_body">Ekspedycja %1$s jest już niemal kompletna. Archeolodzy nie znoszą urwanych wątków prawie tak samo jak Ty.</string>
+
+    <!-- Ekspedycja jest w toku. -->
+    <string name="nudge_unfinished_1_title">Twój pędzelek zgłosił zaginięcie</string>
+    <string name="nudge_unfinished_1_body">Ekspedycja %1$s czeka dokładnie tam, gdzie ją przerwano. Wystarczy kilka pól, a pojawi się kolejny fragment obrazu.</string>
+    <string name="nudge_unfinished_2_title">Zwrot akcji: jest kolejny sektor!</string>
+    <string name="nudge_unfinished_2_body">Kilka minut kopania może odsłonić więcej z ekspedycji %1$s. Gra słów jak najbardziej zamierzona.</string>
+    <string name="nudge_unfinished_3_title">Piasek szepcze Twoje imię</string>
+    <string name="nudge_unfinished_3_body">No dobrze, głównie szepcze \"więcej pól\". Każdy odrestaurowany sektor odkrywa nieco więcej z ekspedycji %1$s.</string>
+
+    <!-- Jeszcze nic nie odrestaurowano. -->
+    <string name="nudge_fresh_1_title">Twój pierwszy relikt traci cierpliwość</string>
+    <string name="nudge_fresh_1_body">Leżał pod ziemią 2000 lat, więc chwilę jeszcze poczeka. Ale kilka pól na pewno poprawiłoby mu humor.</string>
+    <string name="nudge_fresh_2_title">Masz już za sobą jakieś wykopaliska?</string>
+    <string name="nudge_fresh_2_body">Doświadczenie nie jest potrzebne. Złap za pędzelek i odkryj pierwszy fragment ukrytej sztuki.</string>
+    <string name="nudge_fresh_3_title">Psst… pod tym kurzem kryje się sztuka</string>
+    <string name="nudge_fresh_3_body">Wypełnij kilka pól i patrz, jak wyłania się obraz. Dziwnie satysfakcjonujące. Lekko uzależniające.</string>
+
+    <!-- Kilka dni przerwy. -->
+    <string name="nudge_dusty_1_title">Twoje wykopaliska pokrywają się kurzem</string>
+    <string name="nudge_dusty_1_body">Kurz to jedyny wróg, z którym naprawdę walczą archeolodzy. Kilka minut z pędzelkiem załatwi sprawę.</string>
+    <string name="nudge_dusty_2_title">Piasek nigdy nie śpi</string>
+    <string name="nudge_dusty_2_body">Twoja ekspedycja leży dokładnie tam, gdzie ją zostawiono, zbierając cienką warstwę dramatyzmu. Szybkie kopanie?</string>
+    <string name="nudge_dusty_3_title">Twoje narzędzia tęsknią za Tobą</string>
+    <string name="nudge_dusty_3_body">Pędzelki czują się samotne, a pola zaczynają się wiercić. Wpadniesz się przywitać?</string>
+
+    <!-- Tydzień przerwy: ostatnie słowo. Potem cisza. -->
+    <string name="nudge_farewell_1_title">Wejście do namiotu jest zawsze otwarte</string>
+    <string name="nudge_farewell_1_body">Już nie będziemy pukać. Twoje wykopaliska i postępy będą tu czekać, kiedy tylko zechcesz wrócić.</string>
+    <string name="nudge_farewell_2_title">Ostatnia wiadomość z wykopalisk</string>
+    <string name="nudge_farewell_2_body">Koniec z powiadomieniami, słowo. Twój postęp jest bezpieczny, a pola poczekają. Są naprawdę bardzo cierpliwe.</string>
+    <string name="nudge_farewell_3_title">Do następnej ekspedycji</string>
+    <string name="nudge_farewell_3_body">Od teraz zachowujemy ciszę. Twoje relikty nigdzie się nie wybierają. Na tym właściwie polega ich urok.</string>
+
+    <!-- Ustawienia. -->
+    <string name="settings_notifications">Powiadomienia</string>
+    <string name="settings_reminders">Przypomnienia o wykopaliskach</string>
+    <string name="settings_reminders_body">Przyjazna zachęta od czasu do czasu. Nigdy częściej niż raz dziennie.</string>
+    <string name="settings_reminders_blocked_body">Powiadomienia dla Relic są zablokowane. Przełącz ten przycisk, aby zmienić to w ustawieniach systemu.</string>
+
+</resources>

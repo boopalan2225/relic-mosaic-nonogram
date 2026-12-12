@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Υπενθυμίσεις ανασκαφής</string>
+    <string name="nudge_channel_description">Περιστασιακές, φιλικές υπενθυμίσεις για να επιστρέψετε στον χώρο ανασκαφής. Ποτέ πάνω από μία την ημέρα.</string>
+
+    <!-- Ένα σερί που αξίζει να κρατήσετε κινδυνεύει να χαθεί. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Το σερί %2$d ημερών σας ιδρώνει</string>
+    <string name="nudge_streak_1_body">Η σημερινή Ημερήσια Ανασκαφή είναι ακόμα σφραγισμένη και το σερί κοιτάει συνέχεια το ρολόι. Ένα γρήγορο σκάψιμο θα το ηρεμήσει.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d μέρες στη σειρά. Μην το χάσετε!</string>
+    <string name="nudge_streak_2_body">Η σημερινή πινακίδα θέλει λίγα λεπτά. Το σερί σας θα προτιμούσε να μη γίνει μουσειακό έκθεμα.</string>
+    <string name="nudge_streak_3_title">Έκτακτη είδηση: βρέθηκε πινακίδα</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Η σημερινή Ημερήσια Ανασκαφή άνοιξε. Λύστε την πριν τα μεσάνυχτα και το σερί %2$d ημερών σας συνεχίζει ακάθεκτο.</string>
+
+    <!-- Η αποστολή έχει σχεδόν ολοκληρωθεί. -->
+    <string name="nudge_almost_1_title">Τόσο κοντά που νιώθετε τη σκόνη</string>
+    <string name="nudge_almost_1_body">Το «%1$s» έχει σχεδόν αποκατασταθεί. Τα τελευταία τμήματα σας κοιτάζουν σαν σκυλάκι στην εξώπορτα.</string>
+    <string name="nudge_almost_2_title">Ο τερματισμός σάς έστρωσε χαλί</string>
+    <string name="nudge_almost_2_body">Λίγα τμήματα έμειναν στο «%1$s» και μετά θα λέτε \"εγώ το αποκατέστησα αυτό\" στα πάρτι. Όλοι θα ενθουσιαστούν.</string>
+    <string name="nudge_almost_3_title">Μην το αφήνετε μισοσκαμμένο!</string>
+    <string name="nudge_almost_3_body">Το «%1$s» είναι σχεδόν ολόκληρο. Οι αρχαιολόγοι απεχθάνονται την αγωνία σχεδόν όσο κι εσείς.</string>
+
+    <!-- Η αποστολή βρίσκεται σε εξέλιξη. -->
+    <string name="nudge_unfinished_1_title">Το πινέλο σας δήλωσε εξαφάνιση</string>
+    <string name="nudge_unfinished_1_body">Το «%1$s» είναι ακριβώς εκεί που το αφήσατε. Λίγα τετράγωνα ακόμα και εμφανίζεται ένα νέο κομμάτι της εικόνας.</string>
+    <string name="nudge_unfinished_2_title">Ανατροπή στο πεδίο: υπάρχει κι άλλο πεδίο!</string>
+    <string name="nudge_unfinished_2_body">Λίγα λεπτά ανασκαφής αρκούν για να αποκαλύψετε περισσότερα από το «%1$s». Το λογοπαίγνιο είναι απολύτως σκόπιμο.</string>
+    <string name="nudge_unfinished_3_title">Η άμμος ψιθυρίζει το όνομά σας</string>
+    <string name="nudge_unfinished_3_body">Εντάξει, κυρίως ψιθυρίζει \"κι άλλα τετράγωνα\". Κάθε τμήμα που αποκαθιστάτε αποκαλύπτει λίγο ακόμα από το «%1$s».</string>
+
+    <!-- Τίποτα δεν έχει αποκατασταθεί ακόμα. -->
+    <string name="nudge_fresh_1_title">Το πρώτο σας κειμήλιο ανυπομονεί</string>
+    <string name="nudge_fresh_1_body">Είναι θαμμένο εδώ και 2.000 χρόνια, οπότε μπορεί να περιμένει λίγο ακόμα. Αλλά λίγα τετράγωνα θα του έφτιαχναν τη μέρα.</string>
+    <string name="nudge_fresh_2_title">Έχετε κάνει ποτέ ανασκαφή;</string>
+    <string name="nudge_fresh_2_body">Δεν χρειάζεται εμπειρία. Πάρτε ένα πινέλο και φέρτε στο φως το πρώτο σας κρυμμένο έργο τέχνης.</string>
+    <string name="nudge_fresh_3_title">Ψιτ… κρύβεται τέχνη κάτω από τόση σκόνη</string>
+    <string name="nudge_fresh_3_body">Γεμίστε λίγα τετράγωνα και δείτε την να εμφανίζεται. Παράξενα ικανοποιητικό. Ελαφρώς εθιστικό.</string>
+
+    <!-- Μερικές ημέρες απουσίας. -->
+    <string name="nudge_dusty_1_title">Ο χώρος ανασκαφής μαζεύει σκόνη</string>
+    <string name="nudge_dusty_1_body">Η σκόνη είναι το μόνο πράγμα που πολεμούν στ\' αλήθεια οι αρχαιολόγοι. Λίγα λεπτά με το πινέλο την καθαρίζουν.</string>
+    <string name="nudge_dusty_2_title">Η άμμος δεν κοιμάται ποτέ</string>
+    <string name="nudge_dusty_2_body">Η αποστολή σας είναι εκεί που την αφήσατε, μαζεύοντας ένα λεπτό στρώμα δράματος. Μια γρήγορη ανασκαφή;</string>
+    <string name="nudge_dusty_3_title">Σας πεθύμησαν τα εργαλεία σας</string>
+    <string name="nudge_dusty_3_body">Τα πινέλα νιώθουν μοναξιά και τα τετράγωνα ανυπομονούν. Περνάτε για ένα γεια;</string>
+
+    <!-- Μία εβδομάδα απουσίας: ο τελευταίος χαιρετισμός. Μετά, σιωπή. -->
+    <string name="nudge_farewell_1_title">Η σκηνή μένει πάντα ανοιχτή</string>
+    <string name="nudge_farewell_1_body">Σταματάμε τα χτυπήματα στην πόρτα. Η ανασκαφή και η πρόοδός σας θα είναι εδώ όποτε είστε έτοιμοι.</string>
+    <string name="nudge_farewell_2_title">Τελευταίο σημείωμα από την ανασκαφή</string>
+    <string name="nudge_farewell_2_body">Τέλος οι ειδοποιήσεις, υπόσχεση. Η πρόοδός σας είναι ασφαλής και τα τετράγωνα θα περιμένουν. Έχουν πολύ, μα πολύ υπομονή.</string>
+    <string name="nudge_farewell_3_title">Μέχρι την επόμενη αποστολή</string>
+    <string name="nudge_farewell_3_body">Από εδώ και πέρα κάνουμε ησυχία. Τα κειμήλιά σας δεν πάνε πουθενά. Αυτή είναι άλλωστε η δουλειά τους.</string>
+
+    <!-- Ρυθμίσεις. -->
+    <string name="settings_notifications">Ειδοποιήσεις</string>
+    <string name="settings_reminders">Υπενθυμίσεις ανασκαφής</string>
+    <string name="settings_reminders_body">Μια φιλική υπενθύμιση πού και πού. Ποτέ πάνω από μία την ημέρα.</string>
+    <string name="settings_reminders_blocked_body">Οι ειδοποιήσεις είναι αποκλεισμένες για το Relic. Γυρίστε τον διακόπτη για να το ρυθμίσετε από τις ρυθμίσεις συστήματος.</string>
+
+</resources>

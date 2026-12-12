@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Другие наши творения</string>
+    <string name="studio_apps_open_description">Открывает %1$s в Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: нажми и реши</string>
+    <string name="studio_arrow_escape_pitch">Нажмите на стрелку, и она улетит с поля. Прямые сетки или плавные линии — одно приятное освобождение за другим.</string>
+
+</resources>

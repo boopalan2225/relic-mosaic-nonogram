@@ -1,0 +1,619 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories. Names, descriptions and badges live in the manifest, same as
+         every other piece of content; only the count wording is chrome. -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d expedição</item>
+        <item quantity="many">%1$d expedições</item>
+        <item quantity="other">%1$d expedições</item>
+    </plurals>
+
+    <!-- Destination names. Once a bottom-nav label set; now the two doors
+         on Home, which is the only place either name is printed. -->
+    <string name="nav_museum">Museu</string>
+    <string name="nav_daily_dig">Escavação Diária</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Escolhe uma expedição</string>
+    <string name="categories_subtitle">Cada expedição revela uma grande obra de arte em puzzles ligados entre si.</string>
+    <string name="expedition_locked">Bloqueada</string>
+
+    <!-- Coins. The two roads into a locked expedition: finish the one before
+         it, or pay for it. Prices come from CoinEconomy, never from here. -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d moeda</item>
+        <item quantity="many">%1$d moedas</item>
+        <item quantity="other">%1$d moedas</item>
+    </plurals>
+    <string name="coins_earned">+%1$d moedas</string>
+    <string name="unlock_title">Abrir esta escavação mais cedo?</string>
+    <string name="unlock_free_path">Conclui %1$s e esta abre-se gratuitamente.</string>
+    <string name="unlock_free_path_unknown">Conclui a expedição anterior e esta abre-se gratuitamente.</string>
+    <string name="unlock_price_label">Preço</string>
+    <string name="unlock_purse_label">A tua bolsa</string>
+    <string name="unlock_confirm">Desbloquear por %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Falta %1$d moeda. Restaura mais alguns fragmentos.</item>
+        <item quantity="many">Faltam %1$d moedas. Restaura mais alguns fragmentos.</item>
+        <item quantity="other">Faltam %1$d moedas. Restaura mais alguns fragmentos.</item>
+    </plurals>
+    <string name="unlock_earn_more">Ganhar mais moedas</string>
+    <string name="unlock_dismiss">Ainda não</string>
+    <string name="expedition_price_tag">Desbloquear por %1$d</string>
+    <string name="cd_open_wallet">Abrir a tua carteira</string>
+    <string name="settings_wallet_body">Saldo, totais acumulados e formas de ganhar mais.</string>
+
+    <!-- Daily featured dig: a bonus on top of the ordinary plot reward for
+         solving the one plot the day picks out. Rides the existing puzzle
+         flow rather than a second one (see PuzzleViewModel). -->
+    <string name="daily_bonus_earned">+%1$d bónus da escavação diária</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bónus da escavação diária — série de %2$d dias!</string>
+
+    <!-- Wallet screen: balance, lifetime totals, and every way this
+         offline app can honestly let a player earn coins. -->
+    <string name="coins_title">Carteira</string>
+    <string name="coins_balance_label">Disponível agora</string>
+    <string name="coins_lifetime_earned_label">Total ganho</string>
+    <string name="coins_lifetime_spent_label">Total gasto</string>
+    <string name="coins_activity_title">Atividade recente</string>
+    <string name="coins_activity_empty">Ainda não há nada aqui — escava um fragmento para começar o registo.</string>
+    <string name="coins_source_PLOT_RESTORED">Fragmento restaurado</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Expedição concluída</string>
+    <string name="coins_source_WELCOME_BONUS">Bónus de boas-vindas</string>
+    <string name="coins_source_DAILY_PUZZLE">Escavação em destaque do dia</string>
+    <string name="coins_source_STREAK_MILESTONE">Marco de série</string>
+    <string name="coins_source_REFERRAL">Convite resgatado</string>
+    <string name="coins_source_REWARDED_AD">Anúncio visto</string>
+    <string name="coins_source_PATRON_STIPEND">Moedas diárias de mecenas</string>
+    <string name="coins_source_HINT_REFILL">Dica comprada</string>
+    <string name="coins_source_HEARTS_REFILL">Corações recarregados</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Expedição desbloqueada</string>
+    <string name="coins_source_DEBUG_GRANT">Oferta de programador</string>
+
+    <string name="coins_earn_title">Formas de ganhar moedas</string>
+
+    <string name="coins_ad_title">Ver um anúncio com recompensa</string>
+    <string name="coins_ad_body">%1$d moedas por uma visualização completa.</string>
+    <string name="coins_ad_remaining">Restam %1$d de %2$d hoje</string>
+    <string name="coins_ad_exhausted">As moedas de anúncios de hoje já foram recolhidas. Há mais amanhã.</string>
+    <string name="coins_ad_watch">Ver agora</string>
+    <string name="ad_try_again">Tentar novamente</string>
+    <string name="ad_status_preparing">A preparar um anúncio\u2026</string>
+    <string name="ad_status_playing">Anúncio em reprodução\u2026</string>
+    <string name="ad_status_offline">Estás sem ligação. Liga-te à internet para ver um anúncio.</string>
+    <string name="ad_status_no_fill">Não há nenhum anúncio disponível neste momento. Tenta novamente dentro de instantes.</string>
+    <string name="ad_status_unreachable">Não é possível aceder ao serviço de anúncios. Verifica a tua ligação.</string>
+
+    <string name="coins_daily_title">Escavação em destaque de hoje</string>
+    <string name="coins_daily_body_available">Resolve uma parcela em %1$s hoje para ganhares um bónus, além da recompensa habitual.</string>
+    <string name="coins_daily_body_claimed">Recolhido por hoje. Amanhã haverá uma nova parcela em destaque.</string>
+    <string name="coins_daily_body_none">Nada para destacar neste momento — todas as parcelas acessíveis já estão restauradas.</string>
+    <string name="coins_daily_streak">Série de %1$d dias</string>
+    <string name="coins_daily_go_dig">Ir escavar</string>
+
+    <string name="coins_referral_title">Convidar um amigo</string>
+    <string name="coins_referral_your_code">O teu código</string>
+    <string name="coins_referral_share">Partilhar código</string>
+    <string name="coins_referral_redeem_label">Tens o código de um amigo?</string>
+    <string name="coins_referral_redeem_hint">Introduz o código</string>
+    <string name="coins_referral_redeem_action">Resgatar</string>
+    <string name="coins_referral_redeemed">Já resgatado — um por instalação.</string>
+    <string name="coins_referral_success">+%1$d moedas. Bem-vindo à equipa!</string>
+    <string name="coins_referral_self">Esse é o teu próprio código.</string>
+    <string name="coins_referral_already">Já resgataste um código.</string>
+    <string name="coins_referral_invalid">Introduz primeiro um código.</string>
+    <string name="coins_referral_honesty_note">Partilhado de um dispositivo para outro, sem verificação num servidor — esta aplicação não guarda contas.</string>
+    <string name="coins_share_text">Vem desenterrar arte antiga comigo no Relic! Usa o meu código %1$s para receberes um bónus de moedas.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Expedição atual</string>
+    <!-- Restored-of-total on the home card. Deliberately not puzzle_plot
+         ("Plot 11 of 36"), which is a position, not a count. -->
+    <string name="home_plots_progress">%1$d / %2$d parcelas</string>
+    <string name="home_start_expedition">Iniciar expedição</string>
+    <string name="home_continue_expedition">Continuar expedição</string>
+    <string name="home_view_in_museum">Ver no Museu</string>
+    <!-- The two doors off Home. A promise about what is behind each, not a
+         counter: the counts are stated on the screens themselves. -->
+    <string name="home_daily_dig_tagline">Um puzzle novo todos os dias</string>
+    <string name="home_museum_tagline">Explorar todas as expedições</string>
+    <string name="home_empty">Ainda não há expedições instaladas.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d de %2$d fragmentos restaurados</string>
+    <string name="museum_title">Museu</string>
+    <string name="museum_empty">Ainda não há expedições instaladas.</string>
+    <string name="museum_lore">Sabias que?</string>
+    <string name="museum_exhibit_position">%1$d de %2$d</string>
+    <string name="museum_exhibit_close">Fechar galeria</string>
+    <string name="museum_coming_soon_title">Mais expedições em breve</string>
+    <string name="museum_coming_soon_body">Estão a ser descobertas novas escavações neste momento. Fica atento, há mais para restaurar.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Escavação Diária</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Notas de campo</string>
+    <string name="archive_empty">Ainda não há notas de campo. Inicia uma expedição para começares os teus registos.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d parcelas</string>
+    <string name="map_plots_cleared">Parcelas concluídas</string>
+    <string name="map_start_digging">Começar a escavar</string>
+    <string name="map_continue_digging">Continuar a escavar</string>
+    <string name="map_expedition_complete">Expedição concluída</string>
+    <string name="cd_more_expeditions">Mais expedições para escavar</string>
+    <string name="cd_locked_expedition">%1$s, bloqueada. Abre o Museu.</string>
+    <string name="cd_more_in_museum">Mais %1$d expedições no Museu</string>
+    <string name="museum_more_expeditions">Mais no Museu</string>
+    <string name="puzzle_plot">Parcela %1$d de %2$d</string>
+    <string name="puzzle_progress">%1$d%% da imagem restaurada</string>
+    <string name="puzzle_fill">Preencher</string>
+    <string name="puzzle_cross">Riscar</string>
+    <string name="puzzle_hint">Dica</string>
+    <string name="puzzle_how_to_play">Como jogar</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Fragmento restaurado</string>
+    <string name="puzzle_restored_body">%1$d tesselas de volta ao seu lugar.</string>
+    <string name="puzzle_back_to_map">Voltar ao mapa</string>
+
+    <!-- Lives: the puzzle screen's hearts. See PuzzleLives.kt. -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d vida restante</item>
+        <item quantity="many">%1$d vidas restantes</item>
+        <item quantity="other">%1$d vidas restantes</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Sem corações</string>
+    <string name="puzzle_lives_out_body">Três tesselas erradas e os corações esgotam-se. Recarrega-os para manter o trabalho que já fizeste ou limpa a parcela e recomeça a escavação.</string>
+    <string name="puzzle_lives_out_watch">Ver um anúncio para recarregar</string>
+    <string name="puzzle_lives_out_free">Recarregar corações</string>
+    <string name="puzzle_lives_out_note">Um anúncio curto e os teus corações regressam.</string>
+    <string name="puzzle_lives_out_restart">Recomeçar parcela</string>
+    <string name="puzzle_hint_watch">Obter mais uma dica</string>
+
+    <!-- Hints. The deduction engine supplies the facts; these phrase them. -->
+    <string name="hint_line_row">Linha %1$d</string>
+    <string name="hint_line_column">Coluna %1$d</string>
+    <string name="hint_overlap">A %1$s tem a pista %2$s. Por mais que essas sequências deslizem, cobrem sempre as casas destacadas — por isso têm de ser preenchidas.</string>
+    <string name="hint_forced">Na %1$s, com a pista %2$s, o que já marcaste deixa apenas um sítio onde as sequências podem caber. As casas destacadas seguem essa lógica.</string>
+    <string name="hint_line_complete">A %1$s já mostra todas as casas preenchidas que a pista %2$s pede, por isso as casas destacadas têm de estar vazias.</string>
+    <string name="hint_contradiction">Uma marca na linha %1$d, coluna %2$d não condiz com a solução. Nada mais pode ser deduzido até ser alterada.</string>
+    <string name="hint_nothing">Não há nenhuma dedução de linha única disponível neste momento.</string>
+    <string name="hint_dismiss">Percebido</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Expedição concluída</string>
+    <string name="complete_body">%1$s está inteira novamente e agora repousa no museu.</string>
+    <string name="complete_to_museum">Ver no Museu</string>
+    <string name="complete_next">Próxima expedição</string>
+    <string name="complete_to_home">Voltar às expedições</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Definições</string>
+    <!-- Section label for the theme picker. The spec calls this section
+         "Appearance"; the string key stays settings_theme since nothing
+         about what it labels changed, just the word. -->
+    <string name="settings_account">Conta</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Ligada</string>
+    <string name="settings_play_games_connected_body">Sessão iniciada com o Google Play Games</string>
+    <string name="settings_play_games_sign_in">Iniciar sessão</string>
+    <string name="settings_play_games_signed_out_body">Inicia sessão para guardar o teu progresso</string>
+    <string name="settings_play_games_checking">A verificar…</string>
+    <string name="settings_play_games_checking_body">A verificar a tua conta do Google Play Games</string>
+    <string name="settings_theme">Aspeto</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_accessibility">Acessibilidade</string>
+    <string name="settings_solid_fill">Modo de preenchimento sólido</string>
+    <string name="settings_solid_fill_body">Mostra as casas resolvidas com uma cor uniforme enquanto trabalhas. A obra continua a ser revelada por completo quando o fragmento terminar.</string>
+    <string name="settings_footer">Feito com \u2665 para amantes de puzzles</string>
+
+    <!-- Sound and touch feedback. Each toggle demonstrates itself: flipping
+         it on plays/vibrates immediately, so it is never a switch that
+         silently does nothing. -->
+    <string name="settings_sound_touch">Som e toque</string>
+    <string name="settings_sound_effects">Efeitos sonoros</string>
+    <string name="settings_sound_effects_body">Um clique suave quando marcas uma casa.</string>
+    <string name="settings_haptics">Resposta tátil</string>
+    <string name="settings_haptics_body">Um toque ligeiro no vidro quando marcas uma casa.</string>
+
+    <!-- Ad-free card at the top of Settings: the one place the ad switch lives.
+         On means no banner and no videos between levels (rewarded ads are always
+         the player's own choice). Titled for what the player wants, not for the
+         thing they are turning off: nobody switches ads ON on purpose. -->
+    <string name="settings_adfree">Sem anúncios</string>
+    <string name="settings_adfree_body">Joga em paz. Sem faixas nem interrupções.</string>
+    <string name="settings_adfree_body_pass">O modo silencioso está ativo \u00B7 resta %1$s</string>
+    <string name="settings_adfree_body_owned">Obrigado. O sossego é teu.</string>
+    <!-- Ad-free time left, short enough for a header pill. -->
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">Resta %1$s de tempo sem anúncios. Abre as opções de remoção de anúncios.</string>
+    <string name="cd_open_adfree">Abrir opções sem anúncios</string>
+
+    <!-- Progress. Mirrors the counts already shown on Home and the Museum,
+         gathered into one place for a player checking in on everything. -->
+    <string name="settings_progress">Progresso</string>
+    <string name="settings_progress_current_label">A escavar atualmente</string>
+    <string name="settings_progress_none">Nenhuma expedição em curso</string>
+    <string name="settings_progress_expeditions">Expedições</string>
+    <string name="settings_progress_plots">Parcelas restauradas</string>
+
+    <!-- Help and store presence. Rate opens the Play Store directly;
+         leaving the app is the point, so it is not a screen of its own.
+         How to Play opens the animated walkthrough (ui/tutorial). -->
+    <string name="settings_rate">Avaliar o Relic</string>
+    <string name="settings_rate_body">Deixa uma crítica no Google Play</string>
+    <string name="settings_how_to_play">Como jogar</string>
+    <string name="settings_how_to_play_body">Aprende nonogramas e como escavar</string>
+
+    <!-- The animated walkthrough: lessons on one little board, first the
+         nonogram itself (for players who have never met one), then how Relic
+         plays it. Each lesson is a title, a body, a caption per moment of its
+         animation, and a description of the animation for screen readers. See
+         ui/tutorial/TutorialLessons.kt. -->
+    <string name="tutorial_step_of">%1$s · Passo %2$d de %3$d</string>
+    <string name="tutorial_part_nonogram">Noções básicas de nonogramas</string>
+    <string name="tutorial_part_relic">Jogar Relic</string>
+    <string name="tutorial_next">Seguinte</string>
+    <string name="tutorial_skip">Saltar</string>
+    <string name="tutorial_start">Começar a escavar</string>
+
+    <string name="tutorial_goal_title">Descobre a imagem escondida</string>
+    <string name="tutorial_goal_body">Um nonograma é um puzzle de imagem. Cada quadrado da grelha faz parte da imagem ou fica vazio, e os números à volta indicam qual é.</string>
+    <string name="tutorial_goal_cd">Um tabuleiro cinco por cinco com as duas linhas de cima já preenchidas. Um dedo preenche os restantes quadrados um a um até aparecer a forma de um anel.</string>
+    <string name="tutorial_goal_caption_1">Um nonograma esconde uma imagem dentro de uma grelha.</string>
+    <string name="tutorial_goal_caption_2">Cada quadrado fica preenchido ou vazio.</string>
+    <string name="tutorial_goal_caption_3">Os números à volta indicam quais são.</string>
+    <string name="tutorial_goal_caption_4">Cumpre todas as pistas e a imagem aparece!</string>
+
+    <string name="tutorial_lines_title">Linhas e colunas</string>
+    <string name="tutorial_lines_body">Os números à esquerda dão pistas para a linha ao lado. Os números no topo dão pistas para a coluna abaixo. Cada quadrado pertence a uma linha e a uma coluna, e a grelha só fica concluída quando todas as pistas de linhas e colunas são satisfeitas ao mesmo tempo.</string>
+    <string name="tutorial_lines_cd">Um tabuleiro cinco por cinco. A segunda linha, com pista 1 1, e a primeira coluna, com pista 3, estão destacadas. Um dedo preenche o quadrado onde se cruzam, depois o resto da coluna e por fim o último quadrado da linha.</string>
+    <string name="tutorial_lines_caption_1">Os números da esquerda dão pistas para a linha. Os do topo, para a coluna.</string>
+    <string name="tutorial_lines_caption_2">Cada quadrado pertence a uma linha e a uma coluna. Ambas têm de concordar.</string>
+    <string name="tutorial_lines_caption_3">Pista da coluna 3: três quadrados preenchidos, lado a lado.</string>
+    <string name="tutorial_lines_caption_4">Linha e coluna concluídas. Uma grelha terminada cumpre todas as pistas de uma só vez!</string>
+
+    <string name="tutorial_read_title">Lê os números</string>
+    <string name="tutorial_read_body">Cada número é uma sequência de quadrados preenchidos na sua linha ou coluna. Mais do que um número significa mais do que uma sequência, por ordem, com pelo menos um quadrado vazio entre sequências vizinhas.</string>
+    <string name="tutorial_read_cd">Um tabuleiro cinco por cinco. A linha do meio, com pista 1 1 1, preenche-se como três quadrados isolados com um espaço entre cada um.</string>
+    <string name="tutorial_read_caption_1">Esta linha tem a pista 1 1 1: três quadrados isolados.</string>
+    <string name="tutorial_read_caption_2">As sequências nunca se tocam: há sempre pelo menos um quadrado vazio entre elas.</string>
+    <string name="tutorial_read_caption_3">Três quadrados e dois espaços fazem exatamente cinco. Encaixa na perfeição!</string>
+
+    <string name="tutorial_mark_title">Preencher e riscar</string>
+    <string name="tutorial_mark_body">Preenche os quadrados que pertencem à imagem. Risca os quadrados que sabes estarem vazios, como os que ficam antes da primeira sequência ou depois da última.</string>
+    <string name="tutorial_mark_tip">Arrasta para marcar vários seguidos. Toca num quadrado marcado para o limpar. Faz o gesto de pinça para ampliar.</string>
+    <string name="tutorial_mark_cd">Um dedo preenche três quadrados na linha de cima, depois muda para Riscar e marca os dois quadrados das pontas.</string>
+    <string name="tutorial_mark_caption_1">Preenche os quadrados que pertencem à imagem.</string>
+    <string name="tutorial_mark_caption_2">Muda para Riscar. Os quadrados antes da primeira sequência e depois da última estão vazios.</string>
+    <string name="tutorial_mark_caption_3">A linha diz 3 e há três quadrados preenchidos. Resolvida!</string>
+
+    <string name="tutorial_logic_title">Deixa a lógica trabalhar</string>
+    <string name="tutorial_logic_body">Não precisas de adivinhar. Desliza uma sequência ao longo da linha e vê onde pode caber. Qualquer quadrado que ela cubra sempre é certo.</string>
+    <string name="tutorial_logic_cd">Uma sequência de três desliza para a esquerda e para a direita ao longo da linha superior de cinco. O quadrado do meio fica coberto nas duas posições, por isso é preenchido.</string>
+    <string name="tutorial_logic_caption_1">Esta linha diz 3. Onde pode caber uma sequência de 3 em cinco quadrados?</string>
+    <string name="tutorial_logic_caption_2">À esquerda ou à direita, o quadrado do meio fica sempre coberto. Tem de ser preenchido.</string>
+
+    <string name="tutorial_hearts_title">Tem cuidado com os corações</string>
+    <string name="tutorial_hearts_body">Um quadrado errado custa um coração e o jogo corrige-o por ti. Se ficarem todos gastos, podes recarregá-los e manter o teu trabalho.</string>
+    <string name="tutorial_hearts_cd">Um dedo preenche um quadrado que devia estar vazio. Pisca a vermelho, um dos três corações apaga-se e o quadrado passa a ser um risco.</string>
+    <string name="tutorial_hearts_caption_1">E se tocares num quadrado que na verdade está vazio?</string>
+    <string name="tutorial_hearts_caption_2">Ups! Perdeste um coração e o jogo corrige o quadrado por ti.</string>
+    <string name="tutorial_hearts_caption_3">Os quadrados certos não custam nada. Pensa primeiro, toca depois.</string>
+
+    <string name="tutorial_hint_title">Encravado? Pede uma dica</string>
+    <string name="tutorial_hint_body">Uma dica aponta um quadrado de que podes ter a certeza e explica porquê. Cada parcela traz algumas e podes ganhar mais.</string>
+    <string name="tutorial_hint_tip">Conclui todos os quadrados e esse fragmento da obra é restaurado.</string>
+    <string name="tutorial_hint_cd">A lâmpada da Dica acende-se e um anel dourado rodeia um quadrado, que é preenchido. Seguem-se mais dois quadrados, o tabuleiro fica completo e um brilho dourado percorre-o.</string>
+    <string name="tutorial_hint_caption_1">Encravado? Toca em Dica.</string>
+    <string name="tutorial_hint_caption_2">Rodeia um quadrado de que podes ter a certeza. Preenche-o.</string>
+    <string name="tutorial_hint_caption_3">Todos os quadrados no sítio certo. O fragmento está restaurado!</string>
+    <string name="settings_about">Sobre</string>
+    <string name="settings_about_relic">Sobre o Relic</string>
+    <string name="settings_about_relic_body">A ideia, as regras e o aspeto</string>
+    <string name="settings_about_body">O Relic apresenta ilustrações modernas num estilo antigo. São inspiradas em obras históricas, em vez de serem reproduções das mesmas.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Sobre</string>
+    <string name="about_tagline">Um belo mundo antigo escondido por baixo de um puzzle.</string>
+    <string name="about_version">Versão %1$s · Compilação %2$d</string>
+    <string name="about_privacy_policy">Política de Privacidade</string>
+    <string name="about_privacy_policy_body">O que guardamos e o que não guardamos</string>
+    <string name="about_terms_of_service">Termos de Serviço</string>
+    <string name="about_terms_of_service_body">As regras de utilização do Relic</string>
+    <!-- About: a true fact from the museum, picked from what the player has
+         recovered. Until something is, it teases instead. -->
+    <string name="about_section_museum">Do museu</string>
+    <string name="about_museum_empty">Conclui uma expedição e um facto real sobre ela ficará aqui afixado.</string>
+
+    <!-- About: the hero. The mini puzzle fills itself in; its clues are
+         computed from the picture, so there is nothing here to keep in sync. -->
+    <string name="about_hero_cd">Um pequeno puzzle que se preenche quadrado a quadrado para revelar uma ânfora.</string>
+    <string name="about_hero_replay">Escavar novamente</string>
+    <string name="about_hero_blurb">Cada imagem no Relic começa como um punhado de números. Preenche os quadrados certos e o mundo antigo regressa, um fragmento de cada vez.</string>
+
+    <!-- About: the collection. Counts come from the live catalogue. -->
+    <string name="about_section_collection">A coleção</string>
+    <string name="about_stat_expeditions">Expedições</string>
+    <string name="about_stat_plots">Parcelas</string>
+    <string name="about_stat_cultures">Culturas</string>
+    <string name="about_dig_progress">%1$d de %2$d parcelas restauradas</string>
+    <string name="about_dig_recovered_none">A tua primeira obra de arte está à espera de ser descoberta.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d obra de arte devolvida ao museu</item>
+        <item quantity="many">%1$d obras de arte devolvidas ao museu</item>
+        <item quantity="other">%1$d obras de arte devolvidas ao museu</item>
+    </plurals>
+
+    <!-- About: how a dig works. Every number is read from the game's own
+         constants, so these lines cannot drift from the rules. -->
+    <string name="about_section_how">Como funciona uma escavação</string>
+    <string name="about_how_numbers_title">Lê os números</string>
+    <string name="about_how_numbers_body">Cada pista enumera as sequências de quadrados preenchidos na sua linha ou coluna, por ordem, com um espaço entre sequências.</string>
+    <string name="about_how_mark_title">Preencher e riscar</string>
+    <string name="about_how_mark_body">Preenche o que pertence à imagem e risca o que não pertence. Conclui um fragmento e essa peça da obra fica restaurada.</string>
+    <string name="about_how_hearts_title">Corações, não cronómetros</string>
+    <string name="about_how_hearts_body">Cada escavação dá-te %1$d corações. Uma marca errada custa um e é corrigida por ti. Ficaste sem corações? Recarrega-os com um anúncio curto.</string>
+    <string name="about_how_daily_title">Escavação Diária</string>
+    <string name="about_how_daily_body">Uma escavação selecionada todos os dias, cada uma com a sua particularidade. Mantém uma série ativa para receberes um bónus de %1$d moedas a cada %2$d dias.</string>
+    <string name="about_how_coins_title">Moedas</string>
+    <string name="about_how_coins_body">Ganha %1$d moedas por cada parcela restaurada e mais %2$d por concluíres uma expedição. Gasta-as para abrir uma expedição antes da sua vez.</string>
+
+    <!-- About: field notes. Short, true, and the same logic the hints use. -->
+    <string name="about_section_notes">Notas de campo</string>
+    <string name="about_note_big_title">Começa pelos números grandes</string>
+    <string name="about_note_big_body">Uma pista que quase enche a linha deixa pouca margem para deslizar, pelo que alguns quadrados são certos logo ao primeiro olhar.</string>
+    <string name="about_note_cross_title">Risca à medida que avanças</string>
+    <string name="about_note_cross_body">Marcar os quadrados que sabes estarem vazios facilita cada linha que os cruza.</string>
+    <string name="about_note_finish_title">Fecha uma linha quando estiver pronta</string>
+    <string name="about_note_finish_body">Assim que uma linha mostrar todas as sequências que a pista pede, risca o resto dela.</string>
+    <string name="about_note_hint_title">Encravado? Pede uma dica</string>
+    <string name="about_note_hint_body">Uma dica explica um passo da lógica, para aprenderes o truque e não apenas a resposta.</string>
+
+    <!-- About: the Daily Dig twists. Titles reuse daily_kind_*. -->
+    <string name="about_section_daily">Particularidades da Escavação Diária</string>
+    <string name="about_daily_intro">Cada dia traz uma escavação escolhida a dedo com uma particularidade própria.</string>
+    <string name="about_daily_restoration">Há um levantamento antigo a lápis. Parte está certa e parte está errada, por isso confirma cada marca com os números.</string>
+    <string name="about_daily_sealed">Sedimento compacto cobre parte do sítio. Resolve a linha emoldurada e a cobertura seguinte levanta-se.</string>
+    <string name="about_daily_lost">Algumas pistas desgastaram-se e mostram um ponto de interrogação. As linhas que as cruzam continuam a decidir cada quadrado.</string>
+    <string name="about_daily_mirror">Uma relíquia simétrica: marca um quadrado e o seu gémeo do outro lado da dobra também fica marcado.</string>
+    <string name="about_daily_corrupted">Uma pista é falsa. Descobre qual é, usando apenas as pistas que são honestas.</string>
+
+    <!-- About: the worlds. Descriptions come from the catalogue itself. -->
+    <string name="about_section_worlds">Mundos para escavar</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d expedição \u00B7 %2$d de %3$d parcelas restauradas</item>
+        <item quantity="many">%1$d expedições \u00B7 %2$d de %3$d parcelas restauradas</item>
+        <item quantity="other">%1$d expedições \u00B7 %2$d de %3$d parcelas restauradas</item>
+    </plurals>
+    <string name="about_section_good">Bom saber</string>
+    <string name="about_good_free_title">Grátis para jogar</string>
+    <string name="about_good_free_body">O Relic é suportado por anúncios: uma faixa e um vídeo curto de vez em quando entre níveis.</string>
+    <string name="about_good_adfree_title">Sem anúncios, à tua maneira</string>
+    <string name="about_good_adfree_body">Compra uma vez e fica para sempre, ou vê anúncios para acumular %1$d minutos de tranquilidade por cada um. O modo sem anúncios também recarrega os corações em %2$ds e as dicas em %3$ds, e oferece %4$d moedas grátis por dia. Nunca bloqueia nem vende puzzles.</string>
+    <string name="about_good_comfort_title">Joga à tua maneira</string>
+    <string name="about_good_comfort_body">Claro, escuro ou seguir o telemóvel. O modo de preenchimento sólido mantém os quadrados resolvidos com cor uniforme enquanto trabalhas. O som, a resposta tátil e os lembretes são todos opcionais.</string>
+    <string name="about_good_saved_title">Guardado neste dispositivo</string>
+    <string name="about_good_saved_body">Deixa uma escavação a meio e regressa mais tarde. O teu progresso, moedas e definições ficam guardados.</string>
+    <string name="about_good_pace_title">Sem relógios contra quem correr</string>
+    <string name="about_good_pace_body">Demora o tempo que quiseres. Não há cronómetro em nenhum puzzle.</string>
+
+    <!-- About: the footer. The developer name is the one the package carries. -->
+    <string name="about_credit">Criado por Clever Corner</string>
+
+    <!-- In-app update banners (Home and Settings). Two cards: one while an
+         update is on offer or downloading, one once it is ready to install. -->
+    <string name="update_ribbon_available">Nova atualização</string>
+    <string name="update_ribbon_ready">Pronta a instalar</string>
+    <string name="update_available_title">Novas descobertas à espera</string>
+    <string name="update_available_body">Continua a escavar enquanto a atualização é transferida.</string>
+    <string name="update_downloading_title">A preparar a caixa\u2026</string>
+    <string name="update_downloading_body">%1$d%% transferido. Continua a escavar entretanto.</string>
+    <string name="update_downloading_body_unknown">A transferir. Continua a escavar entretanto.</string>
+    <string name="update_ready_title">A tua atualização chegou</string>
+    <string name="update_ready_body">Reinicia o Relic para a desempacotar. O teu progresso está guardado.</string>
+    <string name="update_action_update">Atualizar</string>
+    <string name="update_action_downloading">A transferir\u2026</string>
+    <string name="update_action_later">Mais tarde</string>
+    <string name="update_action_restart">Reiniciar</string>
+    <string name="update_action_play_later">Jogar mais tarde</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d de %2$d parcelas restauradas</string>
+    <string name="cd_dig_bonus">Concluir esta escavação dá um bónus de %1$d moedas</string>
+    <string name="cd_dig_bonus_earned">Escavação concluída. Bónus de %1$d moedas ganho.</string>
+    <!-- The back control. "Back" rather than naming the destination: the
+         same screen is reached from several places, so "Back to Museum"
+         would be wrong about as often as it was right. -->
+    <string name="cd_back">Voltar</string>
+    <string name="cd_settings">Definições</string>
+    <string name="cd_cell">Linha %1$d, coluna %2$d. Pista da linha %3$s, pista da coluna %4$s</string>
+    <string name="cd_cell_filled">Preenchida</string>
+    <string name="cd_cell_crossed">Riscada</string>
+    <string name="cd_cell_unknown">Indecisa</string>
+
+    <!-- Daily Dig (v2): one curated excavation a day, each with its own twist.
+         Nothing is ever lost: no streak, no penalty, no reward ledger. -->
+    <string name="daily_dig_unavailable">Não foi possível abrir os registos da escavação de hoje.</string>
+    <string name="daily_retry">Tentar novamente</string>
+    <string name="daily_kind_restoration">Dia de Restauro</string>
+    <string name="daily_kind_sealed">Descoberta Selada</string>
+    <string name="daily_kind_lost">Registos Perdidos</string>
+    <string name="daily_kind_mirror">Relíquia Espelhada</string>
+    <string name="daily_kind_corrupted">Tábua Corrompida</string>
+    <string name="daily_composition">Composição: %1$s</string>
+    <string name="daily_earlier_dig">Continuar %1$s</string>
+    <string name="daily_today_ready">A escavação de hoje está pronta</string>
+    <string name="daily_status_sealed">Resolve a %1$s assinalada para soltar a cobertura seguinte.</string>
+    <string name="daily_status_sealed_open">Todas as coberturas foram levantadas.</string>
+    <string name="daily_status_twin">A pista da %1$s diz \u201C%2$s\u201D ou \u201C%3$s\u201D. Só uma é verdadeira. Deixa o tabuleiro decidir e depois toca nela para escolher.</string>
+    <string name="daily_status_seal">O selo indica %1$d quadrados. Soma as linhas e as colunas: o lado que discordar contém a pista falsa.</string>
+    <string name="daily_status_smudged">Restam %1$d pistas borradas, e uma é falsa. Toca na que achas que mente.</string>
+    <string name="daily_status_corrupted_found">A pista falsa foi encontrada e restaurada.</string>
+    <string name="daily_flag_title">Assinalar esta pista?</string>
+    <string name="daily_flag_confirm">A pista da %1$s é a falsa? Uma marcação errada custa um coração.</string>
+    <string name="daily_flag_keep">Ainda não</string>
+    <string name="daily_flag_action">Assinalar</string>
+    <string name="daily_flag_found">Essa pista da %1$s era falsa. A pista verdadeira voltou.</string>
+    <string name="daily_flag_wrong">A pista da %1$s é autêntica. Perdeste um coração e a tinta é agora de confiança.</string>
+    <string name="daily_reading_title">Qual é a leitura verdadeira?</string>
+    <string name="daily_reading_body">A pista da %1$s foi escrita duas vezes. Uma escolha errada custa um coração, mas a pista verdadeira volta de qualquer forma.</string>
+    <string name="daily_reading_keep">Ainda não</string>
+    <string name="daily_reading_found">Essa leitura da %1$s é verdadeira. A outra era uma falsificação.</string>
+    <string name="daily_reading_wrong">Essa leitura da %1$s era a falsificação. Perdeste um coração e a pista verdadeira voltou.</string>
+    <string name="daily_clue_twin_spoken">%1$s ou %2$s, só uma é verdadeira</string>
+    <string name="daily_action_flag_row">Assinalar a pista da linha %1$d como falsa</string>
+    <string name="daily_action_flag_column">Assinalar a pista da coluna %1$d como falsa</string>
+    <string name="daily_clue_mirrored">igual à sua coluna espelho</string>
+    <string name="daily_line_row">linha %1$d</string>
+    <string name="daily_line_column">coluna %1$d</string>
+    <string name="daily_covered_notice">Sedimento compacto. Resolve a linha assinalada na vala aberta para o soltar.</string>
+    <string name="daily_intro_title">A escavação de hoje tem uma particularidade</string>
+    <string name="daily_intro_start">Começar a escavar</string>
+    <string name="daily_intro_restoration">Os quadrados a lápis são um levantamento antigo. Alguns estão errados, por isso confirma cada um com os números.</string>
+    <string name="daily_intro_sealed">O sedimento esconde parte do tabuleiro. Resolve a linha emoldurada para levantar a camada seguinte.</string>
+    <string name="daily_intro_lost">As pistas desgastadas mostram \u201C?\u201D. Essa linha não tem pista, por isso apoia-te nas linhas que a cruzam.</string>
+    <string name="daily_intro_mirror">Marca um quadrado e o seu gémeo do outro lado da dobra também fica marcado. As pistas das colunas da direita foram omitidas.</string>
+    <string name="daily_intro_corrupted_twin">Uma pista foi escrita duas vezes e só uma leitura é verdadeira. Toca nela para escolher.</string>
+    <string name="daily_intro_corrupted_seal">Uma pista é falsa. O selo mostra o total verdadeiro, por isso soma as linhas e as colunas.</string>
+    <string name="daily_intro_corrupted_smudged">Uma pista borrada é falsa. É a que contradiz as suas colunas.</string>
+    <string name="daily_help_title">Como jogar</string>
+    <string name="daily_help_got_it">Percebido</string>
+    <string name="daily_help_read_title">Lê os números</string>
+    <string name="daily_help_read_1">Cada número é uma sequência de quadrados preenchidos na sua linha ou coluna.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D significa um quadrado preenchido, um espaço e depois mais um.</string>
+    <string name="daily_help_read_3">Um \u201C5\u201D numa linha de cinco preenche todos os quadrados.</string>
+    <string name="daily_help_mark_title">Marca os quadrados</string>
+    <string name="daily_help_fill_body">Toca ou arrasta sobre os quadrados que pertencem à imagem.</string>
+    <string name="daily_help_cross_body">Marca os quadrados que sabes estarem vazios.</string>
+    <string name="daily_help_clear">Toca novamente num quadrado marcado para o limpar.</string>
+    <string name="daily_help_care_title">Corações e dicas</string>
+    <string name="daily_help_hearts_title">3 corações</string>
+    <string name="daily_help_hearts_body">Uma marca errada custa um coração e o jogo corrige o quadrado por ti. Sem corações? Vê um anúncio para recarregar.</string>
+    <string name="daily_help_hints_title">2 dicas</string>
+    <string name="daily_help_hints_body">A dica explica um passo da lógica. Sem dicas? Vê um anúncio para obter outra.</string>
+    <string name="daily_help_twist_title">A particularidade de hoje</string>
+    <string name="daily_help_restoration">Os quadrados a lápis (contornos tracejados) são um levantamento antigo. Alguns estão certos, outros errados. Confirma cada um com os números e mantém, altera ou limpa.</string>
+    <string name="daily_help_sealed">Sedimento compacto cobre parte do sítio. Uma moldura dourada a tracejado assinala a linha a resolver a seguir. Conclui-a e a cobertura seguinte levanta-se.</string>
+    <string name="daily_help_lost">Algumas pistas desgastaram-se e mostram \u201C?\u201D. Essa linha não tem pista, o que não é o mesmo que zero. As pistas que a cruzam continuam a decidir cada quadrado.</string>
+    <string name="daily_help_mirror">Esta relíquia é simétrica: a metade direita espelha a esquerda. Marca um quadrado e o seu gémeo do outro lado da dobra a tracejado também fica marcado. As pistas das colunas da direita foram omitidas porque coincidem com as da esquerda.</string>
+    <string name="daily_help_corrupted_twin">Uma pista foi escrita duas vezes e só uma leitura é verdadeira. Resolve o resto do tabuleiro: só uma leitura pode encaixar nas outras pistas. As marcas nessa linha são livres até escolheres. Toca nela para escolher uma leitura.</string>
+    <string name="daily_help_corrupted_seal">Uma pista é falsa e um selo no canto diz-te o número verdadeiro de quadrados. Soma as linhas e depois as colunas. O lado que discordar do selo contém a pista falsa. Toca numa pista para a assinalar.</string>
+    <string name="daily_help_corrupted_smudged">A tinta escorreu em algumas pistas e uma delas é falsa. Todas as outras pistas são honestas. As marcas nas linhas borradas são livres até decidires. Toca na pista borrada que achas que mente.</string>
+    <string name="daily_help_mirror_caption">A linha a tracejado é a dobra. Só as colunas da esquerda têm pistas; as setas representam as pistas correspondentes à direita.</string>
+    <string name="daily_help_corrupted_twin_caption">A linha emoldurada diria 4 ou 3. Só uma delas deixa as colunas certas.</string>
+    <string name="daily_help_corrupted_seal_caption">O selo indica 14 quadrados. As linhas somam 14, mas as colunas só somam 13, logo uma pista de coluna é falsa.</string>
+    <string name="daily_help_corrupted_smudged_caption">A linha emoldurada está borrada. Experimenta cada pista borrada: a falsa é a única que contradiz as suas colunas.</string>
+    <string name="daily_help_cd_mirror">Um tabuleiro quatro por cinco dividido por uma dobra a tracejado. As colunas da esquerda mostram pistas; as colunas da direita mostram setas de espelho.</string>
+    <string name="daily_help_cd_corrupted">O mesmo tabuleiro cinco por cinco com a quarta linha emoldurada a dourado porque a sua pista está em dúvida.</string>
+    <string name="daily_help_restoration_caption">Aqui a linha tem a pista 5, por isso todos os quadrados têm de estar preenchidos. A cruz a lápis está errada: toca nela para a corrigir.</string>
+    <string name="daily_help_sealed_caption">As linhas castanhas estão cobertas. Conclui a linha emoldurada e a cobertura abaixo dela abre-se.</string>
+    <string name="daily_help_lost_caption">Faltam duas pistas de coluna. As pistas das linhas e as outras colunas chegam para descobrir o resto.</string>
+    <string name="daily_help_cd_basics">Um tabuleiro cinco por cinco com números de linhas e colunas, totalmente preenchido.</string>
+    <string name="daily_help_cd_restoration">O mesmo tabuleiro com marcas a lápis. Uma cruz a lápis encontra-se numa linha com pista cinco, o que está errado.</string>
+    <string name="daily_help_cd_sealed">O mesmo tabuleiro com as duas linhas inferiores cobertas por sedimento e a terceira linha emoldurada a dourado.</string>
+    <string name="daily_help_cd_lost">O mesmo tabuleiro com duas pistas de coluna substituídas por pontos de interrogação.</string>
+    <string name="daily_lives_out_body">Uma marca violou uma pista visível e o teu último coração esgotou-se. Recarrega os corações para manter o teu trabalho ou recomeça esta escavação.</string>
+    <string name="daily_hints_left">Restam %1$d</string>
+    <string name="daily_hints_get_more">Obter mais</string>
+    <string name="hints_out_title">Sem dicas</string>
+    <string name="hints_out_body">Uma dica explica um passo da lógica. Ganha outra ou continua a escavar por conta própria.</string>
+    <string name="hints_out_watch">Ver um anúncio para obter uma dica</string>
+    <string name="hints_out_free">Obter uma dica</string>
+    <string name="hints_out_note">Um anúncio curto e depois mais uma dica.</string>
+    <string name="hints_out_dismiss">Continuar a escavar</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Jogar sem anúncios</string>
+    <string name="adfree_title_time_up">O tempo sem anúncios terminou</string>
+    <string name="adfree_body_time_up">Tens saudades do sossego? Torna-o permanente com uma pequena compra ou vê anúncios para ganhar mais algum tempo.</string>
+    <string name="adfree_ad_ready">Anúncio pronto \u00B7 vê mais, acumula mais</string>
+    <string name="adfree_ad_ready_banked">%1$d min acumulados \u00B7 vê mais para adicionar</string>
+    <string name="adfree_ad_ready_progress">Anúncio %1$d de %2$d pronto \u00B7 conclui para +%3$d min de bónus</string>
+    <string name="adfree_pack_next">Ver anúncio %1$d de %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Vê %1$s para teres %2$d minutos sem anúncios</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d anúncio</item>
+        <item quantity="many">%1$d anúncios</item>
+        <item quantity="other">%1$d anúncios</item>
+    </plurals>
+    <string name="adfree_done">Concluído</string>
+    <string name="adfree_pass_full">Atingiste o limite de 3 horas. Desfruta do sossego!</string>
+    <string name="refill_skip_wait">Saltar a espera \u00B7 %1$d moedas</string>
+    <string name="refill_coins_short">Precisas de %1$d moedas (tens %2$d)</string>
+    <string name="adfree_forever_title">Sem anúncios, para sempre</string>
+    <string name="adfree_forever_tag">Compra única</string>
+    <string name="adfree_pass_title">Sem anúncios, por uns tempos</string>
+    <string name="adfree_pass_tag">Grátis com anúncios</string>
+    <string name="adfree_pass_body">Vê anúncios, acumula tempo de tranquilidade. Sem faixas nem vídeos entre níveis até terminar.</string>
+    <string name="adfree_or">OU</string>
+    <string name="adfree_perk_no_ads">Sem faixas nem vídeos entre níveis.</string>
+    <string name="adfree_perk_quick_refills">Recargas rápidas: corações em %1$ds e dicas em %2$ds em vez de um anúncio. Também funciona sem ligação.</string>
+    <string name="adfree_perk_stipend">%1$d moedas grátis todos os dias.</string>
+    <string name="adfree_buy">Remover anúncios \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Remover anúncios</string>
+    <string name="adfree_buying">A abrir a loja\u2026</string>
+    <string name="adfree_keep_ads">Manter anúncios</string>
+    <string name="adfree_unavailable">A loja não está disponível neste momento. Tenta novamente mais tarde.</string>
+    <string name="adfree_link">Cansado de anúncios? Joga sem anúncios</string>
+    <string name="refill_wait_running">A preparar a tua recarga\u2026 %1$ds</string>
+    <string name="refill_wait_done">Pronto</string>
+    <string name="coins_stipend_title">Moedas diárias de mecenas</string>
+    <string name="coins_stipend_body">Obrigado por jogares sem anúncios. Recolhe %1$d moedas todos os dias.</string>
+    <string name="coins_stipend_claim">Recolher %1$d moedas</string>
+    <string name="coins_stipend_claimed">Recolhidas. Há mais amanhã.</string>
+    <string name="daily_restart">Recomeçar escavação</string>
+    <string name="daily_restart_title">Recomeçar esta escavação?</string>
+    <string name="daily_restart_confirm">Todas as marcas que fizeste nesta escavação são limpas e os teus corações são restaurados.</string>
+    <string name="daily_restart_keep">Continuar a escavar</string>
+    <string name="daily_save_failed">Ainda não foi possível guardar a tua última jogada.</string>
+    <string name="daily_save_retry">Tentar guardar novamente</string>
+    <string name="daily_unreadable">Não foi possível ler o progresso guardado desta escavação. O teu restante progresso está seguro.</string>
+    <string name="daily_unreadable_reset">Recomeçar esta escavação</string>
+    <string name="daily_recording">A registar a descoberta\u2026</string>
+    <string name="daily_recorded">Adicionado ao teu calendário</string>
+    <string name="daily_hints_used">Dicas usadas: %1$d</string>
+    <string name="daily_calendar">Calendário de escavações</string>
+    <string name="daily_calendar_button">Calendário</string>
+    <string name="daily_calendar_empty">Conclui uma escavação e o respetivo dia ilumina-se aqui.</string>
+    <string name="daily_calendar_pick">Toca num dia dourado para ver essa escavação.</string>
+    <string name="daily_calendar_previous">Mês anterior</string>
+    <string name="daily_calendar_next">Mês seguinte</string>
+    <string name="daily_calendar_day_done">%1$s, escavação concluída</string>
+    <string name="daily_calendar_day_started">%1$s, escavação iniciada mas por concluir</string>
+    <string name="daily_calendar_legend_done">Concluída</string>
+    <string name="daily_calendar_legend_started">Iniciada</string>
+    <string name="daily_calendar_legend_today">Hoje</string>
+    <string name="daily_streak_current">Série atual</string>
+    <string name="daily_streak_best">Melhor série</string>
+    <string name="daily_streak_total">Escavações feitas</string>
+    <string name="daily_dig_done">Concluída</string>
+    <string name="daily_celebration_kicker">Descoberta</string>
+    <string name="daily_hint_nothing">Não há nenhum passo de linha única disponível a partir das tuas marcas atuais. Se estás encravado, uma marca recente pode estar errada.</string>
+    <string name="daily_clue_missing">em falta</string>
+    <string name="daily_cell_pencilled">%1$s, desenhada a lápis pelo levantamento antigo</string>
+    <string name="daily_cell_covered">Coberta por sedimento</string>
+    <string name="daily_action_fill">Preencher</string>
+    <string name="daily_action_cross">Riscar</string>
+    <string name="daily_action_clear">Limpar</string>
+
+    <!-- Shown when the save file could not be read. See SaveRecovery. -->
+    <string name="save_recovery_title">Não foi possível ler a tua escavação</string>
+    <string name="save_recovery_restored_body">O teu ficheiro de gravação ficou danificado, pelo que restaurámos a cópia mais recente que guardávamos. Poderás ter de repetir os últimos minutos de escavação. Pedimos desculpa por isso.</string>
+    <string name="save_recovery_reset_body">O teu ficheiro de gravação ficou danificado e não foi possível repará-lo, por isso esta escavação recomeça do zero. Qualquer compra que tenhas feito continua a ser tua e será restaurada. Pedimos desculpa por isso.</string>
+    <string name="save_recovery_acknowledge">Continuar</string>
+
+    <!-- The rewarded-ad offer on a finished picture. See CelebrationBonusAd. -->
+    <string name="celebration_bonus_ad">Vê um anúncio por +%1$d moedas</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d moedas de bónus. Obrigado!</string>
+
+    <!-- Shown only where a consent form was shown. See ConsentManager. -->
+    <string name="settings_privacy_choices">Opções de privacidade</string>
+    <string name="settings_privacy_choices_body">Altera o que aceitaste sobre anúncios e dados</string>
+</resources>

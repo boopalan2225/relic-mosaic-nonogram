@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d expedition</item>
+        <item quantity="other">%1$d expeditioner</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Museum</string>
+    <string name="nav_daily_dig">Dagens grävning</string>
+
+    <!-- Expeditions tab -->
+    <string name="categories_title">Välj en expedition</string>
+    <string name="categories_subtitle">Varje expedition avslöjar ett stort konstverk i sammanlänkade pussel.</string>
+    <string name="expedition_locked">Låst</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d mynt</item>
+        <item quantity="other">%1$d mynt</item>
+    </plurals>
+    <string name="coins_earned">+%1$d mynt</string>
+    <string name="unlock_title">Öppna den här grävningen i förtid?</string>
+    <string name="unlock_free_path">Slutför %1$s så öppnas den här gratis.</string>
+    <string name="unlock_free_path_unknown">Slutför expeditionen före denna så öppnas den gratis.</string>
+    <string name="unlock_price_label">Pris</string>
+    <string name="unlock_purse_label">Din börs</string>
+    <string name="unlock_confirm">Lås upp för %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Saknar %1$d mynt. Restaurera några fler partier.</item>
+        <item quantity="other">Saknar %1$d mynt. Restaurera några fler partier.</item>
+    </plurals>
+    <string name="unlock_earn_more">Tjäna fler mynt</string>
+    <string name="unlock_dismiss">Inte än</string>
+    <string name="expedition_price_tag">Lås upp för %1$d</string>
+    <string name="cd_open_wallet">Öppna din plånbok</string>
+    <string name="settings_wallet_body">Saldo, totalt intjänat och sätt att tjäna mer.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d bonus för dagens grävning</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus för dagens grävning – %2$d dagar i rad!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Plånbok</string>
+    <string name="coins_balance_label">Tillgängligt nu</string>
+    <string name="coins_lifetime_earned_label">Totalt intjänat</string>
+    <string name="coins_lifetime_spent_label">Totalt spenderat</string>
+    <string name="coins_activity_title">Senaste aktivitet</string>
+    <string name="coins_activity_empty">Inget här än – gräv ut ett parti för att påbörja loggboken.</string>
+    <string name="coins_source_PLOT_RESTORED">Parti restaurerat</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Expedition slutförd</string>
+    <string name="coins_source_WELCOME_BONUS">Välkomstbonus</string>
+    <string name="coins_source_DAILY_PUZZLE">Dagens utvalda grävning</string>
+    <string name="coins_source_STREAK_MILESTONE">Milstolpe för svit</string>
+    <string name="coins_source_REFERRAL">Inbjudan inlöst</string>
+    <string name="coins_source_REWARDED_AD">Såg en annons</string>
+    <string name="coins_source_PATRON_STIPEND">Mecenatens dagliga mynt</string>
+    <string name="coins_source_HINT_REFILL">Köpte ett tips</string>
+    <string name="coins_source_HEARTS_REFILL">Fyllde på hjärtan</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Expedition upplåst</string>
+    <string name="coins_source_DEBUG_GRANT">Utvecklartilldelning</string>
+
+    <string name="coins_earn_title">Sätt att tjäna mynt</string>
+
+    <string name="coins_ad_title">Se en belönad annons</string>
+    <string name="coins_ad_body">%1$d mynt för en hel visning.</string>
+    <string name="coins_ad_remaining">%1$d av %2$d kvar idag</string>
+    <string name="coins_ad_exhausted">Dagens annonsmynt är hämtade. Fler imorgon.</string>
+    <string name="coins_ad_watch">Se nu</string>
+    <string name="ad_try_again">Försök igen</string>
+    <string name="ad_status_preparing">Förbereder en annons\u2026</string>
+    <string name="ad_status_playing">Annons spelas\u2026</string>
+    <string name="ad_status_offline">Du är offline. Anslut till internet för att se en annons.</string>
+    <string name="ad_status_no_fill">Ingen annons är tillgänglig just nu. Försök igen om en stund.</string>
+    <string name="ad_status_unreachable">Kan inte nå annonstjänsten. Kontrollera din anslutning.</string>
+
+    <string name="coins_daily_title">Dagens utvalda grävning</string>
+    <string name="coins_daily_body_available">Lös ett fält i %1$s idag för en bonus, utöver den vanliga belöningen.</string>
+    <string name="coins_daily_body_claimed">Hämtad för idag. Ett nytt fält väljs ut imorgon.</string>
+    <string name="coins_daily_body_none">Inget att lyfta fram just nu – alla nåbara fält är redan restaurerade.</string>
+    <string name="coins_daily_streak">%1$d dagar i rad</string>
+    <string name="coins_daily_go_dig">Gå och gräv</string>
+
+    <string name="coins_referral_title">Bjud in en vän</string>
+    <string name="coins_referral_your_code">Din kod</string>
+    <string name="coins_referral_share">Dela kod</string>
+    <string name="coins_referral_redeem_label">Har du en väns kod?</string>
+    <string name="coins_referral_redeem_hint">Ange deras kod</string>
+    <string name="coins_referral_redeem_action">Lös in</string>
+    <string name="coins_referral_redeemed">Redan inlöst – en per installation.</string>
+    <string name="coins_referral_success">+%1$d mynt. Välkommen ombord!</string>
+    <string name="coins_referral_self">Det där är din egen kod.</string>
+    <string name="coins_referral_already">Du har redan löst in en kod.</string>
+    <string name="coins_referral_invalid">Ange en kod först.</string>
+    <string name="coins_referral_honesty_note">Delas från en enhet till en annan, kontrolleras inte mot någon server – den här appen sparar inga konton.</string>
+    <string name="coins_share_text">Gräv fram forntida konst med mig i Relic! Använd min kod %1$s för en myntbonus.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Pågående expedition</string>
+    <string name="home_plots_progress">%1$d / %2$d fält</string>
+    <string name="home_start_expedition">Starta expedition</string>
+    <string name="home_continue_expedition">Fortsätt expedition</string>
+    <string name="home_view_in_museum">Visa i Museet</string>
+    <string name="home_daily_dig_tagline">Ett nytt pussel varje dag</string>
+    <string name="home_museum_tagline">Utforska alla expeditioner</string>
+    <string name="home_empty">Inga expeditioner installerade än.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d av %2$d partier restaurerade</string>
+    <string name="museum_title">Museum</string>
+    <string name="museum_empty">Inga expeditioner installerade än.</string>
+    <string name="museum_lore">Visste du att?</string>
+    <string name="museum_exhibit_position">%1$d av %2$d</string>
+    <string name="museum_exhibit_close">Stäng galleri</string>
+    <string name="museum_coming_soon_title">Fler expeditioner kommer snart</string>
+    <string name="museum_coming_soon_body">Nya fyndplatser håller på att avtäckas just nu. Håll utkik, det finns mer att restaurera.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Dagens grävning</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Fältanteckningar</string>
+    <string name="archive_empty">Inga fältanteckningar än. Starta en expedition för att påbörja dina anteckningar.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d fält</string>
+    <string name="map_plots_cleared">Utgrävda fält</string>
+    <string name="map_start_digging">Börja gräva</string>
+    <string name="map_continue_digging">Fortsätt gräva</string>
+    <string name="map_expedition_complete">Expedition slutförd</string>
+    <string name="cd_more_expeditions">Fler expeditioner att gräva</string>
+    <string name="cd_locked_expedition">%1$s, låst. Öppnar Museet.</string>
+    <string name="cd_more_in_museum">%1$d fler expeditioner i Museet</string>
+    <string name="museum_more_expeditions">Mer i Museet</string>
+    <string name="puzzle_plot">Fält %1$d av %2$d</string>
+    <string name="puzzle_progress">%1$d%% av bilden restaurerad</string>
+    <string name="puzzle_fill">Fyll i</string>
+    <string name="puzzle_cross">Kryssa</string>
+    <string name="puzzle_hint">Tips</string>
+    <string name="puzzle_how_to_play">Så spelar du</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Parti restaurerat</string>
+    <string name="puzzle_restored_body">%1$d mosaikbitar tillbaka där de hör hemma.</string>
+    <string name="puzzle_back_to_map">Tillbaka till kartan</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d liv kvar</item>
+        <item quantity="other">%1$d liv kvar</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Slut på hjärtan</string>
+    <string name="puzzle_lives_out_body">Tre felaktiga mosaikbitar så är hjärtana förbrukade. Fyll på dem och behåll arbetet du gjort, eller rensa fältet och börja grävningen på nytt.</string>
+    <string name="puzzle_lives_out_watch">Se en annons för påfyllning</string>
+    <string name="puzzle_lives_out_free">Fyll på hjärtan</string>
+    <string name="puzzle_lives_out_note">En kort annons, sedan är dina hjärtan tillbaka.</string>
+    <string name="puzzle_lives_out_restart">Börja om fältet</string>
+    <string name="puzzle_hint_watch">Få ett tips till</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Rad %1$d</string>
+    <string name="hint_line_column">Kolumn %1$d</string>
+    <string name="hint_overlap">%1$s har ledtråden %2$s. Hur följderna än förskjuts täcker de alltid de markerade rutorna – så de måste fyllas i.</string>
+    <string name="hint_forced">I %1$s, med ledtråden %2$s, lämnar det du redan har markerat bara en enda plats där följderna kan sitta. De markerade rutorna följer därav.</string>
+    <string name="hint_line_complete">%1$s visar redan alla ifyllda rutor som ledtråden %2$s kräver, så de markerade rutorna måste vara tomma.</string>
+    <string name="hint_contradiction">En markering på rad %1$d, kolumn %2$d stämmer inte med svaret. Inget mer kan härledas förrän den ändras.</string>
+    <string name="hint_nothing">Ingen slutledning utifrån en enskild rad eller kolumn finns tillgänglig just nu.</string>
+    <string name="hint_dismiss">Uppfattat</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Expedition slutförd</string>
+    <string name="complete_body">%1$s är hel igen och vilar nu i museet.</string>
+    <string name="complete_to_museum">Visa i Museet</string>
+    <string name="complete_next">Nästa expedition</string>
+    <string name="complete_to_home">Tillbaka till expeditioner</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Inställningar</string>
+    <string name="settings_account">Konto</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Ansluten</string>
+    <string name="settings_play_games_connected_body">Inloggad med Google Play Games</string>
+    <string name="settings_play_games_sign_in">Logga in</string>
+    <string name="settings_play_games_signed_out_body">Logga in för att spara dina framsteg</string>
+    <string name="settings_play_games_checking">Kontrollerar…</string>
+    <string name="settings_play_games_checking_body">Kontrollerar ditt Google Play Games-konto</string>
+    <string name="settings_theme">Utseende</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Ljust</string>
+    <string name="settings_theme_dark">Mörkt</string>
+    <string name="settings_accessibility">Tillgänglighet</string>
+    <string name="settings_solid_fill">Enfärgat läge</string>
+    <string name="settings_solid_fill_body">Visa lösta rutor i enfärgat medan du arbetar. Konstverket avslöjas ändå i sin helhet när partiet är klart.</string>
+    <string name="settings_footer">Skapat med \u2665 för pusselälskare</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Ljud &amp; beröring</string>
+    <string name="settings_sound_effects">Ljudeffekter</string>
+    <string name="settings_sound_effects_body">Ett mjukt klick när du markerar en ruta.</string>
+    <string name="settings_haptics">Haptisk återkoppling</string>
+    <string name="settings_haptics_body">En lätt knackning mot glaset när du markerar en ruta.</string>
+
+    <!-- Ad-free -->
+    <string name="settings_adfree">Reklamfritt</string>
+    <string name="settings_adfree_body">Spela i lugn och ro. Inga banderoller, inga avbrott.</string>
+    <string name="settings_adfree_body_pass">Tyst läge är på \u00B7 %1$s kvar</string>
+    <string name="settings_adfree_body_owned">Tack. Lugnet är ditt.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">%1$s reklamfri tid kvar. Öppnar alternativen för reklamfritt.</string>
+    <string name="cd_open_adfree">Öppna alternativ för reklamfritt</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Framsteg</string>
+    <string name="settings_progress_current_label">Gräver just nu</string>
+    <string name="settings_progress_none">Ingen pågående expedition</string>
+    <string name="settings_progress_expeditions">Expeditioner</string>
+    <string name="settings_progress_plots">Restaurerade fält</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Betygsätt Relic</string>
+    <string name="settings_rate_body">Lämna en recension på Google Play</string>
+    <string name="settings_how_to_play">Så spelar du</string>
+    <string name="settings_how_to_play_body">Lär dig nonogram och hur man gräver</string>
+
+    <!-- Tutorial walkthrough -->
+    <string name="tutorial_step_of">%1$s · Steg %2$d av %3$d</string>
+    <string name="tutorial_part_nonogram">Grunder i nonogram</string>
+    <string name="tutorial_part_relic">Spela Relic</string>
+    <string name="tutorial_next">Nästa</string>
+    <string name="tutorial_skip">Hoppa över</string>
+    <string name="tutorial_start">Börja gräva</string>
+
+    <string name="tutorial_goal_title">Avslöja den dolda bilden</string>
+    <string name="tutorial_goal_body">Ett nonogram är ett bildpussel. Varje ruta i rutnätet är antingen en del av bilden eller tom, och siffrorna längs kanten berättar vilket.</string>
+    <string name="tutorial_goal_cd">Ett fem gånger fem-bräde där de två översta raderna redan är ifyllda. Ett finger fyller i de återstående rutorna en efter en tills en ringform framträder.</string>
+    <string name="tutorial_goal_caption_1">Ett nonogram gömmer en bild inuti ett rutnät.</string>
+    <string name="tutorial_goal_caption_2">Varje ruta är antingen ifylld eller lämnad tom.</string>
+    <string name="tutorial_goal_caption_3">Siffrorna längs kanten talar om vilket.</string>
+    <string name="tutorial_goal_caption_4">Uppfyll varje ledtråd så träder bilden fram!</string>
+
+    <string name="tutorial_lines_title">Rader och kolumner</string>
+    <string name="tutorial_lines_body">Siffror till vänster ger ledtrådar för raden intill. Siffror längs toppen ger ledtrådar för kolumnen nedanför. Varje ruta tillhör både en rad och en kolumn, och rutnätet är klart först när alla rad- och kolumnledtrådar stämmer samtidigt.</string>
+    <string name="tutorial_lines_cd">Ett fem gånger fem-bräde. Den andra raden, med ledtråden 1 1, och den första kolumnen, med ledtråden 3, är markerade. Ett finger fyller rutan där de korsas, sedan resten av kolumnen och till sist den sista rutan i raden.</string>
+    <string name="tutorial_lines_caption_1">Siffror till vänster styr raden. Siffror upptill styr kolumnen.</string>
+    <string name="tutorial_lines_caption_2">Varje ruta ligger i både en rad och en kolumn. Båda måste stämma.</string>
+    <string name="tutorial_lines_caption_3">Kolumnledtråd 3: tre ifyllda rutor sida vid sida.</string>
+    <string name="tutorial_lines_caption_4">Både rad och kolumn klara. Ett färdigt rutnät uppfyller alla ledtrådar samtidigt!</string>
+
+    <string name="tutorial_read_title">Läs siffrorna</string>
+    <string name="tutorial_read_body">Varje siffra anger en följd av ifyllda rutor i sin rad eller kolumn. Flera siffror betyder flera följder, i rätt ordning, med minst en tom ruta mellan intilliggande följder.</string>
+    <string name="tutorial_read_cd">Ett fem gånger fem-bräde. Mellersta raden, med ledtråden 1 1 1, fylls i som tre enstaka rutor med ett mellanrum mellan varje.</string>
+    <string name="tutorial_read_caption_1">Den här raden har ledtråden 1 1 1: tre enstaka rutor.</string>
+    <string name="tutorial_read_caption_2">Följder rör aldrig vid varandra: minst en tom ruta ligger mellan dem.</string>
+    <string name="tutorial_read_caption_3">Tre rutor och två mellanrum blir exakt fem. Det passar perfekt!</string>
+
+    <string name="tutorial_mark_title">Fyll i och kryssa</string>
+    <string name="tutorial_mark_body">Fyll i rutor som hör till bilden. Kryssa för rutor som du vet är tomma, som de före den första följden eller efter den sista.</string>
+    <string name="tutorial_mark_tip">Dra för att markera en sträcka. Tryck på en markerad ruta för att rensa den. Nyp för att zooma.</string>
+    <string name="tutorial_mark_cd">Ett finger fyller tre rutor i översta raden, byter sedan till Kryssa och markerar de två yttersta rutorna.</string>
+    <string name="tutorial_mark_caption_1">Fyll i de rutor som tillhör bilden.</string>
+    <string name="tutorial_mark_caption_2">Byt till Kryssa. Rutor före den första följden och efter den sista är tomma.</string>
+    <string name="tutorial_mark_caption_3">Raden säger 3, och tre rutor är ifyllda. Löst!</string>
+
+    <string name="tutorial_logic_title">Låt logiken göra jobbet</string>
+    <string name="tutorial_logic_body">Inga gissningar behövs. Skjut en följd längs dess rad och se var den kan få plats. Varje ruta som den alltid täcker är säker.</string>
+    <string name="tutorial_logic_cd">En följd på tre rutor skjuts åt vänster och höger längs den översta raden av fem. Mittenrutan täcks båda gångerna och fylls därför i.</string>
+    <string name="tutorial_logic_caption_1">Den här raden säger 3. Var kan en följd på 3 få plats i fem rutor?</string>
+    <string name="tutorial_logic_caption_2">Vänster eller höger – mittenrutan täcks alltid. Den måste fyllas i.</string>
+
+    <string name="tutorial_hearts_title">Var rädd om hjärtana</string>
+    <string name="tutorial_hearts_body">En felaktig ruta kostar ett hjärta, och spelet rättar den åt dig. Tar de slut kan du fylla på dem och behålla ditt arbete.</string>
+    <string name="tutorial_hearts_cd">Ett finger fyller i en ruta som borde vara tom. Den blinkar rött, ett av tre hjärtan slocknar och rutan blir ett kryss.</string>
+    <string name="tutorial_hearts_caption_1">Vad händer om du trycker på en ruta som egentligen är tom?</string>
+    <string name="tutorial_hearts_caption_2">Hoppsan! Ett hjärta förbrukas och spelet rättar rutan åt dig.</string>
+    <string name="tutorial_hearts_caption_3">Rätt rutor kostar ingenting. Tänk först, tryck sedan.</string>
+
+    <string name="tutorial_hint_title">Kört fast? Be om ett tips</string>
+    <string name="tutorial_hint_body">Ett tips pekar ut en ruta du kan vara säker på och förklarar varför. Varje fält har ett par från start, och du kan tjäna fler.</string>
+    <string name="tutorial_hint_tip">Slutför varje ruta så restaureras det partiet av konstverket.</string>
+    <string name="tutorial_hint_cd">Tipslampan tänds och en guldring omringar en ruta som fylls i. Två rutor till följer, brädet blir klart och en gyllene glans sveper över det.</string>
+    <string name="tutorial_hint_caption_1">Kört fast? Tryck på Tips.</string>
+    <string name="tutorial_hint_caption_2">Det ringar in en ruta du kan vara säker på. Fyll i den.</string>
+    <string name="tutorial_hint_caption_3">Varje ruta på plats. Partiet är restaurerat!</string>
+    <string name="settings_about">Om</string>
+    <string name="settings_about_relic">Om Relic</string>
+    <string name="settings_about_relic_body">Idén, reglerna och stilen</string>
+    <string name="settings_about_body">Relic visar moderna illustrationer i en forntida stil. De är inspirerade av historiska verk snarare än exakta kopior av dem.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Om</string>
+    <string name="about_tagline">En vacker forntida värld gömd under ett pussel.</string>
+    <string name="about_version">Version %1$s · Bygge %2$d</string>
+    <string name="about_privacy_policy">Integritetspolicy</string>
+    <string name="about_privacy_policy_body">Vad vi sparar och vad vi inte sparar</string>
+    <string name="about_terms_of_service">Användarvillkor</string>
+    <string name="about_terms_of_service_body">Reglerna för att använda Relic</string>
+    <string name="about_section_museum">Från museet</string>
+    <string name="about_museum_empty">Slutför en expedition så sätts ett sant faktum om den upp här.</string>
+
+    <string name="about_hero_cd">Ett litet pussel som fylls i ruta för ruta för att avslöja en amfora.</string>
+    <string name="about_hero_replay">Gräv igen</string>
+    <string name="about_hero_blurb">Varje bild i Relic börjar som en handfull siffror. Fyll i rätt rutor så kommer den forntida världen tillbaka, ett parti i taget.</string>
+
+    <string name="about_section_collection">Samlingen</string>
+    <string name="about_stat_expeditions">Expeditioner</string>
+    <string name="about_stat_plots">Fält</string>
+    <string name="about_stat_cultures">Kulturer</string>
+    <string name="about_dig_progress">%1$d av %2$d fält restaurerade</string>
+    <string name="about_dig_recovered_none">Ditt första konstverk väntar på att avtäckas.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d konstverk återbördat till museet</item>
+        <item quantity="other">%1$d konstverk återbördade till museet</item>
+    </plurals>
+
+    <string name="about_section_how">Så går en grävning till</string>
+    <string name="about_how_numbers_title">Läs siffrorna</string>
+    <string name="about_how_numbers_body">Varje ledtråd listar följderna av ifyllda rutor i sin rad eller kolumn, i ordning, med ett mellanrum mellan följderna.</string>
+    <string name="about_how_mark_title">Fyll i och kryssa</string>
+    <string name="about_how_mark_body">Fyll i det som tillhör bilden och kryssa för det som inte gör det. Slutför ett parti så restaureras den delen av konstverket.</string>
+    <string name="about_how_hearts_title">Hjärtan, inte tidtagare</string>
+    <string name="about_how_hearts_body">Varje grävning ger dig %1$d hjärtan. En felaktig markering kostar ett och rättas åt dig. Slut på hjärtan? Fyll på dem med en kort annons.</string>
+    <string name="about_how_daily_title">Dagens grävning</string>
+    <string name="about_how_daily_body">En handplockad utgrävning varje dag, var och en med sin egen tvist. Håll igång en svit för en bonus på %1$d mynt var %2$d:e dag.</string>
+    <string name="about_how_coins_title">Mynt</string>
+    <string name="about_how_coins_body">Tjäna %1$d mynt för varje restaurerat fält och %2$d till för att slutföra en expedition. Använd dem för att öppna en expedition i förtid.</string>
+
+    <string name="about_section_notes">Fältanteckningar</string>
+    <string name="about_note_big_title">Börja med de stora talen</string>
+    <string name="about_note_big_body">En ledtråd som nästan fyller hela sin rad lämnar knappt något utrymme att skjuta på, så vissa rutor är säkra vid första anblicken.</string>
+    <string name="about_note_cross_title">Kryssa medan du jobbar</string>
+    <string name="about_note_cross_body">Att markera rutor du vet är tomma gör varje rad och kolumn som korsar dem enklare.</string>
+    <string name="about_note_finish_title">Stäng en rad när den är klar</string>
+    <string name="about_note_finish_body">När en rad visar alla följder som dess ledtråd anger, kryssa för resten av den.</string>
+    <string name="about_note_hint_title">Kört fast? Be om ett tips</string>
+    <string name="about_note_hint_body">Ett tips förklarar ett steg i logiken, så att du lär dig knepet och inte bara svaret.</string>
+
+    <string name="about_section_daily">Tvister i Dagens grävning</string>
+    <string name="about_daily_intro">Varje dag bjuder på en handplockad utgrävning med sin egen tvist.</string>
+    <string name="about_daily_restoration">En gammal kartläggning är skissad med blyerts. En del stämmer och en del är fel, så kontrollera varje markering mot siffrorna.</string>
+    <string name="about_daily_sealed">Packat sediment täcker en del av platsen. Lös den inramade raden så lyfts nästa lager.</string>
+    <string name="about_daily_lost">Vissa ledtrådar har nötts bort och visar ett frågetecken. De korsande linjerna avgör ändå varje ruta.</string>
+    <string name="about_daily_mirror">En symmetrisk relik: markera en ruta så markeras dess tvilling på andra sidan vecket också.</string>
+    <string name="about_daily_corrupted">En ledtråd är falsk. Lista ut vilken med hjälp av bara de ledtrådar som talar sanning.</string>
+
+    <string name="about_section_worlds">Världar att gräva ut</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d expedition \u00B7 %2$d av %3$d fält restaurerade</item>
+        <item quantity="other">%1$d expeditioner \u00B7 %2$d av %3$d fält restaurerade</item>
+    </plurals>
+    <string name="about_section_good">Bra att veta</string>
+    <string name="about_good_free_title">Gratis att spela</string>
+    <string name="about_good_free_body">Relic finansieras av annonser: en banderoll och en kort video då och då mellan nivåer.</string>
+    <string name="about_good_adfree_title">Reklamfritt, på ditt sätt</string>
+    <string name="about_good_adfree_body">Köp det en gång och behåll det, eller se annonser för att spara %1$d minuters lugn åt gången. Reklamfritt spel fyller också på hjärtan på %2$ds och tips på %3$ds, och ger %4$d gratis mynt om dagen. Det låser eller säljer aldrig pussel.</string>
+    <string name="about_good_comfort_title">Spela på ditt sätt</string>
+    <string name="about_good_comfort_body">Ljust, mörkt eller följ telefonen. Enfärgat läge håller lösta rutor jämna medan du jobbar. Ljud, beröringsåterkoppling och påminnelser är helt valfria.</string>
+    <string name="about_good_saved_title">Sparas på den här enheten</string>
+    <string name="about_good_saved_body">Lämna en grävning halvfärdig och kom tillbaka till den. Dina framsteg, mynt och inställningar sparas.</string>
+    <string name="about_good_pace_title">Ingen klocka att jaga</string>
+    <string name="about_good_pace_body">Ta så lång tid du vill. Det finns ingen tidsgräns på något pussel.</string>
+
+    <string name="about_credit">Skapat av Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Ny uppdatering</string>
+    <string name="update_ribbon_ready">Redo att installera</string>
+    <string name="update_available_title">Färska fynd väntar</string>
+    <string name="update_available_body">Fortsätt gräva medan uppdateringen laddas ner.</string>
+    <string name="update_downloading_title">Packar lådan\u2026</string>
+    <string name="update_downloading_body">%1$d%% nedladdat. Fortsätt gräva under tiden.</string>
+    <string name="update_downloading_body_unknown">Laddar ner. Fortsätt gräva under tiden.</string>
+    <string name="update_ready_title">Din uppdatering har kommit</string>
+    <string name="update_ready_body">Starta om Relic för att packa upp den. Dina framsteg är sparade.</string>
+    <string name="update_action_update">Uppdatera</string>
+    <string name="update_action_downloading">Laddar ner\u2026</string>
+    <string name="update_action_later">Senare</string>
+    <string name="update_action_restart">Starta om</string>
+    <string name="update_action_play_later">Spela senare</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d av %2$d fält restaurerade</string>
+    <string name="cd_dig_bonus">Att slutföra den här grävningen ger en bonus på %1$d mynt</string>
+    <string name="cd_dig_bonus_earned">Grävning slutförd. Bonus på %1$d mynt intjänad.</string>
+    <string name="cd_back">Tillbaka</string>
+    <string name="cd_settings">Inställningar</string>
+    <string name="cd_cell">Rad %1$d, kolumn %2$d. Radledtråd %3$s, kolumnledtråd %4$s</string>
+    <string name="cd_cell_filled">Ifylld</string>
+    <string name="cd_cell_crossed">Överkryssad</string>
+    <string name="cd_cell_unknown">Omarkerad</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Dagens utgrävningsanteckningar gick inte att öppna.</string>
+    <string name="daily_retry">Försök igen</string>
+    <string name="daily_kind_restoration">Restaureringsdag</string>
+    <string name="daily_kind_sealed">Förseglat fynd</string>
+    <string name="daily_kind_lost">Förlorade anteckningar</string>
+    <string name="daily_kind_mirror">Spegelrelik</string>
+    <string name="daily_kind_corrupted">Förvanskad tavla</string>
+    <string name="daily_composition">Komposition: %1$s</string>
+    <string name="daily_earlier_dig">Fortsätt %1$s</string>
+    <string name="daily_today_ready">Dagens grävning är redo</string>
+    <string name="daily_status_sealed">Lös markerad %1$s för att lossa nästa lager.</string>
+    <string name="daily_status_sealed_open">Alla lager har lyfts.</string>
+    <string name="daily_status_twin">Ledtråden för %1$s lyder \u201C%2$s\u201D eller \u201C%3$s\u201D. Bara en är sann. Låt brädet avgöra och tryck sedan på den för att välja.</string>
+    <string name="daily_status_seal">Sigillet säger %1$d rutor. Räkna ihop raderna och kolumnerna: sidan som inte stämmer håller den falska ledtråden.</string>
+    <string name="daily_status_smudged">%1$d utsuddade ledtrådar återstår, och en är falsk. Tryck på den du tror ljuger.</string>
+    <string name="daily_status_corrupted_found">Den falska ledtråden har hittats och återställts.</string>
+    <string name="daily_flag_title">Flagga den här ledtråden?</string>
+    <string name="daily_flag_confirm">Är ledtråden för %1$s den falska? En felaktig flagga kostar ett hjärta.</string>
+    <string name="daily_flag_keep">Inte än</string>
+    <string name="daily_flag_action">Flagga den</string>
+    <string name="daily_flag_found">Den ledtråden för %1$s var falsk. Den sanna ledtråden är tillbaka.</string>
+    <string name="daily_flag_wrong">Ledtråden för %1$s är äkta. Ett hjärta förlorat, och dess bläck är ärligt nu.</string>
+    <string name="daily_reading_title">Vilken tolkning är sann?</string>
+    <string name="daily_reading_body">Ledtråden för %1$s skrevs två gånger. Ett fel val kostar ett hjärta, men den sanna ledtråden kommer tillbaka oavsett.</string>
+    <string name="daily_reading_keep">Inte än</string>
+    <string name="daily_reading_found">Den tolkningen av %1$s är sann. Den andra var en förfalskning.</string>
+    <string name="daily_reading_wrong">Den tolkningen av %1$s var förfalskningen. Ett hjärta förlorat, och den sanna ledtråden är tillbaka.</string>
+    <string name="daily_clue_twin_spoken">%1$s eller %2$s, bara en är sann</string>
+    <string name="daily_action_flag_row">Flagga ledtråden för rad %1$d som falsk</string>
+    <string name="daily_action_flag_column">Flagga ledtråden för kolumn %1$d som falsk</string>
+    <string name="daily_clue_mirrored">samma som sin spegelkolumn</string>
+    <string name="daily_line_row">rad %1$d</string>
+    <string name="daily_line_column">kolumn %1$d</string>
+    <string name="daily_covered_notice">Packat sediment. Lös den markerade raden i det öppna schaktet för att lossa det.</string>
+    <string name="daily_intro_title">Dagens grävning har en tvist</string>
+    <string name="daily_intro_start">Börja gräva</string>
+    <string name="daily_intro_restoration">Blyertsmarkerade rutor kommer från en gammal kartläggning. Vissa är fel, så kontrollera varje ruta mot siffrorna.</string>
+    <string name="daily_intro_sealed">Sediment döljer en del av brädet. Lös den inramade linjen för att lyfta nästa lager.</string>
+    <string name="daily_intro_lost">Nötta ledtrådar visar \u201C?\u201D. Den linjen saknar ledtråd, så förlita dig på linjerna som korsar den.</string>
+    <string name="daily_intro_mirror">Markera en ruta så markeras dess tvilling på andra sidan vecket också. De högra ledtrådarna är utelämnade.</string>
+    <string name="daily_intro_corrupted_twin">En ledtråd är skriven två gånger och bara en tolkning är sann. Tryck på den för att välja.</string>
+    <string name="daily_intro_corrupted_seal">En ledtråd är falsk. Sigillet visar den sanna summan, så räkna ihop raderna och kolumnerna.</string>
+    <string name="daily_intro_corrupted_smudged">En utsuddad ledtråd är falsk. Det är den som motsäger sina kolumner.</string>
+    <string name="daily_help_title">Så spelar du</string>
+    <string name="daily_help_got_it">Uppfattat</string>
+    <string name="daily_help_read_title">Läs siffrorna</string>
+    <string name="daily_help_read_1">Varje siffra anger en följd av ifyllda rutor i sin rad eller kolumn.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D betyder en ifylld ruta, ett mellanrum och sedan en till.</string>
+    <string name="daily_help_read_3">En \u201C5\u201D i en rad med fem rutor fyller i varenda ruta.</string>
+    <string name="daily_help_mark_title">Markera rutorna</string>
+    <string name="daily_help_fill_body">Tryck eller dra över rutor som är en del av bilden.</string>
+    <string name="daily_help_cross_body">Markera rutor du vet är tomma.</string>
+    <string name="daily_help_clear">Tryck på en markerad ruta igen för att rensa den.</string>
+    <string name="daily_help_care_title">Hjärtan och tips</string>
+    <string name="daily_help_hearts_title">3 hjärtan</string>
+    <string name="daily_help_hearts_body">En felaktig markering kostar ett hjärta, och spelet rättar rutan åt dig. Slut på hjärtan? Se en annons för att fylla på.</string>
+    <string name="daily_help_hints_title">2 tips</string>
+    <string name="daily_help_hints_body">Tips förklarar ett steg i logiken. Slut på tips? Se en annons för ett till.</string>
+    <string name="daily_help_twist_title">Dagens tvist</string>
+    <string name="daily_help_restoration">Blyertsmarkerade rutor (streckade konturer) är från en gammal kartläggning. Vissa är rätt, andra är fel. Kontrollera varje ruta mot siffrorna och behåll, ändra eller rensa den.</string>
+    <string name="daily_help_sealed">Packat sediment täcker en del av platsen. En guldstreckad ram markerar linjen som ska lösas härnäst. Slutför den så lyfts nästa lager.</string>
+    <string name="daily_help_lost">Vissa ledtrådar har nötts bort och visar \u201C?\u201D. Den linjen saknar ledtråd, vilket inte är samma sak som noll. Ledtrådarna som korsar den avgör ändå varje ruta.</string>
+    <string name="daily_help_mirror">Den här reliken är symmetrisk: dess högra halva speglar den vänstra. Markera en ruta så markeras dess tvilling på andra sidan det streckade vecket också. Kolumnledtrådarna till höger är utelämnade eftersom de stämmer överens med de vänstra.</string>
+    <string name="daily_help_corrupted_twin">En ledtråd är skriven två gånger, och bara en tolkning är sann. Lös resten av brädet: bara en tolkning passar med de övriga ledtrådarna. Markeringar på den linjen är riskfria tills du väljer. Tryck på den för att välja en tolkning.</string>
+    <string name="daily_help_corrupted_seal">En ledtråd är falsk, och ett sigill i hörnet talar om det sanna antalet rutor. Räkna ihop raderna och sedan kolumnerna. Sidan som avviker från sigillet innehåller den falska ledtråden. Tryck på en ledtråd för att flagga den.</string>
+    <string name="daily_help_corrupted_smudged">Bläcket har runnit på några ledtrådar, och en av dem är falsk. Alla andra ledtrådar är ärliga. Markeringar på utsuddade linjer är riskfria tills du bestämmer dig. Tryck på den utsuddade ledtråd du tror ljuger.</string>
+    <string name="daily_help_mirror_caption">Den streckade linjen är vecket. Bara de vänstra kolumnerna har ledtrådar; pilarna står för motsvarande ledtrådar till höger.</string>
+    <string name="daily_help_corrupted_twin_caption">Den inramade raden kan tydas som 4 eller 3. Bara en av dem får kolumnerna att gå ihop.</string>
+    <string name="daily_help_corrupted_seal_caption">Sigillet säger 14 rutor. Raderna blir 14 tillsammans men kolumnerna bara 13, så en kolumnledtråd är falsk.</string>
+    <string name="daily_help_corrupted_smudged_caption">Den inramade raden är utsuddad. Pröva varje utsuddad ledtråd: den falska är den enda som motsäger sina kolumner.</string>
+    <string name="daily_help_cd_mirror">Ett fyra gånger fem-bräde delat av ett streckat veck. De vänstra kolumnerna visar ledtrådar; de högra visar spegelpilar i stället.</string>
+    <string name="daily_help_cd_corrupted">Samma fem gånger fem-bräde med den fjärde raden inramad i guld eftersom dess ledtråd är osäker.</string>
+    <string name="daily_help_restoration_caption">Här har raden ledtråden 5, så varje ruta i den måste fyllas i. Blyertskrysset är fel: tryck på det för att rätta det.</string>
+    <string name="daily_help_sealed_caption">De bruna raderna är täckta. Slutför den inramade raden så öppnas täcket under den.</string>
+    <string name="daily_help_lost_caption">Två kolumnledtrådar saknas. Radledtrådarna och de övriga kolumnerna räcker för att räkna ut resten.</string>
+    <string name="daily_help_cd_basics">Ett fem gånger fem-bräde med rad- och kolumnsiffror, helt ifyllt.</string>
+    <string name="daily_help_cd_restoration">Samma bräde med blyertsmarkeringar. Ett blyertskryss sitter i en rad med ledtråden fem, vilket är fel.</string>
+    <string name="daily_help_cd_sealed">Samma bräde med de två nedersta raderna täckta av sediment och den tredje raden inramad i guld.</string>
+    <string name="daily_help_cd_lost">Samma bräde där två kolumnledtrådar har ersatts av frågetecken.</string>
+    <string name="daily_lives_out_body">En markering bröt mot en ledtråd du kan se, och ditt sista hjärta är förbrukat. Fyll på hjärtana och behåll ditt arbete, eller börja om den här grävningen.</string>
+    <string name="daily_hints_left">%1$d kvar</string>
+    <string name="daily_hints_get_more">Skaffa fler</string>
+    <string name="hints_out_title">Slut på tips</string>
+    <string name="hints_out_body">Ett tips förklarar ett steg i logiken. Tjäna ett till, eller fortsätt gräva på egen hand.</string>
+    <string name="hints_out_watch">Se en annons för ett tips</string>
+    <string name="hints_out_free">Få ett tips</string>
+    <string name="hints_out_note">En kort annons, sedan ett tips till.</string>
+    <string name="hints_out_dismiss">Fortsätt gräva</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Spela reklamfritt</string>
+    <string name="adfree_title_time_up">Reklamfri tid är slut</string>
+    <string name="adfree_body_time_up">Saknar du lugnet? Gör det permanent med ett litet engångsköp, eller se annonser för lite mer tid.</string>
+    <string name="adfree_ad_ready">Annons redo \u00B7 se fler, spara mer</string>
+    <string name="adfree_ad_ready_banked">%1$d min sparade \u00B7 se fler för att lägga till</string>
+    <string name="adfree_ad_ready_progress">Annons %1$d av %2$d redo \u00B7 slutför för +%3$d bonusminuter</string>
+    <string name="adfree_pack_next">Se annons %1$d av %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Se %1$s för %2$d minuter utan reklam</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d annons</item>
+        <item quantity="other">%1$d annonser</item>
+    </plurals>
+    <string name="adfree_done">Klar</string>
+    <string name="adfree_pass_full">Du har nått gränsen på 3 timmar. Njut av lugnet!</string>
+    <string name="refill_skip_wait">Hoppa över väntan \u00B7 %1$d mynt</string>
+    <string name="refill_coins_short">Behöver %1$d mynt (du har %2$d)</string>
+    <string name="adfree_forever_title">Reklamfritt, för alltid</string>
+    <string name="adfree_forever_tag">Engångsköp</string>
+    <string name="adfree_pass_title">Reklamfritt, en stund</string>
+    <string name="adfree_pass_tag">Gratis med annonser</string>
+    <string name="adfree_pass_body">Se annonser, spara lugn tid. Inga banderoller eller nivåvideor förrän tiden tar slut.</string>
+    <string name="adfree_or">ELLER</string>
+    <string name="adfree_perk_no_ads">Ingen banderoll och inga videor mellan nivåer.</string>
+    <string name="adfree_perk_quick_refills">Snabb påfyllning: hjärtan på %1$ds och tips på %2$ds i stället för en annons. Fungerar även offline.</string>
+    <string name="adfree_perk_stipend">%1$d gratis mynt varje dag.</string>
+    <string name="adfree_buy">Bli reklamfri \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Bli reklamfri</string>
+    <string name="adfree_buying">Öppnar butiken\u2026</string>
+    <string name="adfree_keep_ads">Behåll annonser</string>
+    <string name="adfree_unavailable">Butiken är inte tillgänglig just nu. Försök igen senare.</string>
+    <string name="adfree_link">Trött på annonser? Bli reklamfri</string>
+    <string name="refill_wait_running">Förbereder din påfyllning\u2026 %1$ds</string>
+    <string name="refill_wait_done">Redo</string>
+    <string name="coins_stipend_title">Mecenatens dagliga mynt</string>
+    <string name="coins_stipend_body">Tack för att du spelar reklamfritt. Hämta %1$d mynt varje dag.</string>
+    <string name="coins_stipend_claim">Hämta %1$d mynt</string>
+    <string name="coins_stipend_claimed">Hämtat. Mer imorgon.</string>
+    <string name="daily_restart">Börja om grävningen</string>
+    <string name="daily_restart_title">Börja om den här grävningen?</string>
+    <string name="daily_restart_confirm">Varje markering du har gjort i den här grävningen rensas och dina hjärtan återställs.</string>
+    <string name="daily_restart_keep">Fortsätt gräva</string>
+    <string name="daily_save_failed">Ditt senaste drag kunde inte sparas än.</string>
+    <string name="daily_save_retry">Försök spara igen</string>
+    <string name="daily_unreadable">Den här grävningens sparade framsteg gick inte att läsa. Dina övriga framsteg är säkra.</string>
+    <string name="daily_unreadable_reset">Börja om den här grävningen</string>
+    <string name="daily_recording">Registrerar fyndet\u2026</string>
+    <string name="daily_recorded">Tillagd i din kalender</string>
+    <string name="daily_hints_used">Använda tips: %1$d</string>
+    <string name="daily_calendar">Grävningskalender</string>
+    <string name="daily_calendar_button">Kalender</string>
+    <string name="daily_calendar_empty">Slutför en grävning så tänds dess dag här.</string>
+    <string name="daily_calendar_pick">Tryck på en guldfärgad dag för att se den grävningen.</string>
+    <string name="daily_calendar_previous">Föregående månad</string>
+    <string name="daily_calendar_next">Nästa månad</string>
+    <string name="daily_calendar_day_done">%1$s, grävning slutförd</string>
+    <string name="daily_calendar_day_started">%1$s, grävning påbörjad men inte slutförd</string>
+    <string name="daily_calendar_legend_done">Klar</string>
+    <string name="daily_calendar_legend_started">Påbörjad</string>
+    <string name="daily_calendar_legend_today">Idag</string>
+    <string name="daily_streak_current">Nuvarande svit</string>
+    <string name="daily_streak_best">Bästa svit</string>
+    <string name="daily_streak_total">Klara grävningar</string>
+    <string name="daily_dig_done">Klar</string>
+    <string name="daily_celebration_kicker">Fynd</string>
+    <string name="daily_hint_nothing">Inget steg utifrån en enskild rad eller kolumn finns tillgängligt från dina nuvarande markeringar. Om du har kört fast kan en nylig markering vara fel.</string>
+    <string name="daily_clue_missing">saknas</string>
+    <string name="daily_cell_pencilled">%1$s, skissad med blyerts från den gamla kartläggningen</string>
+    <string name="daily_cell_covered">Täckt av sediment</string>
+    <string name="daily_action_fill">Fyll i</string>
+    <string name="daily_action_cross">Kryssa över</string>
+    <string name="daily_action_clear">Rensa</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">Vi kunde inte läsa din grävning</string>
+    <string name="save_recovery_restored_body">Din sparfil var skadad, så vi har återställt den senaste kopian vi hade kvar. Du kan behöva göra om de senaste minuternas grävning. Ursäkta besväret.</string>
+    <string name="save_recovery_reset_body">Din sparfil var skadad och vi kunde inte reparera den, så den här grävningen börjar om från början. Alla köp du har gjort är fortfarande dina och kommer att återställas. Ursäkta besväret.</string>
+    <string name="save_recovery_acknowledge">Fortsätt</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">Se en annons för +%1$d mynt</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bonusmynt. Tack!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">Integritetsval</string>
+    <string name="settings_privacy_choices_body">Ändra vad du har godkänt om annonser och data</string>
+</resources>

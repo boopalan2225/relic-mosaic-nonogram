@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="other">%1$d 次探險</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">博物館</string>
+    <string name="nav_daily_dig">每日挖掘</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">選擇探險</string>
+    <string name="categories_subtitle">每次探險都會透過相連的謎題，拼出一幅大型古畫。</string>
+    <string name="expedition_locked">未解鎖</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="other">%1$d 枚金幣</item>
+    </plurals>
+    <string name="coins_earned">+%1$d 金幣</string>
+    <string name="unlock_title">要提前開啟這處遺跡嗎？</string>
+    <string name="unlock_free_path">完成「%1$s」，即可免費開啟此探險。</string>
+    <string name="unlock_free_path_unknown">完成上一段探險，即可免費開啟此探險。</string>
+    <string name="unlock_price_label">解鎖花費</string>
+    <string name="unlock_purse_label">你的錢包</string>
+    <string name="unlock_confirm">花費 %1$d 解鎖</string>
+    <plurals name="unlock_short_by">
+        <item quantity="other">還差 %1$d 枚金幣，多修復幾個區塊再來吧。</item>
+    </plurals>
+    <string name="unlock_earn_more">賺取更多金幣</string>
+    <string name="unlock_dismiss">先不要</string>
+    <string name="expedition_price_tag">花費 %1$d 解鎖</string>
+    <string name="cd_open_wallet">開啟錢包</string>
+    <string name="settings_wallet_body">查看餘額、累計收支與各種賺取方式。</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d 每日精選挖掘獎勵</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d 每日精選挖掘獎勵 — 連續第 %2$d 天！</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">錢包</string>
+    <string name="coins_balance_label">目前可用</string>
+    <string name="coins_lifetime_earned_label">累計獲得</string>
+    <string name="coins_lifetime_spent_label">累計花費</string>
+    <string name="coins_activity_title">近期紀錄</string>
+    <string name="coins_activity_empty">這裡還沒有任何紀錄 — 動手挖掘一塊區域來記下第一筆吧。</string>
+    <string name="coins_source_PLOT_RESTORED">修復區塊</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">完成探險</string>
+    <string name="coins_source_WELCOME_BONUS">見面禮</string>
+    <string name="coins_source_DAILY_PUZZLE">每日精選挖掘</string>
+    <string name="coins_source_STREAK_MILESTONE">連勝里程碑</string>
+    <string name="coins_source_REFERRAL">兌換推薦碼</string>
+    <string name="coins_source_REWARDED_AD">觀看獎勵廣告</string>
+    <string name="coins_source_PATRON_STIPEND">贊助者每日金幣</string>
+    <string name="coins_source_HINT_REFILL">購買提示</string>
+    <string name="coins_source_HEARTS_REFILL">補充愛心</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">解鎖探險</string>
+    <string name="coins_source_DEBUG_GRANT">開發者贈與</string>
+
+    <string name="coins_earn_title">賺取金幣的方式</string>
+
+    <string name="coins_ad_title">觀看獎勵廣告</string>
+    <string name="coins_ad_body">完整觀看一次可獲得 %1$d 枚金幣。</string>
+    <string name="coins_ad_remaining">今日還剩 %1$d / %2$d 次</string>
+    <string name="coins_ad_exhausted">今日廣告金幣已全數領完，明天再來吧。</string>
+    <string name="coins_ad_watch">立即觀看</string>
+    <string name="ad_try_again">再試一次</string>
+    <string name="ad_status_preparing">正在準備廣告\u2026</string>
+    <string name="ad_status_playing">廣告播放中\u2026</string>
+    <string name="ad_status_offline">目前為離線狀態，請連線後再觀看廣告。</string>
+    <string name="ad_status_no_fill">暫時沒有可用的廣告，請稍後再試。</string>
+    <string name="ad_status_unreachable">無法連線至廣告服務，請檢查網路連線。</string>
+
+    <string name="coins_daily_title">今日精選挖掘</string>
+    <string name="coins_daily_body_available">今天在「%1$s」完成任一區塊，除了原本報酬外還能獲得額外獎勵。</string>
+    <string name="coins_daily_body_claimed">今日獎勵已領取，明天將推出新的精選區塊。</string>
+    <string name="coins_daily_body_none">目前沒有可精選的目標 — 所有已開放的區塊都修復完成了。</string>
+    <string name="coins_daily_streak">連續 %1$d 天</string>
+    <string name="coins_daily_go_dig">前往挖掘</string>
+
+    <string name="coins_referral_title">邀請好友</string>
+    <string name="coins_referral_your_code">你的推薦碼</string>
+    <string name="coins_referral_share">分享推薦碼</string>
+    <string name="coins_referral_redeem_label">有好友的推薦碼嗎？</string>
+    <string name="coins_referral_redeem_hint">輸入好友的推薦碼</string>
+    <string name="coins_referral_redeem_action">兌換</string>
+    <string name="coins_referral_redeemed">已兌換過 — 每次安裝僅限一次。</string>
+    <string name="coins_referral_success">+%1$d 金幣，歡迎加入挖掘行列！</string>
+    <string name="coins_referral_self">這是你自己的推薦碼喔。</string>
+    <string name="coins_referral_already">你已經兌換過推薦碼了。</string>
+    <string name="coins_referral_invalid">請先輸入推薦碼。</string>
+    <string name="coins_referral_honesty_note">推薦碼僅在裝置之間分享，不經伺服器驗證 — 本遊戲不設帳號系統。</string>
+    <string name="coins_share_text">一起來 Relic 挖掘古代藝術吧！使用我的推薦碼 %1$s 即可獲得金幣獎勵。</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">目前探險</string>
+    <string name="home_plots_progress">%1$d / %2$d 個區塊</string>
+    <string name="home_start_expedition">開始探險</string>
+    <string name="home_continue_expedition">繼續探險</string>
+    <string name="home_view_in_museum">在博物館中查看</string>
+    <string name="home_daily_dig_tagline">每天都有新謎題</string>
+    <string name="home_museum_tagline">探索所有探險</string>
+    <string name="home_empty">尚未安裝任何探險。</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">已修復 %1$d / %2$d 個區塊</string>
+    <string name="museum_title">博物館</string>
+    <string name="museum_empty">尚未安裝任何探險。</string>
+    <string name="museum_lore">你知道嗎？</string>
+    <string name="museum_exhibit_position">第 %1$d 件，共 %2$d 件</string>
+    <string name="museum_exhibit_close">關閉展廳</string>
+    <string name="museum_coming_soon_title">更多探險即將登場</string>
+    <string name="museum_coming_soon_body">新的挖掘點正在清理出土中，敬請期待更多待修復的文物。</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">每日挖掘</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">田野筆記</string>
+    <string name="archive_empty">還沒有任何田野筆記。展開一場探險，開始你的紀錄吧。</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d 個區塊</string>
+    <string name="map_plots_cleared">已完成區塊</string>
+    <string name="map_start_digging">開始挖掘</string>
+    <string name="map_continue_digging">繼續挖掘</string>
+    <string name="map_expedition_complete">探險完成</string>
+    <string name="cd_more_expeditions">還有更多探險等著挖掘</string>
+    <string name="cd_locked_expedition">%1$s，尚未解鎖。前往博物館查看。</string>
+    <string name="cd_more_in_museum">博物館中還有 %1$d 個探險</string>
+    <string name="museum_more_expeditions">前往博物館看更多</string>
+    <string name="puzzle_plot">第 %1$d 區，共 %2$d 區</string>
+    <string name="puzzle_progress">畫作已修復 %1$d%%</string>
+    <string name="puzzle_fill">填滿</string>
+    <string name="puzzle_cross">打叉</string>
+    <string name="puzzle_hint">提示</string>
+    <string name="puzzle_how_to_play">玩法說明</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">區塊已修復</string>
+    <string name="puzzle_restored_body">%1$d 塊嵌片已全數歸位。</string>
+    <string name="puzzle_back_to_map">返回地圖</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="other">剩餘 %1$d 顆愛心</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">愛心用完了</string>
+    <string name="puzzle_lives_out_body">放錯三塊嵌片就會耗盡愛心。補滿愛心就能保留目前進度，也可以清空區塊重新開挖。</string>
+    <string name="puzzle_lives_out_watch">看廣告補滿愛心</string>
+    <string name="puzzle_lives_out_free">補滿愛心</string>
+    <string name="puzzle_lives_out_note">看完一則短廣告，愛心就會立刻恢復。</string>
+    <string name="puzzle_lives_out_restart">重玩此區塊</string>
+    <string name="puzzle_hint_watch">再拿一個提示</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">第 %1$d 列</string>
+    <string name="hint_line_column">第 %1$d 欄</string>
+    <string name="hint_overlap">%1$s的線索是「%2$s」。無論連續方格怎麼左右移動，標亮的位置一定會被蓋到 — 所以這幾格必定要填滿。</string>
+    <string name="hint_forced">在線索為「%2$s」的%1$s中，根據你目前已做的標記，連塊只剩唯一一種擺法。標亮的格子便能順理成章推出。</string>
+    <string name="hint_line_complete">%1$s已經包含線索「%2$s」所要求的全部填滿方格，因此標亮的格子必然是空的。</string>
+    <string name="hint_contradiction">第 %1$d 列第 %2$d 欄的標記與解答不符。在修改那一格之前，暫時無法進一步推導。</string>
+    <string name="hint_nothing">目前找不到能只靠單一列或單一欄直接推出的格子。</string>
+    <string name="hint_dismiss">知道了</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">探險完成</string>
+    <string name="complete_body">「%1$s」已重現完整面貌，現正珍藏於博物館中。</string>
+    <string name="complete_to_museum">在博物館中查看</string>
+    <string name="complete_next">下一個探險</string>
+    <string name="complete_to_home">返回探險列表</string>
+
+    <!-- Settings -->
+    <string name="settings_title">設定</string>
+    <string name="settings_account">帳號</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">已連線</string>
+    <string name="settings_play_games_connected_body">已登入 Google Play Games</string>
+    <string name="settings_play_games_sign_in">登入</string>
+    <string name="settings_play_games_signed_out_body">登入以保存你的遊戲進度</string>
+    <string name="settings_play_games_checking">檢查中…</string>
+    <string name="settings_play_games_checking_body">正在確認你的 Google Play Games 帳號</string>
+    <string name="settings_theme">外觀</string>
+    <string name="settings_theme_system">跟隨系統</string>
+    <string name="settings_theme_light">淺色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_accessibility">無障礙輔助</string>
+    <string name="settings_solid_fill">純色填充模式</string>
+    <string name="settings_solid_fill_body">解謎時將已解開的方格顯示為單一純色；區塊完成後仍會完整呈現原畫。</string>
+    <string name="settings_footer">以 \u2665 為解謎愛好者精心打造</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">音效與觸感</string>
+    <string name="settings_sound_effects">音效</string>
+    <string name="settings_sound_effects_body">標記方格時發出輕柔的喀噠聲。</string>
+    <string name="settings_haptics">觸覺回饋</string>
+    <string name="settings_haptics_body">標記方格時在螢幕上提供輕微震動。</string>
+
+    <!-- Ad-free -->
+    <string name="settings_adfree">無廣告體驗</string>
+    <string name="settings_adfree_body">安心暢玩，沒有橫幅廣告，也沒有過關插播廣告。</string>
+    <string name="settings_adfree_body_pass">靜享模式已開啟 \u00B7 剩餘 %1$s</string>
+    <string name="settings_adfree_body_owned">感謝支持，這份寧靜屬於你。</string>
+    <string name="adfree_time_minutes">%1$d 分</string>
+    <string name="adfree_time_hours">%1$d 小時 %2$02dm</string>
+    <string name="adfree_timer_description">無廣告時間還剩 %1$s，點擊開啟無廣告選項。</string>
+    <string name="cd_open_adfree">開啟無廣告選項</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">探險進度</string>
+    <string name="settings_progress_current_label">目前挖掘中</string>
+    <string name="settings_progress_none">目前沒有進行中的探險</string>
+    <string name="settings_progress_expeditions">探險進度</string>
+    <string name="settings_progress_plots">已修復區塊</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">為 Relic 評分</string>
+    <string name="settings_rate_body">前往 Google Play 留下評論</string>
+    <string name="settings_how_to_play">玩法說明</string>
+    <string name="settings_how_to_play_body">認識數織謎題與挖掘規則</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_step_of">%1$s · 第 %2$d / %3$d 步</string>
+    <string name="tutorial_part_nonogram">數織基礎</string>
+    <string name="tutorial_part_relic">暢玩 Relic</string>
+    <string name="tutorial_next">下一步</string>
+    <string name="tutorial_skip">略過</string>
+    <string name="tutorial_start">開始挖掘</string>
+
+    <string name="tutorial_goal_title">揭開隱藏畫作</string>
+    <string name="tutorial_goal_body">數織是一種圖像邏輯謎題。棋盤上的每個方格不是畫作的一部分，就是空白的；邊緣的數字會告訴你該怎麼判斷。</string>
+    <string name="tutorial_goal_cd">一個五乘五的棋盤，上方兩列已填好。一隻手指依序填滿其餘方格，直到浮現戒指形狀。</string>
+    <string name="tutorial_goal_caption_1">數織將一幅畫藏在網格之中。</string>
+    <string name="tutorial_goal_caption_2">每個方格不是填滿，就是留空。</string>
+    <string name="tutorial_goal_caption_3">邊緣的數字會告訴你答案。</string>
+    <string name="tutorial_goal_caption_4">滿足所有數字線索，畫作就會浮現！</string>
+
+    <string name="tutorial_lines_title">列與欄</string>
+    <string name="tutorial_lines_body">左側的數字對應它右邊那一列，上方的數字對應它下方那一欄。每個方格都同時屬於一列與一欄，只有當所有列與欄的線索都同時成立時，這盤謎題才算完成。</string>
+    <string name="tutorial_lines_cd">一個五乘五的棋盤。線索為 1 1 的第二列與線索為 3 的第一欄亮起。手指填滿交叉格，接著填完該欄其餘格子，最後填上該列的最後一格。</string>
+    <string name="tutorial_lines_caption_1">左側數字提示該列，上方數字提示該欄。</string>
+    <string name="tutorial_lines_caption_2">每個方格都兼屬一列與一欄，兩邊都得吻合。</string>
+    <string name="tutorial_lines_caption_3">欄線索為 3：三個相連的填滿方格。</string>
+    <string name="tutorial_lines_caption_4">列與欄都完成了。完成的棋盤會同時符合所有線索！</string>
+
+    <string name="tutorial_read_title">判讀數字</string>
+    <string name="tutorial_read_body">每個數字代表該列或該欄中一組連續填滿的方格。若有多個數字，就依序代表多組連續方格，相鄰兩組之間至少要隔著一個空格。</string>
+    <string name="tutorial_read_cd">一個五乘五的棋盤。線索為 1 1 1 的中間列填入三個單獨的方格，彼此之間各隔一格空白。</string>
+    <string name="tutorial_read_caption_1">這列的線索是 1 1 1：三個各自獨立的方格。</string>
+    <string name="tutorial_read_caption_2">不同組的連續方格絕不相連：之間至少有一個空格。</string>
+    <string name="tutorial_read_caption_3">三格填滿加上兩個間隔剛好等於五格，完美契合！</string>
+
+    <string name="tutorial_mark_title">填滿與打叉</string>
+    <string name="tutorial_mark_body">把屬於畫作的方格填滿；確定是空白的方格就打叉，例如第一組連塊前面或最後一組連塊後面的格子。</string>
+    <string name="tutorial_mark_tip">拖曳可一次標記整排；再點一下已標記的方格即可清除；雙指縮放可調整畫面大小。</string>
+    <string name="tutorial_mark_cd">手指先填滿最上列的三個方格，再切換至打叉模式，標記兩端的方格。</string>
+    <string name="tutorial_mark_caption_1">將屬於圖案的方格填滿。</string>
+    <string name="tutorial_mark_caption_2">切換成打叉。第一組連塊前與最後一組連塊後的格子都是空的。</string>
+    <string name="tutorial_mark_caption_3">這列線索是 3，剛好填滿了三格。完成！</string>
+
+    <string name="tutorial_logic_title">用邏輯推敲</string>
+    <string name="tutorial_logic_body">不用靠猜。把一組連續方格沿著該列左右滑動，看看有哪些位置一定會被蓋到 — 那些格子就百分之百確定要填。</string>
+    <string name="tutorial_logic_cd">長度為三的連塊在五格的頂列左右滑動。正中間那格兩種擺法都蓋得到，因此確定填滿。</string>
+    <string name="tutorial_logic_caption_1">這列線索是 3。在五格裡面，連續 3 格能擺在哪？</string>
+    <string name="tutorial_logic_caption_2">無論靠左或靠右，正中間那格一定會被蓋到，因此必須填滿。</string>
+
+    <string name="tutorial_hearts_title">留意你的愛心</string>
+    <string name="tutorial_hearts_body">填錯方格會消耗一顆愛心，遊戲也會順手幫你更正。愛心用完時可以補滿並保留現有進度。</string>
+    <string name="tutorial_hearts_cd">手指誤填了一個其實是空白的方格。該格閃紅光，三顆愛心中有一顆變暗，並自動改成叉號。</string>
+    <string name="tutorial_hearts_caption_1">萬一不小心點到了原本是空白的方格會怎樣？</string>
+    <string name="tutorial_hearts_caption_2">哎呀！扣了一顆愛心，遊戲也幫你把那一格改對了。</string>
+    <string name="tutorial_hearts_caption_3">填對不會有任何損失。先想清楚，再下手！</string>
+
+    <string name="tutorial_hint_title">卡關了？向提示求救</string>
+    <string name="tutorial_hint_body">提示會指出一個你能確定無誤的方格並說明原因。每個區塊都附帶幾個提示，還能再額外獲取。</string>
+    <string name="tutorial_hint_tip">把所有方格都處理妥當，畫作的這一區塊就算修復完成囉。</string>
+    <string name="tutorial_hint_cd">提示燈泡亮起，金色圓環圈出一個方格並將其填滿。接著再完成兩格後棋盤大功告成，一道金光掃過整個畫面。</string>
+    <string name="tutorial_hint_caption_1">卡關了嗎？點一下「提示」。</string>
+    <string name="tutorial_hint_caption_2">它會圈出一個確定可填的方格，填上去吧。</string>
+    <string name="tutorial_hint_caption_3">每一格都各就各位，這塊遺跡修復完成！</string>
+    <string name="settings_about">關於</string>
+    <string name="settings_about_relic">關於 Relic</string>
+    <string name="settings_about_relic_body">創作理念、規則與視覺風格</string>
+    <string name="settings_about_body">Relic 以古典風格呈現現代插畫。畫作靈感源自歷史文物，而非歷史文物的直接複製品。</string>
+
+    <!-- About screen -->
+    <string name="about_title">關於</string>
+    <string name="about_tagline">藏在謎題底下的壯麗古代世界。</string>
+    <string name="about_version">版本 %1$s · 組建 %2$d</string>
+    <string name="about_privacy_policy">隱私權政策</string>
+    <string name="about_privacy_policy_body">我們保留哪些資料，又不保留哪些資料</string>
+    <string name="about_terms_of_service">服務條款</string>
+    <string name="about_terms_of_service_body">使用 Relic 的相關規範</string>
+    <string name="about_section_museum">來自博物館</string>
+    <string name="about_museum_empty">完成一場探險，這裡就會釘上一則關於它的真實小知識。</string>
+
+    <!-- About: hero -->
+    <string name="about_hero_cd">一個逐格填滿的小型謎題，最終拼出一個雙耳陶瓶。</string>
+    <string name="about_hero_replay">再挖一次</string>
+    <string name="about_hero_blurb">Relic 中的每幅畫作都始於幾組數字。填滿正確的方格，古老世界便會一塊一塊重現眼前。</string>
+
+    <!-- About: collection -->
+    <string name="about_section_collection">館藏總覽</string>
+    <string name="about_stat_expeditions">探險</string>
+    <string name="about_stat_plots">區塊</string>
+    <string name="about_stat_cultures">古文明</string>
+    <string name="about_dig_progress">已修復 %1$d / %2$d 個區塊</string>
+    <string name="about_dig_recovered_none">第一件文物正等著你讓它重見天日。</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="other">已帶回 %1$d 件文物至博物館</item>
+    </plurals>
+
+    <!-- About: how a dig works -->
+    <string name="about_section_how">挖掘怎麼進行</string>
+    <string name="about_how_numbers_title">判讀數字</string>
+    <string name="about_how_numbers_body">每組線索會依序列出該列或該欄中連續填滿的方格數量，各組之間留有空隙。</string>
+    <string name="about_how_mark_title">填滿與打叉</string>
+    <string name="about_how_mark_body">屬於畫作的方格填滿，不屬於的方格打叉。完成整個區塊，畫作的該部分就修復完成了。</string>
+    <string name="about_how_hearts_title">拼的是細心，不是時間</string>
+    <string name="about_how_hearts_body">每次挖掘有 %1$d 顆愛心。標錯會扣一顆並自動更正。愛心用完了？看一則短廣告就能補滿。</string>
+    <string name="about_how_daily_title">每日挖掘</string>
+    <string name="about_how_daily_body">每天精選一場特別的考古挖掘，各有獨特變化。保持連續天數，每 %2$d 天就能額外獲得 %1$d 枚金幣。</string>
+    <string name="about_how_coins_title">金幣</string>
+    <string name="about_how_coins_body">每修復一個區塊可獲 %1$d 枚金幣，完成整場探險還能再拿 %2$d 枚。用金幣就能提前開啟還沒輪到的探險。</string>
+
+    <!-- About: field notes -->
+    <string name="about_section_notes">田野筆記</string>
+    <string name="about_note_big_title">從大數字下手</string>
+    <string name="about_note_big_body">幾乎佔滿整行或整欄的數字線索，滑動空間極小，往往第一眼就能確定好幾格。</string>
+    <string name="about_note_cross_title">邊推邊打叉</string>
+    <string name="about_note_cross_body">把確定空白的格子打叉記下來，與之交叉的每一行或每一欄都會更容易解開。</string>
+    <string name="about_note_finish_title">完成了就收尾</string>
+    <string name="about_note_finish_body">只要某列或某欄已出現線索要求的所有連塊，就把剩下的格子全打上叉。</string>
+    <string name="about_note_hint_title">卡關了？向提示求救</string>
+    <string name="about_note_hint_body">提示會解釋一步背後的邏輯，讓你學會解題技巧，而不只是拿到答案。</string>
+
+    <!-- About: Daily Dig twists -->
+    <string name="about_section_daily">每日挖掘的特殊規則</string>
+    <string name="about_daily_intro">每天都會帶來一場精挑細選的考古挖掘，各自帶有獨特變化。</string>
+    <string name="about_daily_restoration">上面留有昔日勘查的鉛筆草記，有些對有些錯，請對照數字一一核實每個標記。</string>
+    <string name="about_daily_sealed">厚實的沉積層蓋住了部分區域。解開框起來的那一行或那一欄，下一層覆土就會鬆動揭開。</string>
+    <string name="about_daily_lost">部分線索已風化磨損而顯示問號。只要靠與它交叉的行列，照樣能決定每一格的答案。</string>
+    <string name="about_daily_mirror">這是一件對稱古物：標記任何一格，摺線對面的鏡像方格也會同步標記。</string>
+    <string name="about_daily_corrupted">有一條線索是錯的。請只憑誠實可靠的線索，找出到底是哪一條出了問題。</string>
+
+    <!-- About: worlds -->
+    <string name="about_section_worlds">探索古文明世界</string>
+    <plurals name="about_world_stats">
+        <item quantity="other">%1$d 次探險 \u00B7 已修復 %2$d / %3$d 個區塊</item>
+    </plurals>
+    <string name="about_section_good">貼心小知識</string>
+    <string name="about_good_free_title">免費遊玩</string>
+    <string name="about_good_free_body">Relic 透過廣告支持營運：包含底部橫幅，以及關卡之間偶爾出現的短片廣告。</string>
+    <string name="about_good_adfree_title">無廣告，由你決定</string>
+    <string name="about_good_adfree_body">買斷一次即可永久享有，或觀看廣告每次累積 %1$d 分鐘的靜享時光。無廣告模式下，愛心只需 %2$d 秒、提示只需 %3$d 秒即可補充，每天還會贈送 %4$d 枚免費金幣。我們絕不鎖關或販售謎題。</string>
+    <string name="about_good_comfort_title">依你的步調遊玩</string>
+    <string name="about_good_comfort_body">可選擇淺色、深色或跟隨系統外觀。純色填充模式能在解謎時讓已解開的方格保持純色。音效、觸感與提醒全都可以自由開關。</string>
+    <string name="about_good_saved_title">進度保存於本機</string>
+    <string name="about_good_saved_body">挖到一半隨時都能離開，下次回來接著繼續。你的進度、金幣與設定都會妥善保存。</string>
+    <string name="about_good_pace_title">沒有倒數計時</string>
+    <string name="about_good_pace_body">想思考多久都可以，所有謎題都沒有時間限制。</string>
+
+    <!-- About: footer -->
+    <string name="about_credit">由 Clever Corner 製作</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">新版本可用</string>
+    <string name="update_ribbon_ready">準備就緒，可立即安裝</string>
+    <string name="update_available_title">新的出土發現正等著你</string>
+    <string name="update_available_body">更新下載期間，你仍可以繼續挖掘。</string>
+    <string name="update_downloading_title">正在裝箱打包\u2026</string>
+    <string name="update_downloading_body">已下載 %1$d%%，同時也能繼續挖掘。</string>
+    <string name="update_downloading_body_unknown">下載中，同時也能繼續挖掘。</string>
+    <string name="update_ready_title">更新已經送達</string>
+    <string name="update_ready_body">重新啟動 Relic 即可開箱啟用，你的進度都會完整保留。</string>
+    <string name="update_action_update">更新</string>
+    <string name="update_action_downloading">下載中\u2026</string>
+    <string name="update_action_later">稍後</string>
+    <string name="update_action_restart">重新啟動</string>
+    <string name="update_action_play_later">稍後再玩</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">已修復 %1$d / %2$d 個區塊</string>
+    <string name="cd_dig_bonus">完成本次挖掘可獲得 %1$d 枚金幣的額外獎勵</string>
+    <string name="cd_dig_bonus_earned">挖掘完成，已獲得 %1$d 枚金幣的額外獎勵。</string>
+    <string name="cd_back">返回</string>
+    <string name="cd_settings">設定</string>
+    <string name="cd_cell">第 %1$d 列第 %2$d 欄。列線索 %3$s，欄線索 %4$s</string>
+    <string name="cd_cell_filled">已填滿</string>
+    <string name="cd_cell_crossed">已打叉</string>
+    <string name="cd_cell_unknown">未決定</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">今天無法開啟挖掘紀錄。</string>
+    <string name="daily_retry">再試一次</string>
+    <string name="daily_kind_restoration">修復日</string>
+    <string name="daily_kind_sealed">封存探索</string>
+    <string name="daily_kind_lost">遺失紀錄</string>
+    <string name="daily_kind_mirror">鏡像古物</string>
+    <string name="daily_kind_corrupted">錯記石碑</string>
+    <string name="daily_composition">結構：%1$s</string>
+    <string name="daily_earlier_dig">繼續 %1$s</string>
+    <string name="daily_today_ready">今天的挖掘準備就緒</string>
+    <string name="daily_status_sealed">解開標記的%1$s，讓下一層覆土鬆動。</string>
+    <string name="daily_status_sealed_open">所有覆土都已揭開。</string>
+    <string name="daily_status_twin">%1$s的線索寫著\u201C%2$s\u201D或\u201C%3$s\u201D，只有一個是真的。先從棋盤其他線索推斷，再點擊選擇。</string>
+    <string name="daily_status_seal">印記顯示共有 %1$d 格。把列與欄的數字各自加總：與印記不符的那一邊就藏著假線索。</string>
+    <string name="daily_status_smudged">還剩 %1$d 條暈開的線索，其中一條是假的。點選你認為說謊的那一條。</string>
+    <string name="daily_status_corrupted_found">已找出假線索並完成更正。</string>
+    <string name="daily_flag_title">要檢舉這條線索嗎？</string>
+    <string name="daily_flag_confirm">你確定%1$s的線索是假的嗎？指認錯誤會扣一顆愛心。</string>
+    <string name="daily_flag_keep">先不要</string>
+    <string name="daily_flag_action">就是這條</string>
+    <string name="daily_flag_found">那條%1$s線索果然是假的，真正的線索已恢復。</string>
+    <string name="daily_flag_wrong">%1$s的線索其實是真的。扣一顆愛心，這條線索已確認無誤。</string>
+    <string name="daily_reading_title">哪一組讀數才是真的？</string>
+    <string name="daily_reading_body">%1$s的線索被寫了兩次。選錯會扣一顆愛心，但無論選哪邊，真正的線索都會回到棋盤上。</string>
+    <string name="daily_reading_keep">先不要</string>
+    <string name="daily_reading_found">%1$s的這組讀數為真，另一組是偽造的。</string>
+    <string name="daily_reading_wrong">%1$s的這組讀數是偽造的。扣一顆愛心，真正的線索已恢復。</string>
+    <string name="daily_clue_twin_spoken">%1$s 或 %2$s，只有一個是真的</string>
+    <string name="daily_action_flag_row">將第 %1$d 列的線索標記為假</string>
+    <string name="daily_action_flag_column">將第 %1$d 欄的線索標記為假</string>
+    <string name="daily_clue_mirrored">與其鏡像欄相同</string>
+    <string name="daily_line_row">第 %1$d 列</string>
+    <string name="daily_line_column">第 %1$d 欄</string>
+    <string name="daily_covered_notice">厚實的沉積層。先解開已開啟區域中標記的那一行或那一欄，才能讓它鬆動。</string>
+    <string name="daily_intro_title">今天的挖掘有個特別變化</string>
+    <string name="daily_intro_start">開始挖掘</string>
+    <string name="daily_intro_restoration">鉛筆標記的方格來自舊時勘查，其中有些是錯的，請對照數字逐一檢查。</string>
+    <string name="daily_intro_sealed">沉積層遮住了部分棋盤，解開框起來的那一行或那一欄即可揭開下一層。</string>
+    <string name="daily_intro_lost">風化的線索顯示為\u201C?\u201D。該行沒有提示，請借助與它交叉的行列來推敲。</string>
+    <string name="daily_intro_mirror">標記任何一格時，摺線另一側的鏡像方格也會一起被標記；右側欄線索因此省略。</string>
+    <string name="daily_intro_corrupted_twin">有一條線索寫了兩組數字，只有一組為真。點擊該線索即可選擇。</string>
+    <string name="daily_intro_corrupted_seal">有一條線索是假的。角落的印記寫著正確總格數，把各列與各欄分別加總比對吧。</string>
+    <string name="daily_intro_corrupted_smudged">暈開的線索中有一條是假的，就是會與垂直欄線索互相矛盾的那一條。</string>
+    <string name="daily_help_title">玩法說明</string>
+    <string name="daily_help_got_it">知道了</string>
+    <string name="daily_help_read_title">判讀數字</string>
+    <string name="daily_help_read_1">每個數字都代表該列或該欄中一組連續填滿的方格。</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D代表一格填滿、隔開至少一格空白，再一格填滿。</string>
+    <string name="daily_help_read_3">在五格的列中出現\u201C5\u201D代表整列都要填滿。</string>
+    <string name="daily_help_mark_title">標記方格</string>
+    <string name="daily_help_fill_body">點擊或拖曳屬於畫作的方格來填滿。</string>
+    <string name="daily_help_cross_body">將確定空白的方格打叉。</string>
+    <string name="daily_help_clear">再點一下已標記的方格即可清除。</string>
+    <string name="daily_help_care_title">愛心與提示</string>
+    <string name="daily_help_hearts_title">3 顆愛心</string>
+    <string name="daily_help_hearts_body">標錯會扣一顆愛心，遊戲也會自動幫你修正該格。愛心用完了？看一則廣告即可補滿。</string>
+    <string name="daily_help_hints_title">2 個提示</string>
+    <string name="daily_help_hints_body">提示會解釋一步推理邏輯。提示用完了？看一則廣告就能再拿一個。</string>
+    <string name="daily_help_twist_title">今日特別規則</string>
+    <string name="daily_help_restoration">鉛筆方格（虛線外框）是昔日留下的勘查紀錄，有對也有錯。請對照數字一一確認，決定保留、修改或清除。</string>
+    <string name="daily_help_sealed">厚實沉積層蓋住了部分遺跡。金色虛線框標示出接下來要解的一行或一欄，解完後下一層覆土就會掀開。</string>
+    <string name="daily_help_lost">有些線索已經風化磨損，顯示成\u201C?\u201D。這代表該線索遺失，不等於零。與它交叉的行列線索仍然足以決定每一格。</string>
+    <string name="daily_help_mirror">這件古物左右對稱，右半邊是左半邊的鏡像。標記一格時，虛線摺線對面的方格也會同步標記。右側欄線索與左側相同，因此省略未印。</string>
+    <string name="daily_help_corrupted_twin">有一條線索寫了兩遍，但只有一組讀數是真的。先解開其餘棋盤：只有一組讀數能與其他線索吻合。在做出選擇前，該行上的標記不會扣愛心。點擊線索即可選定讀數。</string>
+    <string name="daily_help_corrupted_seal">有一條線索是假的，角落的印記告訴你真正的填滿總格數。分別加總所有列與所有欄的數字，與印記不相符的那一邊就藏著假線索。點擊線索即可檢舉它。</string>
+    <string name="daily_help_corrupted_smudged">有幾條線索的墨跡暈開了，其中一條是假的，其餘所有線索都完全誠實。在做出決定前，暈開的行列不會扣愛心。點擊你認為說謊的那條暈開線索。</string>
+    <string name="daily_help_mirror_caption">虛線是對稱摺線。只有左側各欄顯示線索，箭頭代表右側對應的相同線索。</string>
+    <string name="daily_help_corrupted_twin_caption">框起來的列讀起來可能是 4 或 3，但只有其中一個能讓交叉各欄成立。</string>
+    <string name="daily_help_corrupted_seal_caption">印記寫著 14 格。各列加起來是 14，但各欄只有 13，可見假線索就在某一欄。</string>
+    <string name="daily_help_corrupted_smudged_caption">框起來的列墨跡暈開了。逐一測試暈開的線索：唯一與其交叉各欄矛盾的就是假線索。</string>
+    <string name="daily_help_cd_mirror">一個四乘五的棋盤，中間由虛線摺線分隔。左側各欄顯示數字線索，右側各欄則以鏡像箭頭代替。</string>
+    <string name="daily_help_cd_corrupted">同一個五乘五棋盤，第四列因線索存疑而被金色框起來。</string>
+    <string name="daily_help_restoration_caption">這列線索為 5，代表每格都必須填滿。鉛筆打叉的那格是錯的，點一下就能更正。</string>
+    <string name="daily_help_sealed_caption">棕色區域被覆土遮蓋。完成框起來的這列，底下的覆蓋就會揭開。</string>
+    <string name="daily_help_lost_caption">有兩欄的線索遺失了，但靠列線索與其他欄的線索就足以推出全貌。</string>
+    <string name="daily_help_cd_basics">一個帶有列與欄數字的五乘五棋盤，已完全填滿。</string>
+    <string name="daily_help_cd_restoration">帶有鉛筆標記的同一棋盤。在線索為 5 的列中出現了一個鉛筆叉號，這是錯誤的標記。</string>
+    <string name="daily_help_cd_sealed">同一棋盤，底部兩列被沉積層覆蓋，第三列則以金色框出。</string>
+    <string name="daily_help_cd_lost">同一棋盤，其中兩欄的線索被換成了問號。</string>
+    <string name="daily_lives_out_body">剛才的標記違反了可見線索，最後一顆愛心也用完了。補滿愛心就能保留目前進度，也可以重新開始這場挖掘。</string>
+    <string name="daily_hints_left">剩餘 %1$d 個</string>
+    <string name="daily_hints_get_more">取得更多</string>
+    <string name="hints_out_title">提示用完了</string>
+    <string name="hints_out_body">提示會說明一步推理邏輯。再拿一個提示，或是靠自己繼續摸索下去吧。</string>
+    <string name="hints_out_watch">看廣告換一個提示</string>
+    <string name="hints_out_free">取得提示</string>
+    <string name="hints_out_note">看完一則短廣告，即可再獲得一個提示。</string>
+    <string name="hints_out_dismiss">繼續挖掘</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">去除廣告</string>
+    <string name="adfree_title_time_up">無廣告時間已結束</string>
+    <string name="adfree_body_time_up">懷念剛剛那份寧靜嗎？只需一次小額購買即可永久免廣告，或看幾則廣告再累積一點靜享時間。</string>
+    <string name="adfree_ad_ready">廣告已就緒 \u00B7 多看幾則，多存時間</string>
+    <string name="adfree_ad_ready_banked">已累積 %1$d 分鐘 \u00B7 繼續觀看可再延長</string>
+    <string name="adfree_ad_ready_progress">第 %1$d / %2$d 則廣告已就緒 \u00B7 看完可再加贈 %3$d 分鐘</string>
+    <string name="adfree_pack_next">觀看第 %1$d / %2$d 則廣告</string>
+    <string name="adfree_pack_minutes">+%1$d 分鐘</string>
+    <string name="adfree_pack_description">觀看 %1$s 即可享 %2$d 分鐘無廣告體驗</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="other">%1$d 則廣告</item>
+    </plurals>
+    <string name="adfree_done">完成</string>
+    <string name="adfree_pass_full">已達 3 小時上限，好好享受無干擾的挖掘時光吧！</string>
+    <string name="refill_skip_wait">跳過等待 \u00B7 %1$d 金幣</string>
+    <string name="refill_coins_short">需要 %1$d 枚金幣（目前擁有 %2$d 枚）</string>
+    <string name="adfree_forever_title">永久無廣告</string>
+    <string name="adfree_forever_tag">一次買斷</string>
+    <string name="adfree_pass_title">限時無廣告</string>
+    <string name="adfree_pass_tag">看廣告免費領</string>
+    <string name="adfree_pass_body">看廣告累積靜享時光，在時間用完前不會出現橫幅或過關影片。</string>
+    <string name="adfree_or">或</string>
+    <string name="adfree_perk_no_ads">移除橫幅廣告與關卡之間的插播影片。</string>
+    <string name="adfree_perk_quick_refills">快速補充：不必看廣告，等待 %1$d 秒即可補充愛心、%2$d 秒即可補充提示，離線也能使用。</string>
+    <string name="adfree_perk_stipend">每天免費領取 %1$d 枚金幣。</string>
+    <string name="adfree_buy">永久無廣告 \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">永久無廣告</string>
+    <string name="adfree_buying">正在開啟商店\u2026</string>
+    <string name="adfree_keep_ads">保留廣告</string>
+    <string name="adfree_unavailable">商店目前無法使用，請稍後再試。</string>
+    <string name="adfree_link">厭倦了廣告嗎？升級無廣告</string>
+    <string name="refill_wait_running">正在準備補充\u2026 %1$d 秒</string>
+    <string name="refill_wait_done">準備完成</string>
+    <string name="coins_stipend_title">贊助者每日金幣</string>
+    <string name="coins_stipend_body">感謝支持無廣告版本。每天都能領取 %1$d 枚金幣。</string>
+    <string name="coins_stipend_claim">領取 %1$d 枚金幣</string>
+    <string name="coins_stipend_claimed">今日已領取，明天再來。</string>
+    <string name="daily_restart">重新開挖</string>
+    <string name="daily_restart_title">要重新開始這場挖掘嗎？</string>
+    <string name="daily_restart_confirm">這場挖掘中所有已畫上的標記都會清除，愛心也會恢復至滿格。</string>
+    <string name="daily_restart_keep">繼續挖掘</string>
+    <string name="daily_save_failed">暫時無法儲存你剛才的操作。</string>
+    <string name="daily_save_retry">重試儲存</string>
+    <string name="daily_unreadable">無法讀取這場挖掘的存檔進度。你的其他紀錄都完好無損。</string>
+    <string name="daily_unreadable_reset">重新開始這場挖掘</string>
+    <string name="daily_recording">正在登錄這項發現\u2026</string>
+    <string name="daily_recorded">已記進你的挖掘日曆</string>
+    <string name="daily_hints_used">已使用提示：%1$d 次</string>
+    <string name="daily_calendar">挖掘日曆</string>
+    <string name="daily_calendar_button">日曆</string>
+    <string name="daily_calendar_empty">完成一場挖掘，那一天的格子就會亮起來。</string>
+    <string name="daily_calendar_pick">點擊金色日期即可查看當天的挖掘。</string>
+    <string name="daily_calendar_previous">上個月</string>
+    <string name="daily_calendar_next">下個月</string>
+    <string name="daily_calendar_day_done">%1$s，已完成挖掘</string>
+    <string name="daily_calendar_day_started">%1$s，已開始但尚未完成挖掘</string>
+    <string name="daily_calendar_legend_done">已完成</string>
+    <string name="daily_calendar_legend_started">進行中</string>
+    <string name="daily_calendar_legend_today">今天</string>
+    <string name="daily_streak_current">目前連續</string>
+    <string name="daily_streak_best">最佳紀錄</string>
+    <string name="daily_streak_total">完成總數</string>
+    <string name="daily_dig_done">完成</string>
+    <string name="daily_celebration_kicker">考古新發現</string>
+    <string name="daily_hint_nothing">依目前的標記，暫時找不出單一行或單一欄就能確定的步驟。如果卡住了，可能是先前某一格標錯囉。</string>
+    <string name="daily_clue_missing">遺失</string>
+    <string name="daily_cell_pencilled">%1$s，舊勘查鉛筆標記</string>
+    <string name="daily_cell_covered">被沉積層覆蓋</string>
+    <string name="daily_action_fill">填滿</string>
+    <string name="daily_action_cross">打叉</string>
+    <string name="daily_action_clear">清除</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">無法讀取你的挖掘進度</string>
+    <string name="save_recovery_restored_body">你的存檔已損壞，因此我們還原了最近一次保留的備份。你可能需要重做最後幾分鐘的挖掘，敬請見諒。</string>
+    <string name="save_recovery_reset_body">你的存檔已損壞且無法修復，因此本次挖掘將重新開始。你曾購買的項目仍歸你所有並會自動恢復，敬請見諒。</string>
+    <string name="save_recovery_acknowledge">繼續前進</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">看廣告多領 +%1$d 金幣</string>
+    <string name="celebration_bonus_ad_thanks">已額外獲得 +%1$d 金幣，感謝支持！</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">隱私偏好設定</string>
+    <string name="settings_privacy_choices_body">變更你對廣告與資料使用的同意選項</string>
+</resources>

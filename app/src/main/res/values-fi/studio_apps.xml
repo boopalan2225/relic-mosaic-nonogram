@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Muut luomuksemme</string>
+    <string name="studio_apps_open_description">Avaa %1$s Google Playssa.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Napauta &amp; ratkaise</string>
+    <string name="studio_arrow_escape_pitch">Napauta nuolta, ja se lentää pois pelilaudalta. Suoria ruudukoita tai virtaavia kaaria, yksi tyydyttävä pako kerrallaan.</string>
+
+</resources>

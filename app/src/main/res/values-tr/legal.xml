@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Son güncelleme: 23 Kasım 2026</string>
+    <string name="legal_footer">Küçük yazıları okuduğun için teşekkürler. Neredeyse kimse okumaz. Şimdi git ve bir şeyler kazıp çıkar.</string>
+
+    <!-- ===================================================================== -->
+    <!-- GİZLİLİK POLİTİKASI                                                   -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Kısa özet</string>
+    <string name="privacy_short_body">Relic bir bulmaca oyunudur, veri süpürgesi değil.\n\nİlerlemen telefonunda kalır. Hesap yok, kayıt yok; adını, e-posta adresini, telefon numaranı, kişilerini, fotoğraflarını, kameranı, mikrofonunu ya da konumunu asla istemeyiz.\n\nReklam göstermek, çökmeleri yakalamak ve hangi bulmacaların fazla zor olduğunu anlamak için Google hizmetlerini kullanıyoruz. Ayrıntılar aşağıda, arkeoloji diplomasına gerek yok.</string>
+
+    <string name="privacy_who_title">Biz kimiz</string>
+    <string name="privacy_who_body">Relic, Clever Corner (\"biz\") tarafından yapılmıştır. Bu politika yalnızca Android için Relic uygulamasını kapsar, başka bir şeyi değil.\n\nMetinde \"sen\" dendiğinde telefonu tutan ve fırçayı sallayan kişi kastedilir.</string>
+
+    <string name="privacy_device_title">Telefonunda kalanlar</string>
+    <string name="privacy_device_body">Relic, uygulamanın özel depolama alanında bir kayıt dosyası tutar. Bu dosyada şunlar bulunur:\n\n\u2022 Hangi parselleri onardığın ve hangi keşiflerin kilidini açtığın\n\u2022 Jetonların, kalplerin ve ipuçların\n\u2022 Günlük Kazı serin ve takvimin\n\u2022 Reklamsız durumun ve varsa kalan reklamsız süren\n\u2022 Görünüm ve hatırlatıcılar gibi ayarların\n\u2022 En son ne zaman oynadığın (böylece hatırlatıcılar ne zaman sessiz kalacağını bilir)\n\u2022 Bildirimler veya değerlendirme hakkında sana daha önce sorulup sorulmadığı\n\nBu dosya bize gönderilmez. Onu asla görmeyiz.\n\nCihazında Android yedeklemesi açıksa, yeni bir telefonda kaldığın yerden devam edebilmen için Android bu dosyayı Google hesabına kopyalayabilir. Bu kopya Google tarafından kendi koşulları kapsamında işlenir.</string>
+
+    <string name="privacy_collect_title">Kullanım ve çökme raporları</string>
+    <string name="privacy_collect_body">Relic\'in nasıl oynandığını anlamak ve bozulduğunda düzeltmek için Google Firebase kullanıyoruz.\n\nFirebase Analytics şu gibi anonim olayları kaydeder:\n\n\u2022 Hangi ekranların açıldığı\n\u2022 Başlanan ve bitirilen bulmacalar, ne kadar sürdükleri, yapılan hatalar ve kullanılan kalpler ile ipuçları\n\u2022 Kazanılan ve harcanan jetonlar\n\u2022 Bir reklamın gösterilip gösterilmediği veya izlenip izlenmediği\n\u2022 Seçtiğin ayarlar (tema, reklamların açık/kapalı olması ve reklamsız sürüme sahip olup olmadığın gibi)\n\nFirebase Crashlytics, uygulama çöktüğünde bir çökme raporu kaydeder: uygulamanın o sırada ne yaptığı, cihaz modelin, Android sürümün ve uygulama sürümün.\n\nBu raporlar, Firebase\'in cihazındaki uygulama için oluşturduğu rastgele bir kimliğe bağlanır; asla adına veya e-postana bağlanmaz. Bunları hataları düzeltmek ve bulmacaları daha adil hâle getirmek için kullanırız.\n\nRelic\'in uygulama içinde analizleri kapatan bir anahtarı yoktur. Katılmak istemiyorsan bunun yolu uygulamayı kaldırmaktır.</string>
+
+    <string name="privacy_ads_title">Reklamlar</string>
+    <string name="privacy_ads_body">Relic reklamlar sayesinde ücretsizdir. Harita ve bulmaca ekranlarındaki banner için, seviyeler arasındaki videolar için ve ödül karşılığında isteğe bağlı izleyebileceğin videolar için Google AdMob kullanıyoruz.\n\nAdMob, reklam sunmak ve ölçüm yapmak amacıyla cihazının reklam kimliğini, IP adresini (ve bunun işaret ettiği yaklaşık konumu), cihaz ve Android bilgilerini ve reklamlarla nasıl etkileşim kurduğunu toplayabilir. Sen sınırlandırmadıkça reklamlar kişiselleştirilebilir. Bu verileri biz kontrol etmeyiz ve almayız. Google\'ın politikaları bunu açıklar.\n\nReklamsız moddayken Relic hiç reklam göstermez.\n\nKontrolü eline almak için Android Ayarlar\'ı aç, ardından Google, sonra Reklamlar bölümüne git. Orada reklam kimliğini sıfırlayabilir veya kişiselleştirilmiş reklamları kapatabilirsin.</string>
+
+    <string name="privacy_google_title">Google Play hizmetleri</string>
+    <string name="privacy_google_body">Birkaç Google Play özelliği doğrudan oyuna entegredir. Bunları Google çalıştırır ve topladıkları veriler Google\'ın gizlilik politikasına tabidir.\n\n\u2022 Play Games: giriş yapmak isteğe bağlıdır ve yalnızca sen seçersen gerçekleşir. Google önce kendi onay ekranını gösterir.\n\u2022 Play Billing: tek seferlik reklamsız satın alım Google Play üzerinden yapılır. Ödeme bilgilerin Google\'a gider. Kart numaranı asla görmeyiz.\n\u2022 Play Uygulama İçi İnceleme ve Güncelleme: Google, puan istemek veya yeni bir sürüm sunmak için kendi ekranlarını gösterir.</string>
+
+    <string name="privacy_reminders_title">Hatırlatıcılar</string>
+    <string name="privacy_reminders_body">Kazı hatırlatıcıları, telefonunun kendi kendine oluşturduğu bildirimlerdir. Arkalarında hiçbir sunucu veya anlık bildirim hizmeti yoktur ve bir hatırlatıcı üretmek için seninle ilgili hiçbir bilgi hiçbir yere gönderilmez.\n\nRelic telefonunda sessiz bir alarm kurar; zamanı geldiğinde uygulama kayıt dosyanı kontrol eder ve bir hatırlatıcı göndermeye değip değmeyeceğine karar verir. Günde en fazla bir tane görünür ve geri dönmezsen tamamen dururlar.\n\nAndroid 13 ve üzeri sürümlerde Relic bir kez izin ister. Ayarlar\'daki Kazı hatırlatıcıları anahtarından veya Android\'in bildirim ayarlarından hatırlatıcıları istediğin zaman kapatabilirsin.</string>
+
+    <string name="privacy_creations_title">Diğer yapımlarımız</string>
+    <string name="privacy_creations_body">Ayarlar bölümünde diğer uygulamalarımız listelenir. Bu listenin uygulama güncellemesi gerekmeden taze kalabilmesi için Relic, uygulamayı açtığında listeyi Firebase Remote Config\'den ister. Bu sıradan bir internet isteğidir: Google IP adresini, yukarıda açıklanan rastgele Firebase kimliğini ve temel cihaz bilgilerini alır. Nasıl oynadığına dair hiçbir bilgi bununla birlikte gönderilmez.\n\nSimgeler bu listedeki bir web adresinden indirilir; dolayısıyla onları barındıran sunucu da herhangi bir web sitesinin gördüğü gibi IP adresini görür. Bir uygulamaya dokunmak o uygulamanın Google Play sayfasını açar. Orada ne yaptığını görmeyiz.</string>
+
+    <string name="privacy_permissions_title">Relic\'in istediği izinler</string>
+    <string name="privacy_permissions_body">\u2022 İnternet ve ağ durumu: reklamları yüklemek, yukarıdaki raporları göndermek ve bağlantı kesintisini başarısız bir istekten ayırt etmek için\n\u2022 Bildirimler: yalnızca izin verirsen kazı hatırlatıcıları için\n\u2022 Başlangıçta çalıştır: bekleyen tek hatırlatıcının telefon yeniden başlatıldığında da korunması için\n\u2022 Titreşim: parmağının altındaki hafif tık ve tamamlanan bir satırın vuruşu için\n\nListenin tamamı bu kadardır. Konum yok, kişiler yok, depolama yok, kamera yok, mikrofon yok.</string>
+
+    <string name="privacy_never_title">Yapmadıklarımız</string>
+    <string name="privacy_never_body">\u2022 Kişisel bilgilerini satmayız\n\u2022 Adını, e-posta adresini, ev adresini veya telefon numaranı toplamayız\n\u2022 Konumunu takip etmeyiz\n\u2022 Kişilerini, fotoğraflarını veya dosyalarını okumayız\n\u2022 Oyun verilerini saklayan kendi sunucularımızı çalıştırmayız\n\nTek istisnalar, yukarıda açıklanan ve kendi verilerini kendi politikaları kapsamında işleyen Google hizmetleridir.</string>
+
+    <string name="privacy_keep_title">Veriler ne kadar süre saklanır</string>
+    <string name="privacy_keep_body">Kayıt dosyan, sen uygulama verilerini temizleyene veya Relic\'i kaldırana kadar telefonunda kalır. Sonrasında silinir ve bizde hiç kopyası olmadığı için onu geri getiremeyiz.\n\nAnaliz, çökme raporları ve reklam verileri Google tarafından kendi saklama ayarları kapsamında sınırlı bir süre boyunca tutulur.</string>
+
+    <string name="privacy_rights_title">Seçimlerin ve hakların</string>
+    <string name="privacy_rights_body">Kontrol tamamen sende:\n\n\u2022 Bildirimler: Kazı hatırlatıcılarını istediğin zaman kapat\n\u2022 Reklamlar: Android Ayarlar\'da reklam kimliğini sıfırla veya kişiselleştirmeyi sınırla\n\u2022 Play Games: giriş yapma veya Play Games uygulamasından çıkış yap\n\u2022 Kaydın: uygulama verilerini temizle veya uygulamayı kaldır\n\nYaşadığın yere bağlı olarak (örneğin GDPR, UK GDPR veya Kaliforniya\'daki CCPA kapsamında) hangi verileri tuttuğumuzu sorma, bunları düzeltme veya sildirme, kullanımına itiraz etme ya da yanında götürme hakkına sahip olabilirsin. Adına bağlı bir profil tutmadığımız için genellikle bakılacak bir veri yoktur; ancak sorarsan makul ölçüde elimizden gelen her şeyi yaparız.</string>
+
+    <string name="privacy_children_title">Genç kazıcılar</string>
+    <string name="privacy_children_body">Relic genel bir kitle için yapılmıştır. 13 yaşın altındaki veya yasaların bu sınırı belirlediği yerlerde 16 yaşın altındaki çocuklar için tasarlanmamıştır ve onlardan bilerek kişisel bilgi toplamayız.\n\nBir çocuğun bizimle kişisel bilgi paylaştığını düşünüyorsan bize bildir, hemen çözelim.</string>
+
+    <string name="privacy_security_title">Her şeyi güvende tutmak</string>
+    <string name="privacy_security_body">Kayıt dosyan, Android\'in diğer uygulamalardan yalıttığı özel uygulama depolama alanında durur. Google hizmetlerine giden veriler, aktarım sırasındaki şifreleme de dahil olmak üzere Google tarafından korunur. Hiçbir sistem kusursuz biçimde güvenli değildir; aksini vaat edersek dürüst olmamış oluruz.</string>
+
+    <string name="privacy_world_title">Dünya genelinde</string>
+    <string name="privacy_world_body">Google, yukarıda açıklanan verileri Amerika Birleşik Devletleri dahil olmak üzere senin ülkenden farklı ülkelerde, bu aktarımlar için uyguladığı güvencelerle işleyebilir.</string>
+
+    <string name="privacy_changes_title">Bu politikadaki değişiklikler</string>
+    <string name="privacy_changes_body">Relic yeni bir veri toplamaya başlarsa önce bu sayfayı ve tarihini güncelleriz. Değişiklik önemliyse bunu güncelleme notlarında belirtiriz.</string>
+
+    <string name="privacy_contact_title">Sorular</string>
+    <string name="privacy_contact_body">Aklına takılanları sorabilirsin. Geliştirici iletişim bilgileri Relic\'in Google Play sayfasındadır. Açmak için Ayarlar\'da Relic\'i Değerlendir seçeneğine dokun.</string>
+
+    <!-- ===================================================================== -->
+    <!-- HİZMET ŞARTLARI                                                       -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Kısa özet</string>
+    <string name="terms_short_body">Relic bir oyundur ve oyunlar eğlenceli olmalıdır.\n\nKendi keyfin için oyna, dürüst ol, oyunu bozma, reklamları veya satın alımı atlatmaya çalışma ve jetonların hayalî olduğunu unutma. Relic\'i yükleyerek veya oynayarak bu şartları kabul etmiş olursun. Kabul etmiyorsan sorun değil. Sadece uygulamayı kaldır.</string>
+
+    <string name="terms_what_title">Relic nedir</string>
+    <string name="terms_what_body">Relic, Clever Corner (\"biz\") tarafından geliştirilen bir nonogram bulmaca oyunudur. Sayı ipuçlu ızgaraları çözersin ve onardığın her parsel gizli bir mozaiğin bir parçasını ortaya çıkarır.\n\nBu şartlar Android için Relic uygulamasını kapsar. Ayrıca bizim şartlarımızın üzerinde yer alan Google Play şartlarına da tabi olmaya devam edersin.</string>
+
+    <string name="terms_license_title">Lisansın</string>
+    <string name="terms_license_body">Sana Relic\'i kendi cihazlarına yüklemen ve ticari amaçlarla değil, kendi keyfin için oynaman adına kişisel, münhasır olmayan, devredilemez ve geri alınabilir bir lisans veriyoruz.\n\nUygulama satılmaz, lisanslanır. Onu oynama hakkını elde edersin, mülkiyetini değil.\n\nRelic\'i kullanmak için yaşadığın yerde bu şartları kabul edebilecek yaşta olmalısın veya senin adına kabul eden bir ebeveyne ya da vasiye sahip olmalısın ve Google Play\'in kendi yaş kurallarına uymalısın.</string>
+
+    <string name="terms_rules_title">Kazı alanı kuralları</string>
+    <string name="terms_rules_body">Lütfen şunları yapma:\n\n\u2022 Yasaların izin verdiği durumlar dışında uygulamaya tersine mühendislik uygulama, kaynak koduna dönüştürme veya kopyalama\n\u2022 Kayıt dosyanı, jetonlarını, kalplerini, ipuçlarını veya reklamsız durumunu kurcalama ya da sahte satın alım yapma\n\u2022 Herhangi bir hileyle reklamları veya satın alımı atlatma\n\u2022 Ödül toplamak için bot veya otomasyon kullanma\n\u2022 Uygulamayı, bulmacalarını veya çizimlerini kopyalama, yeniden satma ya da yeniden yayımlama\n\u2022 Relic\'i hukuka aykırı herhangi bir amaçla kullanma\n\nBu tek oyunculu bir oyundur, dolayısıyla kendi bulmacanda hile yapmak çoğunlukla kendini kandırmaktır. Çizgiyi çektiğimiz yer, oyunun etrafındaki sistemleri aldatmaya çalışmaktır.</string>
+
+    <string name="terms_coins_title">Jetonlar, kalpler ve ipuçları</string>
+    <string name="terms_coins_body">Jetonlar, kalpler ve ipuçları sanal oyun öğeleridir. Bunları oynayarak kazanırsın ve Relic içinde harcarsın.\n\nNakit değerleri yoktur, senin mülkün değildirler ve satılamaz, takas edilemez, devredilemez veya iade edilemezler. Oyunu dengede tutmak için güncellemelerde fiyatları, ödülleri ve limitleri ayarlayabiliriz.</string>
+
+    <string name="terms_ads_title">Reklamlar ve reklamsız deneyim</string>
+    <string name="terms_ads_body">Relic oynaması ücretsiz bir oyundur ve reklamlarla finanse edilir. Bazı videolar isteğe bağlıdır ve sonuna kadar izlersen ödül verir.\n\nOrtamı sakinleştirmenin iki yolu vardır:\n\n\u2022 Uygulamada gösterilen limite kadar reklamsız süre biriktirmek için reklam izlemek\n\u2022 Kalıcı olarak reklamsız oynamak için tek seferlik satın alım yapmak\n\nSatın alım işlemi Google Play tarafından gerçekleştirilir. Fiyat, satın almadan önce kendi para biriminde gösterilir; bu bir abonelik değildir ve Google hesabına bağlıdır. İadeler Google Play\'in iade politikasına tabidir. Reklamsız mod reklam görme sıklığını ve öğelerin yenilenme hızını değiştirir. Bulmacaların kendisini asla değiştirmez.</string>
+
+    <string name="terms_progress_title">İlerlemen</string>
+    <string name="terms_progress_body">İlerlemen cihazına kaydedilir. Hesap sistemi yoktur; bu nedenle cihaz yedeklemesi olmadan uygulama verilerini temizlersen veya uygulamayı kaldırırsan ilerlemeni geri yükleyemeyiz.\n\nBir güncellemede ilerlemeyi asla silmemek için elimizden geleni yaparız ve böyle bir zorunluluk doğarsa sana haber veririz.</string>
+
+    <string name="terms_art_title">Sanat eserleri ve diğer her şey</string>
+    <string name="terms_art_body">Relic\'in kodu, bulmacaları, metinleri, tasarımı ve çizimleri Clever Corner\'a veya bunları bize lisanslayan kişilere aittir. Relic\'i kullanmak sana bunlar üzerinde herhangi bir hak kazandırmaz.\n\nMozaikler, antik ve tarihî kültürlerin sanatından esinlenmiştir. Bunlar belirli bir müze eserinin birebir kopyası değil, kendi yorumlarımızdır ve Relic herhangi bir müzeyle bağlantılı değildir ya da bir müze tarafından onaylanmamıştır. Tasvir ettiğimiz her kültüre saygıyla yaklaşmayı amaçlarız.\n\nGoogle, Google Play ve Android, Google LLC\'nin ticari markalarıdır.</string>
+
+    <string name="terms_third_title">Başkalarının hizmetleri</string>
+    <string name="terms_third_body">Relic; AdMob, Google Play, Play Games ve Firebase gibi Google hizmetleriyle birlikte çalışır. Bunların kendi şartları ve gizlilik politikaları vardır ve nasıl davrandıklarından biz sorumlu değiliz.</string>
+
+    <string name="terms_notify_title">Hatırlatıcılar</string>
+    <string name="terms_notify_body">Kazı hatırlatıcıları isteğe bağlıdır ve her zaman senin kontrolündedir. İstersen izin ver, istersen verme; Relic içinden veya Android ayarlarından istediğin zaman kapatabilirsin. Nasıl çalıştıklarını Gizlilik Politikamız açıklar.</string>
+
+    <string name="terms_updates_title">Güncellemeler ve erişilebilirlik</string>
+    <string name="terms_updates_body">Relic\'i güncelleyebilir, özellik ekleyip çıkarabilir, eski sürümleri kullanımdan kaldırabilir veya bir gün oyunu sunmayı durdurabiliriz. Relic büyük ölçüde çevrimdışı oynanabilir; ancak reklamlar, satın alım ve Play hizmetleri bağlantı gerektirir.\n\nBüyük değişiklikleri makul bir süre önceden bildirmeye çalışırız, ancak Relic\'in her zaman erişilebilir olacağının sözünü veremeyiz.</string>
+
+    <string name="terms_comfort_title">Rahatına bakarak oyna</string>
+    <string name="terms_comfort_body">Mola ver, gözlerini dinlendir ve başparmaklarını esnet. Relic; uykunun, suyun veya gerçek bir arkeoloji diplomasının yerini tutmaz. Lütfen araba kullanmak, karşıdan karşıya geçmek veya değerli bir şeyin yakınında mala sallamak gibi tüm dikkatini gerektiren bir iş yaparken oynama.</string>
+
+    <string name="terms_warranty_title">Garanti verilmemesi</string>
+    <string name="terms_warranty_body">Relic\'i iyi hâle getirmek için çok çalışıyoruz, ancak oyun \"olduğu gibi\" ve \"mevcut olduğu şekilde\" sunulmaktadır. Hatasız olacağına, her zaman kesintisiz çalışacağına veya her cihaza uyacağına dair söz vermiyoruz.\n\nBuradaki hiçbir şey, yasaların vazgeçemeyeceğini söylediği tüketici haklarını ortadan kaldırmaz.</string>
+
+    <string name="terms_liability_title">Sorumluluğumuzun sınırları</string>
+    <string name="terms_liability_body">Yasaların izin verdiği ölçüde, dolaylı veya arızi zararlardan ya da ilerleme, veri veya sanal öğe kaybından sorumlu değiliz. Relic ile bağlantılı herhangi bir konuda sana karşı toplam sorumluluğumuz, talepten önceki 12 ay içinde bunun için bize ödediğin tutarla sınırlıdır.\n\nBu şartlardaki hiçbir şey; dolandırıcılık veya ihmal sonucu meydana gelen ölüm ya da kişisel yaralanma sorumluluğu gibi yasalarca sınırlandırılamayan sorumlulukları sınırlamaz.</string>
+
+    <string name="terms_ending_title">İşlerin sonlandırılması</string>
+    <string name="terms_ending_body">Relic\'i kaldırarak istediğin zaman durabilirsin. Bu şartları veya yasaları ihlal edersen erişimini askıya alabilir ya da sonlandırabiliriz. Bu şartlarda makul olarak bunun sonrasında da geçerli kalması gereken hükümler (sanat eserleri üzerindeki haklarımız ve sorumluluğumuzun sınırları gibi) geçerliliğini korur.</string>
+
+    <string name="terms_changes_title">Bu şartlardaki değişiklikler</string>
+    <string name="terms_changes_body">Bu şartları güncelleyebiliriz ve bunu yaptığımızda en üstteki tarih değişir. Bir güncellemeden sonra oynamaya devam edersen yeni sürümü kabul etmiş olursun. Değişiklik önemliyse bunu güncelleme notlarında belirtiriz.</string>
+
+    <string name="terms_law_title">Hangi yasalar geçerlidir</string>
+    <string name="terms_law_body">Bu şartlar Clever Corner\'ın kurulu olduğu ülkenin yasalarına tabidir ve uyuşmazlıklar oradaki mahkemelere gider. Bu durum, yaşadığın yerdeki tüketici yasaları kapsamında sahip olduğun hiçbir korumayı ortadan kaldırmaz.</string>
+
+    <string name="terms_contact_title">Sorular</string>
+    <string name="terms_contact_body">Geliştirici iletişim bilgileri Relic\'in Google Play sayfasındadır. Açmak için Ayarlar\'da Relic\'i Değerlendir seçeneğine dokun.</string>
+
+</resources>

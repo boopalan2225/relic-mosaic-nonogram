@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d expedíció</item>
+        <item quantity="other">%1$d expedíció</item>
+    </plurals>
+
+    <string name="nav_museum">Múzeum</string>
+    <string name="nav_daily_dig">Napi ásatás</string>
+
+    <string name="categories_title">Válassz expedíciót</string>
+    <string name="categories_subtitle">Minden expedíció egy nagy műalkotást tár fel egymáshoz kapcsolódó feladványokon keresztül.</string>
+    <string name="expedition_locked">Zárolva</string>
+
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d érme</item>
+        <item quantity="other">%1$d érme</item>
+    </plurals>
+    <string name="coins_earned">+%1$d érme</string>
+    <string name="unlock_title">Megnyitod ezt az ásatást előre?</string>
+    <string name="unlock_free_path">Teljesítsd ezt az expedíciót: %1$s, és ez ingyen megnyílik.</string>
+    <string name="unlock_free_path_unknown">Teljesítsd az előző expedíciót, és ez ingyen megnyílik.</string>
+    <string name="unlock_price_label">Ár</string>
+    <string name="unlock_purse_label">Egyenleged</string>
+    <string name="unlock_confirm">Feloldás: %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Hiányzik még %1$d érme. Állíts helyre még néhány részletet.</item>
+        <item quantity="other">Hiányzik még %1$d érme. Állíts helyre még néhány részletet.</item>
+    </plurals>
+    <string name="unlock_earn_more">Szerezz több érmét</string>
+    <string name="unlock_dismiss">Még nem</string>
+    <string name="expedition_price_tag">Feloldás: %1$d</string>
+    <string name="cd_open_wallet">Pénztárca megnyitása</string>
+    <string name="settings_wallet_body">Egyenleg, összesített adatok és érmeszerzési lehetőségek.</string>
+
+    <string name="daily_bonus_earned">+%1$d napi ásatási bónusz</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d napi ásatási bónusz — %2$d napos sorozat!</string>
+
+    <string name="coins_title">Pénztárca</string>
+    <string name="coins_balance_label">Most elkölthető</string>
+    <string name="coins_lifetime_earned_label">Összesen szerzett</string>
+    <string name="coins_lifetime_spent_label">Összesen elköltött</string>
+    <string name="coins_activity_title">Legutóbbi mozgások</string>
+    <string name="coins_activity_empty">Még nincs itt semmi — állíts helyre egy részletet a napló elindításához.</string>
+    <string name="coins_source_PLOT_RESTORED">Részlet helyreállítva</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Expedíció befejezve</string>
+    <string name="coins_source_WELCOME_BONUS">Üdvözlő bónusz</string>
+    <string name="coins_source_DAILY_PUZZLE">Napi kiemelt ásatás</string>
+    <string name="coins_source_STREAK_MILESTONE">Sorozat mérföldkő</string>
+    <string name="coins_source_REFERRAL">Meghívó beváltva</string>
+    <string name="coins_source_REWARDED_AD">Megtekintett hirdetés</string>
+    <string name="coins_source_PATRON_STIPEND">Támogatói napi érmék</string>
+    <string name="coins_source_HINT_REFILL">Tipp vásárlása</string>
+    <string name="coins_source_HEARTS_REFILL">Szívek újratöltése</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Expedíció feloldva</string>
+    <string name="coins_source_DEBUG_GRANT">Fejlesztői jóváírás</string>
+
+    <string name="coins_earn_title">Érmeszerzési lehetőségek</string>
+
+    <string name="coins_ad_title">Nézz meg egy jutalomhirdetést</string>
+    <string name="coins_ad_body">%1$d érme jár egy végignézett hirdetésért.</string>
+    <string name="coins_ad_remaining">Mára még %1$d / %2$d maradt</string>
+    <string name="coins_ad_exhausted">A mai hirdetéses érméket már begyűjtötted. Holnap újra lesz.</string>
+    <string name="coins_ad_watch">Megnézem</string>
+    <string name="ad_try_again">Próbáld újra</string>
+    <string name="ad_status_preparing">Hirdetés előkészítése\u2026</string>
+    <string name="ad_status_playing">Hirdetés lejátszása\u2026</string>
+    <string name="ad_status_offline">Nincs internetkapcsolat. Csatlakozz a hálózathoz a hirdetés megtekintéséhez.</string>
+    <string name="ad_status_no_fill">Jelenleg nincs elérhető hirdetés. Próbáld meg egy pillanat múlva.</string>
+    <string name="ad_status_unreachable">Nem érhető el a hirdetési szolgáltatás. Ellenőrizd a kapcsolatot.</string>
+
+    <string name="coins_daily_title">A nap kiemelt ásatása</string>
+    <string name="coins_daily_body_available">Fejts meg ma egy parcellát ebben az expedícióban: %1$s — a szokásos jutalmon felül bónusz is jár.</string>
+    <string name="coins_daily_body_claimed">Mára begyűjtve. Holnap új parcella kerül sorra.</string>
+    <string name="coins_daily_body_none">Jelenleg nincs mit kiemelni — minden elérhető parcellát már helyreállítottál.</string>
+    <string name="coins_daily_streak">%1$d napos sorozat</string>
+    <string name="coins_daily_go_dig">Irány ásni</string>
+
+    <string name="coins_referral_title">Hívj meg egy barátot</string>
+    <string name="coins_referral_your_code">A te kódod</string>
+    <string name="coins_referral_share">Kód megosztása</string>
+    <string name="coins_referral_redeem_label">Van kódod egy barátodtól?</string>
+    <string name="coins_referral_redeem_hint">Írd be a kódját</string>
+    <string name="coins_referral_redeem_action">Beváltás</string>
+    <string name="coins_referral_redeemed">Már beváltva — telepítésenként egyszer használható.</string>
+    <string name="coins_referral_success">+%1$d érme. Üdv a csapatban!</string>
+    <string name="coins_referral_self">Ez a saját kódod.</string>
+    <string name="coins_referral_already">Már beváltottál egy kódot.</string>
+    <string name="coins_referral_invalid">Előbb írj be egy kódot.</string>
+    <string name="coins_referral_honesty_note">Készülékről készülékre osztva, szerveres ellenőrzés nélkül — ez az alkalmazás nem kezel fiókokat.</string>
+    <string name="coins_share_text">Ássunk elő együtt ősi műalkotásokat a Relicben! Használd a kódomat (%1$s) érmebónuszért.</string>
+
+    <string name="home_current_expedition">Aktuális expedíció</string>
+    <string name="home_plots_progress">%1$d / %2$d parcella</string>
+    <string name="home_start_expedition">Expedíció indítása</string>
+    <string name="home_continue_expedition">Expedíció folytatása</string>
+    <string name="home_view_in_museum">Megtekintés a múzeumban</string>
+    <string name="home_daily_dig_tagline">Minden nap új feladvány</string>
+    <string name="home_museum_tagline">Fedezd fel az összes expedíciót</string>
+    <string name="home_empty">Még nincs telepített expedíció.</string>
+
+    <string name="collection_overall">%1$d / %2$d részlet helyreállítva</string>
+    <string name="museum_title">Múzeum</string>
+    <string name="museum_empty">Még nincs telepített expedíció.</string>
+    <string name="museum_lore">Tudtad?</string>
+    <string name="museum_exhibit_position">%1$d / %2$d</string>
+    <string name="museum_exhibit_close">Galéria bezárása</string>
+    <string name="museum_coming_soon_title">Hamarosan új expedíciók érkeznek</string>
+    <string name="museum_coming_soon_body">Új ásatásokat tárunk fel éppen. Nézz vissza később, még sok minden vár helyreállításra.</string>
+
+    <string name="daily_dig_title">Napi ásatás</string>
+
+    <string name="archive_title">Terepnapló</string>
+    <string name="archive_empty">Még nincsenek terepjegyzetek. Indíts el egy expedíciót a feljegyzések megkezdéséhez.</string>
+
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d parcella</string>
+    <string name="map_plots_cleared">Feltárt parcellák</string>
+    <string name="map_start_digging">Ásás indítása</string>
+    <string name="map_continue_digging">Ásás folytatása</string>
+    <string name="map_expedition_complete">Expedíció teljesítve</string>
+    <string name="cd_more_expeditions">További feltárható expedíciók</string>
+    <string name="cd_locked_expedition">%1$s, zárolva. Megnyitja a Múzeumot.</string>
+    <string name="cd_more_in_museum">Még %1$d expedíció a Múzeumban</string>
+    <string name="museum_more_expeditions">Továbbiak a Múzeumban</string>
+    <string name="puzzle_plot">%1$d / %2$d. parcella</string>
+    <string name="puzzle_progress">A kép %1$d%%-a helyreállítva</string>
+    <string name="puzzle_fill">Kitöltés</string>
+    <string name="puzzle_cross">Áthúzás</string>
+    <string name="puzzle_hint">Tipp</string>
+    <string name="puzzle_how_to_play">Játékszabály</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Részlet helyreállítva</string>
+    <string name="puzzle_restored_body">%1$d mozaikkocka került vissza a helyére.</string>
+    <string name="puzzle_back_to_map">Vissza a térképre</string>
+
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d élet maradt</item>
+        <item quantity="other">%1$d élet maradt</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Elfogytak a szívek</string>
+    <string name="puzzle_lives_out_body">Három rossz mozaikkocka, és elfogytak a szívek. Töltsd újra őket és tartsd meg az eddigi munkádat, vagy tisztítsd meg a parcellát és kezdd elölről az ásatást.</string>
+    <string name="puzzle_lives_out_watch">Nézz hirdetést újratöltéshez</string>
+    <string name="puzzle_lives_out_free">Szívek újratöltése</string>
+    <string name="puzzle_lives_out_note">Egy rövid hirdetés, és a szíveid visszatérnek.</string>
+    <string name="puzzle_lives_out_restart">Parcella újrakezdése</string>
+    <string name="puzzle_hint_watch">Még egy tipp szerzése</string>
+
+    <string name="hint_line_row">%1$d. sor</string>
+    <string name="hint_line_column">%1$d. oszlop</string>
+    <string name="hint_overlap">%1$s (jelzés: %2$s): bármerre csúsznak a blokkok, mindig fedik a kiemelt mezőket — így ezeket biztosan ki kell tölteni.</string>
+    <string name="hint_forced">%1$s (jelzés: %2$s): a már bejelölt mezők alapján a blokkoknak csak egyetlen lehetséges helyük maradt. Ebből következnek a kiemelt mezők.</string>
+    <string name="hint_line_complete">%1$s (jelzés: %2$s) már minden kitöltött mezőt tartalmaz, ezért a kiemelt mezőknek üresnek kell lenniük.</string>
+    <string name="hint_contradiction">A(z) %1$d. sor %2$d. oszlopában lévő jelölés ellentmond a megoldásnak. Addig nem lehet tovább következtetni, amíg nem javítod.</string>
+    <string name="hint_nothing">Jelenleg nincs egyetlen sorból vagy oszlopból levezethető lépés.</string>
+    <string name="hint_dismiss">Értem</string>
+
+    <string name="complete_title">Expedíció teljesítve</string>
+    <string name="complete_body">%1$s újra teljes, és most már a múzeumban pihen.</string>
+    <string name="complete_to_museum">Megtekintés a múzeumban</string>
+    <string name="complete_next">Következő expedíció</string>
+    <string name="complete_to_home">Vissza az expedíciókhoz</string>
+
+    <string name="settings_title">Beállítások</string>
+    <string name="settings_account">Fiók</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Csatlakozva</string>
+    <string name="settings_play_games_connected_body">Bejelentkezve a Google Play Games segítségével</string>
+    <string name="settings_play_games_sign_in">Bejelentkezés</string>
+    <string name="settings_play_games_signed_out_body">Jelentkezz be a haladásod mentéséhez</string>
+    <string name="settings_play_games_checking">Ellenőrzés…</string>
+    <string name="settings_play_games_checking_body">A Google Play Games-fiókod ellenőrzése</string>
+    <string name="settings_theme">Megjelenés</string>
+    <string name="settings_theme_system">Rendszer</string>
+    <string name="settings_theme_light">Világos</string>
+    <string name="settings_theme_dark">Sötét</string>
+    <string name="settings_accessibility">Kisegítő lehetőségek</string>
+    <string name="settings_solid_fill">Egyszínű kitöltés mód</string>
+    <string name="settings_solid_fill_body">Játék közben egyszínűként jeleníti meg a megfejtett mezőket. A részlet befejezésekor így is láthatóvá válik a teljes műalkotás.</string>
+    <string name="settings_footer">\u2665-tel készült a fejtörők szerelmeseinek</string>
+
+    <string name="settings_sound_touch">Hang &amp; érintés</string>
+    <string name="settings_sound_effects">Hangeffektek</string>
+    <string name="settings_sound_effects_body">Finom kattanás, amikor megjelölsz egy mezőt.</string>
+    <string name="settings_haptics">Rezgő visszajelzés</string>
+    <string name="settings_haptics_body">Finom rezgés az üvegen, amikor megjelölsz egy mezőt.</string>
+
+    <string name="settings_adfree">Reklámmentesség</string>
+    <string name="settings_adfree_body">Játssz nyugodtan. Nincs szalaghirdetés, nincs megszakítás.</string>
+    <string name="settings_adfree_body_pass">Csendes mód aktív \u00B7 %1$s maradt</string>
+    <string name="settings_adfree_body_owned">Köszönjük. A nyugalom a tiéd.</string>
+    <string name="adfree_time_minutes">%1$dp</string>
+    <string name="adfree_time_hours">%1$dó %2$02dp</string>
+    <string name="adfree_timer_description">Még %1$s reklámmentes idő maradt. Megnyitja a reklámmentességi lehetőségeket.</string>
+    <string name="cd_open_adfree">Reklámmentességi lehetőségek megnyitása</string>
+
+    <string name="settings_progress">Haladás</string>
+    <string name="settings_progress_current_label">Jelenlegi ásatás</string>
+    <string name="settings_progress_none">Nincs folyamatban lévő expedíció</string>
+    <string name="settings_progress_expeditions">Expedíciók</string>
+    <string name="settings_progress_plots">Helyreállított parcellák</string>
+
+    <string name="settings_rate">Relic értékelése</string>
+    <string name="settings_rate_body">Írj véleményt a Google Play áruházban</string>
+    <string name="settings_how_to_play">Játékszabály</string>
+    <string name="settings_how_to_play_body">Ismerd meg a nonogramokat és az ásatás menetét</string>
+
+    <string name="tutorial_step_of">%1$s · %2$d / %3$d. lépés</string>
+    <string name="tutorial_part_nonogram">Nonogram alapok</string>
+    <string name="tutorial_part_relic">A Relic játékmenete</string>
+    <string name="tutorial_next">Tovább</string>
+    <string name="tutorial_skip">Kihagyás</string>
+    <string name="tutorial_start">Ásás indítása</string>
+
+    <string name="tutorial_goal_title">Fedd fel a rejtett képet</string>
+    <string name="tutorial_goal_body">A nonogram egy képes logikai feladvány. A rács minden mezője vagy a kép része, vagy üres — a szélén lévő számok árulják el, melyik.</string>
+    <string name="tutorial_goal_cd">Egy öt az ötös tábla, amelynek felső két sora már ki van töltve. Egy ujj egyenként tölti ki a maradék mezőket, amíg meg nem jelenik egy gyűrű alakja.</string>
+    <string name="tutorial_goal_caption_1">A nonogram egy képet rejt a rácsban.</string>
+    <string name="tutorial_goal_caption_2">Minden mező vagy kitöltött, vagy üresen marad.</string>
+    <string name="tutorial_goal_caption_3">A szélén lévő számok mutatják meg, melyik melyik.</string>
+    <string name="tutorial_goal_caption_4">Teljesíts minden jelzést, és megjelenik a kép!</string>
+
+    <string name="tutorial_lines_title">Sorok és oszlopok</string>
+    <string name="tutorial_lines_body">A bal oldali számok a mellettük lévő sorra, a felső számok az alattuk lévő oszlopra vonatkoznak. Minden mező egyszerre tartozik egy sorhoz és egy oszlophoz, a rács pedig csak akkor kész, ha egyszerre minden jelzés teljesül.</string>
+    <string name="tutorial_lines_cd">Egy öt az ötös tábla. A második sor (1 1 jelzéssel) és az első oszlop (3 jelzéssel) ki van emelve. Egy ujj kitölti a kereszteződésben lévő mezőt, majd az oszlop többi mezőjét, végül a sor utolsó mezőjét.</string>
+    <string name="tutorial_lines_caption_1">A bal oldali számok a sort, a felsők az oszlopot jelzik.</string>
+    <string name="tutorial_lines_caption_2">Minden mező egy sorban és egy oszlopban van. Mindkettőnek egyeznie kell.</string>
+    <string name="tutorial_lines_caption_3">Oszlopjelzés: 3 — három kitöltött mező egymás mellett.</string>
+    <string name="tutorial_lines_caption_4">A sor és az oszlop is kész. A kész rács minden jelzést egyszerre teljesít!</string>
+
+    <string name="tutorial_read_title">Olvasd le a számokat</string>
+    <string name="tutorial_read_body">Minden szám egy összefüggő kitöltött mezősort jelent az adott sorban vagy oszlopban. Több szám több blokkot jelent pontosan ebben a sorrendben, köztük legalább egy üres mezővel.</string>
+    <string name="tutorial_read_cd">Egy öt az ötös tábla. A középső sor, amelynek jelzése 1 1 1, három egyes mezővel töltődik ki, köztük egy-egy szünettel.</string>
+    <string name="tutorial_read_caption_1">Ennek a sornak a jelzése 1 1 1: három különálló mező.</string>
+    <string name="tutorial_read_caption_2">A blokkok sosem érnek össze: legalább egy üres mező van köztük.</string>
+    <string name="tutorial_read_caption_3">Három mező és két szünet pont ötöt ad ki. Tökéletesen befér!</string>
+
+    <string name="tutorial_mark_title">Kitöltés és áthúzás</string>
+    <string name="tutorial_mark_body">Töltsd ki a képhez tartozó mezőket. Húzd át azokat, amelyekről biztosan tudod, hogy üresek — például az első blokk előtti vagy az utolsó utáni mezőket.</string>
+    <string name="tutorial_mark_tip">Húzd az ujjad egy szakasz jelöléséhez. Koppints a megjelölt mezőre a törléshez. Csippentéssel nagyíthatsz.</string>
+    <string name="tutorial_mark_cd">Egy ujj kitölt három mezőt a felső sorban, majd áthúzásra vált, és megjelöli a két szélső mezőt.</string>
+    <string name="tutorial_mark_caption_1">Töltsd ki a képhez tartozó mezőket.</string>
+    <string name="tutorial_mark_caption_2">Válts áthúzásra. Az első blokk előtti és az utolsó utáni mezők üresek.</string>
+    <string name="tutorial_mark_caption_3">A sor jelzése 3, és három mező van kitöltve. Megoldva!</string>
+
+    <string name="tutorial_logic_title">Dolgozzon helyetted a logika</string>
+    <string name="tutorial_logic_body">Nincs szükség találgatásra. Csúsztass végig egy blokkot a sorában, és nézd meg, hova férhet be. Amelyik mezőt mindig lefedi, az biztos.</string>
+    <string name="tutorial_logic_cd">Egy hármas blokk jobbra-balra csúszik az ötös felső sorban. A középső mezőt mindkét esetben lefedi, így az kitöltődik.</string>
+    <string name="tutorial_logic_caption_1">Ennek a sornak a jelzése 3. Hova fér el egy 3-as blokk öt mezőben?</string>
+    <string name="tutorial_logic_caption_2">Balra vagy jobbra, a középső mező mindig fedett. Biztosan ki kell tölteni.</string>
+
+    <string name="tutorial_hearts_title">Vigyázz a szíveidre</string>
+    <string name="tutorial_hearts_body">Egy rossz mező egy szívbe kerül, a játék pedig kijavítja helyetted. Ha elfogynak, újratöltheted őket, és folytathatod onnan, ahol tartottál.</string>
+    <string name="tutorial_hearts_cd">Egy ujj kitölt egy mezőt, amelynek üresnek kellene lennie. Pirosan felvillan, a három szívből egy elsötétül, és a mező áthúzottá válik.</string>
+    <string name="tutorial_hearts_caption_1">Mi történik, ha olyan mezőre koppintasz, ami valójában üres?</string>
+    <string name="tutorial_hearts_caption_2">Hoppá! Elment egy szív, a játék pedig kijavítja a mezőt.</string>
+    <string name="tutorial_hearts_caption_3">A helyes mezők nem kerülnek semmibe. Előbb gondolkodj, aztán koppints.</string>
+
+    <string name="tutorial_hint_title">Elakadtál? Kérj tippet</string>
+    <string name="tutorial_hint_body">A tipp megmutat egy biztos mezőt, és elmagyarázza az okát is. Minden parcellához jár pár darab, és szerezhetsz még többet.</string>
+    <string name="tutorial_hint_tip">Fejts meg minden mezőt, és helyreáll a műalkotás adott részlete.</string>
+    <string name="tutorial_hint_cd">A Tipp lámpa kigyullad, és egy arany gyűrű bekeretez egy mezőt, amely kitöltődik. Még két mező követi, a tábla elkészül, és arany fény fut át rajta.</string>
+    <string name="tutorial_hint_caption_1">Elakadtál? Koppints a Tipp gombra.</string>
+    <string name="tutorial_hint_caption_2">Bekeretez egy biztos mezőt. Töltsd ki.</string>
+    <string name="tutorial_hint_caption_3">Minden mező a helyén. A részlet helyreállt!</string>
+    <string name="settings_about">Névjegy</string>
+    <string name="settings_about_relic">A Relicről</string>
+    <string name="settings_about_relic_body">Az ötlet, a szabályok és a látványvilág</string>
+    <string name="settings_about_body">A Relic modern illusztrációkat mutat be ókori stílusban. Történelmi alkotások ihlették őket, nem pedig azok pontos másolatai.</string>
+
+    <string name="about_title">Névjegy</string>
+    <string name="about_tagline">Egy gyönyörű ősi világ rejtőzik a feladvány mögött.</string>
+    <string name="about_version">Verzió: %1$s · Build: %2$d</string>
+    <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
+    <string name="about_privacy_policy_body">Mit őrzünk meg, és mit nem</string>
+    <string name="about_terms_of_service">Általános szerződési feltételek</string>
+    <string name="about_terms_of_service_body">A Relic használatának szabályai</string>
+    <string name="about_section_museum">A múzeumból</string>
+    <string name="about_museum_empty">Fejezz be egy expedíciót, és egy valódi érdekességet tűzünk ki róla ide.</string>
+
+    <string name="about_hero_cd">Egy kis feladvány, amely mezőről mezőre töltődik ki, és egy amforát tár fel.</string>
+    <string name="about_hero_replay">Ássuk ki újra</string>
+    <string name="about_hero_blurb">A Relicben minden kép egy maroknyi számmal kezdődik. Töltsd ki a megfelelő mezőket, és az ősi világ részletről részletre életre kel.</string>
+
+    <string name="about_section_collection">A gyűjtemény</string>
+    <string name="about_stat_expeditions">Expedíciók</string>
+    <string name="about_stat_plots">Parcellák</string>
+    <string name="about_stat_cultures">Kultúrák</string>
+    <string name="about_dig_progress">%1$d / %2$d parcella helyreállítva</string>
+    <string name="about_dig_recovered_none">Az első műalkotásod még feltárásra vár.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d műalkotás visszakerült a múzeumba</item>
+        <item quantity="other">%1$d műalkotás visszakerült a múzeumba</item>
+    </plurals>
+
+    <string name="about_section_how">Hogyan zajlik az ásatás</string>
+    <string name="about_how_numbers_title">Olvasd le a számokat</string>
+    <string name="about_how_numbers_body">Minden jelzés az adott sorban vagy oszlopban lévő kitöltött mezőblokkok hosszát sorolja fel sorrendben, köztük szünettel.</string>
+    <string name="about_how_mark_title">Kitöltés és áthúzás</string>
+    <string name="about_how_mark_body">Töltsd ki, ami a képhez tartozik, és húzd át, ami nem. Ha végzel egy részlettel, helyreáll a műalkotás adott darabja.</string>
+    <string name="about_how_hearts_title">Szívek, nem stopper</string>
+    <string name="about_how_hearts_body">Minden ásatáshoz %1$d szív jár. Egy rossz jelölés egy szívbe kerül, és a játék kijavítja helyetted. Elfogytak a szívek? Töltsd újra őket egy rövid hirdetéssel.</string>
+    <string name="about_how_daily_title">Napi ásatás</string>
+    <string name="about_how_daily_body">Minden nap egy gondosan összeállított ásatás saját csavarral. Tarts fenn egy sorozatot, és minden %2$d. napon %1$d érme bónuszt kapsz.</string>
+    <string name="about_how_coins_title">Érmék</string>
+    <string name="about_how_coins_body">Minden helyreállított parcelláért %1$d érme jár, egy expedíció befejezéséért pedig további %2$d. Költsd el őket arra, hogy soron kívül nyiss meg egy expedíciót.</string>
+
+    <string name="about_section_notes">Terepjegyzetek</string>
+    <string name="about_note_big_title">Kezdd a nagy számokkal</string>
+    <string name="about_note_big_body">Egy majdnem teljes sort kitöltő jelzés alig hagy helyet a csúsztatásra, így néhány mező már első ránézésre biztos.</string>
+    <string name="about_note_cross_title">Húzd át haladás közben</string>
+    <string name="about_note_cross_body">Ha megjelölöd az ismert üres mezőket, az összes őket keresztező sor és oszlop könnyebbé válik.</string>
+    <string name="about_note_finish_title">Zárd le a kész vonalakat</string>
+    <string name="about_note_finish_body">Ha egy sorban vagy oszlopban már minden jelzett blokk megvan, húzd át a maradék mezőket.</string>
+    <string name="about_note_hint_title">Elakadtál? Kérj tippet</string>
+    <string name="about_note_hint_body">A tipp egy logikai lépést magyaráz el, így magát a trükköt is megtanulod, nem csak a választ.</string>
+
+    <string name="about_section_daily">A Napi ásatás csavarjai</string>
+    <string name="about_daily_intro">Minden nap egy válogatott ásatást hoz, mindegyiket saját csavarral.</string>
+    <string name="about_daily_restoration">Egy régi felmérés ceruzával van berajzolva. Egy része helyes, más része hibás, ezért minden jelet ellenőrizz a számok alapján.</string>
+    <string name="about_daily_sealed">Tömör üledék borítja a terület egy részét. Fejtsd meg a keretezett vonalat, és a következő réteg felemelkedik.</string>
+    <string name="about_daily_lost">Néhány jelzés lekopott, és kérdőjel látható a helyén. Az őket keresztező sorok és oszlopok így is meghatároznak minden mezőt.</string>
+    <string name="about_daily_mirror">Szimmetrikus relikvia: jelölj meg egy mezőt, és a hajtásvonal túloldalán lévő tükörpárja is bejelölődik.</string>
+    <string name="about_daily_corrupted">Egy jelzés hamis. Találd meg, melyik az, kizárólag a megbízható jelzésekre támaszkodva.</string>
+
+    <string name="about_section_worlds">Feltárható világok</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d expedíció \u00B7 %2$d / %3$d parcella helyreállítva</item>
+        <item quantity="other">%1$d expedíció \u00B7 %2$d / %3$d parcella helyreállítva</item>
+    </plurals>
+    <string name="about_section_good">Jó tudni</string>
+    <string name="about_good_free_title">Ingyenesen játszható</string>
+    <string name="about_good_free_body">A Relic működését hirdetések támogatják: egy szalaghirdetés és időnként egy rövid videó a pályák között.</string>
+    <string name="about_good_adfree_title">Reklámmentesség a saját módodon</string>
+    <string name="about_good_adfree_body">Vedd meg egyszer örökre, vagy nézz hirdetéseket, hogy alkalmanként %1$d perc csendet gyűjts. A reklámmentes játék a szíveket is újratölti %2$d mp alatt, a tippeket %3$d mp alatt, és naponta %4$d ingyen érmét ad. Soha nem zár el vagy ad el feladványokat.</string>
+    <string name="about_good_comfort_title">Játssz kényelmesen</string>
+    <string name="about_good_comfort_body">Világos, sötét vagy a telefonodhoz igazodó téma. Az egyszínű kitöltés játék közben letisztultan tartja a megoldott mezőket. A hang, a rezgés és az emlékeztetők mind választhatók.</string>
+    <string name="about_good_saved_title">Mentve ezen a készüléken</string>
+    <string name="about_good_saved_body">Hagyj félbe egy ásatást, és térj vissza hozzá később. A haladásod, az érméid és a beállításaid megmaradnak.</string>
+    <string name="about_good_pace_title">Nincs ketyegő óra</string>
+    <string name="about_good_pace_body">Szánj rá annyi időt, amennyire csak szükséged van. Egyetlen feladványon sincs időkorlát.</string>
+
+    <string name="about_credit">Készítette a Clever Corner</string>
+
+    <string name="update_ribbon_available">Új frissítés</string>
+    <string name="update_ribbon_ready">Telepítésre kész</string>
+    <string name="update_available_title">Friss leletek várnak</string>
+    <string name="update_available_body">Áss nyugodtan tovább, amíg a frissítés letöltődik.</string>
+    <string name="update_downloading_title">A láda csomagolása\u2026</string>
+    <string name="update_downloading_body">%1$d%% letöltve. Közben áss nyugodtan tovább.</string>
+    <string name="update_downloading_body_unknown">Letöltés folyamatban. Közben áss nyugodtan tovább.</string>
+    <string name="update_ready_title">Megérkezett a frissítés</string>
+    <string name="update_ready_body">Indítsd újra a Relicet a kicsomagoláshoz. A haladásod el van mentve.</string>
+    <string name="update_action_update">Frissítés</string>
+    <string name="update_action_downloading">Letöltés\u2026</string>
+    <string name="update_action_later">Később</string>
+    <string name="update_action_restart">Újraindítás</string>
+    <string name="update_action_play_later">Játék később</string>
+
+    <string name="cd_progress">%1$d / %2$d parcella helyreállítva</string>
+    <string name="cd_dig_bonus">Az ásatás befejezése %1$d érme bónuszt ad</string>
+    <string name="cd_dig_bonus_earned">Ásatás befejezve. %1$d érme bónusz jóváírva.</string>
+    <string name="cd_back">Vissza</string>
+    <string name="cd_settings">Beállítások</string>
+    <string name="cd_cell">%1$d. sor, %2$d. oszlop. Sorjelzés: %3$s, oszlopjelzés: %4$s</string>
+    <string name="cd_cell_filled">Kitöltve</string>
+    <string name="cd_cell_crossed">Áthúzva</string>
+    <string name="cd_cell_unknown">Eldöntetlen</string>
+
+    <string name="daily_dig_unavailable">A mai ásatási feljegyzéseket nem sikerült megnyitni.</string>
+    <string name="daily_retry">Próbáld újra</string>
+    <string name="daily_kind_restoration">Restaurálás napja</string>
+    <string name="daily_kind_sealed">Lezárt lelet</string>
+    <string name="daily_kind_lost">Elveszett feljegyzések</string>
+    <string name="daily_kind_mirror">Tükörrelikvia</string>
+    <string name="daily_kind_corrupted">Sérült tábla</string>
+    <string name="daily_composition">Kompozíció: %1$s</string>
+    <string name="daily_earlier_dig">Folytatás: %1$s</string>
+    <string name="daily_today_ready">A mai ásatás készen áll</string>
+    <string name="daily_status_sealed">Oldd meg a kijelölt vonalat (%1$s), hogy fellazuljon a következő réteg.</string>
+    <string name="daily_status_sealed_open">Minden réteg felemelkedett.</string>
+    <string name="daily_status_twin">A jelzés (%1$s) így szól: \u201C%2$s\u201D vagy \u201C%3$s\u201D. Csak az egyik igaz. Döntse el a tábla, majd koppints rá a választáshoz.</string>
+    <string name="daily_status_seal">A pecsét %1$d mezőt mutat. Add össze a sorokat és az oszlopokat: amelyik oldal nem egyezik, ott rejtőzik a hamis jelzés.</string>
+    <string name="daily_status_smudged">Még %1$d elmosódott jelzés maradt, és az egyik hamis. Koppints arra, amelyik szerinted hazudik.</string>
+    <string name="daily_status_corrupted_found">A hamis jelzést megtaláltad és helyreállítottad.</string>
+    <string name="daily_flag_title">Megjelölöd ezt a jelzést?</string>
+    <string name="daily_flag_confirm">Biztosan ez a hamis jelzés (%1$s)? A téves megjelölés egy szívbe kerül.</string>
+    <string name="daily_flag_keep">Még nem</string>
+    <string name="daily_flag_action">Megjelölés</string>
+    <string name="daily_flag_found">Ez a jelzés (%1$s) valóban hamis volt. A valódi jelzés helyreállt.</string>
+    <string name="daily_flag_wrong">Ez a jelzés (%1$s) valódi. Elvesztettél egy szívet, de a tintája már tisztán látszik.</string>
+    <string name="daily_reading_title">Melyik olvasat igaz?</string>
+    <string name="daily_reading_body">A jelzést (%1$s) kétszer írták fel. A rossz választás egy szívbe kerül, de a valódi jelzés mindenképp helyreáll.</string>
+    <string name="daily_reading_keep">Még nem</string>
+    <string name="daily_reading_found">Ez az olvasat (%1$s) igaz. A másik hamisítvány volt.</string>
+    <string name="daily_reading_wrong">Ez az olvasat (%1$s) hamisítvány volt. Elvesztettél egy szívet, a valódi jelzés pedig helyreállt.</string>
+    <string name="daily_clue_twin_spoken">%1$s vagy %2$s, csak az egyik igaz</string>
+    <string name="daily_action_flag_row">A(z) %1$d. sor jelzésének megjelölése hamisként</string>
+    <string name="daily_action_flag_column">A(z) %1$d. oszlop jelzésének megjelölése hamisként</string>
+    <string name="daily_clue_mirrored">megegyezik a tüköroszlopával</string>
+    <string name="daily_line_row">%1$d. sor</string>
+    <string name="daily_line_column">%1$d. oszlop</string>
+    <string name="daily_covered_notice">Tömör üledék. Oldd meg a jelölt vonalat a nyitott árokban a fellazításához.</string>
+    <string name="daily_intro_title">A mai ásatásban van egy csavar</string>
+    <string name="daily_intro_start">Ásás indítása</string>
+    <string name="daily_intro_restoration">A ceruzával jelölt mezők egy régi felmérés nyomai. Egy részük hibás, ezért mindegyiket ellenőrizd a számok alapján.</string>
+    <string name="daily_intro_sealed">Üledék fedi a tábla egy részét. Fejtsd meg a keretezett vonalat a következő réteg felemeléséhez.</string>
+    <string name="daily_intro_lost">A megkopott jelzések \u201C?\u201D jelet mutatnak. Annak a vonalnak nincs jelzése, így támaszkodj az őt keresztező vonalakra.</string>
+    <string name="daily_intro_mirror">Jelölj meg egy mezőt, és a hajtásvonal túloldalán lévő tükörpárja is bejelölődik. A jobb oldali jelzések el lettek hagyva.</string>
+    <string name="daily_intro_corrupted_twin">Egy jelzés kétszer van felírva, és csak az egyik olvasat igaz. Koppints rá a választáshoz.</string>
+    <string name="daily_intro_corrupted_seal">Egy jelzés hamis. A pecsét mutatja a valódi összeget, ezért add össze a sorokat és az oszlopokat.</string>
+    <string name="daily_intro_corrupted_smudged">Egy elmosódott jelzés hamis. Az lesz az, amelyik ellentmond az oszlopainak.</string>
+    <string name="daily_help_title">Játékszabály</string>
+    <string name="daily_help_got_it">Értem</string>
+    <string name="daily_help_read_title">Olvasd le a számokat</string>
+    <string name="daily_help_read_1">Minden szám egy összefüggő kitöltött mezősort jelent az adott sorban vagy oszlopban.</string>
+    <string name="daily_help_read_2">Az \u201C1 1\u201D jelentése: egy kitöltött mező, egy szünet, majd még egy.</string>
+    <string name="daily_help_read_3">Az \u201C5\u201D egy öt mezős sorban minden mezőt kitölt.</string>
+    <string name="daily_help_mark_title">Jelöld meg a mezőket</string>
+    <string name="daily_help_fill_body">Koppints vagy húzd az ujjad a képhez tartozó mezőkön.</string>
+    <string name="daily_help_cross_body">Jelöld meg azokat a mezőket, amelyekről tudod, hogy üresek.</string>
+    <string name="daily_help_clear">Koppints újra egy megjelölt mezőre a törléshez.</string>
+    <string name="daily_help_care_title">Szívek és tippek</string>
+    <string name="daily_help_hearts_title">3 szív</string>
+    <string name="daily_help_hearts_body">Egy rossz jelölés egy szívbe kerül, a játék pedig kijavítja a mezőt helyetted. Elfogytak a szívek? Nézz meg egy hirdetést az újratöltéshez.</string>
+    <string name="daily_help_hints_title">2 tipp</string>
+    <string name="daily_help_hints_body">A tipp egy logikai lépést magyaráz el. Elfogytak a tippek? Nézz meg egy hirdetést még egyért.</string>
+    <string name="daily_help_twist_title">A mai csavar</string>
+    <string name="daily_help_restoration">A ceruzás mezők (szaggatott körvonalak) egy régi felmérés nyomai. Van köztük jó és rossz is. Ellenőrizd mindegyiket a számok alapján, aztán tartsd meg, változtasd meg vagy töröld.</string>
+    <string name="daily_help_sealed">Tömör üledék borítja a lelőhely egy részét. Arany szaggatott keret jelöli a következő megoldandó vonalat. Fejezd be, és a következő réteg felemelkedik.</string>
+    <string name="daily_help_lost">Néhány jelzés lekopott, és \u201C?\u201D látható a helyén. Annak a vonalnak nincs jelzése — ami nem egyenlő a nullával. Az őt keresztező jelzések így is meghatároznak minden mezőt.</string>
+    <string name="daily_help_mirror">Ez a relikvia szimmetrikus: a jobb fele a bal tükörképe. Jelölj meg egy mezőt, és a szaggatott hajtásvonal túloldalán lévő tükörpárja is bejelölődik. A jobb oldali oszlopjelzések hiányoznak, mert megegyeznek a bal oldaliakkal.</string>
+    <string name="daily_help_corrupted_twin">Egy jelzés kétszer van felírva, és csak az egyik olvasat igaz. Fejtsd meg a tábla többi részét: csak az egyik olvasat fér össze a többi jelzéssel. Addig az azon a vonalon végzett jelölések ingyenesek. Koppints rá a választáshoz.</string>
+    <string name="daily_help_corrupted_seal">Egy jelzés hamis, és egy sarokban lévő pecsét árulja el a mezők valódi számát. Add össze a sorokat, majd az oszlopokat. Amelyik oldal nem egyezik a pecséttel, ott van a hamis jelzés. Koppints egy jelzésre a megjelöléséhez.</string>
+    <string name="daily_help_corrupted_smudged">Néhány jelzésen elkenődött a tinta, és az egyikük hamis. Minden más jelzés igazat mond. Az elmosódott vonalakon végzett jelölések ingyenesek, amíg nem döntesz. Koppints arra az elmosódott jelzésre, amelyik szerinted hazudik.</string>
+    <string name="daily_help_mirror_caption">A szaggatott vonal a hajtás. Csak a bal oldali oszlopoknak vannak jelzéseik; a nyilak a jobb oldali megfelelőiket jelzik.</string>
+    <string name="daily_help_corrupted_twin_caption">A keretezett sor jelzése 4 vagy 3 lenne. Csak az egyikükkel jönnek ki helyesen az oszlopai.</string>
+    <string name="daily_help_corrupted_seal_caption">A pecsét 14 mezőt mond. A sorok összege 14, de az oszlopoké csak 13, így egy oszlopjelzés hamis.</string>
+    <string name="daily_help_corrupted_smudged_caption">A keretezett sor elmosódott. Próbálj ki minden elmosódott jelzést: a hamis az egyetlen, amelyik ellentmond az oszlopainak.</string>
+    <string name="daily_help_cd_mirror">Egy négy az ötös tábla szaggatott hajtásvonallal kettéosztva. A bal oldali oszlopokban jelzések, a jobb oldaliakban pedig tükörnyilak láthatók.</string>
+    <string name="daily_help_cd_corrupted">Ugyanaz az öt az ötös tábla, a negyedik sorral arany keretben, mert a jelzése bizonytalan.</string>
+    <string name="daily_help_restoration_caption">Itt a sor jelzése 5, tehát minden mezőjének kitöltöttnek kell lennie. A ceruzás áthúzás hibás: koppints rá a javításhoz.</string>
+    <string name="daily_help_sealed_caption">A barna sorok fedve vannak. Fejezd be a keretezett sort, és megnyílik az alatta lévő réteg.</string>
+    <string name="daily_help_lost_caption">Két oszlopjelzés hiányzik. A sorjelzések és a többi oszlop elegendőek a maradék kitalálásához.</string>
+    <string name="daily_help_cd_basics">Egy öt az ötös tábla sor- és oszlopszámokkal, teljesen kitöltve.</string>
+    <string name="daily_help_cd_restoration">Ugyanaz a tábla ceruzás jelekkel. Egy 5-ös jelzésű sorban egy ceruzás áthúzás van, ami hibás.</string>
+    <string name="daily_help_cd_sealed">Ugyanaz a tábla, amelynek alsó két sorát üledék fedi, a harmadik sor pedig arany keretet kapott.</string>
+    <string name="daily_help_cd_lost">Ugyanaz a tábla, két oszlopjelzés helyén kérdőjelekkel.</string>
+    <string name="daily_lives_out_body">Egy jelölés megszegett egy látható jelzést, és az utolsó szíved is elfogyott. Töltsd újra a szíveket és tartsd meg a munkádat, vagy kezdd újra ezt az ásatást.</string>
+    <string name="daily_hints_left">%1$d maradt</string>
+    <string name="daily_hints_get_more">Szerezz még</string>
+    <string name="hints_out_title">Elfogytak a tippek</string>
+    <string name="hints_out_body">A tipp egy logikai lépést magyaráz el. Szerezz még egyet, vagy áss tovább egyedül.</string>
+    <string name="hints_out_watch">Nézz hirdetést egy tippért</string>
+    <string name="hints_out_free">Tipp kérése</string>
+    <string name="hints_out_note">Egy rövid hirdetés, aztán még egy tipp.</string>
+    <string name="hints_out_dismiss">Ásás folytatása</string>
+
+    <string name="adfree_title">Válts reklámmentességre</string>
+    <string name="adfree_title_time_up">Lejárt a reklámmentes idő</string>
+    <string name="adfree_body_time_up">Hiányzik a nyugalom? Tedd véglegessé egy kis vásárlással, vagy nézz hirdetéseket még egy kis csendért.</string>
+    <string name="adfree_ad_ready">Hirdetés kész \u00B7 nézz még, gyűjts többet</string>
+    <string name="adfree_ad_ready_banked">%1$d perc összegyűjtve \u00B7 nézz még a bővítéshez</string>
+    <string name="adfree_ad_ready_progress">%1$d / %2$d hirdetés kész \u00B7 fejezd be +%3$d bónusz percért</string>
+    <string name="adfree_pack_next">%1$d / %2$d hirdetés megtekintése</string>
+    <string name="adfree_pack_minutes">+%1$d perc</string>
+    <string name="adfree_pack_description">%2$d perc reklámmentesség %1$s megtekintésével</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d hirdetés</item>
+        <item quantity="other">%1$d hirdetés</item>
+    </plurals>
+    <string name="adfree_done">Kész</string>
+    <string name="adfree_pass_full">Elérted a 3 órás limitet. Élvezd a nyugalmat!</string>
+    <string name="refill_skip_wait">Várakozás átugrása \u00B7 %1$d érme</string>
+    <string name="refill_coins_short">%1$d érme szükséges (%2$d van)</string>
+    <string name="adfree_forever_title">Reklámmentesen, örökre</string>
+    <string name="adfree_forever_tag">Egyszeri vásárlás</string>
+    <string name="adfree_pass_title">Reklámmentesen, egy időre</string>
+    <string name="adfree_pass_tag">Ingyen hirdetésekkel</string>
+    <string name="adfree_pass_body">Nézz hirdetéseket, gyűjts csendes időt. Nincsenek szalaghirdetések vagy pályaközi videók, amíg le nem jár.</string>
+    <string name="adfree_or">VAGY</string>
+    <string name="adfree_perk_no_ads">Nincs szalaghirdetés és nincs videó a pályák között.</string>
+    <string name="adfree_perk_quick_refills">Gyors újratöltés: szívek %1$d mp alatt és tippek %2$d mp alatt hirdetés helyett. Offline is működik.</string>
+    <string name="adfree_perk_stipend">Minden nap %1$d ingyen érme.</string>
+    <string name="adfree_buy">Reklámmentesség \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Reklámmentesség</string>
+    <string name="adfree_buying">Áruház megnyitása\u2026</string>
+    <string name="adfree_keep_ads">Maradjanak a hirdetések</string>
+    <string name="adfree_unavailable">Az áruház jelenleg nem érhető el. Kérjük, próbáld meg később.</string>
+    <string name="adfree_link">Eleged van a hirdetésekből? Válts reklámmentességre</string>
+    <string name="refill_wait_running">Újratöltés előkészítése\u2026 %1$d mp</string>
+    <string name="refill_wait_done">Kész</string>
+    <string name="coins_stipend_title">Támogatói napi érmék</string>
+    <string name="coins_stipend_body">Köszönjük, hogy a reklámmentességet választottad. Igényelj %1$d érmét minden nap.</string>
+    <string name="coins_stipend_claim">%1$d érme igénylése</string>
+    <string name="coins_stipend_claimed">Igényelve. Holnap újra lesz.</string>
+    <string name="daily_restart">Ásatás újrakezdése</string>
+    <string name="daily_restart_title">Újrakezded ezt az ásatást?</string>
+    <string name="daily_restart_confirm">Ezen az ásatáson minden jelölésed törlődik, a szíveid pedig visszaállnak.</string>
+    <string name="daily_restart_keep">Ásás folytatása</string>
+    <string name="daily_save_failed">A legutóbbi lépésedet még nem sikerült elmenteni.</string>
+    <string name="daily_save_retry">Mentés újra</string>
+    <string name="daily_unreadable">Ennek az ásatásnak a mentett állása nem olvasható. A többi haladásod biztonságban van.</string>
+    <string name="daily_unreadable_reset">Ásatás újrakezdése</string>
+    <string name="daily_recording">Felfedezés rögzítése\u2026</string>
+    <string name="daily_recorded">Hozzáadva a naptáradhoz</string>
+    <string name="daily_hints_used">Felhasznált tippek: %1$d</string>
+    <string name="daily_calendar">Ásatási naptár</string>
+    <string name="daily_calendar_button">Naptár</string>
+    <string name="daily_calendar_empty">Fejezz be egy ásatást, és az adott nap felragyog itt.</string>
+    <string name="daily_calendar_pick">Koppints egy arany napra az aznapi ásatás megtekintéséhez.</string>
+    <string name="daily_calendar_previous">Előző hónap</string>
+    <string name="daily_calendar_next">Következő hónap</string>
+    <string name="daily_calendar_day_done">%1$s, ásatás teljesítve</string>
+    <string name="daily_calendar_day_started">%1$s, elkezdett, de befejezetlen ásatás</string>
+    <string name="daily_calendar_legend_done">Kész</string>
+    <string name="daily_calendar_legend_started">Elkezdett</string>
+    <string name="daily_calendar_legend_today">Ma</string>
+    <string name="daily_streak_current">Jelenlegi sorozat</string>
+    <string name="daily_streak_best">Legjobb sorozat</string>
+    <string name="daily_streak_total">Kész ásatások</string>
+    <string name="daily_dig_done">Kész</string>
+    <string name="daily_celebration_kicker">Felfedezés</string>
+    <string name="daily_hint_nothing">A jelenlegi jelöléseidből nincs egyetlen vonalból levezethető lépés. Ha elakadtál, lehet, hogy egy korábbi jelölés hibás.</string>
+    <string name="daily_clue_missing">hiányzik</string>
+    <string name="daily_cell_pencilled">%1$s, a régi felmérés ceruzával jelölte</string>
+    <string name="daily_cell_covered">Üledék fedi</string>
+    <string name="daily_action_fill">Kitöltés</string>
+    <string name="daily_action_cross">Áthúzás</string>
+    <string name="daily_action_clear">Törlés</string>
+
+    <string name="save_recovery_title">Nem tudtuk beolvasni az ásatásodat</string>
+    <string name="save_recovery_restored_body">A mentési fájl megsérült, ezért visszaállítottuk az általunk őrzött legfrissebb másolatot. Előfordulhat, hogy az ásatás utolsó néhány percét újra el kell végezned. Elnézést kérünk ezért.</string>
+    <string name="save_recovery_reset_body">A mentési fájl megsérült, és nem tudtuk megjavítani, ezért ez az ásatás elölről indul. Minden korábbi vásárlásod megmarad és visszaáll. Elnézést kérünk ezért.</string>
+    <string name="save_recovery_acknowledge">Folytatás</string>
+
+    <string name="celebration_bonus_ad">Nézz hirdetést +%1$d érméért</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bónusz érme. Köszönjük!</string>
+
+    <string name="settings_privacy_choices">Adatvédelmi beállítások</string>
+    <string name="settings_privacy_choices_body">Módosítsd, mit engedélyeztél a hirdetésekkel és adatokkal kapcsolatban</string>
+</resources>

@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Senast uppdaterad 23 november 2026</string>
+    <string name="legal_footer">Tack för att du läste det finstilta. Nästan ingen gör det. Gå nu och gräv fram något.</string>
+
+    <!-- ===================================================================== -->
+    <!-- INTEGRITETSPOLICY                                                     -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Den korta versionen</string>
+    <string name="privacy_short_body">Relic är ett pusselspel, inte en datadammsugare.\n\nDina framsteg finns på din telefon. Det finns inget konto, ingen registrering och vi frågar aldrig efter ditt namn, din e-postadress, ditt telefonnummer, dina kontakter, foton, kamera, mikrofon eller plats.\n\nVi använder Google-tjänster för att visa annonser, fånga krascher och se vilka pussel som är för svåra. Detaljerna finns nedan, och ingen arkeologiexamen krävs.</string>
+
+    <string name="privacy_who_title">Vilka vi är</string>
+    <string name="privacy_who_body">Relic är skapat av Clever Corner (\"vi\", \"oss\"). Den här policyn gäller appen Relic för Android och inget annat.\n\nNär det står \"du\" avses personen som håller i telefonen och penseln.</string>
+
+    <string name="privacy_device_title">Vad som stannar på din telefon</string>
+    <string name="privacy_device_body">Relic sparar en sparfil i appens privata lagring. Den innehåller:\n\n\u2022 Vilka fält du har restaurerat och vilka expeditioner som är upplåsta\n\u2022 Dina mynt, hjärtan och ledtrådar\n\u2022 Din svit och kalender för Dagens grävning\n\u2022 Din reklamfria status och eventuell återstående reklamfri tid\n\u2022 Dina inställningar, såsom tema och påminnelser\n\u2022 När du spelade senast, så att påminnelser vet när de ska hålla tyst\n\u2022 Om du redan har tillfrågats om aviseringar eller en recension\n\nDenna fil skickas inte till oss. Vi ser den aldrig.\n\nOm Android-säkerhetskopiering är påslagen på din enhet kan Android kopiera filen till ditt Google-konto så att en ny telefon kan fortsätta där du slutade. Den kopian hanteras av Google enligt Googles egna villkor.</string>
+
+    <string name="privacy_collect_title">Användnings- och kraschrapporter</string>
+    <string name="privacy_collect_body">Vi använder Google Firebase för att förstå hur Relic spelas och för att laga appen när den går sönder.\n\nFirebase Analytics registrerar anonyma händelser, till exempel:\n\n\u2022 Vilka skärmar som öppnas\n\u2022 Påbörjade och slutförda pussel, hur lång tid de tog, gjorda misstag samt använda hjärtan och ledtrådar\n\u2022 Intjänade och spenderade mynt\n\u2022 Om en annons visades eller sågs\n\u2022 Inställningar du valt, såsom tema, annonser på eller av, och om du äger reklamfritt\n\nFirebase Crashlytics registrerar en kraschrapport när appen kraschar: vad appen gjorde, din enhetsmodell, Android-version och appversion.\n\nDessa rapporter är kopplade till ett slumpmässigt ID som Firebase skapar för appen på din enhet, aldrig till ditt namn eller din e-postadress. Vi använder dem för att fixa buggar och göra pusslen mer rättvisa.\n\nRelic har ingen brytare i appen för analys. Om du helst inte vill delta är utvägen att avinstallera appen.</string>
+
+    <string name="privacy_ads_title">Annonser</string>
+    <string name="privacy_ads_body">Relic är gratis tack vare annonser. Vi använder Google AdMob för en banner på kart- och pusselskärmarna, en video mellan nivåer och valfria videor som du kan titta på för att få belöningar.\n\nFör att visa och mäta annonser kan AdMob samla in din enhets annons-ID, IP-adress (och den ungefärliga plats den antyder), enhets- och Android-uppgifter samt hur du interagerar med annonser. Annonser kan vara anpassade om du inte begränsar det. Vi kontrollerar eller tar inte emot dessa uppgifter. Googles policyer beskriver detta.\n\nNär du har reklamfritt visar Relic inga annonser.\n\nFör att ta kontroll, öppna Android-inställningar, sedan Google och sedan Annonser. Där kan du återställa ditt annons-ID eller välja bort anpassade annonser.</string>
+
+    <string name="privacy_google_title">Google Play-tjänster</string>
+    <string name="privacy_google_body">Några Google Play-funktioner är inbyggda. Google driver dem, och Googles integritetspolicy omfattar vad de samlar in.\n\n\u2022 Play Games: att logga in är valfritt och sker bara om du väljer det. Google visar sin egen samtyckesskärm först.\n\u2022 Play Billing: engångsköpet för reklamfritt går via Google Play. Dina betalningsuppgifter går till Google. Vi ser aldrig ditt kortnummer.\n\u2022 Play In-App Review och Update: Google visar sina egna fönster som ber om ett betyg eller erbjuder en ny version.</string>
+
+    <string name="privacy_reminders_title">Påminnelser</string>
+    <string name="privacy_reminders_body">Grävpåminnelser är aviseringar som din telefon skapar själv. Det finns ingen server och ingen pushtjänst bakom dem, och ingenting om dig skickas någonstans för att skapa en.\n\nRelic ställer in ett tyst alarm på din telefon, och när det går av tittar appen på din sparfil och avgör om en påminnelse är värd att skicka. Högst en visas per dag, och de upphör helt om du inte kommer tillbaka.\n\nPå Android 13 och senare ber Relic om tillstånd en gång. Du kan stänga av påminnelser när som helst med reglaget Grävpåminnelser i Inställningar eller i Androids aviseringsinställningar.</string>
+
+    <string name="privacy_creations_title">Våra andra skapelser</string>
+    <string name="privacy_creations_body">Inställningar listar våra andra appar. För att listan ska hållas aktuell utan en appuppdatering frågar Relic Firebase Remote Config efter den när du öppnar appen. Det är en vanlig internetförfrågan: Google tar emot din IP-adress, det slumpmässiga Firebase-ID som beskrivs ovan och grundläggande enhetsuppgifter. Ingenting om hur du spelar skickas med.\n\nIkonerna laddas ner från en webbadress i den listan, så servern som är värd för dem ser också din IP-adress, precis som vilken webbplats som helst. Om du trycker på en app öppnas dess sida på Google Play. Vi ser inte vad du gör där.</string>
+
+    <string name="privacy_permissions_title">Behörigheter som Relic ber om</string>
+    <string name="privacy_permissions_body">\u2022 Internet och nätverksstatus: för att ladda annonser och skicka rapporterna ovan, samt skilja ett nätverksavbrott från en misslyckad förfrågan\n\u2022 Aviseringar: för grävpåminnelser, endast om du tillåter dem\n\u2022 Kör vid start: så att din väntande påminnelse överlever en omstart av telefonen\n\u2022 Vibration: för klicket under fingret och dunsen när en rad blir klar\n\nDet är hela listan. Ingen plats, inga kontakter, ingen lagring, ingen kamera, ingen mikrofon.</string>
+
+    <string name="privacy_never_title">Vad vi inte gör</string>
+    <string name="privacy_never_body">\u2022 Vi säljer inte dina personuppgifter\n\u2022 Vi samlar inte in ditt namn, din e-postadress, adress eller ditt telefonnummer\n\u2022 Vi spårar inte din plats\n\u2022 Vi läser inte dina kontakter, foton eller filer\n\u2022 Vi driver inga egna servrar som lagrar ditt spelande\n\nDe enda undantagen är de Google-tjänster som beskrivs ovan, som hanterar sina egna uppgifter enligt sina egna policyer.</string>
+
+    <string name="privacy_keep_title">Hur länge uppgifter sparas</string>
+    <string name="privacy_keep_body">Din sparfil stannar på din telefon tills du rensar appens data eller avinstallerar Relic. Då är den borta, och eftersom vi aldrig haft en kopia kan vi inte ta tillbaka den.\n\nAnalys-, krasch- och annonsdata sparas av Google under en begränsad tid enligt Googles lagringsinställningar.</string>
+
+    <string name="privacy_rights_title">Dina val och rättigheter</string>
+    <string name="privacy_rights_body">Du bestämmer över:\n\n\u2022 Aviseringar: stäng av Grävpåminnelser när som helst\n\u2022 Annonser: återställ ditt annons-ID eller begränsa anpassning i Android-inställningarna\n\u2022 Play Games: låt bara bli att logga in, eller logga ut i appen Play Games\n\u2022 Din sparfil: rensa appens data eller avinstallera\n\nBeroende på var du bor (till exempel enligt GDPR, UK GDPR eller Kaliforniens CCPA) kan du ha rätt att fråga vilka uppgifter vi har, att rätta eller radera dem, att invända mot användningen av dem eller att ta dem med dig. Vi har ingen profil kopplad till ditt namn, så det finns vanligtvis inget att slå upp, men om du frågar gör vi allt vi rimligen kan.</string>
+
+    <string name="privacy_children_title">Unga grävare</string>
+    <string name="privacy_children_body">Relic är gjort för en allmän publik. Det är inte utformat för barn under 13 år, eller under 16 år där lagen anger den åldern, och vi samlar inte medvetet in personuppgifter från dem.\n\nOm du tror att ett barn har delat personuppgifter med oss, hör av dig till oss så ordnar vi det.</string>
+
+    <string name="privacy_security_title">Hålla saker säkra</string>
+    <string name="privacy_security_body">Din sparfil ligger i appens privata lagring, som Android stänger av från andra appar. Uppgifter som skickas till Googles tjänster skyddas av Google, inklusive kryptering under överföring. Inget system är helt säkert, och vi vore inte ärliga om vi lovade motsatsen.</string>
+
+    <string name="privacy_world_title">Runt om i världen</string>
+    <string name="privacy_world_body">Google kan behandla de uppgifter som beskrivs ovan i andra länder än ditt, inklusive USA, med de skyddsåtgärder som Google inför för sådana överföringar.</string>
+
+    <string name="privacy_changes_title">Ändringar i denna policy</string>
+    <string name="privacy_changes_body">Om Relic börjar samla in något nytt uppdaterar vi denna sida och dess datum först. Om ändringen har betydelse anger vi det i uppdateringsanteckningarna.</string>
+
+    <string name="privacy_contact_title">Frågor</string>
+    <string name="privacy_contact_body">Fråga på. Utvecklarens kontaktuppgifter finns på Relics sida på Google Play. Tryck på Betygsätt Relic i Inställningar för att öppna den.</string>
+
+    <!-- ===================================================================== -->
+    <!-- ANVÄNDARVILLKOR                                                       -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Den korta versionen</string>
+    <string name="terms_short_body">Relic är ett spel, och spel ska vara roliga.\n\nSpela för din egen skull, uppför dig schysst, ha inte sönder spelet eller smit förbi annonserna eller köpet, och kom ihåg att mynt är på låtsas. Genom att installera eller spela Relic godkänner du dessa villkor. Om du inte gör det är det inga sura miner. Bara avinstallera.</string>
+
+    <string name="terms_what_title">Vad Relic är</string>
+    <string name="terms_what_body">Relic är ett nonogram-pusselspel från Clever Corner (\"vi\", \"oss\"). Du löser rutnät med sifferledtrådar, och varje fält du restaurerar avslöjar en bit av en dold mosaik.\n\nDessa villkor gäller appen Relic för Android. Du är också bunden av Google Plays villkor, som står över våra.</string>
+
+    <string name="terms_license_title">Din licens</string>
+    <string name="terms_license_body">Vi ger dig en personlig, icke-exklusiv, icke-överlåtbar, återkallelig licens att installera Relic och spela det på dina egna enheter, för eget nöje och inte för kommersiellt bruk.\n\nAppen är licensierad, inte såld. Du får rätten att spela den, inte att äga den.\n\nFör att använda Relic måste du vara gammal nog att godkänna dessa villkor där du bor, eller ha en förälder eller vårdnadshavare som godkänner dem för dig, och du måste uppfylla Google Plays egna åldersregler.</string>
+
+    <string name="terms_rules_title">Ordningsregler på utgrävningsplatsen</string>
+    <string name="terms_rules_body">Snälla gör inte detta:\n\n\u2022 Bakåtkompilera, dekompilera eller kopiera appen, förutom där lagen tillåter det\n\u2022 Manipulera din sparfil, dina mynt, hjärtan, ledtrådar eller din reklamfria status, eller fejka ett köp\n\u2022 Kringgå annonser eller köpet med något trick\n\u2022 Använda botar eller automatisering för att samla belöningar\n\u2022 Kopiera, sälja vidare eller återpublicera appen, dess pussel eller dess illustrationer\n\u2022 Använda Relic till något olagligt\n\nDet är ett enspelarspel, så att fuska på ditt eget pussel är mest att lura dig själv. Att fuska med systemen runt omkring är där vi drar gränsen.</string>
+
+    <string name="terms_coins_title">Mynt, hjärtan och ledtrådar</string>
+    <string name="terms_coins_body">Mynt, hjärtan och ledtrådar är virtuella spelföremål. Du tjänar dem genom att spela och spenderar dem i Relic.\n\nDe har inget kontantvärde, de är inte din egendom och de kan inte säljas, bytas, överföras eller återbetalas. Vi kan justera priser, belöningar och gränser i uppdateringar för att hålla spelet balanserat.</string>
+
+    <string name="terms_ads_title">Annonser och reklamfritt</string>
+    <string name="terms_ads_body">Relic är gratis att spela och betalas av annonser. Vissa videor är valfria och ger en belöning om du ser dem till slutet.\n\nDu har två sätt att få det lite lugnare:\n\n\u2022 Se annonser för att spara ihop reklamfri tid, upp till den gräns som visas i appen\n\u2022 Gör ett engångsköp för att få reklamfritt för gott\n\nKöpet hanteras av Google Play. Priset visas i din valuta innan du köper, det är ingen prenumeration och det är kopplat till ditt Google-konto. Återbetalningar följer Google Plays återbetalningspolicy. Reklamfritt ändrar hur ofta du ser annonser och hur snabbt saker fylls på. Det ändrar aldrig själva pusslen.</string>
+
+    <string name="terms_progress_title">Dina framsteg</string>
+    <string name="terms_progress_body">Dina framsteg sparas på din enhet. Det finns inga konton, så om du rensar appens data eller avinstallerar utan en säkerhetskopia av enheten kan vi inte återställa dem.\n\nVi gör vårt bästa för att aldrig radera framsteg vid en uppdatering, och vi säger till om vi någonsin måste göra det.</string>
+
+    <string name="terms_art_title">Illustrationerna och allt annat</string>
+    <string name="terms_art_body">Relics kod, pussel, text, design och illustrationer tillhör Clever Corner eller de som licensierar dem till oss. Att använda Relic ger dig inga rättigheter till dem.\n\nMosaikerna är inspirerade av konsten från forntida och historiska kulturer. De är våra egna tolkningar, inte reproduktioner av något specifikt museiföremål, och Relic är inte knutet till eller godkänt av något museum. Vi strävar efter att behandla varje kultur vi skildrar med respekt.\n\nGoogle, Google Play och Android är varumärken som tillhör Google LLC.</string>
+
+    <string name="terms_third_title">Andras tjänster</string>
+    <string name="terms_third_body">Relic fungerar tillsammans med Google-tjänster som AdMob, Google Play, Play Games och Firebase. De har sina egna villkor och integritetspolicyer, och vi ansvarar inte för hur de fungerar.</string>
+
+    <string name="terms_notify_title">Påminnelser</string>
+    <string name="terms_notify_body">Grävpåminnelser är valfria och alltid under din kontroll. Tillåt dem eller inte, och stäng av dem när som helst i Relic eller i Androids inställningar. Vår integritetspolicy förklarar hur de fungerar.</string>
+
+    <string name="terms_updates_title">Uppdateringar och tillgänglighet</string>
+    <string name="terms_updates_body">Vi kan uppdatera Relic, lägga till eller ta bort funktioner, pensionera gamla versioner eller en dag sluta erbjuda spelet. Relic går för det mesta att spela offline, men annonser, köpet och Play-tjänster kräver en uppkoppling.\n\nVi försöker ge dig skäligt varsel vid stora ändringar, men vi kan inte lova att Relic alltid kommer att vara tillgängligt.</string>
+
+    <string name="terms_comfort_title">Spela bekvämt</string>
+    <string name="terms_comfort_body">Ta pauser, vila ögonen och sträck på tummarna. Relic är ingen ersättning för sömn, vatten eller en riktig arkeologiexamen. Spela inte när du borde göra något som kräver din fulla uppmärksamhet, som att köra bil, gå över en väg eller hantera en murslev nära något värdefullt.</string>
+
+    <string name="terms_warranty_title">Inga garantier</string>
+    <string name="terms_warranty_body">Vi jobbar hårt för att göra Relic bra, men det tillhandahålls \"i befintligt skick\" och \"i mån av tillgänglighet\". Vi lovar inte att det är fritt från buggar, alltid fungerar utan avbrott eller passar varje enhet.\n\nIngenting häri tar bort konsumenträttigheter som lagen säger att du inte kan avstå ifrån.</string>
+
+    <string name="terms_liability_title">Begränsningar av vårt ansvar</string>
+    <string name="terms_liability_body">Så långt lagen tillåter ansvarar vi inte för indirekta eller oförutsedda skador, eller för förlust av framsteg, data eller virtuella föremål. Vårt totala ansvar gentemot dig för allt som rör Relic är begränsat till vad du betalade oss för det under de 12 månaderna före kravet.\n\nIngenting i dessa villkor begränsar ansvar som inte kan begränsas enligt lag, såsom ansvar för bedrägeri eller för dödsfall eller personskada orsakad av vårdslöshet.</string>
+
+    <string name="terms_ending_title">Avsluta</string>
+    <string name="terms_ending_body">Du kan sluta när som helst genom att avinstallera Relic. Vi kan stänga av eller avsluta din åtkomst om du bryter mot dessa villkor eller lagen. Allt i dessa villkor som rimligen bör gälla även därefter, såsom våra rättigheter till illustrationerna och begränsningarna av vårt ansvar, fortsätter att gälla.</string>
+
+    <string name="terms_changes_title">Ändringar i dessa villkor</string>
+    <string name="terms_changes_body">Vi kan uppdatera dessa villkor, och när vi gör det ändras datumet högst upp. Om du fortsätter spela efter en uppdatering godkänner du den nya versionen. Om en ändring har betydelse anger vi det i uppdateringsanteckningarna.</string>
+
+    <string name="terms_law_title">Vilka lagar som gäller</string>
+    <string name="terms_law_body">Dessa villkor följer lagarna i det land där Clever Corner är etablerat, och tvister prövas av domstolarna där. Detta tar inte bort något skydd du har enligt konsumentlagstiftningen på den plats där du bor.</string>
+
+    <string name="terms_contact_title">Frågor</string>
+    <string name="terms_contact_body">Utvecklarens kontaktuppgifter finns på Relics sida på Google Play. Tryck på Betygsätt Relic i Inställningar för att öppna den.</string>
+
+</resources>

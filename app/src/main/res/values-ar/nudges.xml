@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">تذكيرات التنقيب</string>
+    <string name="nudge_channel_description">تذكيرات ودّية من حين لآخر للعودة إلى موقع التنقيب. لا تزيد عن مرة واحدة يوميًا.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">سلسلتك (%2$d يوم) تتصبب عرقًا</string>
+    <string name="nudge_streak_1_body">التنقيب اليومي لليوم لا يزال مختومًا والسلسلة لا تكفّ عن النظر إلى الساعة. تنقيبة سريعة تهدّئ من روعها.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d أيام متتالية. لا تفرّط بها!</string>
+    <string name="nudge_streak_2_body">لوح اليوم لا يستغرق سوى بضع دقائق. سلسلتك تفضّل حقًا ألّا تتحوّل إلى معروضة في المتحف.</string>
+    <string name="nudge_streak_3_title">خبر عاجل: العثور على لوح أثري</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">التنقيب اليومي لليوم متاح الآن. احلّ لغزه قبل منتصف الليل لتعيش سلسلتك (%2$d يوم) يومًا آخر من التنقيب.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">اقتربت لدرجة تتذوّق معها الغبار</string>
+    <string name="nudge_almost_1_body">أوشكت %1$s على الترميم الكامل. الرقع الأخيرة تحدّق بك كجروٍ ينتظر عند الباب.</string>
+    <string name="nudge_almost_2_title">خط النهاية يفرش لك بساط الترحيب</string>
+    <string name="nudge_almost_2_body">بقيت بضع رقع في %1$s، وبعدها يمكنك القول \"أنا من رمّم هذا\" في الجلسات. سينبهر الجميع حتمًا.</string>
+    <string name="nudge_almost_3_title">لا تتركها نصف منقّبة!</string>
+    <string name="nudge_almost_3_body">اكتملت %1$s تقريبًا. علماء الآثار يكرهون النهايات المعلّقة بقدر ما تكرهها تمامًا.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">فرشاتك قدّمت بلاغ تغيّب</string>
+    <string name="nudge_unfinished_1_body">%1$s لا تزال تمامًا حيث تركتها. بضعة مربعات وتظهر قطعة جديدة من الصورة.</string>
+    <string name="nudge_unfinished_2_title">تحوّل مفاجئ: هناك رقعة أخرى</string>
+    <string name="nudge_unfinished_2_body">بضع دقائق من التنقيب قد تكشف المزيد من %1$s. واللعب على الكلمات مقصود تمامًا.</string>
+    <string name="nudge_unfinished_3_title">الرمال تهمس باسمك</string>
+    <string name="nudge_unfinished_3_body">حسنًا، في الغالب تهمس \"المزيد من المربعات\". كل رقعة ترمّمها تكشف جزءًا أكبر من %1$s.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">قطعتك الأثرية الأولى بدأ ينفد صبرها</string>
+    <string name="nudge_fresh_1_body">بقيت مدفونةً 2,000 عام، لذا يمكنها الانتظار قليلًا بعد. لكن بضعة مربعات ستُسعد يومها.</string>
+    <string name="nudge_fresh_2_title">هل نقّبت عن شيء من قبل؟</string>
+    <string name="nudge_fresh_2_body">لا حاجة لأي خبرة. التقط فرشاةً واكشف عن أول تحفة فنية مخفية.</string>
+    <string name="nudge_fresh_3_title">صه… هناك فنّ تحت كل هذا الغبار</string>
+    <string name="nudge_fresh_3_body">املأ بضعة مربعات وشاهدها تظهر. متعة عجيبة، وإدمان لطيف.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">موقع التنقيب لديك يجمع الغبار</string>
+    <string name="nudge_dusty_1_body">الغبار هو الخصم الحقيقي الوحيد لعلماء الآثار. بضع دقائق بالفرشاة تحلّ المسألة.</string>
+    <string name="nudge_dusty_2_title">الرمال لا تنام أبدًا</string>
+    <string name="nudge_dusty_2_body">بعثتك لا تزال كما تركتها، تكتسي بطبقة رقيقة من الدراما. تنقيبة سريعة؟</string>
+    <string name="nudge_dusty_3_title">أدواتك تشتاق إليك</string>
+    <string name="nudge_dusty_3_body">الفُرَش تشعر بالوحدة والمربعات بدأ يضيق ذرعها. هل تأتي لإلقاء التحية؟</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">باب الخيمة مفتوح دائمًا</string>
+    <string name="nudge_farewell_1_body">سنتوقف عن طرق الباب الآن. موقع التنقيب وتقدمك سيبقيان هنا متى ما كنت مستعدًا.</string>
+    <string name="nudge_farewell_2_title">رسالة أخيرة من موقع التنقيب</string>
+    <string name="nudge_farewell_2_body">لا مزيد من التنبيهات، وعد. تقدمك بأمان والمربعات ستنتظر؛ فهي صبورة جدًا جدًا.</string>
+    <string name="nudge_farewell_3_title">إلى لقاءٍ في البعثة القادمة</string>
+    <string name="nudge_farewell_3_body">سنلتزم الصمت من الآن. قطعك الأثرية لن تذهب إلى أي مكان؛ فهذا هو طبعها أصلًا.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">الإشعارات</string>
+    <string name="settings_reminders">تذكيرات التنقيب</string>
+    <string name="settings_reminders_body">تذكير لطيف بين الحين والآخر. لا يزيد عن مرة واحدة يوميًا.</string>
+    <string name="settings_reminders_blocked_body">الإشعارات محظورة لتطبيق Relic. حرّك المفتاح لمعالجة ذلك في إعدادات النظام.</string>
+
+</resources>

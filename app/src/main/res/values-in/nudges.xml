@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Pengingat penggalian</string>
+    <string name="nudge_channel_description">Sapaan ramah sesekali untuk kembali ke situs penggalian. Tidak pernah lebih dari sekali sehari.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Beruntun %2$d hari Anda mulai gugup</string>
+    <string name="nudge_streak_1_body">Penggalian Harian hari ini masih tersegel dan rekor beruntun terus melirik jam. Satu penggalian singkat akan menenangkannya.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d hari berturut-turut. Jangan sampai lepas!</string>
+    <string name="nudge_streak_2_body">Lempengan hari ini cuma butuh beberapa menit. Rekor beruntun Anda tentu tidak mau jadi pajangan museum.</string>
+    <string name="nudge_streak_3_title">Berita terkini: sebuah lempengan ditemukan</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Penggalian Harian hari ini sudah terbuka. Pecahkan sebelum tengah malam agar beruntun %2$d hari Anda tetap hidup untuk menggali esok hari.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Saking dekatnya, debunya sampai terasa</string>
+    <string name="nudge_almost_1_body">%1$s hampir selesai dipulihkan. Petak-petak terakhir sedang menatap Anda seperti anjing yang menunggu di depan pintu.</string>
+    <string name="nudge_almost_2_title">Garis finis sudah menggelar keset penyambut</string>
+    <string name="nudge_almost_2_body">Tinggal beberapa petak lagi di %1$s, lalu Anda bisa bilang \"Saya yang memulihkan itu\" di pesta. Semua orang pasti terpukau.</string>
+    <string name="nudge_almost_3_title">Jangan dibiarkan tergali setengah jalan!</string>
+    <string name="nudge_almost_3_body">%1$s hampir utuh. Para arkeolog membenci cerita yang menggantung hampir sama seperti Anda.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Kuas Anda melapor kehilangan orang</string>
+    <string name="nudge_unfinished_1_body">%1$s masih berada tepat di tempat Anda meninggalkannya. Beberapa kotak lagi dan bagian baru gambarnya akan muncul.</string>
+    <string name="nudge_unfinished_2_title">Kejutan baru: ada petak lain menunggu</string>
+    <string name="nudge_unfinished_2_body">Menggali beberapa menit lagi bisa menyingkap lebih banyak bagian %1$s. Permainan katanya memang disengaja.</string>
+    <string name="nudge_unfinished_3_title">Pasir berbisik memanggil nama Anda</string>
+    <string name="nudge_unfinished_3_body">Oke, sebenarnya pasirnya lebih sering berbisik \"tambah kotak lagi\". Setiap petak yang Anda pulihkan menyingkap sedikit lebih banyak %1$s.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Relik pertama Anda mulai tidak sabar</string>
+    <string name="nudge_fresh_1_body">Sudah terkubur selama 2.000 tahun, jadi masih bisa menunggu sedikit lagi. Tapi beberapa kotak akan membuatnya senang seharian.</string>
+    <string name="nudge_fresh_2_title">Pernah melakukan ekskavasi sebelumnya?</string>
+    <string name="nudge_fresh_2_body">Tidak perlu pengalaman. Ambil kuas dan ungkap karya seni tersembunyi pertama Anda.</string>
+    <string name="nudge_fresh_3_title">Ssst… ada karya seni di balik semua debu itu</string>
+    <string name="nudge_fresh_3_body">Isi beberapa kotak dan lihat gambarnya muncul. Anehnya sangat memuaskan. Sedikit bikin ketagihan.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Situs penggalian Anda mulai berdebu</string>
+    <string name="nudge_dusty_1_body">Debu adalah satu-satunya hal yang benar-benar dilawan arkeolog. Beberapa menit menyapu dengan kuas akan membereskannya.</string>
+    <string name="nudge_dusty_2_title">Pasir tak pernah tidur</string>
+    <string name="nudge_dusty_2_body">Ekspedisi Anda masih di tempat yang sama, mengumpulkan lapisan tipis drama. Gali sebentar?</string>
+    <string name="nudge_dusty_3_title">Peralatan Anda merindukan Anda</string>
+    <string name="nudge_dusty_3_body">Kuas-kuasnya kesepian dan kotak-kotaknya mulai gelisah. Mau mampir menyapa?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">Pintu tenda selalu terbuka</string>
+    <string name="nudge_farewell_1_body">Kami tidak akan mengetuk lagi sekarang. Situs penggalian dan progres Anda akan tetap di sini kapan pun Anda siap.</string>
+    <string name="nudge_farewell_2_title">Catatan terakhir dari situs penggalian</string>
+    <string name="nudge_farewell_2_body">Tidak ada notifikasi lagi, janji. Progres Anda aman dan kotak-kotaknya akan menunggu. Mereka sangat, sangat sabar.</string>
+    <string name="nudge_farewell_3_title">Sampai ekspedisi berikutnya</string>
+    <string name="nudge_farewell_3_body">Mulai sekarang kami akan diam. Relik-relik Anda tidak akan pergi ke mana-mana. Memang itulah sifat alaminya.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Notifikasi</string>
+    <string name="settings_reminders">Pengingat penggalian</string>
+    <string name="settings_reminders_body">Sapaan ramah sesekali. Tidak pernah lebih dari sekali sehari.</string>
+    <string name="settings_reminders_blocked_body">Notifikasi diblokir untuk Relic. Geser tombol ini untuk mengaturnya di pengaturan sistem.</string>
+</resources>

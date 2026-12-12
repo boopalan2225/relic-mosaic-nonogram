@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Lời nhắc khai quật</string>
+    <string name="nudge_channel_description">Những lời nhắc nhẹ nhàng, thân thiện rủ bạn quay lại điểm khai quật. Tối đa mỗi ngày một lần.</string>
+
+    <!-- Chuỗi ngày đáng giữ sắp bị đứt. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Chuỗi %2$d ngày của bạn đang toát mồ hôi</string>
+    <string name="nudge_streak_1_body">Bản Khai quật hằng ngày hôm nay vẫn còn niêm phong và chuỗi ngày thì cứ liếc đồng hồ mãi. Khai quật nhanh một ván là nó yên tâm ngay.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d ngày liên tiếp rồi. Đừng để tuột nhé!</string>
+    <string name="nudge_streak_2_body">Phiến đá hôm nay chỉ mất vài phút thôi. Chuỗi ngày của bạn chẳng muốn biến thành hiện vật bảo tàng đâu.</string>
+    <string name="nudge_streak_3_title">Tin nóng: vừa tìm thấy một phiến đá</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Khai quật hằng ngày hôm nay đã mở. Giải trước nửa đêm để chuỗi %2$d ngày của bạn tiếp tục đào thêm ngày nữa.</string>
+
+    <!-- Cuộc thám hiểm gần hoàn thành. -->
+    <string name="nudge_almost_1_title">Gần đến mức ngửi thấy cả mùi bụi</string>
+    <string name="nudge_almost_1_body">%1$s gần như đã được phục dựng xong. Mấy ô đất cuối cùng đang ngóng bạn như chú cún đợi trước cửa.</string>
+    <string name="nudge_almost_2_title">Vạch đích đã trải thảm chào đón</string>
+    <string name="nudge_almost_2_body">Chỉ còn vài ô đất nữa ở %1$s thôi, rồi bạn tha hồ khoe ở tiệc rằng \"Tôi phục dựng đấy\". Ai cũng sẽ trầm trồ.</string>
+    <string name="nudge_almost_3_title">Đừng bỏ dở nửa chừng nhé!</string>
+    <string name="nudge_almost_3_body">%1$s sắp nguyên vẹn rồi. Nhà khảo cổ ghét cảnh bỏ lửng ngang chừng chẳng kém gì bạn đâu.</string>
+
+    <!-- Cuộc thám hiểm đang tiến hành. -->
+    <string name="nudge_unfinished_1_title">Cây cọ của bạn vừa báo mất tích</string>
+    <string name="nudge_unfinished_1_body">%1$s vẫn nằm nguyên chỗ bạn rời đi. Chỉ cần vài ô vuông là một mảnh bức tranh mới lại hiện ra.</string>
+    <string name="nudge_unfinished_2_title">Cú ngoặt bất ngờ: lại thêm một ô đất</string>
+    <string name="nudge_unfinished_2_body">Chỉ vài phút khai quật nữa là có thể hé lộ thêm về %1$s. Vừa hay đúng nghĩa đen lẫn nghĩa bóng.</string>
+    <string name="nudge_unfinished_3_title">Cát đang thì thầm gọi tên bạn</string>
+    <string name="nudge_unfinished_3_body">Thật ra nó chủ yếu thì thầm \"thêm ô vuông đi\". Mỗi ô đất bạn phục dựng lại hé lộ thêm một chút về %1$s.</string>
+
+    <!-- Chưa phục dựng ô nào. -->
+    <string name="nudge_fresh_1_title">Cổ vật đầu tiên đang sốt ruột rồi</string>
+    <string name="nudge_fresh_1_body">Nó nằm dưới đất suốt 2.000 năm rồi nên đợi thêm chút cũng được. Nhưng vài ô vuông sẽ khiến nó vui cả ngày đấy.</string>
+    <string name="nudge_fresh_2_title">Bạn từng khai quật bao giờ chưa?</string>
+    <string name="nudge_fresh_2_body">Không cần kinh nghiệm đâu. Cầm cọ lên và hé lộ tác phẩm nghệ thuật ẩn giấu đầu tiên của bạn.</string>
+    <string name="nudge_fresh_3_title">Suỵt… có nghệ thuật dưới lớp bụi kia đấy</string>
+    <string name="nudge_fresh_3_body">Tô vài ô vuông và xem bức tranh hiện ra. Thỏa mãn đến lạ. Hơi dễ nghiện nữa.</string>
+
+    <!-- Vắng mặt vài ngày. -->
+    <string name="nudge_dusty_1_title">Điểm khai quật của bạn đang phủ bụi</string>
+    <string name="nudge_dusty_1_body">Bụi là thứ duy nhất mà các nhà khảo cổ thực sự phải chiến đấu. Quét cọ vài phút là xong ngay.</string>
+    <string name="nudge_dusty_2_title">Cát chẳng bao giờ ngủ</string>
+    <string name="nudge_dusty_2_body">Cuộc thám hiểm của bạn vẫn ở nguyên chỗ cũ, phủ thêm một lớp kịch tính mỏng manh. Đào nhanh một chút nhé?</string>
+    <string name="nudge_dusty_3_title">Dụng cụ đang nhớ bạn đấy</string>
+    <string name="nudge_dusty_3_body">Mấy cây cọ đang cô đơn còn các ô vuông thì bồn chồn cả lên. Ghé chào một tiếng nhé?</string>
+
+    <!-- Vắng mặt một tuần: lời nhắn cuối. Sau đó sẽ im lặng. -->
+    <string name="nudge_farewell_1_title">Cửa lều luôn rộng mở</string>
+    <string name="nudge_farewell_1_body">Chúng tôi sẽ ngừng gõ cửa từ đây. Điểm khai quật và tiến trình của bạn sẽ luôn chờ sẵn bất cứ khi nào bạn sẵn sàng.</string>
+    <string name="nudge_farewell_2_title">Lời nhắn cuối từ điểm khai quật</string>
+    <string name="nudge_farewell_2_body">Không còn tiếng ting nữa đâu, hứa đấy. Tiến trình của bạn vẫn an toàn và các ô vuông sẽ chờ. Chúng kiên nhẫn lắm.</string>
+    <string name="nudge_farewell_3_title">Hẹn gặp ở cuộc thám hiểm sau</string>
+    <string name="nudge_farewell_3_body">Từ giờ chúng tôi sẽ giữ im lặng. Cổ vật của bạn chẳng chạy đi đâu cả. Tính của chúng vốn thế mà.</string>
+
+    <!-- Cài đặt. -->
+    <string name="settings_notifications">Thông báo</string>
+    <string name="settings_reminders">Lời nhắc khai quật</string>
+    <string name="settings_reminders_body">Thỉnh thoảng gửi một lời nhắc thân thiện. Tối đa mỗi ngày một lần.</string>
+    <string name="settings_reminders_blocked_body">Thông báo cho Relic đang bị chặn. Gạt công tắc để bật lại trong cài đặt hệ thống.</string>
+
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Ciptaan kami yang lain</string>
+    <string name="studio_apps_open_description">Membuka %1$s di Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Ketik &amp; Selesaikan</string>
+    <string name="studio_arrow_escape_pitch">Ketik anak panah dan ia meluncur keluar dari papan. Grid lurus atau lengkung mengalir, satu pelepasan memuaskan pada satu masa.</string>
+
+</resources>

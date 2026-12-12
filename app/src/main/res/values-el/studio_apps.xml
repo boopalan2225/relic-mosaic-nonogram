@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Άλλες δημιουργίες μας</string>
+    <string name="studio_apps_open_description">Ανοίγει το %1$s στο Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Πάτα &amp; Λύσε</string>
+    <string name="studio_arrow_escape_pitch">Πατήστε ένα βέλος και θα πετάξει έξω από το ταμπλό. Ευθεία πλέγματα ή ρευστές καμπύλες, μία απολαυστική απόδραση τη φορά.</string>
+
+</resources>

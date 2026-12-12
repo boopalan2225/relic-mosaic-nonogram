@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Våra andra skapelser</string>
+    <string name="studio_apps_open_description">Öppnar %1$s på Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Tryck &amp; lös</string>
+    <string name="studio_arrow_escape_pitch">Tryck på en pil så flyger den av brädet. Raka rutnät eller svepande kurvor, en skön utbrytning i taget.</string>
+
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Kaivausmuistutukset</string>
+    <string name="nudge_channel_description">Satunnaisia, ystävällisiä tönäisyjä palata kaivauspaikalle. Ei koskaan enempää kuin kerran päivässä.</string>
+
+    <!-- Säilyttämisen arvoinen putki on katkeamaisillaan. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">%2$d päivän putkesi hikoilee jo</string>
+    <string name="nudge_streak_1_body">Tämän päivän Päivittäinen kaivaus on yhä sinetöity, ja putki vilkuilee kelloa. Yksi pikakaivaus rauhoittaa sen.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d päivää putkeen. Älä kompastu nyt!</string>
+    <string name="nudge_streak_2_body">Tämän päivän taulu vie vain muutaman minuutin. Putkesi ei todellakaan haluaisi päätyä museonäyttelyksi.</string>
+    <string name="nudge_streak_3_title">Tuore uutinen: savitaulu löytyi</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Tämän päivän Päivittäinen kaivaus on auki. Ratkaise se ennen keskiyötä, niin %2$d päivän putkesi kaivaa huomennakin.</string>
+
+    <!-- Tutkimusretki on lähes valmis. -->
+    <string name="nudge_almost_1_title">Niin lähellä, että pöly maistuu jo</string>
+    <string name="nudge_almost_1_body">%1$s on melkein entisöity. Viimeiset lohkot tuijottavat sinua kuin koira ulko-ovella.</string>
+    <string name="nudge_almost_2_title">Maaliviivalla on jo tervetuliaismatto</string>
+    <string name="nudge_almost_2_body">Muutama lohko jäljellä kohteessa %1$s, ja sitten pääset sanomaan juhlissa \"Minä entisöin tuon\". Kaikki ovat haltioissaan.</string>
+    <string name="nudge_almost_3_title">Älä jätä sitä puoliksi kaivetuksi!</string>
+    <string name="nudge_almost_3_body">%1$s on lähes kokonainen. Arkeologit vihaavat kesken jääviä tarinoita melkein yhtä paljon kuin sinä.</string>
+
+    <!-- Tutkimusretki on käynnissä. -->
+    <string name="nudge_unfinished_1_title">Siveltimesi teki katoamisilmoituksen</string>
+    <string name="nudge_unfinished_1_body">%1$s on juuri siinä, mihin sen jätit. Muutama ruutu, ja uusi pala kuvasta tulee esiin.</string>
+    <string name="nudge_unfinished_2_title">Juonenkäänne: jälleen uusi lohko</string>
+    <string name="nudge_unfinished_2_body">Muutaman minuutin kaivaminen voisi paljastaa lisää kohteesta %1$s. Maanläheinen sanaleikki täysin tarkoituksellinen.</string>
+    <string name="nudge_unfinished_3_title">Hiekka kuiskaa nimeäsi</string>
+    <string name="nudge_unfinished_3_body">Okei, se kuiskaa lähinnä \"lisää ruutuja\". Jokainen entisöimäsi lohko paljastaa hieman lisää kohteesta %1$s.</string>
+
+    <!-- Mitään ei ole vielä entisöity. -->
+    <string name="nudge_fresh_1_title">Ensimmäinen reliikkisi käy kärsimättömäksi</string>
+    <string name="nudge_fresh_1_body">Se on ollut haudattuna 2 000 vuotta, joten se jaksaa odottaa vielä hetken. Mutta muutama ruutu tekisi siitä onnellisen.</string>
+    <string name="nudge_fresh_2_title">Oletko koskaan kaivanut mitään esiin?</string>
+    <string name="nudge_fresh_2_body">Kokemusta ei tarvita. Nappaa sivellin ja paljasta ensimmäinen palasi kätkettyä taidetta.</string>
+    <string name="nudge_fresh_3_title">Psst… kaiken sen pölyn alla on taidetta</string>
+    <string name="nudge_fresh_3_body">Täytä muutama ruutu ja katso, kuinka se ilmestyy. Kummallisen tyydyttävää. Hieman koukuttavaa.</string>
+
+    <!-- Muutama päivä poissa. -->
+    <string name="nudge_dusty_1_title">Kaivauspaikkasi kerää pölyä</string>
+    <string name="nudge_dusty_1_body">Pöly on ainoa asia, jota vastaan arkeologit oikeasti taistelevat. Muutama minuutti siveltelyä hoitaa homman.</string>
+    <string name="nudge_dusty_2_title">Hiekka ei nuku koskaan</string>
+    <string name="nudge_dusty_2_body">Tutkimusretkesi on juuri siinä, mihin sen jätit, ja kerää ohutta draamakerrosta. Pikakaivaus?</string>
+    <string name="nudge_dusty_3_title">Työkalusi kaipaavat sinua</string>
+    <string name="nudge_dusty_3_body">Siveltimet ovat yksinäisiä ja ruudut käyvät levottomiksi. Kävisitkö moikkaamassa?</string>
+
+    <!-- Viikko poissa: viimeinen sana. Tämän jälkeen hiljaisuus. -->
+    <string name="nudge_farewell_1_title">Teltan lieve on aina auki</string>
+    <string name="nudge_farewell_1_body">Lopetamme koputtelun nyt. Kaivauspaikkasi ja edistymisesi ovat täällä aina, kun olet valmis.</string>
+    <string name="nudge_farewell_2_title">Viimeinen viesti kaivauspaikalta</string>
+    <string name="nudge_farewell_2_body">Ei enää ilmoituksia, luvataan. Edistymisesi on turvassa ja ruudut odottavat. Ne ovat hyvin, hyvin kärsivällisiä.</string>
+    <string name="nudge_farewell_3_title">Seuraavaan tutkimusretkeen</string>
+    <string name="nudge_farewell_3_body">Pysymme hiljaa tästä eteenpäin. Reliikkisi eivät katoa minnekään. Se on vähän niin kuin niiden koko juttu.</string>
+
+    <!-- Asetukset. -->
+    <string name="settings_notifications">Ilmoitukset</string>
+    <string name="settings_reminders">Kaivausmuistutukset</string>
+    <string name="settings_reminders_body">Ystävällinen tönäisy silloin tällöin. Ei koskaan enempää kuin kerran päivässä.</string>
+    <string name="settings_reminders_blocked_body">Ilmoitukset on estetty Reliciltä. Käännä kytkintä korjataksesi asian järjestelmäasetuksista.</string>
+
+</resources>

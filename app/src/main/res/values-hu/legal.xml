@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Privacy Policy and Terms of Service, in full.
+      Hungarian translation (values-hu).
+    -->
+
+    <string name="legal_updated">Utoljára frissítve: 2026. november 23.</string>
+    <string name="legal_footer">Köszönjük, hogy elolvastad az apróbetűs részt. Szinte senki nem szokta. Most pedig menj, és áss ki valamit!</string>
+
+    <!-- ===================================================================== -->
+    <!-- PRIVACY POLICY                                                        -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">A rövid változat</string>
+    <string name="privacy_short_body">A Relic egy logikai játék, nem pedig adatporszívó.\n\nAz előrehaladásod a telefonodon marad. Nincs fiók, nincs regisztráció, és soha nem kérjük el a nevedet, e-mail-címedet, telefonszámodat, névjegyeidet, fotóidat, a kamerát, a mikrofont vagy a tartózkodási helyedet.\n\nHasználunk azonban Google-szolgáltatásokat hirdetések megjelenítésére, összeomlások észlelésére, valamint annak megértésére, mely feladványok túl nehezek. A részletek alább találhatók – és régészdiploma sem kell hozzájuk.</string>
+
+    <string name="privacy_who_title">Kik vagyunk mi</string>
+    <string name="privacy_who_body">A Relic fejlesztője a Clever Corner (\"mi\", \"minket\", \"nekünk\"). Ez a tájékoztató kizárólag az Androidra készült Relic alkalmazásra vonatkozik, semmi másra.\n\nAmikor a szövegben az áll, hogy \"te\", azalatt azt a személyt értjük, aki a telefont és az ecsetet tartja a kezében.</string>
+
+    <string name="privacy_device_title">Mi marad a telefonodon</string>
+    <string name="privacy_device_body">A Relic egy mentési fájlt tárol az alkalmazás saját, védett tárhelyén. Ez a következőket tartalmazza:\n\n\u2022 Mely parcellákat állítottad helyre, és mely expedíciók vannak feloldva\n\u2022 Az érméidet, szíveidet és tippjeidet\n\u2022 A Napi ásatás sorozatodat és naptáradat\n\u2022 A reklámmentes állapotodat és a fennmaradó reklámmentes idődet\n\u2022 A beállításaidat, például a témát és az emlékeztetőket\n\u2022 Mikor játszottál utoljára, hogy az emlékeztetők tudják, mikor maradjanak csendben\n\u2022 Megkérdeztük-e már tőled az értesítéseket vagy az értékelést\n\nEzt a fájlt nem küldjük el magunknak. Soha nem látjuk.\n\nHa az eszközödön be van kapcsolva az Android biztonsági mentés, az Android átmásolhatja a fájlt a Google-fiókodba, hogy egy új telefonon ott folytathasd, ahol abbahagytad. Ezt a másolatot a Google kezeli a Google saját feltételei szerint.</string>
+
+    <string name="privacy_collect_title">Használati és összeomlási jelentések</string>
+    <string name="privacy_collect_body">A Google Firebase szolgáltatásait használjuk annak megértésére, hogyan használják a Relicet, és hogy kijavítsuk, ha elromlik.\n\nA Firebase Analytics névtelen eseményeket rögzít, például:\n\n\u2022 Mely képernyők nyílnak meg\n\u2022 Az elkezdett és befejezett feladványokat, mennyi ideig tartottak, hány hiba történt, valamint hány szívet és tippet használtál el\n\u2022 A megszerzett és elköltött érméket\n\u2022 Megjelent-e vagy megtekintettél-e hirdetést\n\u2022 A választott beállításokat, például a témát, a hirdetések ki- vagy bekapcsolt állapotát, valamint azt, hogy rendelkezel-e reklámmentességgel\n\nA Firebase Crashlytics összeomlási jelentést rögzít, ha az alkalmazás leáll: mit csinált éppen az alkalmazás, az eszközöd modelljét, az Android verzióját és az alkalmazás verzióját.\n\nEzek a jelentések egy véletlenszerű azonosítóhoz kapcsolódnak, amelyet a Firebase hoz létre az eszközödön lévő alkalmazáshoz, soha nem a nevedhez vagy e-mail-címedhez. Hibák javítására és a feladványok kiegyensúlyozására használjuk őket.\n\nA Relicben nincs alkalmazáson belüli kapcsoló az analitikához. Ha nem szeretnél ebben részt venni, az alkalmazás eltávolításával léphetsz ki.</string>
+
+    <string name="privacy_ads_title">Hirdetések</string>
+    <string name="privacy_ads_body">A Relic a hirdetéseknek köszönhetően ingyenes. A Google AdMob szolgáltatását használjuk a térképen és a feladványképernyőkön megjelenő szalaghirdetésekhez, a pályák közötti videókhoz, valamint a jutalomért opcionálisan megtekinthető videókhoz.\n\nA hirdetések megjelenítéséhez és méréséhez az AdMob gyűjtheti az eszközöd hirdetési azonosítóját, IP-címét (és az abból kikövetkeztethető hozzávetőleges helyet), az eszköz és az Android adatait, valamint azt, hogyan lépsz interakcióba a hirdetésekkel. A hirdetések személyre szabottak lehetnek, hacsak nem korlátozod ezt. Ezeket az adatokat nem mi ellenőrizzük és nem kapjuk meg; a Google irányelvei írják le őket.\n\nAmíg reklámmentes vagy, a Relic nem jelenít meg hirdetéseket.\n\nA beállítások módosításához nyisd meg az Android Beállítások alkalmazását, majd a Google, azon belül a Hirdetések menüpontot. Ott visszaállíthatod a hirdetési azonosítódat, vagy kikapcsolhatod a hirdetések személyre szabását.</string>
+
+    <string name="privacy_google_title">Google Play-szolgáltatások</string>
+    <string name="privacy_google_body">Néhány Google Play-funkció be van építve az alkalmazásba. Ezeket a Google üzemelteti, és az általuk gyűjtött adatokra a Google adatvédelmi irányelvei vonatkoznak.\n\n\u2022 Play Games: a bejelentkezés opcionális, és csak akkor történik meg, ha te választod. A Google először saját hozzájárulási képernyőt jelenít meg.\n\u2022 Play Billing: az egyszeri reklámmentes vásárlás a Google Playen keresztül történik. A fizetési adataid a Google-hoz kerülnek. A kártyaszámodat mi soha nem látjuk.\n\u2022 Play In-App Review és Update: a Google saját felületeket jelenít meg értékelés kéréséhez vagy új verzió felajánlásához.</string>
+
+    <string name="privacy_reminders_title">Emlékeztetők</string>
+    <string name="privacy_reminders_body">Az ásatási emlékeztetők olyan értesítések, amelyeket maga a telefonod hoz létre. Nem áll mögöttük szerver vagy push-szolgáltatás, és semmilyen adat nem kerül elküldésre rólad az előállításukhoz.\n\nA Relic beállít egy csendes ébresztőt a telefonodon, és amikor az lejár, az alkalmazás megnézi a mentési fájlodat, és eldönti, érdemes-e emlékeztetőt küldeni. Naponta legfeljebb egy jelenik meg, és teljesen leállnak, ha nem térsz vissza.\n\nAndroid 13 és újabb rendszereken a Relic egyszer engedélyt kér. Az emlékeztetőket bármikor kikapcsolhatod a Beállításokban az Ásatási emlékeztetők kapcsolóval vagy az Android értesítési beállításaiban.</string>
+
+    <string name="privacy_creations_title">További alkotásaink</string>
+    <string name="privacy_creations_body">A Beállítások felsorolja a többi alkalmazásunkat. Hogy ez a lista alkalmazásfrissítés nélkül is naprakész maradjon, a Relic az alkalmazás megnyitásakor lekéri azt a Firebase Remote Config segítségével. Ez egy szokványos internetes kérés: a Google megkapja az IP-címedet, a fent leírt véletlenszerű Firebase-azonosítót és az alapvető eszközadatokat. A játékmeneteddel kapcsolatos adatok nem kerülnek elküldésre vele.\n\nAz ikonok az ebben a listában szereplő webcímről töltődnek le, így az azokat kiszolgáló szerver is látja az IP-címedet, akárcsak bármely weboldal esetében. Egy alkalmazásra koppintva megnyílik annak oldala a Google Playen. Nem látjuk, mit csinálsz ott.</string>
+
+    <string name="privacy_permissions_title">A Relic által kért engedélyek</string>
+    <string name="privacy_permissions_body">\u2022 Internet és hálózati állapot: a hirdetések betöltéséhez és a fenti jelentések elküldéséhez, valamint annak megkülönböztetéséhez, hogy hálózati kimaradásról vagy sikertelen kérésről van-e szó\n\u2022 Értesítések: az ásatási emlékeztetőkhöz, csak akkor, ha engedélyezed őket\n\u2022 Futtatás indításkor: hogy az egy függőben lévő emlékeztetőd megmaradjon a telefon újraindítása után is\n\u2022 Rezgés: az ujjad alatti apró kattanásokhoz és a befejezett sorok visszajelzéséhez\n\nEz a teljes lista. Nincs helymeghatározás, nincsenek névjegyek, nincs tárhely-hozzáférés, nincs kamera, nincs mikrofon.</string>
+
+    <string name="privacy_never_title">Amit nem teszünk</string>
+    <string name="privacy_never_body">\u2022 Nem adjuk el a személyes adataidat\n\u2022 Nem gyűjtjük a nevedet, e-mail-címedet, lakcímedet vagy telefonszámodat\n\u2022 Nem követjük a tartózkodási helyedet\n\u2022 Nem olvassuk a névjegyeidet, fotóidat vagy fájljaidat\n\u2022 Nem üzemeltetünk saját szervereket a játékmeneted tárolására\n\nAz egyetlen kivételt a fent leírt Google-szolgáltatások jelentik, amelyek a saját adataikat a saját irányelveik alapján kezelik.</string>
+
+    <string name="privacy_keep_title">Meddig őrizzük meg az adatokat</string>
+    <string name="privacy_keep_body">A mentési fájlod addig marad a telefonodon, amíg nem törlöd az alkalmazás adatait vagy el nem távolítod a Relicet. Ezután végleg elvész, és mivel soha nem volt róla másolatunk, nem tudjuk visszaállítani.\n\nAz analitikai adatokat, összeomlási jelentéseket és hirdetési adatokat a Google korlátozott ideig tárolja a saját megőrzési beállításainak megfelelően.</string>
+
+    <string name="privacy_rights_title">A választási lehetőségeid és jogaid</string>
+    <string name="privacy_rights_body">Te rendelkezel a következők felett:\n\n\u2022 Értesítések: bármikor kikapcsolhatod az Ásatási emlékeztetőket\n\u2022 Hirdetések: visszaállíthatod a hirdetési azonosítódat vagy korlátozhatod a személyre szabást az Android Beállításokban\n\u2022 Play Games: egyszerűen ne jelentkezz be, vagy jelentkezz ki a Play Games alkalmazásban\n\u2022 Mentésed: törölheted az alkalmazás adatait, vagy eltávolíthatod az alkalmazást\n\nAttól függően, hol élsz (például a GDPR, a UK GDPR vagy a kaliforniai CCPA alapján), jogod lehet megtudni, milyen adatokat tárolunk, kérni azok helyesbítését vagy törlését, tiltakozni a felhasználásuk ellen, vagy hordozható formában elvinni őket. Nem tartunk fenn a nevedhez kapcsolódó profilt, így általában nincs mit kikeresni, de ha kéred, mindent megteszünk, amit észszerűen tudunk.</string>
+
+    <string name="privacy_children_title">Fiatal ásatók</string>
+    <string name="privacy_children_body">A Relic általános közönség számára készült. Nem 13 éven aluli gyermekek számára terveztük – illetve 16 éven aluliaknak, ahol a jogszabály ezt az életkort írja elő –, és tudatosan nem gyűjtünk tőlük személyes adatokat.\n\nHa úgy gondolod, hogy egy gyermek személyes adatokat osztott meg velünk, szólj nekünk, és rendezzük.</string>
+
+    <string name="privacy_security_title">Az adatok védelme</string>
+    <string name="privacy_security_body">A mentési fájlod az alkalmazás saját, védett tárhelyén található, amelyet az Android elzár más alkalmazások elől. A Google szolgáltatásaiba továbbított adatokat a Google védi, beleértve az átvitel közbeni titkosítást is. Egyetlen rendszer sem tökéletesen biztonságos, és nem lennénk őszinték, ha az ellenkezőjét ígérnénk.</string>
+
+    <string name="privacy_world_title">Világszerte</string>
+    <string name="privacy_world_body">A Google a fent leírt adatokat a tiédtől eltérő országokban is feldolgozhatja – beleértve az Egyesült Államokat is –, a Google által ezen adattovábbításokhoz alkalmazott garanciák mellett.</string>
+
+    <string name="privacy_changes_title">A tájékoztató módosítása</string>
+    <string name="privacy_changes_body">Ha a Relic valami újat kezd el gyűjteni, először frissítjük ezt az oldalt és a dátumát. Ha a változás jelentős, a frissítési megjegyzésekben is jelezzük.</string>
+
+    <string name="privacy_contact_title">Kérdések</string>
+    <string name="privacy_contact_body">Kérdezz bátran. A fejlesztő elérhetőségei a Relic Google Play-oldalán találhatók. Koppints a Relic értékelése lehetőségre a Beállításokban a megnyitásához.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMS OF SERVICE                                                      -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">A rövid változat</string>
+    <string name="terms_short_body">A Relic egy játék, a játékoknak pedig szórakoztatónak kell lenniük.\n\nJátssz a saját örömödre, viselkedj rendesen, ne törd fel az alkalmazást, ne játszd ki a hirdetéseket vagy a vásárlást, és ne feledd, hogy az érmék nem valódiak. A Relic telepítésével vagy a játékkal elfogadod ezeket a feltételeket. Ha nem értesz egyet velük, semmi gond: egyszerűen távolítsd el az alkalmazást.</string>
+
+    <string name="terms_what_title">Mi a Relic</string>
+    <string name="terms_what_body">A Relic a Clever Corner (\"mi\", \"minket\", \"nekünk\") nonogram logikai játéka. Számsorok alapján fejtesz meg rácsokat, és minden helyreállított parcella egy rejtett mozaik egy darabját fedi fel.\n\nEzek a feltételek az Androidra készült Relic alkalmazásra vonatkoznak. Emellett továbbra is vonatkoznak rád a Google Play feltételei, amelyek elsőbbséget élveznek a mieinkkel szemben.</string>
+
+    <string name="terms_license_title">A felhasználási engedélyed</string>
+    <string name="terms_license_body">Személyes, nem kizárólagos, nem átruházható és visszavonható engedélyt adunk neked arra, hogy telepítsd a Relicet és játssz vele a saját eszközeiden, a saját szórakozásodra, nem pedig üzleti célra.\n\nAz alkalmazást licencbe adjuk, nem eladjuk. A használatára szerzel jogot, nem a tulajdonjogára.\n\nA Relic használatához elég idősnek kell lenned ahhoz, hogy a lakóhelyeden elfogadd ezeket a feltételeket, vagy szülőnek illetve gyámnak kell beleegyeznie helyetted, valamint meg kell felelned a Google Play saját korhatár-szabályainak is.</string>
+
+    <string name="terms_rules_title">Házirend az ásatási területen</string>
+    <string name="terms_rules_body">Kérjük, ne tedd a következőket:\n\n\u2022 Ne fejtsd vissza, ne bontsd fel és ne másold az alkalmazást, kivéve, ha a jogszabályok ezt kifejezetten megengedik\n\u2022 Ne módosítsd jogosulatlanul a mentési fájlodat, érméidet, szíveidet, tippjeidet vagy reklámmentes állapotodat, és ne hamisíts vásárlást\n\u2022 Semmilyen trükkel ne kerüld meg a hirdetéseket vagy a vásárlást\n\u2022 Ne használj botokat vagy automatizálást jutalmak gyűjtésére\n\u2022 Ne másold, ne add el tovább és ne tedd közzé újra az alkalmazást, a feladványait vagy a grafikáit\n\u2022 Ne használd a Relicet semmilyen jogellenes célra\n\nEz egy egyjátékos játék, így a saját feladványaid elcsalásával leginkább magadat csapod be. A környező rendszerek kijátszása viszont az a határ, amit már nem engedünk átlépni.</string>
+
+    <string name="terms_coins_title">Érmék, szívek és tippek</string>
+    <string name="terms_coins_body">Az érmék, szívek és tippek virtuális játékelemek. Játékkal szerzed őket, és a Relicen belül használod fel őket.\n\nNincs pénzbeli értékük, nem a tulajdonod részei, és nem adhatók el, nem cserélhetők el, nem ruházhatók át és nem téríthetők vissza. A játék egyensúlyának megőrzése érdekében a frissítésekben módosíthatjuk az árakat, a jutalmakat és a korlátokat.</string>
+
+    <string name="terms_ads_title">Hirdetések és reklámmentesség</string>
+    <string name="terms_ads_body">A Relic ingyenesen játszható, működését a hirdetések fedezik. Egyes videók opcionálisak, és jutalmat adnak, ha végignézed őket.\n\nKétféleképpen csendesítheted le a hirdetéseket:\n\n\u2022 Nézz hirdetéseket, hogy reklámmentes időt gyűjts, legfeljebb az alkalmazásban jelzett határig\n\u2022 Vásárold meg egyszeri fizetéssel az állandó reklámmentességet\n\nA vásárlást a Google Play kezeli. Az ár vásárlás előtt a saját pénznemedben jelenik meg, nem előfizetés, és a Google-fiókodhoz kötődik. A visszatérítésekre a Google Play visszatérítési irányelvei vonatkoznak. A reklámmentesség megváltoztatja, milyen gyakran látsz hirdetéseket és milyen gyorsan töltődnek vissza a dolgok. Magukat a feladványokat soha nem változtatja meg.</string>
+
+    <string name="terms_progress_title">Az előrehaladásod</string>
+    <string name="terms_progress_body">Az előrehaladásod az eszközödön tárolódik. Nincsenek fiókok, így ha törlöd az alkalmazás adatait vagy eszközmentés nélkül eltávolítod az alkalmazást, nem tudjuk visszaállítani.\n\nMindent megteszünk azért, hogy frissítéssel soha ne töröljük az előrehaladást, és előre szólunk, ha erre valaha mégis szükség lenne.</string>
+
+    <string name="terms_art_title">A grafikák és minden más</string>
+    <string name="terms_art_body">A Relic kódja, feladványai, szövegei, dizájnja és illusztrációi a Clever Corner vagy a számunkra licencet adó jogosultak tulajdonát képezik. A Relic használata nem ad neked semmilyen jogot ezekhez.\n\nA mozaikokat ókori és történelmi kultúrák művészete ihlette. Ezek saját értelmezéseink, nem konkrét múzeumi tárgyak másolatai, és a Relic nem áll kapcsolatban egyetlen múzeummal sem, és egyik sem támogatja. Törekszünk arra, hogy minden bemutatott kultúrát tisztelettel kezeljünk.\n\nA Google, a Google Play és az Android a Google LLC védjegyei.</string>
+
+    <string name="terms_third_title">Mások szolgáltatásai</string>
+    <string name="terms_third_body">A Relic együttműködik olyan Google-szolgáltatásokkal, mint az AdMob, a Google Play, a Play Games és a Firebase. Ezek saját feltételekkel és adatvédelmi irányelvekkel rendelkeznek, és nem vállalunk felelősséget a működésükért.</string>
+
+    <string name="terms_notify_title">Emlékeztetők</string>
+    <string name="terms_notify_body">Az ásatási emlékeztetők opcionálisak, és mindig a te irányításod alatt állnak. Engedélyezd vagy tiltsd le őket, és kapcsold ki bármikor a Relicben vagy az Android beállításaiban. Az Adatvédelmi tájékoztatónk elmagyarázza, hogyan működnek.</string>
+
+    <string name="terms_updates_title">Frissítések és elérhetőség</string>
+    <string name="terms_updates_body">Frissíthetjük a Relicet, hozzáadhatunk vagy eltávolíthatunk funkciókat, kivezethetünk régi verziókat, vagy egy napon megszüntethetjük a játék kínálatát. A Relic nagyrészt offline is játszható, de a hirdetésekhez, a vásárláshoz és a Play-szolgáltatásokhoz internetkapcsolat szükséges.\n\nIgyekszünk időben értesíteni a nagyobb változásokról, de nem tudjuk garantálni, hogy a Relic mindig elérhető lesz.</string>
+
+    <string name="terms_comfort_title">Játssz kényelmesen</string>
+    <string name="terms_comfort_body">Tarts szüneteket, pihentesd a szemed, és nyújtsd ki a hüvelykujjaidat. A Relic nem helyettesíti az alvást, a vízfogyasztást vagy egy valódi régészdiplomát. Kérjük, ne játssz olyankor, amikor teljes figyelmet igénylő dolgot kellene csinálnod, például vezetés közben, úton való átkeléskor vagy értékes tárgyak közelében ásókanállal dolgozva.</string>
+
+    <string name="terms_warranty_title">Garanciák kizárása</string>
+    <string name="terms_warranty_body">Keményen dolgozunk azon, hogy a Relic jó legyen, de \"ahogy van\" és \"amint elérhető\" alapon biztosítjuk. Nem ígérjük, hogy hibamentes lesz, mindig megszakítás nélkül működik, vagy minden eszközön megfelelően fut.\n\nItt semmi nem veszi el azokat a fogyasztói jogokat, amelyekről a jogszabályok szerint nem mondhatsz le.</string>
+
+    <string name="terms_liability_title">Felelősségünk korlátai</string>
+    <string name="terms_liability_body">A jogszabályok által megengedett legteljesebb mértékig nem vállalunk felelősséget a közvetett vagy járulékos károkért, illetve az előrehaladás, adatok vagy virtuális elemek elvesztéséért. Irántad fennálló teljes felelősségünk bármivel kapcsolatban, ami a Relichez kötődik, arra az összegre korlátozódik, amelyet az igény benyújtását megelőző 12 hónapban fizettél nekünk érte.\n\nEzekben a feltételekben semmi nem korlátozza azt a felelősséget, amelyet a törvény szerint nem lehet korlátozni, például a csalásért vagy a gondatlanságból eredő halálesetért és személyi sérülésért való felelősséget.</string>
+
+    <string name="terms_ending_title">A használat megszüntetése</string>
+    <string name="terms_ending_body">Bármikor abbahagyhatod a használatot a Relic eltávolításával. Felfüggeszthetjük vagy megszüntethetjük a hozzáférésedet, ha megszeged ezeket a feltételeket vagy a jogszabályokat. A feltételek azon részei, amelyeknek természetüknél fogva ezt követően is fenn kell maradniuk – például a grafikákhoz fűződő jogaink és a felelősségünk korlátai –, érvényben maradnak.</string>
+
+    <string name="terms_changes_title">A feltételek módosítása</string>
+    <string name="terms_changes_body">Frissíthetjük ezeket a feltételeket, és ilyenkor a tetején lévő dátum megváltozik. Ha a frissítés után tovább játszol, azzal elfogadod az új verziót. Ha a változás jelentős, a frissítési megjegyzésekben is jelezzük.</string>
+
+    <string name="terms_law_title">Alkalmazandó jog</string>
+    <string name="terms_law_body">Ezekre a feltételekre annak az országnak a joga irányadó, ahol a Clever Corner székhelye található, és a jogviták az ottani bíróságok elé tartoznak. Ez nem veszi el a lakóhelyed szerinti fogyasztóvédelmi jogszabályok által biztosított védelmet.</string>
+
+    <string name="terms_contact_title">Kérdések</string>
+    <string name="terms_contact_body">A fejlesztő elérhetőségei a Relic Google Play-oldalán találhatók. Koppints a Relic értékelése lehetőségre a Beállításokban a megnyitásához.</string>
+
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Promemoria di scavo</string>
+    <string name="nudge_channel_description">Piccoli inviti amichevoli per tornare al sito di scavo. Mai più di uno al giorno.</string>
+
+    <!-- Una serie che vale la pena mantenere sta per scadere. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">La tua serie di %2$d giorni suda freddo</string>
+    <string name="nudge_streak_1_body">Lo Scavo del giorno è ancora sigillato e la serie continua a guardare l\'orologio. Una scavatina veloce la calma subito.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d giorni di fila. Non fartela sfuggire!</string>
+    <string name="nudge_streak_2_body">La tavoletta di oggi richiede pochi minuti. La tua serie preferirebbe davvero non finire in una teca da museo.</string>
+    <string name="nudge_streak_3_title">Ultim\'ora: trovata una tavoletta</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Lo Scavo del giorno è aperto. Decifralo prima di mezzanotte e la tua serie di %2$d giorni continuerà a scavare.</string>
+
+    <!-- La spedizione è quasi terminata. -->
+    <string name="nudge_almost_1_title">Così vicino che senti la polvere</string>
+    <string name="nudge_almost_1_body">%1$s è quasi al completo. Gli ultimi settori ti fissano come un cane davanti alla porta di casa.</string>
+    <string name="nudge_almost_2_title">Il traguardo ha steso il tappetino</string>
+    <string name="nudge_almost_2_body">Pochi settori rimasti su %1$s, poi alle feste potrai dire \"L\'ho restaurato io\". Tutti ne saranno entusiasti.</string>
+    <string name="nudge_almost_3_title">Non lasciarlo scavato a metà!</string>
+    <string name="nudge_almost_3_body">%1$s è quasi intero. Gli archeologi odiano i finali in sospeso quasi quanto te.</string>
+
+    <!-- La spedizione è in corso. -->
+    <string name="nudge_unfinished_1_title">Il tuo pennello ha sporto denuncia di scomparsa</string>
+    <string name="nudge_unfinished_1_body">%1$s è esattamente dove l\'avevi lasciato. Poche caselle e spunta un nuovo pezzo dell\'opera.</string>
+    <string name="nudge_unfinished_2_title">Svolta nella trama: un altro settore</string>
+    <string name="nudge_unfinished_2_body">Qualche minuto di scavo potrebbe svelare altro di %1$s. Doppio senso voluto.</string>
+    <string name="nudge_unfinished_3_title">La sabbia sussurra il tuo nome</string>
+    <string name="nudge_unfinished_3_body">Okay, a dire il vero sussurra soprattutto \"altre caselle\". Ogni settore che restauri svela un po\' di più di %1$s.</string>
+
+    <!-- Nulla di restaurato ancora. -->
+    <string name="nudge_fresh_1_title">La tua prima reliquia si sta spazientendo</string>
+    <string name="nudge_fresh_1_body">È sepolta da 2.000 anni, quindi può aspettare ancora un po\'. Ma qualche casella le farebbe proprio piacere.</string>
+    <string name="nudge_fresh_2_title">Hai mai scavato qualcosa?</string>
+    <string name="nudge_fresh_2_body">Nessuna esperienza richiesta. Afferra un pennello e porta alla luce la tua prima opera nascosta.</string>
+    <string name="nudge_fresh_3_title">Psst… c\'è dell\'arte sotto tutta quella polvere</string>
+    <string name="nudge_fresh_3_body">Riempi qualche casella e guardala affiorare. Stranamente appagante. Leggermente coinvolgente.</string>
+
+    <!-- Qualche giorno di assenza. -->
+    <string name="nudge_dusty_1_title">Il tuo sito di scavo sta prendendo polvere</string>
+    <string name="nudge_dusty_1_body">La polvere è l\'unica cosa contro cui gli archeologi combattono davvero. Pochi minuti di pennello e si sistema tutto.</string>
+    <string name="nudge_dusty_2_title">La sabbia non dorme mai</string>
+    <string name="nudge_dusty_2_body">La tua spedizione è lì dove l\'hai lasciata, coperta da un sottile strato di dramma. Scavatina veloce?</string>
+    <string name="nudge_dusty_3_title">Manchi ai tuoi attrezzi</string>
+    <string name="nudge_dusty_3_body">I pennelli si sentono soli e le caselle diventano irrequiete. Passi a fare un saluto?</string>
+
+    <!-- Una settimana di assenza: l'ultima parola. Poi, silenzio. -->
+    <string name="nudge_farewell_1_title">La tenda resta sempre aperta</string>
+    <string name="nudge_farewell_1_body">Smettiamo di bussare ora. Il tuo sito di scavo e i tuoi progressi saranno qui quando vorrai tornare.</string>
+    <string name="nudge_farewell_2_title">Ultimo messaggio dal sito di scavo</string>
+    <string name="nudge_farewell_2_body">Niente più notifiche, promesso. I tuoi progressi sono al sicuro e le caselle aspetteranno. Sono molto, molto pazienti.</string>
+    <string name="nudge_farewell_3_title">Alla prossima spedizione</string>
+    <string name="nudge_farewell_3_body">D\'ora in poi silenzio radio. Le tue reliquie non vanno da nessuna parte. È un po\' la loro specialità.</string>
+
+    <!-- Impostazioni. -->
+    <string name="settings_notifications">Notifiche</string>
+    <string name="settings_reminders">Promemoria di scavo</string>
+    <string name="settings_reminders_body">Un piccolo invito amichevole ogni tanto. Mai più di uno al giorno.</string>
+    <string name="settings_reminders_blocked_body">Le notifiche sono bloccate per Relic. Attiva l\'interruttore per sistemare tutto nelle impostazioni di sistema.</string>
+
+</resources>

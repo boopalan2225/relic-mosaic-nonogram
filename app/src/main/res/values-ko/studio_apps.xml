@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">다른 작품</string>
+    <string name="studio_apps_open_description">Google Play에서 %1$s을(를) 엽니다.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: 탭해서 풀기</string>
+    <string name="studio_arrow_escape_pitch">화살표를 탭하면 보드 밖으로 날아갑니다. 반듯한 격자부터 부드러운 곡선까지, 하나씩 깔끔하게 탈출시키는 쾌감을 느껴 보세요.</string>
+
+</resources>

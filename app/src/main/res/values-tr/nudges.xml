@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Kazı hatırlatıcıları</string>
+    <string name="nudge_channel_description">Kazı alanına dönmen için ara sıra gelen dostça dürtmeler. Günde asla birden fazla değil.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">%2$d günlük serin ter döküyor</string>
+    <string name="nudge_streak_1_body">Bugünün Günlük Kazı\'sı hâlâ mühürlü ve serin gözünü saatten ayırmıyor. Kısa bir kazı onu sakinleştirir.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">Üst üste %2$d gün. Sakın düşürme!</string>
+    <string name="nudge_streak_2_body">Bugünün tableti birkaç dakika sürer. Serin bir müze sergisine dönüşmeyi hiç istemez.</string>
+    <string name="nudge_streak_3_title">Son dakika: bir tablet bulundu</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Bugünün Günlük Kazı\'sı açıldı. Gece yarısından önce çöz, %2$d günlük serin kazmaya devam etsin.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Tozun tadını alacak kadar yakınsın</string>
+    <string name="nudge_almost_1_body">%1$s neredeyse onarıldı. Son parseller, kapının önünde bekleyen bir köpek gibi sana bakıyor.</string>
+    <string name="nudge_almost_2_title">Bitiş çizgisinde hoş geldin paspası var</string>
+    <string name="nudge_almost_2_body">%1$s keşfinde sadece birkaç parsel kaldı; sonra partilerde \"Bunu ben onardım\" diyebileceksin. Herkes bayılacak.</string>
+    <string name="nudge_almost_3_title">Yarı kazılmış bırakma!</string>
+    <string name="nudge_almost_3_body">%1$s neredeyse bütünlendi. Arkeologlar da en az senin kadar yarım kalan hikâyelerden nefret eder.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Fırçan kayıp ilanı vermiş</string>
+    <string name="nudge_unfinished_1_body">%1$s tam bıraktığın yerde. Birkaç kare daha ve resmin yeni bir parçası ortaya çıkıyor.</string>
+    <string name="nudge_unfinished_2_title">Ters köşe: bir parsel daha çıktı</string>
+    <string name="nudge_unfinished_2_body">Birkaç dakikalık kazıyla %1$s keşfinin yeni bir parçasını gün yüzüne çıkarabilirsin. Toprağın altı sürpriz dolu.</string>
+    <string name="nudge_unfinished_3_title">Kumlar adını fısıldıyor</string>
+    <string name="nudge_unfinished_3_body">Tamam, çoğunlukla \"daha fazla kare\" diye fısıldıyor. Onardığın her parsel %1$s eserini biraz daha ortaya çıkarıyor.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">İlk kalıntın sabırsızlanmaya başladı</string>
+    <string name="nudge_fresh_1_body">2.000 yıldır gömülü, yani biraz daha bekleyebilir. Ama birkaç kare gününü güzelleştirir.</string>
+    <string name="nudge_fresh_2_title">Hiç kazı yaptın mı?</string>
+    <string name="nudge_fresh_2_body">Deneyim gerekmez. Bir fırça kap ve gizli sanatın ilk parçasını ortaya çıkar.</string>
+    <string name="nudge_fresh_3_title">Pşşt… o tozun altında sanat var</string>
+    <string name="nudge_fresh_3_body">Birkaç kare doldur ve belirmesini izle. Garip bir şekilde tatmin edici. Hafiften bağımlılık yapıcı.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Kazı alanın tozlanıyor</string>
+    <string name="nudge_dusty_1_body">Arkeologların gerçekten savaştığı tek şey tozdur. Birkaç dakikalık fırçalama işini görür.</string>
+    <string name="nudge_dusty_2_title">Kum asla uyumaz</string>
+    <string name="nudge_dusty_2_body">Keşfin tam bıraktığın yerde duruyor, üstünde ince bir dram tabakası birikmiş. Kısa bir kazıya ne dersin?</string>
+    <string name="nudge_dusty_3_title">Aletlerin seni özledi</string>
+    <string name="nudge_dusty_3_body">Fırçalar yalnız kaldı, kareler ise yerlerinde duramıyor. Gelip bir merhaba der misin?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">Çadırın kapısı her zaman açık</string>
+    <string name="nudge_farewell_1_body">Artık kapıyı çalmayı bırakıyoruz. Sen ne zaman hazır olursan kazı alanın ve ilerlemen burada olacak.</string>
+    <string name="nudge_farewell_2_title">Kazı alanından son not</string>
+    <string name="nudge_farewell_2_body">Bir daha bildirim yok, söz. İlerlemen güvende ve kareler bekleyecek. Çok ama çok sabırlılar.</string>
+    <string name="nudge_farewell_3_title">Bir sonraki keşfe kadar</string>
+    <string name="nudge_farewell_3_body">Buradan sonrası sessizlik. Kalıntıların hiçbir yere gitmiyor. Zaten bütün olayları bu.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Bildirimler</string>
+    <string name="settings_reminders">Kazı hatırlatıcıları</string>
+    <string name="settings_reminders_body">Ara sıra dostça bir dürtme. Günde asla birden fazla değil.</string>
+    <string name="settings_reminders_blocked_body">Relic için bildirimler engellenmiş. Bunu sistem ayarlarından düzeltmek için anahtarı aç.</string>
+
+</resources>

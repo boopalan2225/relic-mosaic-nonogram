@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories. -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d expeditie</item>
+        <item quantity="other">%1$d expedities</item>
+    </plurals>
+
+    <!-- Destination names. -->
+    <string name="nav_museum">Museum</string>
+    <string name="nav_daily_dig">Dagelijkse opgraving</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Kies een expeditie</string>
+    <string name="categories_subtitle">Elke expeditie onthult een groot kunstwerk via onderling verbonden puzzels.</string>
+    <string name="expedition_locked">Vergrendeld</string>
+
+    <!-- Coins. -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d munt</item>
+        <item quantity="other">%1$d munten</item>
+    </plurals>
+    <string name="coins_earned">+%1$d munten</string>
+    <string name="unlock_title">Deze opgraving eerder openen?</string>
+    <string name="unlock_free_path">Voltooi %1$s en deze gaat gratis open.</string>
+    <string name="unlock_free_path_unknown">Voltooi de voorgaande expeditie en deze gaat gratis open.</string>
+    <string name="unlock_price_label">Prijs</string>
+    <string name="unlock_purse_label">Jouw buidel</string>
+    <string name="unlock_confirm">Ontgrendelen voor %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Nog %1$d munt te kort. Herstel nog een paar delen.</item>
+        <item quantity="other">Nog %1$d munten te kort. Herstel nog een paar delen.</item>
+    </plurals>
+    <string name="unlock_earn_more">Meer munten verdienen</string>
+    <string name="unlock_dismiss">Nog niet</string>
+    <string name="expedition_price_tag">Ontgrendelen voor %1$d</string>
+    <string name="cd_open_wallet">Open je portemonnee</string>
+    <string name="settings_wallet_body">Saldo, totaal verdiend en manieren om bij te verdienen.</string>
+
+    <!-- Daily featured dig. -->
+    <string name="daily_bonus_earned">+%1$d bonus voor de dagelijkse opgraving</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus voor de dagelijkse opgraving — reeks van %2$d dagen!</string>
+
+    <!-- Wallet screen. -->
+    <string name="coins_title">Portemonnee</string>
+    <string name="coins_balance_label">Nu te besteden</string>
+    <string name="coins_lifetime_earned_label">Totaal verdiend</string>
+    <string name="coins_lifetime_spent_label">Totaal uitgegeven</string>
+    <string name="coins_activity_title">Recente activiteit</string>
+    <string name="coins_activity_empty">Hier staat nog niets — graaf een deel vrij om je kasboek te beginnen.</string>
+    <string name="coins_source_PLOT_RESTORED">Mozaïekdeel hersteld</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Expeditie voltooid</string>
+    <string name="coins_source_WELCOME_BONUS">Welkomstbonus</string>
+    <string name="coins_source_DAILY_PUZZLE">Uitgelichte dagopgraving</string>
+    <string name="coins_source_STREAK_MILESTONE">Mijlpaal in je reeks</string>
+    <string name="coins_source_REFERRAL">Uitnodigingscode verzilverd</string>
+    <string name="coins_source_REWARDED_AD">Advertentie bekeken</string>
+    <string name="coins_source_PATRON_STIPEND">Dagelijkse munten voor begunstigers</string>
+    <string name="coins_source_HINT_REFILL">Hint gekocht</string>
+    <string name="coins_source_HEARTS_REFILL">Hartjes aangevuld</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Expeditie ontgrendeld</string>
+    <string name="coins_source_DEBUG_GRANT">Ontwikkelaarstoekenning</string>
+
+    <string name="coins_earn_title">Manieren om munten te verdienen</string>
+
+    <string name="coins_ad_title">Bekijk een beloningsadvertentie</string>
+    <string name="coins_ad_body">%1$d munten voor één volledig bekeken advertentie.</string>
+    <string name="coins_ad_remaining">Nog %1$d van %2$d over vandaag</string>
+    <string name="coins_ad_exhausted">De advertentiemunten voor vandaag zijn op. Morgen weer nieuwe.</string>
+    <string name="coins_ad_watch">Nu bekijken</string>
+    <string name="ad_try_again">Opnieuw proberen</string>
+    <string name="ad_status_preparing">Advertentie wordt klaargezet\u2026</string>
+    <string name="ad_status_playing">Advertentie wordt afgespeeld\u2026</string>
+    <string name="ad_status_offline">Je bent offline. Maak verbinding met internet om een advertentie te bekijken.</string>
+    <string name="ad_status_no_fill">Er is momenteel geen advertentie beschikbaar. Probeer het zo meteen nog eens.</string>
+    <string name="ad_status_unreachable">Kan de advertentieservice niet bereiken. Controleer je verbinding.</string>
+
+    <string name="coins_daily_title">Uitgelichte opgraving van vandaag</string>
+    <string name="coins_daily_body_available">Los vandaag een veld op in %1$s voor een bonus boven op de normale beloning.</string>
+    <string name="coins_daily_body_claimed">Vandaag al opgeëist. Morgen wordt er een nieuw veld uitgelicht.</string>
+    <string name="coins_daily_body_none">Momenteel niets uit te lichten — elk bereikbaar veld is al hersteld.</string>
+    <string name="coins_daily_streak">Reeks van %1$d dagen</string>
+    <string name="coins_daily_go_dig">Ga graven</string>
+
+    <string name="coins_referral_title">Nodig een vriend uit</string>
+    <string name="coins_referral_your_code">Jouw code</string>
+    <string name="coins_referral_share">Code delen</string>
+    <string name="coins_referral_redeem_label">Heb je de code van een vriend?</string>
+    <string name="coins_referral_redeem_hint">Voer de code in</string>
+    <string name="coins_referral_redeem_action">Inwisselen</string>
+    <string name="coins_referral_redeemed">Al verzilverd — één per installatie.</string>
+    <string name="coins_referral_success">+%1$d munten. Welkom bij de ploeg!</string>
+    <string name="coins_referral_self">Dat is je eigen code.</string>
+    <string name="coins_referral_already">Je hebt al een code verzilverd.</string>
+    <string name="coins_referral_invalid">Voer eerst een code in.</string>
+    <string name="coins_referral_honesty_note">Van het ene apparaat naar het andere gedeeld, niet via een server gecontroleerd — deze app slaat geen accounts op.</string>
+    <string name="coins_share_text">Graaf samen met mij eeuwenoude kunst op in Relic! Gebruik mijn code %1$s voor een muntenbonus.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Huidige expeditie</string>
+    <string name="home_plots_progress">%1$d / %2$d velden</string>
+    <string name="home_start_expedition">Expeditie starten</string>
+    <string name="home_continue_expedition">Expeditie voortzetten</string>
+    <string name="home_view_in_museum">Bekijken in Museum</string>
+    <string name="home_daily_dig_tagline">Elke dag een nieuwe puzzel</string>
+    <string name="home_museum_tagline">Verken alle expedities</string>
+    <string name="home_empty">Er zijn nog geen expedities geïnstalleerd.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d van %2$d delen hersteld</string>
+    <string name="museum_title">Museum</string>
+    <string name="museum_empty">Er zijn nog geen expedities geïnstalleerd.</string>
+    <string name="museum_lore">Wist je dat?</string>
+    <string name="museum_exhibit_position">%1$d van %2$d</string>
+    <string name="museum_exhibit_close">Galerij sluiten</string>
+    <string name="museum_coming_soon_title">Binnenkort meer expedities</string>
+    <string name="museum_coming_soon_body">Op dit moment worden nieuwe vindplaatsen blootgelegd. Houd het in de gaten, er valt nog meer te herstellen.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Dagelijkse opgraving</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Veldnotities</string>
+    <string name="archive_empty">Nog geen veldnotities. Start een expeditie om je aantekeningen bij te houden.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d velden</string>
+    <string name="map_plots_cleared">Velden vrijgelegd</string>
+    <string name="map_start_digging">Begin met graven</string>
+    <string name="map_continue_digging">Ga verder met graven</string>
+    <string name="map_expedition_complete">Expeditie voltooid</string>
+    <string name="cd_more_expeditions">Meer expedities om op te graven</string>
+    <string name="cd_locked_expedition">%1$s, vergrendeld. Opent het Museum.</string>
+    <string name="cd_more_in_museum">Nog %1$d expedities in het Museum</string>
+    <string name="museum_more_expeditions">Meer in Museum</string>
+    <string name="puzzle_plot">Veld %1$d van %2$d</string>
+    <string name="puzzle_progress">%1$d%% van de afbeelding hersteld</string>
+    <string name="puzzle_fill">Vullen</string>
+    <string name="puzzle_cross">Afkruisen</string>
+    <string name="puzzle_hint">Hint</string>
+    <string name="puzzle_how_to_play">Speluitleg</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Mozaïekdeel hersteld</string>
+    <string name="puzzle_restored_body">%1$d mozaïeksteentjes terug op hun plek.</string>
+    <string name="puzzle_back_to_map">Terug naar kaart</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d leven over</item>
+        <item quantity="other">%1$d levens over</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Geen hartjes meer</string>
+    <string name="puzzle_lives_out_body">Drie verkeerde steentjes en je hartjes zijn op. Vul ze aan om je werk te behouden, of maak het veld leeg en begin opnieuw.</string>
+    <string name="puzzle_lives_out_watch">Bekijk een advertentie om aan te vullen</string>
+    <string name="puzzle_lives_out_free">Hartjes aanvullen</string>
+    <string name="puzzle_lives_out_note">Een korte advertentie, en je hartjes zijn terug.</string>
+    <string name="puzzle_lives_out_restart">Veld opnieuw starten</string>
+    <string name="puzzle_hint_watch">Nog een hint krijgen</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Rij %1$d</string>
+    <string name="hint_line_column">Kolom %1$d</string>
+    <string name="hint_overlap">%1$s heeft als aanwijzing %2$s. Hoe die reeksen ook schuiven, ze bedekken altijd de gemarkeerde vakjes — die moeten dus gevuld zijn.</string>
+    <string name="hint_forced">In %1$s, met aanwijzing %2$s, laten de vakjes die je al hebt gemarkeerd maar één plek over voor de reeksen. De gemarkeerde vakjes volgen vanzelf.</string>
+    <string name="hint_line_complete">%1$s toont al elk gevuld vakje waar aanwijzing %2$s om vraagt, dus de gemarkeerde vakjes moeten leeg zijn.</string>
+    <string name="hint_contradiction">Een markering in rij %1$d, kolom %2$d klopt niet met het antwoord. Er valt niets meer af te leiden totdat die is aangepast.</string>
+    <string name="hint_nothing">Er is nu geen stap voor één enkele rij of kolom af te leiden.</string>
+    <string name="hint_dismiss">Begrepen</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Expeditie voltooid</string>
+    <string name="complete_body">%1$s is weer heel en rust nu in het museum.</string>
+    <string name="complete_to_museum">Bekijken in Museum</string>
+    <string name="complete_next">Volgende expeditie</string>
+    <string name="complete_to_home">Terug naar expedities</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Instellingen</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Verbonden</string>
+    <string name="settings_play_games_connected_body">Ingelogd met Google Play Games</string>
+    <string name="settings_play_games_sign_in">Inloggen</string>
+    <string name="settings_play_games_signed_out_body">Log in om je voortgang op te slaan</string>
+    <string name="settings_play_games_checking">Controleren…</string>
+    <string name="settings_play_games_checking_body">Je Google Play Games-account wordt gecontroleerd</string>
+    <string name="settings_theme">Weergave</string>
+    <string name="settings_theme_system">Systeem</string>
+    <string name="settings_theme_light">Licht</string>
+    <string name="settings_theme_dark">Donker</string>
+    <string name="settings_accessibility">Toegankelijkheid</string>
+    <string name="settings_solid_fill">Effen vulmodus</string>
+    <string name="settings_solid_fill_body">Toon opgeloste vakjes als een effen kleur terwijl je werkt. Het kunstwerk wordt nog steeds volledig onthuld zodra het deel af is.</string>
+    <string name="settings_footer">Met \u2665 gemaakt voor puzzelliefhebbers</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Geluid &amp; aanraking</string>
+    <string name="settings_sound_effects">Geluidseffecten</string>
+    <string name="settings_sound_effects_body">Een zachte klik wanneer je een vakje markeert.</string>
+    <string name="settings_haptics">Voelbare feedback</string>
+    <string name="settings_haptics_body">Een licht tikje op het scherm wanneer je een vakje markeert.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Reclamevrij</string>
+    <string name="settings_adfree_body">Speel in alle rust. Geen banners, geen onderbrekingen.</string>
+    <string name="settings_adfree_body_pass">Stille modus is aan \u00B7 nog %1$s over</string>
+    <string name="settings_adfree_body_owned">Dank je wel. De rust is helemaal voor jou.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$du %2$02dm</string>
+    <string name="adfree_timer_description">Nog %1$s reclamevrije tijd over. Opent de opties voor reclamevrij spelen.</string>
+    <string name="cd_open_adfree">Opties voor reclamevrij spelen openen</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Voortgang</string>
+    <string name="settings_progress_current_label">Nu aan het opgraven</string>
+    <string name="settings_progress_none">Geen expeditie bezig</string>
+    <string name="settings_progress_expeditions">Expedities</string>
+    <string name="settings_progress_plots">Herstelde velden</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Beoordeel Relic</string>
+    <string name="settings_rate_body">Laat een recensie achter op Google Play</string>
+    <string name="settings_how_to_play">Speluitleg</string>
+    <string name="settings_how_to_play_body">Leer hoe nonogrammen werken en hoe je graaft</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_step_of">%1$s · Stap %2$d van %3$d</string>
+    <string name="tutorial_part_nonogram">Basis van het nonogram</string>
+    <string name="tutorial_part_relic">Relic spelen</string>
+    <string name="tutorial_next">Volgende</string>
+    <string name="tutorial_skip">Overslaan</string>
+    <string name="tutorial_start">Begin met graven</string>
+
+    <string name="tutorial_goal_title">Onthul de verborgen afbeelding</string>
+    <string name="tutorial_goal_body">Een nonogram is een beeldpuzzel. Elk vakje in het raster hoort bij de afbeelding of blijft leeg, en de getallen langs de rand vertellen welke.</string>
+    <string name="tutorial_goal_cd">Een bord van vijf bij vijf waarvan de bovenste twee rijen al gevuld zijn. Een vinger vult de overige vakjes een voor een tot er een ringvorm verschijnt.</string>
+    <string name="tutorial_goal_caption_1">Een nonogram verbergt een afbeelding in een raster.</string>
+    <string name="tutorial_goal_caption_2">Elk vakje wordt gevuld of blijft leeg.</string>
+    <string name="tutorial_goal_caption_3">De getallen langs de rand vertellen welke.</string>
+    <string name="tutorial_goal_caption_4">Volg elke aanwijzing en de afbeelding verschijnt!</string>
+
+    <string name="tutorial_lines_title">Rijen en kolommen</string>
+    <string name="tutorial_lines_body">De getallen links geven de aanwijzing voor de rij ernaast. De getallen bovenaan geven de aanwijzing voor de kolom eronder. Elk vakje hoort bij allebei, en het raster klopt pas als elke rij- en kolomaanwijzing tegelijk vervuld is.</string>
+    <string name="tutorial_lines_cd">Een bord van vijf bij vijf. De tweede rij, met aanwijzing 1 1, en de eerste kolom, met aanwijzing 3, zijn gemarkeerd. Een vinger vult het kruispunt, daarna de rest van de kolom en tot slot het laatste vakje van de rij.</string>
+    <string name="tutorial_lines_caption_1">Getallen links zijn voor de rij. Getallen bovenaan voor de kolom.</string>
+    <string name="tutorial_lines_caption_2">Elk vakje zit in een rij en een kolom. Beide moeten kloppen.</string>
+    <string name="tutorial_lines_caption_3">Kolomaanwijzing 3: drie gevulde vakjes naast elkaar.</string>
+    <string name="tutorial_lines_caption_4">Rij en kolom allebei klaar. Een voltooid raster voldoet aan alle aanwijzingen tegelijk!</string>
+
+    <string name="tutorial_read_title">Lees de getallen</string>
+    <string name="tutorial_read_body">Elk getal staat voor een reeks gevulde vakjes in die rij of kolom. Meerdere getallen betekenen meerdere reeksen, op volgorde, met minstens één leeg vakje tussen twee reeksen.</string>
+    <string name="tutorial_read_cd">Een bord van vijf bij vijf. De middelste rij, met aanwijzing 1 1 1, wordt gevuld als drie losse vakjes met steeds een leeg vakje ertussen.</string>
+    <string name="tutorial_read_caption_1">Deze rij heeft aanwijzing 1 1 1: drie losse vakjes.</string>
+    <string name="tutorial_read_caption_2">Reeksen raken elkaar nooit: ertussen zit altijd minstens één leeg vakje.</string>
+    <string name="tutorial_read_caption_3">Drie vakjes en twee tussenruimtes zijn samen precies vijf. Het past precies!</string>
+
+    <string name="tutorial_mark_title">Vullen en afkruisen</string>
+    <string name="tutorial_mark_body">Vul vakjes die bij de afbeelding horen. Kruis vakjes aan waarvan je weet dat ze leeg zijn, zoals voor de eerste reeks of na de laatste.</string>
+    <string name="tutorial_mark_tip">Sleep om een reeks te markeren. Tik op een gemarkeerd vakje om het te wissen. Knijp om te zoomen.</string>
+    <string name="tutorial_mark_cd">Een vinger vult drie vakjes in de bovenste rij, schakelt dan over naar Afkruisen en markeert de twee buitenste vakjes.</string>
+    <string name="tutorial_mark_caption_1">Vul de vakjes die bij de afbeelding horen.</string>
+    <string name="tutorial_mark_caption_2">Schakel over naar Afkruisen. Vakjes voor de eerste en na de laatste reeks zijn leeg.</string>
+    <string name="tutorial_mark_caption_3">De rij zegt 3 en er zijn drie vakjes gevuld. Opgelost!</string>
+
+    <string name="tutorial_logic_title">Laat de logica het werk doen</string>
+    <string name="tutorial_logic_body">Gokken is niet nodig. Schuif een reeks langs de rij en kijk waar hij kan passen. Elk vakje dat altijd bedekt wordt, is zeker.</string>
+    <string name="tutorial_logic_cd">Een reeks van drie schuift naar links en rechts over de bovenste rij van vijf. Het middelste vakje wordt beide keren bedekt en wordt dus gevuld.</string>
+    <string name="tutorial_logic_caption_1">Deze rij zegt 3. Waar past een reeks van 3 in vijf vakjes?</string>
+    <string name="tutorial_logic_caption_2">Links of rechts, het middelste vakje is altijd bedekt. Dat moet dus gevuld zijn.</string>
+
+    <string name="tutorial_hearts_title">Pas op je hartjes</string>
+    <string name="tutorial_hearts_body">Een fout vakje kost een hartje, en het spel zet het voor je recht. Zijn ze op, dan kun je ze aanvullen en je werk behouden.</string>
+    <string name="tutorial_hearts_cd">Een vinger vult een vakje dat leeg had moeten zijn. Het licht rood op, een van de drie hartjes wordt donker en het vakje verandert in een kruisje.</string>
+    <string name="tutorial_hearts_caption_1">Wat als je op een vakje tikt dat eigenlijk leeg is?</string>
+    <string name="tutorial_hearts_caption_2">Oeps! Dat kost een hartje, en het spel corrigeert het vakje voor je.</string>
+    <string name="tutorial_hearts_caption_3">Goede vakjes kosten niets. Eerst denken, dan tikken.</string>
+
+    <string name="tutorial_hint_title">Vastgelopen? Vraag om een hint</string>
+    <string name="tutorial_hint_body">Een hint wijst een vakje aan waar je zeker van kunt zijn en legt uit waarom. Elk veld begint met een paar hints, en je kunt er meer verdienen.</string>
+    <string name="tutorial_hint_tip">Voltooi elk vakje en dat deel van het kunstwerk is hersteld.</string>
+    <string name="tutorial_hint_cd">De hintlamp licht op en een gouden ring omcirkelt één vakje, dat vervolgens gevuld wordt. Nog twee vakjes volgen, het bord is af en er trekt een gouden glans overheen.</string>
+    <string name="tutorial_hint_caption_1">Vastgelopen? Tik op Hint.</string>
+    <string name="tutorial_hint_caption_2">Er wordt een zeker vakje omcirkeld. Vul het.</string>
+    <string name="tutorial_hint_caption_3">Elk vakje op zijn plek. Het deel is hersteld!</string>
+    <string name="settings_about">Over</string>
+    <string name="settings_about_relic">Over Relic</string>
+    <string name="settings_about_relic_body">Het idee, de regels en de vormgeving</string>
+    <string name="settings_about_body">Relic brengt moderne illustraties in een klassieke stijl. Ze zijn geïnspireerd op historische kunstwerken, geen kopieën ervan.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Over</string>
+    <string name="about_tagline">Een prachtige oude wereld verborgen onder een puzzel.</string>
+    <string name="about_version">Versie %1$s · Build %2$d</string>
+    <string name="about_privacy_policy">Privacybeleid</string>
+    <string name="about_privacy_policy_body">Wat we bewaren en wat niet</string>
+    <string name="about_terms_of_service">Gebruiksvoorwaarden</string>
+    <string name="about_terms_of_service_body">De spelregels voor het gebruik van Relic</string>
+    <string name="about_section_museum">Uit het museum</string>
+    <string name="about_museum_empty">Voltooi een expeditie en een waargebeurd feit erover wordt hier opgeprikt.</string>
+
+    <!-- About: the hero. -->
+    <string name="about_hero_cd">Een kleine puzzel die vakje voor vakje wordt ingevuld en een amfora onthult.</string>
+    <string name="about_hero_replay">Nog eens graven</string>
+    <string name="about_hero_blurb">Elke afbeelding in Relic begint als een handvol getallen. Vul de juiste vakjes in en de oude wereld komt stukje bij beetje weer tot leven.</string>
+
+    <!-- About: the collection. -->
+    <string name="about_section_collection">De collectie</string>
+    <string name="about_stat_expeditions">Expedities</string>
+    <string name="about_stat_plots">Velden</string>
+    <string name="about_stat_cultures">Culturen</string>
+    <string name="about_dig_progress">%1$d van %2$d velden hersteld</string>
+    <string name="about_dig_recovered_none">Je eerste kunstwerk wacht om opgegraven te worden.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d kunstwerk teruggebracht naar het museum</item>
+        <item quantity="other">%1$d kunstwerken teruggebracht naar het museum</item>
+    </plurals>
+
+    <!-- About: how a dig works. -->
+    <string name="about_section_how">Zo werkt een opgraving</string>
+    <string name="about_how_numbers_title">Lees de getallen</string>
+    <string name="about_how_numbers_body">Elke aanwijzing vermeldt de reeksen gevulde vakjes in die rij of kolom, op volgorde, met een tussenruimte ertussen.</string>
+    <string name="about_how_mark_title">Vullen en afkruisen</string>
+    <string name="about_how_mark_body">Vul wat bij de afbeelding hoort en kruis af wat er niet bij hoort. Voltooi een deel en dat stuk van het kunstwerk is hersteld.</string>
+    <string name="about_how_hearts_title">Hartjes, geen klok</string>
+    <string name="about_how_hearts_body">Elke opgraving geeft je %1$d hartjes. Een foute markering kost er één en wordt voor je hersteld. Hartjes op? Vul ze aan met een korte advertentie.</string>
+    <string name="about_how_daily_title">Dagelijkse opgraving</string>
+    <string name="about_how_daily_body">Elke dag één zorgvuldig gekozen opgraving, elk met een eigen draai. Houd een reeks gaande voor een bonus van %1$d munten elke %2$d dagen.</string>
+    <string name="about_how_coins_title">Munten</string>
+    <string name="about_how_coins_body">Verdien %1$d munten voor elk hersteld veld en nog eens %2$d voor het voltooien van een expeditie. Besteed ze om een expeditie voortijdig te openen.</string>
+
+    <!-- About: field notes. -->
+    <string name="about_section_notes">Veldnotities</string>
+    <string name="about_note_big_title">Begin bij de grote getallen</string>
+    <string name="about_note_big_body">Een aanwijzing die bijna de hele lijn vult, laat nauwelijks schuifruimte over, dus sommige vakjes staan meteen vast.</string>
+    <string name="about_note_cross_title">Kruis af tijdens het puzzelen</string>
+    <string name="about_note_cross_body">Door vakjes te markeren waarvan je weet dat ze leeg zijn, maak je elke kruisende lijn meteen makkelijker.</string>
+    <string name="about_note_finish_title">Sluit een lijn zodra hij af is</string>
+    <string name="about_note_finish_body">Zodra een lijn alle reeksen uit de aanwijzing toont, kruis je de overige vakjes af.</string>
+    <string name="about_note_hint_title">Vastgelopen? Vraag om een hint</string>
+    <string name="about_note_hint_body">Een hint legt één stap van de logica uit, zodat je de redenering leert en niet alleen het antwoord krijgt.</string>
+
+    <!-- About: the Daily Dig twists. -->
+    <string name="about_section_daily">Wendingen in de Dagelijkse opgraving</string>
+    <string name="about_daily_intro">Elke dag brengt een speciaal geselecteerde opgraving met een eigen wending.</string>
+    <string name="about_daily_restoration">Er is een oude opmeting met potlood ingetekend. Sommige markeringen kloppen en andere niet, dus controleer elke markering aan de hand van de getallen.</string>
+    <string name="about_daily_sealed">Samengeperst sediment bedekt een deel van de vindplaats. Los de omlijnde lijn op en de volgende laag komt los.</string>
+    <string name="about_daily_lost">Sommige aanwijzingen zijn weggesleten en tonen een vraagteken. De kruisende lijnen bepalen alsnog elk vakje.</string>
+    <string name="about_daily_mirror">Een symmetrisch reliek: markeer een vakje en het spiegelbeeld aan de andere kant van de vouw wordt mee gemarkeerd.</string>
+    <string name="about_daily_corrupted">Eén aanwijzing is vals. Zoek uit welke, met behulp van de aanwijzingen die wel kloppen.</string>
+
+    <!-- About: the worlds. -->
+    <string name="about_section_worlds">Werelden om op te graven</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d expeditie \u00B7 %2$d van %3$d velden hersteld</item>
+        <item quantity="other">%1$d expedities \u00B7 %2$d van %3$d velden hersteld</item>
+    </plurals>
+    <string name="about_section_good">Goed om te weten</string>
+    <string name="about_good_free_title">Gratis te spelen</string>
+    <string name="about_good_free_body">Relic wordt ondersteund door advertenties: een banner en af en toe een kort filmpje tussen levels door.</string>
+    <string name="about_good_adfree_title">Reclamevrij, op jouw manier</string>
+    <string name="about_good_adfree_body">Koop het één keer en houd het voor altijd, of bekijk advertenties om telkens %1$d minuten rust op te sparen. Reclamevrij spelen vult ook hartjes in %2$ds en hints in %3$ds aan, en levert %4$d gratis munten per dag op. Puzzels worden nooit vergrendeld of verkocht.</string>
+    <string name="about_good_comfort_title">Speel zoals jij wilt</string>
+    <string name="about_good_comfort_body">Licht, donker of volgens je telefoon. De effen vulmodus houdt opgeloste vakjes vlak tijdens het puzzelen. Geluid, voelbare feedback en herinneringen zijn allemaal optioneel.</string>
+    <string name="about_good_saved_title">Opgeslagen op dit apparaat</string>
+    <string name="about_good_saved_body">Laat een opgraving half afgerond liggen en kom later terug. Je voortgang, munten en instellingen blijven bewaard.</string>
+    <string name="about_good_pace_title">Geen tikkende klok</string>
+    <string name="about_good_pace_body">Neem alle tijd die je wilt. Op geen enkele puzzel zit een tijdslimiet.</string>
+
+    <!-- About: the footer. -->
+    <string name="about_credit">Gemaakt door Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Nieuwe update</string>
+    <string name="update_ribbon_ready">Klaar om te installeren</string>
+    <string name="update_available_title">Er liggen verse vondsten klaar</string>
+    <string name="update_available_body">Graaf rustig verder terwijl de update wordt gedownload.</string>
+    <string name="update_downloading_title">De kist wordt ingepakt\u2026</string>
+    <string name="update_downloading_body">%1$d%% gedownload. Graaf ondertussen rustig verder.</string>
+    <string name="update_downloading_body_unknown">Bezig met downloaden. Graaf ondertussen rustig verder.</string>
+    <string name="update_ready_title">Je update is gearriveerd</string>
+    <string name="update_ready_body">Start Relic opnieuw om hem uit te pakken. Je voortgang is opgeslagen.</string>
+    <string name="update_action_update">Updaten</string>
+    <string name="update_action_downloading">Downloaden\u2026</string>
+    <string name="update_action_later">Later</string>
+    <string name="update_action_restart">Opnieuw starten</string>
+    <string name="update_action_play_later">Later spelen</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d van %2$d velden hersteld</string>
+    <string name="cd_dig_bonus">Het voltooien van deze opgraving levert een bonus van %1$d munten op</string>
+    <string name="cd_dig_bonus_earned">Opgraving voltooid. Bonus van %1$d munten verdiend.</string>
+    <string name="cd_back">Terug</string>
+    <string name="cd_settings">Instellingen</string>
+    <string name="cd_cell">Rij %1$d, kolom %2$d. Rijaanwijzing %3$s, kolomaanwijzing %4$s</string>
+    <string name="cd_cell_filled">Gevuld</string>
+    <string name="cd_cell_crossed">Afgekruist</string>
+    <string name="cd_cell_unknown">Onbeslist</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">De opgravingsgegevens van vandaag konden niet worden geopend.</string>
+    <string name="daily_retry">Opnieuw proberen</string>
+    <string name="daily_kind_restoration">Restauratiedag</string>
+    <string name="daily_kind_sealed">Verzegelde vondst</string>
+    <string name="daily_kind_lost">Verloren archief</string>
+    <string name="daily_kind_mirror">Spiegelreliek</string>
+    <string name="daily_kind_corrupted">Beschadigde kleitablet</string>
+    <string name="daily_composition">Samenstelling: %1$s</string>
+    <string name="daily_earlier_dig">Ga verder met %1$s</string>
+    <string name="daily_today_ready">De opgraving van vandaag staat klaar</string>
+    <string name="daily_status_sealed">Los de gemarkeerde %1$s op om de volgende laag los te weken.</string>
+    <string name="daily_status_sealed_open">Alle lagen zijn verwijderd.</string>
+    <string name="daily_status_twin">De aanwijzing voor %1$s luidt \u201C%2$s\u201D of \u201C%3$s\u201D. Slechts één is juist. Laat het bord beslissen en tik erop om te kiezen.</string>
+    <string name="daily_status_seal">Het zegel vermeldt %1$d vakjes. Tel de rijen en de kolommen op: aan de kant die afwijkt zit de valse aanwijzing.</string>
+    <string name="daily_status_smudged">Er zijn nog %1$d vlekkerige aanwijzingen over, en één daarvan liegt. Tik op degene waarvan je denkt dat hij niet klopt.</string>
+    <string name="daily_status_corrupted_found">De valse aanwijzing is gevonden en hersteld.</string>
+    <string name="daily_flag_title">Deze aanwijzing aanmerken?</string>
+    <string name="daily_flag_confirm">Is de aanwijzing voor %1$s de valse? Een onterechte melding kost een hartje.</string>
+    <string name="daily_flag_keep">Nog niet</string>
+    <string name="daily_flag_action">Aanmerken</string>
+    <string name="daily_flag_found">Die aanwijzing voor %1$s was inderdaad vals. De echte aanwijzing is terug.</string>
+    <string name="daily_flag_wrong">De aanwijzing voor %1$s is echt. Je verliest één hartje en de inkt is nu helder.</string>
+    <string name="daily_reading_title">Welke lezing klopt?</string>
+    <string name="daily_reading_body">De aanwijzing voor %1$s is dubbel opgeschreven. Een verkeerde keuze kost een hartje, maar hoe dan ook keert de echte aanwijzing terug.</string>
+    <string name="daily_reading_keep">Nog niet</string>
+    <string name="daily_reading_found">Die lezing van %1$s is juist. De andere was een vervalsing.</string>
+    <string name="daily_reading_wrong">Die lezing van %1$s was de vervalsing. Je verliest één hartje en de echte aanwijzing is terug.</string>
+    <string name="daily_clue_twin_spoken">%1$s of %2$s, slechts één is juist</string>
+    <string name="daily_action_flag_row">Markeer de aanwijzing voor rij %1$d als vals</string>
+    <string name="daily_action_flag_column">Markeer de aanwijzing voor kolom %1$d als vals</string>
+    <string name="daily_clue_mirrored">gelijk aan de spiegelkolom</string>
+    <string name="daily_line_row">rij %1$d</string>
+    <string name="daily_line_column">kolom %1$d</string>
+    <string name="daily_covered_notice">Samengeperst sediment. Los de gemarkeerde lijn in de open sleuf op om het los te maken.</string>
+    <string name="daily_intro_title">De opgraving van vandaag heeft een wending</string>
+    <string name="daily_intro_start">Begin met graven</string>
+    <string name="daily_intro_restoration">Vakjes in potlood zijn een oude opmeting. Sommige kloppen niet, dus controleer ze stuk voor stuk aan de hand van de getallen.</string>
+    <string name="daily_intro_sealed">Sediment bedekt een deel van het bord. Los de omlijnde lijn op om de volgende laag weg te halen.</string>
+    <string name="daily_intro_lost">Weggesleten aanwijzingen tonen \u201C?\u201D. Die lijn heeft geen aanwijzing, dus steun op de lijnen die hem kruisen.</string>
+    <string name="daily_intro_mirror">Markeer een vakje en het spiegelbeeld aan de andere kant van de vouw wordt mee gemarkeerd. De aanwijzingen rechts zijn weggelaten.</string>
+    <string name="daily_intro_corrupted_twin">Eén aanwijzing staat dubbel genoteerd en slechts één lezing klopt. Tik erop om te kiezen.</string>
+    <string name="daily_intro_corrupted_seal">Eén aanwijzing is vals. Het zegel toont het echte totaal, dus tel de rijen en kolommen op.</string>
+    <string name="daily_intro_corrupted_smudged">Eén vlekkerige aanwijzing is vals. Het is degene die in strijd is met zijn kolommen.</string>
+    <string name="daily_help_title">Speluitleg</string>
+    <string name="daily_help_got_it">Begrepen</string>
+    <string name="daily_help_read_title">Lees de getallen</string>
+    <string name="daily_help_read_1">Elk getal staat voor een reeks gevulde vakjes in die rij of kolom.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D betekent één gevuld vakje, een tussenruimte en daarna nog één.</string>
+    <string name="daily_help_read_3">Een \u201C5\u201D in een rij van vijf vult alle vakjes.</string>
+    <string name="daily_help_mark_title">Markeer de vakjes</string>
+    <string name="daily_help_fill_body">Tik of sleep over vakjes die bij de afbeelding horen.</string>
+    <string name="daily_help_cross_body">Markeer vakjes waarvan je weet dat ze leeg zijn.</string>
+    <string name="daily_help_clear">Tik nogmaals op een gemarkeerd vakje om het te wissen.</string>
+    <string name="daily_help_care_title">Hartjes en hints</string>
+    <string name="daily_help_hearts_title">3 hartjes</string>
+    <string name="daily_help_hearts_body">Een foute markering kost een hartje en het spel herstelt het vakje voor je. Hartjes op? Bekijk een advertentie om aan te vullen.</string>
+    <string name="daily_help_hints_title">2 hints</string>
+    <string name="daily_help_hints_body">Een hint legt één logische stap uit. Hints op? Bekijk een advertentie voor een extra hint.</string>
+    <string name="daily_help_twist_title">De wending van vandaag</string>
+    <string name="daily_help_restoration">Vakjes in potlood (gestippelde randen) zijn een oude opmeting. Sommige kloppen, andere niet. Controleer elk vakje aan de hand van de getallen en behoud, verander of wis het.</string>
+    <string name="daily_help_sealed">Samengeperst sediment bedekt een deel van de vindplaats. Een goud gestippeld kader wijst de lijn aan die je eerst moet oplossen. Maak hem af en de volgende laag gaat open.</string>
+    <string name="daily_help_lost">Sommige aanwijzingen zijn weggesleten en tonen \u201C?\u201D. Die lijn heeft geen aanwijzing — dat is iets anders dan nul. De kruisende aanwijzingen bepalen nog steeds elk vakje.</string>
+    <string name="daily_help_mirror">Dit reliek is symmetrisch: de rechterhelft spiegelt de linker. Markeer een vakje en het spiegelbeeld aan de andere kant van de gestippelde vouw wordt mee gemarkeerd. De aanwijzingen voor de rechterkolommen zijn weggelaten omdat ze gelijk zijn aan links.</string>
+    <string name="daily_help_corrupted_twin">Eén aanwijzing is dubbel opgeschreven en slechts één lezing klopt. Los de rest van het bord op: maar één lezing past bij de andere aanwijzingen. Markeringen op die lijn zijn gratis tot je kiest. Tik erop om een lezing te kiezen.</string>
+    <string name="daily_help_corrupted_seal">Eén aanwijzing is vals, en een zegel in de hoek verklapt het echte aantal vakjes. Tel eerst de rijen op en dan de kolommen. De kant die niet overeenkomt met het zegel bevat de valse aanwijzing. Tik op een aanwijzing om hem aan te merken.</string>
+    <string name="daily_help_corrupted_smudged">De inkt is bij een paar aanwijzingen uitgelopen en één daarvan is vals. Alle andere aanwijzingen zijn eerlijk. Markeringen op vlekkerige lijnen zijn gratis tot je beslist. Tik op de vlekkerige aanwijzing die volgens jou liegt.</string>
+    <string name="daily_help_mirror_caption">De gestippelde lijn is de vouw. Alleen de linkerkolommen hebben aanwijzingen; de pijlen staan voor de bijbehorende aanwijzingen rechts.</string>
+    <string name="daily_help_corrupted_twin_caption">De omlijnde rij luidt 4 of 3. Slechts één daarvan laat de kolommen kloppend uitkomen.</string>
+    <string name="daily_help_corrupted_seal_caption">Het zegel zegt 14 vakjes. De rijen tellen op tot 14 maar de kolommen slechts tot 13, dus een kolomaanwijzing is vals.</string>
+    <string name="daily_help_corrupted_smudged_caption">De omlijnde rij is vlekkerig. Probeer elke vlekkerige aanwijzing: de valse is de enige die botst met zijn kolommen.</string>
+    <string name="daily_help_cd_mirror">Een bord van vier bij vijf verdeeld door een gestippelde vouw. De linkerkolommen tonen aanwijzingen; de rechterkolommen tonen in plaats daarvan spiegelpijlen.</string>
+    <string name="daily_help_cd_corrupted">Hetzelfde bord van vijf bij vijf waarbij de vierde rij in goud omlijnd is omdat de aanwijzing ervan twijfelachtig is.</string>
+    <string name="daily_help_restoration_caption">Hier heeft de rij als aanwijzing 5, dus elk vakje moet gevuld zijn. Het kruisje in potlood is fout: tik erop om het te herstellen.</string>
+    <string name="daily_help_sealed_caption">De bruine rijen zijn bedekt. Maak de omlijnde rij af en de bedekking eronder opent zich.</string>
+    <string name="daily_help_lost_caption">Twee kolomaanwijzingen ontbreken. De rijaanwijzingen en de andere kolommen volstaan om de rest uit te rekenen.</string>
+    <string name="daily_help_cd_basics">Een bord van vijf bij vijf met rij- en kolomgetallen, helemaal ingevuld.</string>
+    <string name="daily_help_cd_restoration">Hetzelfde bord met potloodmarkeringen. Er staat een kruisje in potlood in een rij met aanwijzing vijf, wat niet klopt.</string>
+    <string name="daily_help_cd_sealed">Hetzelfde bord waarvan de onderste twee rijen bedekt zijn door sediment en de derde rij goud omlijnd is.</string>
+    <string name="daily_help_cd_lost">Hetzelfde bord waarbij twee kolomaanwijzingen vervangen zijn door vraagtekens.</string>
+    <string name="daily_lives_out_body">Een markering was in strijd met een zichtbare aanwijzing en je laatste hartje is op. Vul je hartjes aan en behoud je werk, of begin deze opgraving opnieuw.</string>
+    <string name="daily_hints_left">Nog %1$d over</string>
+    <string name="daily_hints_get_more">Meer krijgen</string>
+    <string name="hints_out_title">Geen hints meer</string>
+    <string name="hints_out_body">Een hint legt één logische stap uit. Verdien er nog een, of graaf op eigen kracht verder.</string>
+    <string name="hints_out_watch">Bekijk een advertentie voor een hint</string>
+    <string name="hints_out_free">Hint ophalen</string>
+    <string name="hints_out_note">Een korte advertentie, en je krijgt er weer een hint bij.</string>
+    <string name="hints_out_dismiss">Verder graven</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Reclamevrij spelen</string>
+    <string name="adfree_title_time_up">Reclamevrije tijd is om</string>
+    <string name="adfree_body_time_up">Mis je de rust? Maak het blijvend met één kleine aankoop, of bekijk advertenties voor wat extra tijd.</string>
+    <string name="adfree_ad_ready">Advertentie klaar \u00B7 kijk meer, spaar meer</string>
+    <string name="adfree_ad_ready_banked">%1$d min opgespaard \u00B7 kijk meer om aan te vullen</string>
+    <string name="adfree_ad_ready_progress">Advertentie %1$d van %2$d klaar \u00B7 voltooi voor +%3$d bonusminuten</string>
+    <string name="adfree_pack_next">Bekijk advertentie %1$d van %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Bekijk %1$s voor %2$d minuten zonder reclame</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d advertentie</item>
+        <item quantity="other">%1$d advertenties</item>
+    </plurals>
+    <string name="adfree_done">Klaar</string>
+    <string name="adfree_pass_full">Je zit aan de limiet van 3 uur. Geniet van de rust!</string>
+    <string name="refill_skip_wait">Wachten overslaan \u00B7 %1$d munten</string>
+    <string name="refill_coins_short">%1$d munten nodig (je hebt er %2$d)</string>
+    <string name="adfree_forever_title">Reclamevrij, voor altijd</string>
+    <string name="adfree_forever_tag">Eenmalige aankoop</string>
+    <string name="adfree_pass_title">Reclamevrij, voor even</string>
+    <string name="adfree_pass_tag">Gratis met advertenties</string>
+    <string name="adfree_pass_body">Bekijk advertenties en spaar stille tijd op. Geen banners of levelvideo\'s tot de tijd om is.</string>
+    <string name="adfree_or">OF</string>
+    <string name="adfree_perk_no_ads">Geen banner en geen video\'s tussen levels.</string>
+    <string name="adfree_perk_quick_refills">Sneller aanvullen: hartjes in %1$ds en hints in %2$ds in plaats van een advertentie. Werkt ook offline.</string>
+    <string name="adfree_perk_stipend">Elke dag %1$d gratis munten.</string>
+    <string name="adfree_buy">Reclamevrij \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Reclamevrij spelen</string>
+    <string name="adfree_buying">Winkel wordt geopend\u2026</string>
+    <string name="adfree_keep_ads">Advertenties houden</string>
+    <string name="adfree_unavailable">De winkel is momenteel niet beschikbaar. Probeer het later opnieuw.</string>
+    <string name="adfree_link">Moe van advertenties? Speel reclamevrij</string>
+    <string name="refill_wait_running">Aanvulling wordt klaargezet\u2026 %1$ds</string>
+    <string name="refill_wait_done">Klaar</string>
+    <string name="coins_stipend_title">Dagelijkse munten voor begunstigers</string>
+    <string name="coins_stipend_body">Bedankt dat je reclamevrij speelt. Eis elke dag %1$d munten op.</string>
+    <string name="coins_stipend_claim">%1$d munten opeisen</string>
+    <string name="coins_stipend_claimed">Opgeëist. Morgen weer.</string>
+    <string name="daily_restart">Opgraving opnieuw starten</string>
+    <string name="daily_restart_title">Deze opgraving opnieuw starten?</string>
+    <string name="daily_restart_confirm">Alle markeringen die je in deze opgraving hebt gemaakt worden gewist en je hartjes worden hersteld.</string>
+    <string name="daily_restart_keep">Verder graven</string>
+    <string name="daily_save_failed">Je laatste zet kon nog niet worden opgeslagen.</string>
+    <string name="daily_save_retry">Opnieuw opslaan</string>
+    <string name="daily_unreadable">De opgeslagen voortgang van deze opgraving kon niet worden gelezen. Je overige voortgang is veilig.</string>
+    <string name="daily_unreadable_reset">Deze opgraving opnieuw starten</string>
+    <string name="daily_recording">Vondst wordt vastgelegd\u2026</string>
+    <string name="daily_recorded">Toegevoegd aan je kalender</string>
+    <string name="daily_hints_used">Gebruikte hints: %1$d</string>
+    <string name="daily_calendar">Opgravingskalender</string>
+    <string name="daily_calendar_button">Kalender</string>
+    <string name="daily_calendar_empty">Voltooi een opgraving en die dag licht hier op.</string>
+    <string name="daily_calendar_pick">Tik op een gouden dag om die opgraving te bekijken.</string>
+    <string name="daily_calendar_previous">Vorige maand</string>
+    <string name="daily_calendar_next">Volgende maand</string>
+    <string name="daily_calendar_day_done">%1$s, opgraving voltooid</string>
+    <string name="daily_calendar_day_started">%1$s, opgraving gestart maar niet voltooid</string>
+    <string name="daily_calendar_legend_done">Voltooid</string>
+    <string name="daily_calendar_legend_started">Gestart</string>
+    <string name="daily_calendar_legend_today">Vandaag</string>
+    <string name="daily_streak_current">Huidige reeks</string>
+    <string name="daily_streak_best">Beste reeks</string>
+    <string name="daily_streak_total">Voltooide opgravingen</string>
+    <string name="daily_dig_done">Voltooid</string>
+    <string name="daily_celebration_kicker">Ontdekking</string>
+    <string name="daily_hint_nothing">Met je huidige markeringen is er geen stap voor één rij of kolom te vinden. Als je vastzit, klopt een recente markering misschien niet.</string>
+    <string name="daily_clue_missing">ontbreekt</string>
+    <string name="daily_cell_pencilled">%1$s, met potlood getekend bij de oude opmeting</string>
+    <string name="daily_cell_covered">Bedekt door sediment</string>
+    <string name="daily_action_fill">Vullen</string>
+    <string name="daily_action_cross">Afkruisen</string>
+    <string name="daily_action_clear">Wissen</string>
+
+    <!-- SaveRecovery -->
+    <string name="save_recovery_title">We konden je opgraving niet lezen</string>
+    <string name="save_recovery_restored_body">Je opslagbestand was beschadigd, dus we hebben de meest recente bewaarde kopie teruggezet. Mogelijk moet je de laatste paar minuten graven opnieuw doen. Onze excuses daarvoor.</string>
+    <string name="save_recovery_reset_body">Je opslagbestand was beschadigd en we konden het niet repareren, dus deze opgraving begint opnieuw. Eventuele aankopen blijven van jou en worden hersteld. Onze excuses daarvoor.</string>
+    <string name="save_recovery_acknowledge">Verdergaan</string>
+
+    <!-- CelebrationBonusAd -->
+    <string name="celebration_bonus_ad">Bekijk een advertentie voor +%1$d munten</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bonusmunten. Bedankt!</string>
+
+    <!-- ConsentManager -->
+    <string name="settings_privacy_choices">Privacykeuzes</string>
+    <string name="settings_privacy_choices_body">Wijzig waar je toestemming voor hebt gegeven rond advertenties en gegevens</string>
+</resources>

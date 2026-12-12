@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Ultima actualizare: 23 noiembrie 2026</string>
+    <string name="legal_footer">Mulțumim că ai citit textul cu litere mici. Aproape nimeni nu o face. Acum mergi și dezgroapă ceva.</string>
+
+    <!-- ===================================================================== -->
+    <!-- POLITICA DE CONFIDENȚIALITATE                                         -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Varianta pe scurt</string>
+    <string name="privacy_short_body">Relic este un joc de puzzle, nu un aspirator de date.\n\nProgresul tău rămâne pe telefonul tău. Nu există cont, nu există înregistrare și nu îți cerem niciodată numele, adresa de e-mail, numărul de telefon, contactele, fotografiile, camera, microfonul sau locația.\n\nFolosim însă servicii Google pentru a afișa reclame, a depista erorile și a afla ce puzzle-uri sunt prea dificile. Detaliile sunt mai jos și nu ai nevoie de diplomă în arheologie ca să le parcurgi.</string>
+
+    <string name="privacy_who_title">Cine suntem</string>
+    <string name="privacy_who_body">Relic este creat de Clever Corner (\"noi\"). Această politică acoperă aplicația Relic pentru Android și nimic altceva.\n\nCând spunem \"tu\", ne referim la persoana care ține telefonul și pensula în mână.</string>
+
+    <string name="privacy_device_title">Ce rămâne pe telefonul tău</string>
+    <string name="privacy_device_body">Relic păstrează un fișier de salvare în spațiul de stocare privat al aplicației. Acesta conține:\n\n\u2022 Ce parcele ai restaurat și ce expediții sunt deblocate\n\u2022 Monedele, inimile și indiciile tale\n\u2022 Seria și calendarul tău pentru Săpătura zilnică\n\u2022 Statutul tău fără reclame și timpul rămas fără reclame\n\u2022 Setările tale, cum ar fi tema și mementourile\n\u2022 Când ai jucat ultima dată, ca mementourile să știe când să păstreze tăcerea\n\u2022 Dacă ți s-a cerut deja permisiunea pentru notificări sau o recenzie\n\nAcest fișier nu ne este trimis. Noi nu îl vedem niciodată.\n\nDacă funcția de backup Android este activată pe dispozitivul tău, Android poate copia fișierul în contul tău Google, astfel încât un telefon nou să poată continua de unde ai rămas. Această copie este gestionată de Google conform propriilor termeni Google.</string>
+
+    <string name="privacy_collect_title">Rapoarte de utilizare și de eroare</string>
+    <string name="privacy_collect_body">Folosim Google Firebase pentru a înțelege cum este jucat Relic și pentru a-l repara atunci când se defectează.\n\nFirebase Analytics înregistrează evenimente anonime, de exemplu:\n\n\u2022 Ce ecrane sunt deschise\n\u2022 Puzzle-urile începute și finalizate, cât au durat, greșelile făcute și inimile și indiciile folosite\n\u2022 Monedele câștigate și cheltuite\n\u2022 Dacă o reclamă a fost afișată sau urmărită\n\u2022 Setările pe care le-ai ales, cum ar fi tema sau activarea ori dezactivarea reclamelor, și dacă deții opțiunea fără reclame\n\nFirebase Crashlytics înregistrează un raport de eroare atunci când aplicația se blochează sau se închide brusc: ce făcea aplicația, modelul dispozitivului, versiunea de Android și versiunea aplicației.\n\nAceste rapoarte sunt legate de un ID aleatoriu pe care Firebase îl creează pentru aplicație pe dispozitivul tău, niciodată de numele sau adresa ta de e-mail. Le folosim pentru a remedia erori și pentru a face puzzle-urile mai echilibrate.\n\nRelic nu are un comutator în aplicație pentru analiză. Dacă preferi să nu participi, soluția este să dezinstalezi aplicația.</string>
+
+    <string name="privacy_ads_title">Reclame</string>
+    <string name="privacy_ads_body">Relic este gratuit datorită reclamelor. Folosim Google AdMob pentru un banner pe ecranele cu harta și puzzle-ul, un videoclip între niveluri și videoclipuri opționale pe care le poți urmări pentru recompense.\n\nPentru a difuza și a măsura reclamele, AdMob poate colecta ID-ul de publicitate al dispozitivului tău, adresa IP (și locația aproximativă pe care o indică), detalii despre dispozitiv și Android, precum și modul în care interacționezi cu reclamele. Reclamele pot fi personalizate, cu excepția cazului în care limitezi acest lucru. Noi nu controlăm și nu primim aceste date. Politicile Google descriu aceste aspecte.\n\nCât timp ai activă opțiunea fără reclame, Relic nu afișează nicio reclamă.\n\nPentru a gestiona preferințele, deschide Setări pe Android, apoi Google, apoi Reclame. Acolo poți reseta ID-ul de publicitate sau poți renunța la reclamele personalizate.</string>
+
+    <string name="privacy_google_title">Servicii Google Play</string>
+    <string name="privacy_google_body">Câteva funcții Google Play sunt integrate în aplicație. Google le operează, iar politica de confidențialitate Google acoperă datele pe care le colectează.\n\n\u2022 Google Play Games: conectarea este opțională și are loc numai dacă o alegi tu. Google afișează mai întâi propriul ecran de consimțământ.\n\u2022 Play Billing: achiziția unică fără reclame se procesează prin Google Play. Detaliile tale de plată ajung la Google. Noi nu îți vedem niciodată numărul cardului.\n\u2022 Play In-App Review și Update: Google afișează propriile ferestre prin care solicită o evaluare sau oferă o versiune nouă.</string>
+
+    <string name="privacy_reminders_title">Mementouri</string>
+    <string name="privacy_reminders_body">Mementourile de săpat sunt notificări pe care telefonul tău le generează singur. Nu există niciun server și niciun serviciu de tip push în spatele lor și nimic despre tine nu este trimis nicăieri pentru a le crea.\n\nRelic setează o alarmă silențioasă pe telefonul tău, iar când aceasta se declanșează, aplicația verifică fișierul tău de salvare și decide dacă merită să trimită un memento. Apare cel mult unul pe zi și se opresc complet dacă nu revii.\n\nPe Android 13 și versiunile mai noi, Relic îți cere permisiunea o singură dată. Poți dezactiva mementourile oricând din comutatorul Mementouri de săpat din Setări sau din setările de notificări ale sistemului Android.</string>
+
+    <string name="privacy_creations_title">Alte creații ale noastre</string>
+    <string name="privacy_creations_body">Setările afișează celelalte aplicații ale noastre. Pentru ca lista să rămână actualizată fără o actualizare a aplicației, Relic o solicită de la Firebase Remote Config atunci când deschizi aplicația. Aceasta este o cerere obișnuită pe internet: Google primește adresa ta IP, ID-ul aleatoriu Firebase descris mai sus și detalii de bază despre dispozitiv. Nu se trimite nimic despre modul în care joci.\n\nPictogramele sunt descărcate de la o adresă web din acea listă, astfel încât serverul care le găzduiește îți vede și el adresa IP, la fel ca orice site web. Atingerea unei aplicații îi deschide pagina în Google Play. Noi nu vedem ce faci acolo.</string>
+
+    <string name="privacy_permissions_title">Permisiunile pe care le solicită Relic</string>
+    <string name="privacy_permissions_body">\u2022 Internet și stare rețea: pentru a încărca reclame, a trimite rapoartele de mai sus și a deosebi o întrerupere de conexiune de o cerere eșuată\n\u2022 Notificări: pentru mementourile de săpat, numai dacă le permiți\n\u2022 Rulare la pornire: pentru ca singurul tău memento programat să supraviețuiască unei reporniri a telefonului\n\u2022 Vibrație: pentru impulsul discret de sub deget și confirmarea unei linii finalizate\n\nAceasta este toată lista. Fără locație, fără contacte, fără stocare, fără cameră, fără microfon.</string>
+
+    <string name="privacy_never_title">Ce nu facem</string>
+    <string name="privacy_never_body">\u2022 Nu vindem informațiile tale personale\n\u2022 Nu colectăm numele, adresa de e-mail, adresa sau numărul tău de telefon\n\u2022 Nu îți urmărim locația\n\u2022 Nu îți citim contactele, fotografiile sau fișierele\n\u2022 Nu operăm propriile servere care să stocheze progresul tău de joc\n\nSingurele excepții sunt serviciile Google descrise mai sus, care își gestionează propriile date conform propriilor politici.</string>
+
+    <string name="privacy_keep_title">Cât timp sunt păstrate datele</string>
+    <string name="privacy_keep_body">Fișierul tău de salvare rămâne pe telefon până când ștergi datele aplicației sau dezinstalezi Relic. Atunci dispare și, întrucât nu am avut niciodată o copie, nu îl putem recupera.\n\nDatele de analiză, rapoartele de eroare și datele privind reclamele sunt păstrate de Google pentru o perioadă limitată, conform setărilor sale de păstrare a datelor.</string>
+
+    <string name="privacy_rights_title">Alegerile și drepturile tale</string>
+    <string name="privacy_rights_body">Tu decizi asupra:\n\n\u2022 Notificărilor: dezactivează oricând Mementouri de săpat\n\u2022 Reclamelor: resetează ID-ul de publicitate sau limitează personalizarea în Setări Android\n\u2022 Google Play Games: pur și simplu nu te conecta sau deconectează-te din aplicația Play Games\n\u2022 Salvării tale: șterge datele aplicației sau dezinstalează aplicația\n\nÎn funcție de locul în care locuiești (de exemplu, conform GDPR, UK GDPR sau CCPA din California), poți avea dreptul să întrebi ce date deținem, să le corectezi sau să le ștergi, să te opui utilizării lor ori să le soliciți portabilitatea. Noi nu păstrăm un profil legat de numele tău, deci de obicei nu există nimic de căutat, dar dacă ne întrebi, vom face tot ce putem în mod rezonabil.</string>
+
+    <string name="privacy_children_title">Tinerii căutători de relicve</string>
+    <string name="privacy_children_body">Relic este creat pentru un public general. Nu este destinat copiilor sub 13 ani, sau sub 16 ani acolo unde legea stabilește această vârstă, și nu colectăm cu bună știință informații personale de la aceștia.\n\nDacă crezi că un copil ne-a transmis informații personale, anunță-ne și vom remedia situația.</string>
+
+    <string name="privacy_security_title">Păstrarea datelor în siguranță</string>
+    <string name="privacy_security_body">Fișierul tău de salvare se află în spațiul de stocare privat al aplicației, pe care Android îl izolează de alte aplicații. Datele transmise către serviciile Google sunt protejate de Google, inclusiv prin criptare în tranzit. Niciun sistem nu este perfect sigur și nu am fi sinceri dacă am promite altfel.</string>
+
+    <string name="privacy_world_title">În întreaga lume</string>
+    <string name="privacy_world_body">Google poate prelucra datele descrise mai sus în alte țări decât a ta, inclusiv în Statele Unite, utilizând garanțiile instituite de Google pentru aceste transferuri.</string>
+
+    <string name="privacy_changes_title">Modificări ale acestei politici</string>
+    <string name="privacy_changes_body">Dacă Relic începe să colecteze ceva nou, vom actualiza mai întâi această pagină și data ei. Dacă modificarea este importantă, o vom menționa în notele de actualizare.</string>
+
+    <string name="privacy_contact_title">Întrebări</string>
+    <string name="privacy_contact_body">Întreabă-ne orice. Datele de contact ale dezvoltatorului se află pe pagina Relic din Google Play. Atinge Evaluează Relic în Setări pentru a o deschide.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMENI DE UTILIZARE                                                  -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Varianta pe scurt</string>
+    <string name="terms_short_body">Relic este un joc, iar jocurile ar trebui să fie distractive.\n\nJoacă pentru tine, fii corect, nu strica aplicația și nu ocoli reclamele ori achiziția și ține minte că monedele sunt virtuale. Instalând sau jucând Relic, ești de acord cu acești termeni. Dacă nu ești de acord, fără supărare. Pur și simplu dezinstalează aplicația.</string>
+
+    <string name="terms_what_title">Ce este Relic</string>
+    <string name="terms_what_body">Relic este un joc de puzzle nonogram creat de Clever Corner (\"noi\"). Rezolvi grile cu indicii numerice, iar fiecare parcelă pe care o restaurezi dezvăluie o bucată dintr-un mozaic ascuns.\n\nAcești termeni acoperă aplicația Relic pentru Android. Rămâi obligat și de termenii Google Play, care prevalează asupra termenilor noștri.</string>
+
+    <string name="terms_license_title">Licența ta</string>
+    <string name="terms_license_body">Îți acordăm o licență personală, neexclusivă, netransferabilă și revocabilă pentru a instala Relic și a-l juca pe propriile tale dispozitive, pentru propria ta plăcere și nu în scop comercial.\n\nAplicația este licențiată, nu vândută. Primești dreptul de a o juca, nu dreptul de proprietate asupra ei.\n\nPentru a folosi Relic, trebuie să ai vârsta necesară pentru a accepta acești termeni acolo unde locuiești sau să ai un părinte ori un tutore care îi acceptă în numele tău și trebuie să respecți regulile de vârstă ale Google Play.</string>
+
+    <string name="terms_rules_title">Regulile casei pe șantier</string>
+    <string name="terms_rules_body">Te rugăm să nu:\n\n\u2022 Aplici inginerie inversă, să decompilezi sau să copiezi aplicația, cu excepția cazurilor permise de lege\n\u2022 Modifici neautorizat fișierul de salvare, monedele, inimile, indiciile sau statutul fără reclame, ori să simulezi o achiziție\n\u2022 Ocolești reclamele sau achiziția prin orice truc\n\u2022 Folosești boți sau automatizări pentru a acumula recompense\n\u2022 Copiezi, revinzi sau republici aplicația, puzzle-urile ori ilustrațiile ei\n\u2022 Folosești Relic pentru ceva ilegal\n\nEste un joc pentru un singur jucător, așa că dacă trișezi la propriul puzzle, în mare parte te păcălești pe tine însuți. Însă manipularea sistemelor din jurul lui este limita pe care nu o tolerăm.</string>
+
+    <string name="terms_coins_title">Monede, inimi și indicii</string>
+    <string name="terms_coins_body">Monedele, inimile și indiciile sunt elemente virtuale din joc. Le câștigi jucând și le folosești în interiorul Relic.\n\nNu au valoare în bani reali, nu sunt proprietatea ta și nu pot fi vândute, schimbate, transferate sau rambursate. Putem ajusta prețurile, recompensele și limitele în actualizări pentru a păstra echilibrul jocului.</string>
+
+    <string name="terms_ads_title">Reclame și modul fără reclame</string>
+    <string name="terms_ads_body">Relic este gratuit și este susținut prin reclame. Unele videoclipuri sunt opționale și oferă o recompensă dacă le urmărești până la capăt.\n\nAi două moduri prin care poți face liniște:\n\n\u2022 Urmărești reclame pentru a acumula timp fără reclame, până la limita afișată în aplicație\n\u2022 Faci o achiziție unică pentru a elimina reclamele definitiv\n\nAchiziția este procesată de Google Play. Prețul este afișat în moneda ta înainte de cumpărare, nu este un abonament și este legat de contul tău Google. Rambursările respectă politica de rambursare Google Play. Opțiunea fără reclame schimbă cât de des vezi reclame și cât de repede se reîncarcă resursele. Nu modifică niciodată puzzle-urile în sine.</string>
+
+    <string name="terms_progress_title">Progresul tău</string>
+    <string name="terms_progress_body">Progresul tău este salvat pe dispozitivul tău. Nu există conturi, așa că dacă ștergi datele aplicației sau dezinstalezi fără un backup al dispozitivului, nu îl putem restaura.\n\nVom face tot posibilul să nu ștergem niciodată progresul într-o actualizare și te vom anunța dacă va fi vreodată necesar.</string>
+
+    <string name="terms_art_title">Ilustrațiile și tot restul</string>
+    <string name="terms_art_body">Codul, puzzle-urile, textul, designul și ilustrațiile Relic aparțin Clever Corner sau celor care ni le licențiază. Utilizarea Relic nu îți conferă niciun drept asupra acestora.\n\nMozaicurile sunt inspirate din arta culturilor antice și istorice. Ele reprezintă propriile noastre interpretări, nu reproduceri ale vreunui obiect muzeal anume, iar Relic nu este asociat cu niciun muzeu și nu este susținut de vreunul. Ne propunem să tratăm fiecare cultură reprezentată cu respect.\n\nGoogle, Google Play și Android sunt mărci comerciale ale Google LLC.</string>
+
+    <string name="terms_third_title">Serviciile altor furnizori</string>
+    <string name="terms_third_body">Relic funcționează cu servicii Google precum AdMob, Google Play, Google Play Games și Firebase. Acestea au propriii termeni și propriile politici de confidențialitate, iar noi nu suntem responsabili pentru modul în care funcționează.</string>
+
+    <string name="terms_notify_title">Mementouri</string>
+    <string name="terms_notify_body">Mementourile de săpat sunt opționale și întotdeauna sub controlul tău. Le poți permite sau nu și le poți dezactiva oricând din Relic sau din setările Android. Politica noastră de confidențialitate explică modul în care funcționează.</string>
+
+    <string name="terms_updates_title">Actualizări și disponibilitate</string>
+    <string name="terms_updates_body">Putem actualiza Relic, adăuga sau elimina funcții, retrage versiuni vechi sau, într-o zi, înceta să oferim jocul. Relic poate fi jucat în mare parte offline, dar reclamele, achiziția și serviciile Google Play necesită conexiune.\n\nVom încerca să îți oferim un preaviz rezonabil pentru schimbările majore, dar nu putem promite că Relic va fi întotdeauna disponibil.</string>
+
+    <string name="terms_comfort_title">Joacă confortabil</string>
+    <string name="terms_comfort_body">Ia pauze, odihnește-ți ochii și întinde-ți degetele. Relic nu înlocuiește somnul, apa sau o diplomă reală în arheologie. Te rugăm să nu joci când ar trebui să faci ceva ce necesită toată atenția ta, cum ar fi să conduci, să traversezi strada sau să mânuiești o mistrie lângă un obiect de valoare.</string>
+
+    <string name="terms_warranty_title">Fără garanții</string>
+    <string name="terms_warranty_body">Muncim din greu să facem Relic bun, dar este furnizat \"ca atare\" și \"în funcție de disponibilitate\". Nu promitem că va fi lipsit de erori, că va rula întotdeauna fără întrerupere sau că se va potrivi fiecărui dispozitiv.\n\nNimic din prezentul document nu înlătură drepturile consumatorilor la care legea spune că nu poți renunța.</string>
+
+    <string name="terms_liability_title">Limitele răspunderii noastre</string>
+    <string name="terms_liability_body">În măsura permisă de lege, nu suntem responsabili pentru pierderile indirecte sau accidentale, ori pentru pierderea progresului, a datelor sau a elementelor virtuale. Răspunderea noastră totală față de tine pentru orice aspect legat de Relic este limitată la suma pe care ne-ai plătit-o pentru acesta în cele 12 luni anterioare reclamației.\n\nNimic din acești termeni nu limitează răspunderea care nu poate fi limitată prin lege, cum ar fi răspunderea pentru fraudă ori pentru deces sau vătămare corporală cauzată de neglijență.</string>
+
+    <string name="terms_ending_title">Încetarea utilizării</string>
+    <string name="terms_ending_body">Poți opri oricând utilizarea dezinstalând Relic. Putem suspenda sau înceta accesul tău dacă încalci acești termeni sau legea. Orice prevedere din acești termeni care ar trebui în mod rezonabil să rămână valabilă și după aceea, precum drepturile noastre asupra ilustrațiilor și limitele răspunderii noastre, rămâne în vigoare.</string>
+
+    <string name="terms_changes_title">Modificări ale acestor termeni</string>
+    <string name="terms_changes_body">Putem actualiza acești termeni, iar când o facem, data din partea de sus se schimbă. Dacă continui să joci după o actualizare, accepți noua versiune. Dacă o modificare este importantă, o vom menționa în notele de actualizare.</string>
+
+    <string name="terms_law_title">Legislația aplicabilă</string>
+    <string name="terms_law_body">Acești termeni se supun legilor țării în care este stabilită Clever Corner, iar litigiile sunt soluționate de instanțele de acolo. Acest lucru nu îți retrage nicio protecție de care beneficiezi în temeiul legislației privind protecția consumatorilor din locul în care locuiești.</string>
+
+    <string name="terms_contact_title">Întrebări</string>
+    <string name="terms_contact_body">Datele de contact ale dezvoltatorului se află pe pagina Relic din Google Play. Atinge Evaluează Relic în Setări pentru a o deschide.</string>
+
+</resources>

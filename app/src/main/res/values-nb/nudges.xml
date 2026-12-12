@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Utgravningspåminnelser</string>
+    <string name="nudge_channel_description">Et lite, vennlig dytt i ny og ne for å komme tilbake til utgravningsfeltet. Aldri mer enn én om dagen.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">%2$d-dagersrekken din svetter</string>
+    <string name="nudge_streak_1_body">Dagens utgravning er fortsatt forseglet, og rekken din ser stadig på klokken. En kjapp runde roer den ned.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d dager på rad. Ikke rot det til!</string>
+    <string name="nudge_streak_2_body">Dagens steintavle tar bare noen minutter. Rekken din vil helst slippe å havne på museum.</string>
+    <string name="nudge_streak_3_title">Siste nytt: En steintavle er funnet</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Dagens utgravning er åpen. Løs den før midnatt, så får %2$d-dagersrekken din grave videre i morgen også.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Så nær at du kan smake støvet</string>
+    <string name="nudge_almost_1_body">%1$s er nesten restaurert. De siste feltene stirrer på deg som en hund ved ytterdøren.</string>
+    <string name="nudge_almost_2_title">Målstreken har lagt ut dørmatte</string>
+    <string name="nudge_almost_2_body">Bare noen få felt igjen på %1$s, så kan du si \"Jeg restaurerte den\" på fest. Alle kommer til å bli kjempeimponert.</string>
+    <string name="nudge_almost_3_title">Ikke la den ligge halvgravd!</string>
+    <string name="nudge_almost_3_body">%1$s er nesten hel igjen. Arkeologer hater en cliffhanger nesten like mye som du gjør.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Børsten din har meldt deg savnet</string>
+    <string name="nudge_unfinished_1_body">%1$s ligger akkurat der du forlot den. Noen få ruter til, så dukker en ny del av bildet opp.</string>
+    <string name="nudge_unfinished_2_title">Plottvending: Et nytt felt venter</string>
+    <string name="nudge_unfinished_2_body">Noen minutters graving kan avdekke mer av %1$s. Ordspillet var helt tilsiktet.</string>
+    <string name="nudge_unfinished_3_title">Sanden hvisker navnet ditt</string>
+    <string name="nudge_unfinished_3_body">Ok, den hvisker egentlig mest \"flere ruter\". Hvert felt du restaurerer avdekker litt mer av %1$s.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Din første relikvie blir utålmodig</string>
+    <string name="nudge_fresh_1_body">Den har ligget begravd i 2 000 år, så den tåler å vente litt til. Men noen få ruter ville reddet dagen dens.</string>
+    <string name="nudge_fresh_2_title">Har du gravd ut noe før?</string>
+    <string name="nudge_fresh_2_body">Ingen erfaring kreves. Finn frem børsten og avdekk ditt første stykke skjult kunst.</string>
+    <string name="nudge_fresh_3_title">Psst\u2026 det skjuler seg kunst under støvet</string>
+    <string name="nudge_fresh_3_body">Fyll inn noen ruter og se den komme frem. Merkelig tilfredsstillende. Litt vanedannende.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Utgravningsfeltet ditt samler støv</string>
+    <string name="nudge_dusty_1_body">Støv er det eneste arkeologer faktisk kjemper mot. Noen minutters børsting ordner biffen.</string>
+    <string name="nudge_dusty_2_title">Sanden sover aldri</string>
+    <string name="nudge_dusty_2_body">Ekspedisjonen din ligger akkurat der du forlot den, under et tynt lag med drama. Klar for en kjapp runde?</string>
+    <string name="nudge_dusty_3_title">Verktøyene dine savner deg</string>
+    <string name="nudge_dusty_3_body">Børstene er ensomme og rutene begynner å bli rastløse. Kommer du innom en tur?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">Teltduken står alltid åpen</string>
+    <string name="nudge_farewell_1_body">Vi skal slutte å banke på nå. Utgravningsfeltet og fremgangen din blir her til du er klar.</string>
+    <string name="nudge_farewell_2_title">Siste hilsen fra utgravningsfeltet</string>
+    <string name="nudge_farewell_2_body">Ingen flere varsler, vi lover. Fremgangen din er trygg, og rutene venter. De er veldig, veldig tålmodige.</string>
+    <string name="nudge_farewell_3_title">Til neste ekspedisjon</string>
+    <string name="nudge_farewell_3_body">Nå blir det stille fra oss. Relikviene dine stikker ikke av. Det er liksom hele greia deres.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Varsler</string>
+    <string name="settings_reminders">Utgravningspåminnelser</string>
+    <string name="settings_reminders_body">Et vennlig dytt i ny og ne. Aldri mer enn én om dagen.</string>
+    <string name="settings_reminders_blocked_body">Varsler er blokkert for Relic. Slå på bryteren for å ordne dette i systeminnstillingene.</string>
+
+</resources>

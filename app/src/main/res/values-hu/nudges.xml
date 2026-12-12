@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <!--
+      Local reminders: every line a nudge can say.
+      Hungarian translation (values-hu).
+    -->
+
+    <string name="nudge_channel_name">Ásatási emlékeztetők</string>
+    <string name="nudge_channel_description">Alkalmi, barátságos biztatások, hogy térj vissza az ásatásra. Naponta legfeljebb egy.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">%2$d napos sorozatod már izzad</string>
+    <string name="nudge_streak_1_body">A mai Napi ásatás még le van zárva, a sorozatod pedig egyre csak az órát lesi. Egy gyors ásás megnyugtatja.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d nap egymás után. Nehogy elejtsd!</string>
+    <string name="nudge_streak_2_body">A mai kőtábla csak néhány perc. A sorozatod nagyon nem szeretne múzeumi kiállítási tárggyá válni.</string>
+    <string name="nudge_streak_3_title">Rendkívüli hír: kőtáblát találtak</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">A mai Napi ásatás megnyílt. Fejtsd meg éjfél előtt, és %2$d napos sorozatod holnap is tovább áshat.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Olyan közel, hogy érzed a port</string>
+    <string name="nudge_almost_1_body">%1$s már majdnem teljesen helyreállt. Az utolsó parcellák úgy lesnek rád, mint egy kutya a bejárati ajtónál.</string>
+    <string name="nudge_almost_2_title">A célvonalon már lábtörlő vár</string>
+    <string name="nudge_almost_2_body">Már csak pár parcella maradt itt: %1$s – aztán a bulikon büszkén mondhatod, hogy \"Ezt én állítottam helyre\". Mindenki el lesz ájulva.</string>
+    <string name="nudge_almost_3_title">Ne hagyd félig kiásva!</string>
+    <string name="nudge_almost_3_body">%1$s már majdnem teljes. A régészek szinte ugyanannyira utálják a félbehagyott sztorikat, mint te.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Az ecseted eltűnési bejelentést tett</string>
+    <string name="nudge_unfinished_1_body">%1$s pontosan ott vár, ahol abbahagytad. Pár négyzet, és előbukkan a kép egy újabb darabja.</string>
+    <string name="nudge_unfinished_2_title">Csavar a parcellában: van még egy</string>
+    <string name="nudge_unfinished_2_body">Pár perc ásatás újabb részleteket hozhat elő ebből: %1$s. A szóvicc teljesen szándékos.</string>
+    <string name="nudge_unfinished_3_title">A homok a nevedet suttogja</string>
+    <string name="nudge_unfinished_3_body">Jó, leginkább azt suttogja, hogy \"még több négyzetet\". Minden helyreállított parcella újabb részletet fed fel ebből: %1$s.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Az első relikviád kezd türelmetlen lenni</string>
+    <string name="nudge_fresh_1_body">2000 éve van eltemetve, szóval még kibír egy kicsit. De pár négyzettel feldobnád a napját.</string>
+    <string name="nudge_fresh_2_title">Ástál már ki valaha valamit?</string>
+    <string name="nudge_fresh_2_body">Nem kell hozzá tapasztalat. Ragadj ecsetet, és tárd fel az első rejtett műalkotásodat!</string>
+    <string name="nudge_fresh_3_title">Pszt… művészet rejtőzik a por alatt</string>
+    <string name="nudge_fresh_3_body">Tölts ki néhány négyzetet, és nézd, ahogy előtűnik. Furcsán kielégítő. Enyhén addiktív.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Porosodik az ásatási területed</string>
+    <string name="nudge_dusty_1_body">A por az egyetlen dolog, amivel a régészek tényleg harcolnak. Pár percnyi ecsetelés elrendezi.</string>
+    <string name="nudge_dusty_2_title">A homok sosem alszik</string>
+    <string name="nudge_dusty_2_body">Az expedíciód pontosan ott van, ahol hagytad, és finom kis drámaréteget gyűjt magára. Egy gyors ásás?</string>
+    <string name="nudge_dusty_3_title">Hiányzol a szerszámaidnak</string>
+    <string name="nudge_dusty_3_body">Az ecsetek magányosak, a négyzetek pedig nyugtalankodnak. Benézel köszönni?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">A sátorponyva mindig nyitva áll</string>
+    <string name="nudge_farewell_1_body">Most már nem kopogtatunk többet. Az ásatásod és az előrehaladásod itt vár, amikor csak készen állsz.</string>
+    <string name="nudge_farewell_2_title">Utolsó üzenet az ásatásról</string>
+    <string name="nudge_farewell_2_body">Több jelzés nem lesz, ígérjük. Az előrehaladásod biztonságban van, a négyzetek pedig megvárnak. Nagyon-nagyon türelmesek.</string>
+    <string name="nudge_farewell_3_title">A következő expedícióig</string>
+    <string name="nudge_farewell_3_body">Innentől csendben maradunk. A relikviáid nem mennek sehová. Végül is nagyjából ez a lényegük.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Értesítések</string>
+    <string name="settings_reminders">Ásatási emlékeztetők</string>
+    <string name="settings_reminders_body">Néha egy barátságos emlékeztető. Naponta legfeljebb egy.</string>
+    <string name="settings_reminders_blocked_body">Az értesítések le vannak tiltva a Relic számára. Pöccintsd át a kapcsolót, hogy ezt a rendszerbeállításokban rendezd.</string>
+
+</resources>

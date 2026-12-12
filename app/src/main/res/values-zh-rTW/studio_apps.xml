@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">我們的其他作品</string>
+    <string name="studio_apps_open_description">在 Google Play 開啟「%1$s」。</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape：點擊解謎</string>
+    <string name="studio_arrow_escape_pitch">輕點箭頭，看它飛離棋盤。筆直網格或流暢曲線，一次一次享受暢快脫出的解謎快感。</string>
+
+</resources>

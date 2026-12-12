@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Nuestras otras creaciones</string>
+    <string name="studio_apps_open_description">Abre %1$s en Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Toca y resuelve</string>
+    <string name="studio_arrow_escape_pitch">Toca una flecha y saldrá volando del tablero. Cuadrículas rectas o curvas fluidas, un escape satisfactorio tras otro.</string>
+
+</resources>

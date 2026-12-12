@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Нагадування про розкопки</string>
+    <string name="nudge_channel_description">Час від часу дружні підказки повернутися на розкопки. Не частіше одного разу на день.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Серія з %2$d дн. уже спітніла</string>
+    <string name="nudge_streak_1_body">Сьогоднішні Щоденні розкопки ще запечатані, а серія все поглядає на годинник. Один швидкий підкоп її заспокоїть.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d дн. поспіль. Не проґав!</string>
+    <string name="nudge_streak_2_body">Сьогоднішня табличка займе кілька хвилин. Твоя серія зовсім не хоче ставати музейним експонатом.</string>
+    <string name="nudge_streak_3_title">Термінові новини: знайдено табличку</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Сьогоднішні Щоденні розкопки відкрито. Розгадай до опівночі — і твоя серія з %2$d дн. копатиме далі.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Так близько, що аж пил на зубах</string>
+    <string name="nudge_almost_1_body">«%1$s» майже відновлено. Останні ділянки дивляться на тебе, як пес біля вхідних дверей.</string>
+    <string name="nudge_almost_2_title">На фініші вже розстелили килимок</string>
+    <string name="nudge_almost_2_body">Залишилося кілька ділянок у «%1$s», а потім зможеш казати на вечірках: «Це моїх рук справа». Усі будуть у захваті.</string>
+    <string name="nudge_almost_3_title">Не залишай наполовину розкопаним!</string>
+    <string name="nudge_almost_3_body">«%1$s» майже зібрано. Археологи ненавидять обірваний фінал майже так само сильно, як і ти.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Твій пензлик подав заяву про зникнення</string>
+    <string name="nudge_unfinished_1_body">«%1$s» там само, де все й залишилося. Кілька клітинок — і з\'явиться новий фрагмент картини.</string>
+    <string name="nudge_unfinished_2_title">Сюжетний поворот: ще одна ділянка</string>
+    <string name="nudge_unfinished_2_body">Кілька хвилин із пензликом відкриють більше від «%1$s». І це не просто гра слів.</string>
+    <string name="nudge_unfinished_3_title">Пісок шепоче твоє ім\'я</string>
+    <string name="nudge_unfinished_3_body">Гаразд, здебільшого він шепоче «більше клітинок». Кожна відновлена ділянка відкриває ще трохи «%1$s».</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Твоя перша реліквія вже втрачає терпець</string>
+    <string name="nudge_fresh_1_body">Вона пролежала під землею 2 000 років, тож трохи ще зачекає. Але кілька клітинок зробили б їй день.</string>
+    <string name="nudge_fresh_2_title">Колись доводилося щось розкопувати?</string>
+    <string name="nudge_fresh_2_body">Досвід не потрібен. Хапай пензлик і відкрий свій перший фрагмент прихованого мистецтва.</string>
+    <string name="nudge_fresh_3_title">Тсс\u2026 під цим пилом сховане мистецтво</string>
+    <string name="nudge_fresh_3_body">Зафарбуй кілька клітинок і дивись, як воно з\'являється. Дивно приємно. Трохи затягує.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Твої розкопки припадають пилом</string>
+    <string name="nudge_dusty_1_body">Пил — єдине, з чим археологи справді воюють. Кілька хвилин із пензликом усе виправлять.</string>
+    <string name="nudge_dusty_2_title">Пісок ніколи не спить</string>
+    <string name="nudge_dusty_2_body">Твоя експедиція там само, де була, і вже вкрилася тонким шаром драми. Копнемо швиденько?</string>
+    <string name="nudge_dusty_3_title">Інструменти за тобою скучили</string>
+    <string name="nudge_dusty_3_body">Пензликам самотньо, а клітинки вже не знаходять собі місця. Зазирнеш привітатися?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">Полог намету завжди відкритий</string>
+    <string name="nudge_farewell_1_body">Більше не стукатимемо. Твої розкопки й прогрес чекатимуть тут, коли з\'явиться настрій.</string>
+    <string name="nudge_farewell_2_title">Останній лист із розкопок</string>
+    <string name="nudge_farewell_2_body">Більше жодних сповіщень, обіцяємо. Прогрес у безпеці, а клітинки зачекають. Вони дуже, дуже терплячі.</string>
+    <string name="nudge_farewell_3_title">До наступної експедиції</string>
+    <string name="nudge_farewell_3_body">Далі ми мовчатимемо. Твої реліквії нікуди не дінуться. Власне, у цьому вся їхня суть.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Сповіщення</string>
+    <string name="settings_reminders">Нагадування про розкопки</string>
+    <string name="settings_reminders_body">Дружній поштовх час від часу. Не частіше одного разу на день.</string>
+    <string name="settings_reminders_blocked_body">Сповіщення для Relic заблоковано. Натисніть перемикач, щоб виправити це в системних налаштуваннях.</string>
+
+</resources>

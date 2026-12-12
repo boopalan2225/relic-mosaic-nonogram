@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">إبداعاتنا الأخرى</string>
+    <string name="studio_apps_open_description">يفتح %1$s على Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: انقر وحلّ</string>
+    <string name="studio_arrow_escape_pitch">انقر على سهم فينطلق خارج اللوحة. شبكات مستقيمة أو منحنيات سلسة، هروب ممتع في كل مرة.</string>
+
+</resources>

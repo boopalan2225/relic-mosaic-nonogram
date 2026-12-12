@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Các tác phẩm khác của chúng tôi</string>
+    <string name="studio_apps_open_description">Mở %1$s trên Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Chạm &amp; Giải</string>
+    <string name="studio_arrow_escape_pitch">Chạm vào mũi tên để nó bay khỏi bảng. Lưới thẳng hay đường cong uốn lượn, từng pha thoát hiểm đầy thỏa mãn.</string>
+
+</resources>

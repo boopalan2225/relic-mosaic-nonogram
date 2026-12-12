@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Naše další výtvory</string>
+    <string name="studio_apps_open_description">Otevře %1$s na Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Klepni a vyřeš</string>
+    <string name="studio_arrow_escape_pitch">Klepni na šipku a ona odletí z plochy. Rovné mřížky i plynulé křivky, jeden uspokojivý únik za druhým.</string>
+
+</resources>

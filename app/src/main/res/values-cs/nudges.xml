@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Připomínky vykopávek</string>
+    <string name="nudge_channel_description">Občasná přátelská šťouchnutí k návratu na naleziště. Nikdy ne více než jednou denně.</string>
+
+    <!-- Série, kterou stojí za to udržet, brzy vyprší. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Tvá %2$ddenní série se potí</string>
+    <string name="nudge_streak_1_body">Dnešní Denní výkop je pořád zapečetěný a série nervózně sleduje hodiny. Jedno rychlé kopnutí ji uklidní.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">Dní v řadě: %2$d. Nepokaz to!</string>
+    <string name="nudge_streak_2_body">Dnešní destička zabere jen pár minut. Tvá série by se fakt nerada stala muzejním exponátem.</string>
+    <string name="nudge_streak_3_title">Mimořádná zpráva: našla se destička</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Dnešní Denní výkop je otevřený. Rozlušti ho před půlnocí a tvá %2$ddenní série přežije do dalšího dne.</string>
+
+    <!-- Výprava je téměř dokončená. -->
+    <string name="nudge_almost_1_title">Tak blízko, až cítíš prach</string>
+    <string name="nudge_almost_1_body">Výprava %1$s je skoro zrestaurovaná. Poslední sektory na tebe koukají jako pes u vchodových dveří.</string>
+    <string name="nudge_almost_2_title">V cíli už čeká rohožka</string>
+    <string name="nudge_almost_2_body">Zbývá pár sektorů u výpravy %1$s a pak můžeš na večírcích říkat \"Podařilo se mi to zrestaurovat\". Všichni budou nadšení.</string>
+    <string name="nudge_almost_3_title">Nenechávej to napůl vykopané!</string>
+    <string name="nudge_almost_3_body">Výprava %1$s je skoro celá. Archeologové nesnášejí otevřené konce skoro stejně jako ty.</string>
+
+    <!-- Výprava je rozpracovaná. -->
+    <string name="nudge_unfinished_1_title">Tvůj štěteček nahlásil pohřešování</string>
+    <string name="nudge_unfinished_1_body">Výprava %1$s je přesně tam, kde zůstala. Pár políček a objeví se další kousek obrazu.</string>
+    <string name="nudge_unfinished_2_title">Nečekaný zvrat: je tu další sektor</string>
+    <string name="nudge_unfinished_2_body">Pár minut kopání odhalí další vrstvu z výpravy %1$s. Vrtat se v tom je tu povoleno.</string>
+    <string name="nudge_unfinished_3_title">Písek šeptá tvoje jméno</string>
+    <string name="nudge_unfinished_3_body">Dobře, šeptá hlavně \"víc políček\". Každý zrestaurovaný sektor odkryje o něco víc z výpravy %1$s.</string>
+
+    <!-- Zatím nic nezrestaurováno. -->
+    <string name="nudge_fresh_1_title">Tvůj první relikt ztrácí trpělivost</string>
+    <string name="nudge_fresh_1_body">Ležel pod zemí 2\u00A0000 let, takže chvilku ještě počká. Ale pár políček by mu udělalo radost.</string>
+    <string name="nudge_fresh_2_title">Máš už za sebou nějaké vykopávky?</string>
+    <string name="nudge_fresh_2_body">Žádné zkušenosti nejsou potřeba. Popadni štěteček a odkryj první kousek skrytého umění.</string>
+    <string name="nudge_fresh_3_title">Pst… pod tím prachem je umění</string>
+    <string name="nudge_fresh_3_body">Vyplň pár políček a sleduj, jak se objevuje. Zvláštně uspokojivé. Lehce návykové.</string>
+
+    <!-- Pár dní bez hraní. -->
+    <string name="nudge_dusty_1_title">Na naleziště sedá prach</string>
+    <string name="nudge_dusty_1_body">Prach je jediná věc, se kterou archeologové opravdu bojují. Pár minut se štětečkem to spraví.</string>
+    <string name="nudge_dusty_2_title">Písek nikdy nespí</string>
+    <string name="nudge_dusty_2_body">Tvá výprava je přesně tam, kde zůstala, a sbírá jemnou vrstvu dramatu. Rychlé kopnutí?</string>
+    <string name="nudge_dusty_3_title">Nástrojům se po tobě stýská</string>
+    <string name="nudge_dusty_3_body">Štětečky se cítí osaměle a políčka začínají být neklidná. Přijdeš je pozdravit?</string>
+
+    <!-- Týden bez hraní: poslední zpráva. Pak ticho. -->
+    <string name="nudge_farewell_1_title">Vchod do stanu je vždy otevřený</string>
+    <string name="nudge_farewell_1_body">Teď už přestaneme klepat. Tvé naleziště i tvůj postup tu budou čekat, kdykoli se budeš chtít vrátit.</string>
+    <string name="nudge_farewell_2_title">Poslední vzkaz z naleziště</string>
+    <string name="nudge_farewell_2_body">Už žádné cinkání, slibujeme. Tvůj postup je v bezpečí a políčka počkají. Jsou opravdu, opravdu trpělivá.</string>
+    <string name="nudge_farewell_3_title">Do příští výpravy</string>
+    <string name="nudge_farewell_3_body">Odteď budeme zticha. Tvé relikty nikam neutíkají. V tom je ostatně jejich celé kouzlo.</string>
+
+    <!-- Nastavení. -->
+    <string name="settings_notifications">Oznámení</string>
+    <string name="settings_reminders">Připomínky vykopávek</string>
+    <string name="settings_reminders_body">Občasné přátelské šťouchnutí. Nikdy ne více než jednou denně.</string>
+    <string name="settings_reminders_blocked_body">Oznámení pro Relic jsou zablokovaná. Přepni přepínač a vyřeš to v nastavení systému.</string>
+
+</resources>

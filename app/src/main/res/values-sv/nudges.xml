@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Grävpåminnelser</string>
+    <string name="nudge_channel_description">Enstaka, vänliga knuffar att komma tillbaka till utgrävningsplatsen. Aldrig mer än en om dagen.</string>
+
+    <!-- En svit värd att behålla håller på att löpa ut. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Din %2$d-dagarssvit svettas</string>
+    <string name="nudge_streak_1_body">Dagens grävning är fortfarande orörd och sviten håller koll på klockan. En snabb grävning lugnar ner den.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d dagar i rad. Tappa den inte nu!</string>
+    <string name="nudge_streak_2_body">Dagens tavla tar bara några minuter. Din svit vill verkligen helst slippa bli ett museiföremål.</string>
+    <string name="nudge_streak_3_title">Senaste nytt: en tavla har hittats</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Dagens grävning är öppen. Knäck den före midnatt så lever din %2$d-dagarssvit vidare för att gräva en dag till.</string>
+
+    <!-- Expeditionen är nästan klar. -->
+    <string name="nudge_almost_1_title">Så nära att du känner smaken av damm</string>
+    <string name="nudge_almost_1_body">%1$s är nästan färdigrestaurerad. De sista fälten stirrar på dig som en hund vid ytterdörren.</string>
+    <string name="nudge_almost_2_title">Mållinjen har en välkomstmatta</string>
+    <string name="nudge_almost_2_body">Bara några fält kvar på %1$s, sedan får du säga \"Den där restaurerade jag\" på fester. Alla kommer bli hänförda.</string>
+    <string name="nudge_almost_3_title">Lämna den inte halvgrävd!</string>
+    <string name="nudge_almost_3_body">%1$s är nästan hel. Arkeologer hatar en cliffhanger nästan lika mycket som du.</string>
+
+    <!-- Expeditionen är på gång. -->
+    <string name="nudge_unfinished_1_title">Din pensel lämnade in en efterlysning</string>
+    <string name="nudge_unfinished_1_body">%1$s ligger precis där du lämnade den. Några rutor till så träder en ny bit av bilden fram.</string>
+    <string name="nudge_unfinished_2_title">Fältvändning: ett till fält väntar</string>
+    <string name="nudge_unfinished_2_body">Några minuters grävande kan blottlägga mer av %1$s. Ordleken är helt avsiktlig.</string>
+    <string name="nudge_unfinished_3_title">Sanden viskar ditt namn</string>
+    <string name="nudge_unfinished_3_body">Okej, den viskar mest \"fler rutor\". Varje fält du restaurerar avslöjar lite mer av %1$s.</string>
+
+    <!-- Inget restaurerat ännu. -->
+    <string name="nudge_fresh_1_title">Din första relik börjar bli otålig</string>
+    <string name="nudge_fresh_1_body">Den har legat begravd i 2 000 år, så den klarar att vänta lite till. Men några rutor skulle göra dess dag.</string>
+    <string name="nudge_fresh_2_title">Har du grävt ut något någon gång?</string>
+    <string name="nudge_fresh_2_body">Ingen erfarenhet krävs. Ta en pensel och blottlägg ditt första dolda konstverk.</string>
+    <string name="nudge_fresh_3_title">Psst\u2026 det finns konst under allt damm</string>
+    <string name="nudge_fresh_3_body">Fyll i några rutor och se den växa fram. Märkligt tillfredsställande. Lätt beroendeframkallande.</string>
+
+    <!-- Några dagar borta. -->
+    <string name="nudge_dusty_1_title">Din utgrävningsplats samlar damm</string>
+    <string name="nudge_dusty_1_body">Damm är det enda arkeologer faktiskt strider mot. Några minuters borstande löser saken.</string>
+    <string name="nudge_dusty_2_title">Sanden sover aldrig</string>
+    <string name="nudge_dusty_2_body">Din expedition ligger precis där du lämnade den och samlar ett tunt lager dramatik. En snabb grävning?</string>
+    <string name="nudge_dusty_3_title">Dina verktyg saknar dig</string>
+    <string name="nudge_dusty_3_body">Penslarna känner sig ensamma och rutorna börjar bli rastlösa. Kommer du förbi och säger hej?</string>
+
+    <!-- En vecka borta: sista ordet. Efter detta, tystnad. -->
+    <string name="nudge_farewell_1_title">Tältduken är alltid öppen</string>
+    <string name="nudge_farewell_1_body">Vi slutar knacka på nu. Din utgrävningsplats och dina framsteg finns kvar här när du är redo.</string>
+    <string name="nudge_farewell_2_title">Sista lappen från utgrävningen</string>
+    <string name="nudge_farewell_2_body">Inga fler pling, vi lovar. Dina framsteg är i tryggt förvar och rutorna väntar. De har väldigt, väldigt gott om tålamod.</string>
+    <string name="nudge_farewell_3_title">Tills nästa expedition</string>
+    <string name="nudge_farewell_3_body">Vi håller tyst härifrån. Dina reliker går ingenstans. Det är liksom hela deras grej.</string>
+
+    <!-- Inställningar. -->
+    <string name="settings_notifications">Aviseringar</string>
+    <string name="settings_reminders">Grävpåminnelser</string>
+    <string name="settings_reminders_body">En vänlig knuff då och då. Aldrig mer än en om dagen.</string>
+    <string name="settings_reminders_blocked_body">Aviseringar är blockerade för Relic. Slå på reglaget för att ordna det i systeminställningarna.</string>
+
+</resources>

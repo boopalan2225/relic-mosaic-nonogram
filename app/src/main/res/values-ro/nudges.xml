@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Mementouri de săpat</string>
+    <string name="nudge_channel_description">Îndemnuri prietenoase, din când în când, să revii pe șantier. Niciodată mai mult de unul pe zi.</string>
+
+    <!-- O serie care merită păstrată este pe cale să se întrerupă. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Seria ta de %2$d zile transpiră</string>
+    <string name="nudge_streak_1_body">Săpătura zilnică de azi e încă sigilată, iar seria se tot uită la ceas. O săpătură rapidă o calmează imediat.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d zile la rând. Nu o scăpa printre degete!</string>
+    <string name="nudge_streak_2_body">Tăblița de azi durează doar câteva minute. Seria ta chiar nu vrea să ajungă piesă de muzeu.</string>
+    <string name="nudge_streak_3_title">Știre de ultimă oră: s-a găsit o tăbliță</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Săpătura zilnică de azi e deschisă. Deslușește-o înainte de miezul nopții și seria ta de %2$d zile sapă mai departe.</string>
+
+    <!-- Expediția este aproape gata. -->
+    <string name="nudge_almost_1_title">Atât de aproape că simți gustul prafului</string>
+    <string name="nudge_almost_1_body">%1$s e aproape gata. Ultimele parcele se uită la tine ca un cățel care așteaptă la ușă.</string>
+    <string name="nudge_almost_2_title">Linia de sosire are preș de bun-venit</string>
+    <string name="nudge_almost_2_body">Mai ai câteva parcele din %1$s, apoi poți să spui \"Eu am restaurat asta\" la petreceri. Toată lumea va fi încântată.</string>
+    <string name="nudge_almost_3_title">Nu lăsa săpătura pe jumătate!</string>
+    <string name="nudge_almost_3_body">%1$s e la un pas de final. Arheologii urăsc suspansul aproape la fel de mult ca tine.</string>
+
+    <!-- Expediția este în desfășurare. -->
+    <string name="nudge_unfinished_1_title">Pensula ta te-a dat dispărut</string>
+    <string name="nudge_unfinished_1_body">%1$s te așteaptă exact unde ai rămas. Câteva pătrățele și apare o nouă bucată din imagine.</string>
+    <string name="nudge_unfinished_2_title">Săpăm mai adânc în poveste</string>
+    <string name="nudge_unfinished_2_body">Câteva minute de săpat mai scot la lumină din %1$s. La propriu și la figurat.</string>
+    <string name="nudge_unfinished_3_title">Nisipul îți șoptește numele</string>
+    <string name="nudge_unfinished_3_body">Bine, de fapt șoptește mai mult \"încă niște pătrățele\". Fiecare parcelă restaurată dezvăluie puțin mai mult din %1$s.</string>
+
+    <!-- Nimic restaurat încă. -->
+    <string name="nudge_fresh_1_title">Prima ta relicvă își pierde răbdarea</string>
+    <string name="nudge_fresh_1_body">Stă îngropată de 2.000 de ani, așa că mai poate aștepta puțin. Dar câteva pătrățele i-ar face ziua mai frumoasă.</string>
+    <string name="nudge_fresh_2_title">Ai excavat vreodată ceva?</string>
+    <string name="nudge_fresh_2_body">Nu ai nevoie de experiență. Ia o pensulă și dezvăluie prima ta bucată de artă ascunsă.</string>
+    <string name="nudge_fresh_3_title">Psst… e artă sub tot praful ăla</string>
+    <string name="nudge_fresh_3_body">Completează câteva pătrățele și privește cum prinde contur. Ciudat de satisfăcător. Ușor molipsitor.</string>
+
+    <!-- Câteva zile de pauză. -->
+    <string name="nudge_dusty_1_title">Pe șantierul tău se așterne praful</string>
+    <string name="nudge_dusty_1_body">Praful e singurul lucru cu care se luptă cu adevărat arheologii. Câteva minute cu pensula rezolvă totul.</string>
+    <string name="nudge_dusty_2_title">Nisipul nu doarme niciodată</string>
+    <string name="nudge_dusty_2_body">Expediția ta e exact unde ai lăsat-o, strângând un strat fin de dramatism. O săpătură rapidă?</string>
+    <string name="nudge_dusty_3_title">Uneltele tale îți duc dorul</string>
+    <string name="nudge_dusty_3_body">Pensulele se simt singure, iar pătrățelele nu mai au stare. Treci să le saluți?</string>
+
+    <!-- O săptămână de pauză: ultimul mesaj. După acesta, liniște. -->
+    <string name="nudge_farewell_1_title">Cortul rămâne mereu deschis</string>
+    <string name="nudge_farewell_1_body">Nu mai batem la ușă de acum. Șantierul și progresul tău vor fi aici oricând ești gata.</string>
+    <string name="nudge_farewell_2_title">Ultimul bilet de pe șantier</string>
+    <string name="nudge_farewell_2_body">Gata cu notificările, promitem. Progresul tău e în siguranță, iar pătrățelele te așteaptă. Sunt foarte, foarte răbdătoare.</string>
+    <string name="nudge_farewell_3_title">Până la următoarea expediție</string>
+    <string name="nudge_farewell_3_body">Păstrăm liniștea de aici înainte. Relicvele tale nu pleacă nicăieri. Cam ăsta e și farmecul lor.</string>
+
+    <!-- Setări. -->
+    <string name="settings_notifications">Notificări</string>
+    <string name="settings_reminders">Mementouri de săpat</string>
+    <string name="settings_reminders_body">Un îndemn prietenos din când în când. Niciodată mai mult de unul pe zi.</string>
+    <string name="settings_reminders_blocked_body">Notificările sunt blocate pentru Relic. Activează comutatorul pentru a rezolva asta din setările sistemului.</string>
+
+</resources>

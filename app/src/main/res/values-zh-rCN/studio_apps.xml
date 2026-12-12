@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">我们的其他作品</string>
+    <string name="studio_apps_open_description">在 Google Play 中打开 %1$s。</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape：点按解谜</string>
+    <string name="studio_arrow_escape_pitch">点按箭头，看它飞离棋盘。无论是笔直网格还是流畅曲线，每一次脱出都恰到好处。</string>
+
+</resources>

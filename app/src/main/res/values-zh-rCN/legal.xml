@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">最后更新：2026 年 11 月 23 日</string>
+    <string name="legal_footer">感谢你认真读完这些小字条款。几乎没人会看。现在去发掘点宝贝吧。</string>
+
+    <!-- ===================================================================== -->
+    <!-- PRIVACY POLICY                                                        -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">简明版说明</string>
+    <string name="privacy_short_body">Relic 是一款解谜游戏，而不是数据吸尘器。\n\n你的游戏进度保存在你自己的手机上。这里没有账号，无需注册，我们也绝不会索取你的姓名、电子邮箱、电话号码、通讯录、照片、相机、麦克风或位置信息。\n\n我们确实使用了 Google 服务来展示广告、捕获崩溃并了解哪些谜题难度过高。具体细节如下，无需考古学学位也能看懂。</string>
+
+    <string name="privacy_who_title">我们是谁</string>
+    <string name="privacy_who_body">Relic 由 Clever Corner（以下简称\"我们\"）制作。本政策仅适用于 Android 版 Relic 应用，不涉及其他内容。\n\n文中的\"你\"，是指拿着手机、握着毛刷的那位玩家。</string>
+
+    <string name="privacy_device_title">留在你手机上的内容</string>
+    <string name="privacy_device_body">Relic 会在应用的私有存储空间中保存一个存档文件。其中包含：\n\n\u2022 你已修复的地块和已解锁的探险\n\u2022 你的金币、爱心和提示数量\n\u2022 你的每日发掘连续记录和发掘日历\n\u2022 你的无广告状态以及任何剩余的无广告时间\n\u2022 你的设置，例如外观和提醒\n\u2022 你上次游玩的时间，以便提醒知道何时该保持安静\n\u2022 是否已经向你询问过通知权限或应用评价\n\n该文件不会发送给我们。我们永远不会看到它。\n\n如果你的设备开启了 Android 备份，Android 可能会将该文件复制到你的 Google 账号，以便你在更换新手机时衔接之前的进度。该副本由 Google 根据 Google 自身的条款进行处理。</string>
+
+    <string name="privacy_collect_title">使用情况与崩溃报告</string>
+    <string name="privacy_collect_body">我们使用 Google Firebase 来了解 Relic 的游玩情况，并在应用出现故障时进行修复。\n\nFirebase Analytics 会记录匿名事件，例如：\n\n\u2022 打开了哪些界面\n\u2022 开始和完成的谜题、耗时、出错次数，以及使用的爱心和提示数量\n\u2022 获得和花费的金币\n\u2022 是否展示或观看了广告\n\u2022 你选择的设置（例如外观、广告开启或关闭），以及你是否拥有永久无广告\n\n当应用发生崩溃时，Firebase Crashlytics 会记录一份崩溃报告：应用当时正在执行的操作、你的设备型号、Android 版本以及应用版本。\n\n这些报告会关联到 Firebase 为你设备上的应用生成的随机 ID，绝不会关联你的姓名或电子邮箱。我们用它们来修复漏洞，并让谜题难度更加合理。\n\nRelic 应用内没有提供分析功能的开关。如果你不希望参与其中，退出的方式是卸载应用。</string>
+
+    <string name="privacy_ads_title">广告</string>
+    <string name="privacy_ads_body">Relic 因广告而免费提供。我们使用 Google AdMob 在地图和谜题界面展示横幅广告、在关卡之间展示视频广告，并提供可自主选择观看以获取奖励的视频广告。\n\n为了投放和衡量广告效果，AdMob 可能会收集你设备的广告 ID、IP 地址（及其所反映的大致位置）、设备和 Android 详细信息，以及你与广告的互动情况。除非你限制该功能，否则广告可能会是个性化广告。我们不控制也不接收这些数据，具体规则请参阅 Google 的相关政策。\n\n在无广告状态下，Relic 不会展示任何广告。\n\n如需自行管理，请打开 Android“设置”，依次进入“Google”和“广告”。你可以在那里重置广告 ID 或选择停用个性化广告。</string>
+
+    <string name="privacy_google_title">Google Play 服务</string>
+    <string name="privacy_google_body">应用内集成了部分 Google Play 功能。这些功能由 Google 运营，其收集的数据受 Google 隐私政策约束。\n\n\u2022 Play Games：登录属于可选项，仅在你主动选择时才会发生。Google 会先显示其自身的同意界面。\n\u2022 Play Billing：一次性购买无广告服务通过 Google Play 完成。你的付款信息由 Google 处理，我们绝不会看到你的银行卡号。\n\u2022 Play In-App Review 与 Update：Google 会显示其自身的弹窗，邀请你评分或提供新版本更新。</string>
+
+    <string name="privacy_reminders_title">提醒</string>
+    <string name="privacy_reminders_body">发掘提醒是由你的手机自行生成的本地通知。它们背后没有服务器，也没有推送服务，生成提醒时不会向任何地方发送关于你的任何信息。\n\nRelic 会在你的手机上设置一个安静的闹钟，到时间后应用会查看你的存档文件并判断是否需要发送提醒。每天最多出现一次提醒；如果你久未归来，提醒也会完全停止。\n\n在 Android 13 及更高版本上，Relic 会请求一次通知权限。你可以随时通过“设置”中的“发掘提醒”开关或在 Android 的通知设置中关闭提醒。</string>
+
+    <string name="privacy_creations_title">我们的其他作品</string>
+    <string name="privacy_creations_body">“设置”中列出了我们的其他应用。为了让该列表无需更新应用即可保持最新，Relic 会在你打开应用时向 Firebase Remote Config 请求获取该列表。这是一次普通的网络请求：Google 会收到你的 IP 地址、上文所述的随机 Firebase ID 以及基本的设备详情。请求中不会附带任何关于你游玩情况的信息。\n\n应用图标会从该列表中的网址下载，因此托管图标的服务器也会像任何普通网站一样看到你的 IP 地址。点按某个应用会在 Google Play 中打开其页面，我们看不到你在那里进行的操作。</string>
+
+    <string name="privacy_permissions_title">Relic 请求的权限</string>
+    <string name="privacy_permissions_body">\u2022 互联网与网络状态：用于加载广告、发送上述报告，以及区分网络中断和请求失败\n\u2022 通知：仅在你允许的情况下用于发送发掘提醒\n\u2022 开机自启：用于在手机重启后保留你尚未触发的那一条待发提醒\n\u2022 振动：用于指尖点按时的轻触反馈，以及整行完成时的震动提示\n\n这就是全部权限列表了。没有位置权限，没有通讯录，没有存储空间，没有相机，也没有麦克风。</string>
+
+    <string name="privacy_never_title">我们不会做的事</string>
+    <string name="privacy_never_body">\u2022 我们不会出售你的个人信息\n\u2022 我们不会收集你的姓名、电子邮箱、住址或电话号码\n\u2022 我们不会追踪你的位置\n\u2022 我们不会读取你的通讯录、照片或文件\n\u2022 我们不会运行用于存储你游玩数据的自有服务器\n\n唯一的例外是上文所述的 Google 服务，它们会依据各自的政策自行处理数据。</string>
+
+    <string name="privacy_keep_title">数据的保留期限</string>
+    <string name="privacy_keep_body">你的存档文件会一直保存在你的手机上，直到你清除应用数据或卸载 Relic 为止。一旦清除或卸载，存档就会消失；由于我们从不保留副本，因此无法为你恢复。\n\n分析数据、崩溃报告和广告数据会由 Google 根据其保留设置保存一段有限的时间。</string>
+
+    <string name="privacy_rights_title">你的选择与权利</string>
+    <string name="privacy_rights_body">你可以自主管理以下事项：\n\n\u2022 通知：随时关闭“发掘提醒”\n\u2022 广告：在 Android 设置中重置广告 ID 或限制个性化广告\n\u2022 Play Games：不登录即可，或在 Play Games 应用中退出登录\n\u2022 你的存档：清除应用数据或卸载应用\n\n根据你所在地区的法律（例如 GDPR、UK GDPR 或美国加利福尼亚州的 CCPA），你可能有权询问我们持有你的哪些数据、要求更正或删除这些数据、反对对其使用或将其导出。由于我们不保存与你姓名关联的个人档案，通常没有可供查询的资料；但如果你提出请求，我们仍会在合理范围内尽力协助。</string>
+
+    <string name="privacy_children_title">年轻的发掘者</string>
+    <string name="privacy_children_body">Relic 面向普通大众打造，并非为 13 岁以下（或当地法律规定的 16 岁以下）儿童设计，我们也不会在知情的情况下向他们收集个人信息。\n\n如果你认为有儿童向我们提供了个人信息，请告知我们，我们会妥善处理。</string>
+
+    <string name="privacy_security_title">保障安全</string>
+    <string name="privacy_security_body">你的存档文件位于应用的私有存储空间中，Android 会将其与其他应用隔离开来。传输至 Google 服务的数据受 Google 保护，包括传输过程中的加密。没有任何系统是绝对安全的，如果做出相反的承诺，那便是不够坦诚。</string>
+
+    <string name="privacy_world_title">全球范围</string>
+    <string name="privacy_world_body">Google 可能会在你所在国家/地区以外的地方（包括美国）处理上述数据，并采取 Google 为此类跨境传输制定的保障措施。</string>
+
+    <string name="privacy_changes_title">本政策的变更</string>
+    <string name="privacy_changes_body">如果 Relic 开始收集新的数据类型，我们会先更新本页面及其更新日期。如果变更较为重要，我们会在更新说明中予以告知。</string>
+
+    <string name="privacy_contact_title">如有疑问</string>
+    <string name="privacy_contact_body">欢迎随时提问。开发者联系方式位于 Google Play 上的 Relic 页面中。在“设置”中点按“给 Relic 评分”即可打开该页面。</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMS OF SERVICE                                                      -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">简明版说明</string>
+    <string name="terms_short_body">Relic 是一款游戏，游戏本就该带来乐趣。\n\n请自己享受游玩过程、保持友善、不要破坏应用或绕过广告与内购，并请记住游戏里的金币都是虚拟道具。安装或游玩 Relic 即表示你同意本条款。如果你不同意，也完全没关系，只需卸载即可。</string>
+
+    <string name="terms_what_title">Relic 是什么</string>
+    <string name="terms_what_body">Relic 是由 Clever Corner（以下简称\"我们\"）开发的数织解谜游戏。你需要解开数字提示网格，每修复一块地块，就能揭开隐藏马赛克画作的一角。\n\n本条款适用于 Android 版 Relic 应用。同时你仍需遵守 Google Play 的条款，其效力高于本条款。</string>
+
+    <string name="terms_license_title">你的使用许可</string>
+    <string name="terms_license_body">我们授予你一项个人的、非排他性的、不可转让且可撤销的许可，允许你在自己的设备上安装并游玩 Relic，但仅限于个人娱乐用途，不得用于商业用途。\n\n本应用是授权使用，而非出售所有权。你获得的是游玩它的权利，而非拥有它本身。\n\n使用 Relic 时，你必须达到所在地区同意本条款的法定年龄，或由父母或监护人代为同意，并且必须符合 Google Play 自身的年龄规定。</string>
+
+    <string name="terms_rules_title">发掘现场规章制度</string>
+    <string name="terms_rules_body">请勿做出以下行为：\n\n\u2022 对应用进行反向工程、反编译或复制，除非法律明确允许\n\u2022 篡改你的存档文件、金币、爱心、提示或无广告状态，或伪造购买记录\n\u2022 通过任何手段绕过广告或内购\n\u2022 使用机器人或自动化工具刷取奖励\n\u2022 复制、转售或重新发布本应用、其谜题或美术作品\n\u2022 将 Relic 用于任何违法用途\n\n这是一款单机游戏，在谜题上作弊大多只是欺骗自己；但对游戏外围系统进行作弊，则是我们绝不允许的底线。</string>
+
+    <string name="terms_coins_title">金币、爱心与提示</string>
+    <string name="terms_coins_body">金币、爱心和提示均为虚拟游戏道具。你通过游玩获得它们，并在 Relic 内部消耗它们。\n\n它们不具备任何现金价值，不属于你的个人财产，也不能出售、交换、转让或退款。我们可能会在更新中调整价格、奖励和上限，以保持游戏平衡。</string>
+
+    <string name="terms_ads_title">广告与无广告模式</string>
+    <string name="terms_ads_body">Relic 可免费游玩，运营费用由广告支持。部分视频广告为自愿观看，完整观看后可获得奖励。\n\n你有两种方式让游戏清静下来：\n\n\u2022 观看广告积攒无广告时间，上限以应用内显示为准\n\u2022 进行一次性购买，永久开启无广告模式\n\n购买交易由 Google Play 处理。价格会在购买前以你当地的货币显示；该购买并非订阅制，且会绑定到你的 Google 账号。退款遵循 Google Play 的退款政策。无广告模式会改变你看到广告的频率以及道具补充的速度，但绝不会改变谜题本身。</string>
+
+    <string name="terms_progress_title">你的游戏进度</string>
+    <string name="terms_progress_body">你的进度保存在你的设备上。由于没有账号系统，如果你在没有设备备份的情况下清除应用数据或卸载应用，我们将无法恢复进度。\n\n我们会尽最大努力确保不在更新中清空玩家进度；如果实在无法避免，我们会提前告知你。</string>
+
+    <string name="terms_art_title">美术作品及其他内容</string>
+    <string name="terms_art_body">Relic 的代码、谜题、文本、设计和插画均归 Clever Corner 或向我们授权的权利方所有。使用 Relic 并不赋予你对这些内容的任何权利。\n\n游戏中的马赛克灵感源自古代与历史文化艺术。它们是我们自己的艺术演绎，而非对任何特定博物馆藏品的复制品；Relic 与任何博物馆均无关联，亦未获得其背书。我们力求以尊重的态度对待我们所呈现的每一种文化。\n\nGoogle、Google Play 和 Android 均为 Google LLC 的商标。</string>
+
+    <string name="terms_third_title">第三方服务</string>
+    <string name="terms_third_body">Relic 与 AdMob、Google Play、Play Games 和 Firebase 等 Google 服务协同工作。这些服务均有各自的条款和隐私政策，我们对其运行方式不承担责任。</string>
+
+    <string name="terms_notify_title">提醒功能</string>
+    <string name="terms_notify_body">发掘提醒属于可选项，始终由你掌控。你可以自由选择允许或拒绝，并随时在 Relic 内或 Android 设置中关闭。我们的隐私政策说明了其具体工作原理。</string>
+
+    <string name="terms_updates_title">更新与可用性</string>
+    <string name="terms_updates_body">我们可能会更新 Relic、增减功能、停止支持旧版本，或者在未来的某一天停止提供本游戏。Relic 大部分内容支持离线游玩，但广告、内购以及 Play 服务需要联网使用。\n\n对于重大变更，我们会尽力提前给予合理通知，但我们无法保证 Relic 会永远可用。</string>
+
+    <string name="terms_comfort_title">健康舒适游玩</string>
+    <string name="terms_comfort_body">请注意适时休息，让眼睛放松，也活动一下拇指。Relic 无法替代睡眠、喝水或真正的考古学学位。当你在进行需要全神贯注的活动时，例如开车、过马路或在贵重文物旁挥舞泥铲，请切勿游玩。</string>
+
+    <string name="terms_warranty_title">免责声明</string>
+    <string name="terms_warranty_body">我们倾力打造优质的 Relic，但应用仍按\"原样\"和\"按可用状态\"提供。我们不保证它完全没有漏洞、始终流畅运行不中断，或适配每一台设备。\n\n本条款中的任何内容均不会剥夺法律规定你不可放弃的消费者权利。</string>
+
+    <string name="terms_liability_title">责任限制</string>
+    <string name="terms_liability_body">在法律允许的范围内，我们不对任何间接或附带损失承担责任，也不对进度、数据或虚拟道具的丢失承担责任。对于与 Relic 相关的任何事宜，我们向你承担的全部赔偿责任上限为你在此项索赔前 12 个月内就本应用向我们支付的金额。\n\n本条款中的任何内容均不限制法律规定不可限制的责任，例如欺诈责任，或因过失导致的人身伤亡责任。</string>
+
+    <string name="terms_ending_title">终止使用</string>
+    <string name="terms_ending_body">你可以随时通过卸载 Relic 来停止使用。如果你违反本条款或相关法律，我们可能会暂停或终止你的访问权限。本条款中按常理应在终止后继续有效的部分（例如我们对美术作品的权利以及责任限制）仍将继续有效。</string>
+
+    <string name="terms_changes_title">本条款的变更</string>
+    <string name="terms_changes_body">我们可能会更新本条款，更新时顶部的日期会随之更改。如果你在更新后继续游玩，即表示你接受新版条款。如果变更较为重要，我们会在更新说明中予以告知。</string>
+
+    <string name="terms_law_title">适用法律</string>
+    <string name="terms_law_body">本条款适用 Clever Corner 所在国家/地区的法律，相关争议由当地法院管辖。这不会剥夺你根据居住地消费者法律所享有的任何保护。</string>
+
+    <string name="terms_contact_title">如有疑问</string>
+    <string name="terms_contact_body">开发者联系方式位于 Google Play 上的 Relic 页面中。在“设置”中点按“给 Relic 评分”即可打开该页面。</string>
+
+</resources>

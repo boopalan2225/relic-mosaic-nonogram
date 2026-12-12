@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">खुदाई रिमाइंडर</string>
+    <string name="nudge_channel_description">खुदाई स्थल पर लौटने के लिए कभी-कभार दोस्ताना याद। दिन में एक से ज़्यादा कभी नहीं।</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">आपकी %2$d दिन की स्ट्रीक के पसीने छूट रहे हैं</string>
+    <string name="nudge_streak_1_body">आज की खुदाई अभी भी बंद है और आपकी स्ट्रीक बार-बार घड़ी देख रही है। एक झटपट खुदाई से उसे तसल्ली मिल जाएगी।</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">लगातार %2$d दिन। इसे हाथ से न जाने दें!</string>
+    <string name="nudge_streak_2_body">आज की पट्टिका में बस कुछ मिनट लगेंगे। आपकी स्ट्रीक सचमुच संग्रहालय की प्रदर्शनी नहीं बनना चाहती।</string>
+    <string name="nudge_streak_3_title">ताज़ा खबर: एक पट्टिका मिली है</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">आज की खुदाई खुल चुकी है। आधी रात से पहले इसे हल करें और आपकी %2$d दिन की स्ट्रीक आगे भी कायम रहेगी।</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">इतने करीब कि धूल मुँह में आ जाए</string>
+    <string name="nudge_almost_1_body">%1$s लगभग बहाल हो चुका है। आखिरी कुछ भूखंड दरवाज़े पर बैठे पिल्ले की तरह आपकी राह देख रहे हैं।</string>
+    <string name="nudge_almost_2_title">मंज़िल पर स्वागत की चटाई बिछी है</string>
+    <string name="nudge_almost_2_body">%1$s के बस कुछ भूखंड बचे हैं, फिर आप महफ़िल में कह सकेंगे \"इसे मैंने बहाल किया\"। सब सुनकर दंग रह जाएँगे।</string>
+    <string name="nudge_almost_3_title">इसे आधा खुदा न छोड़ें!</string>
+    <string name="nudge_almost_3_body">%1$s लगभग पूरा हो चुका है। अधूरी कहानी पुरातत्वविदों को भी उतनी ही खलती है जितनी आपको।</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">आपके ब्रश ने गुमशुदगी की रिपोर्ट लिखवाई है</string>
+    <string name="nudge_unfinished_1_body">%1$s वहीं है जहाँ आपने छोड़ा था। बस कुछ खाने भरिए और तस्वीर का नया हिस्सा उभर आएगा।</string>
+    <string name="nudge_unfinished_2_title">कहानी में नया मोड़: एक और भूखंड बाकी है</string>
+    <string name="nudge_unfinished_2_body">कुछ मिनट की खुदाई से %1$s का और हिस्सा उजागर हो सकता है।</string>
+    <string name="nudge_unfinished_3_title">रेत आपका नाम पुकार रही है</string>
+    <string name="nudge_unfinished_3_body">खैर, असल में वह ज़्यादातर \"और खाने भरो\" फुसफुसा रही है। हर बहाल किया गया भूखंड %1$s का थोड़ा और हिस्सा खोलता है।</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">आपका पहला अवशेष बेसब्र हो रहा है</string>
+    <string name="nudge_fresh_1_body">यह 2,000 साल से दबा है, तो थोड़ा और इंतज़ार कर लेगा। पर कुछ खाने भर देंगे तो इसका दिन बन जाएगा।</string>
+    <string name="nudge_fresh_2_title">कभी कोई खुदाई की है?</string>
+    <string name="nudge_fresh_2_body">किसी तजुर्बे की ज़रूरत नहीं। ब्रश उठाइए और छिपी कला का अपना पहला टुकड़ा उजागर कीजिए।</string>
+    <string name="nudge_fresh_3_title">सुनिए… इस सारी धूल के नीचे कला छिपी है</string>
+    <string name="nudge_fresh_3_body">बस कुछ खाने भरिए और उसे उभरते देखिए। अजीब-सी संतुष्टि। हल्की-सी लत।</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">आपके खुदाई स्थल पर धूल जम रही है</string>
+    <string name="nudge_dusty_1_body">धूल ही वह इकलौती चीज़ है जिससे पुरातत्वविद सचमुच लड़ते हैं। कुछ मिनट ब्रश चलाने से काम बन जाएगा।</string>
+    <string name="nudge_dusty_2_title">रेत कभी नहीं सोती</string>
+    <string name="nudge_dusty_2_body">आपका अभियान वहीं है जहाँ आपने छोड़ा था, थोड़ी-सी नाटकीय धूल जमा करते हुए। झटपट खुदाई हो जाए?</string>
+    <string name="nudge_dusty_3_title">आपके औज़ार आपको याद कर रहे हैं</string>
+    <string name="nudge_dusty_3_body">ब्रश अकेले पड़ गए हैं और खाने बेचैन हो रहे हैं। एक बार हालचाल पूछने आएँगे?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">तंबू का दरवाज़ा हमेशा खुला है</string>
+    <string name="nudge_farewell_1_body">अब हम दस्तक देना बंद कर रहे हैं। जब भी आप तैयार हों, आपका खुदाई स्थल और आपकी प्रगति यहीं इंतज़ार करेंगे।</string>
+    <string name="nudge_farewell_2_title">खुदाई स्थल से आखिरी संदेश</string>
+    <string name="nudge_farewell_2_body">अब कोई नोटिफ़िकेशन नहीं, पक्का वादा। आपकी प्रगति सुरक्षित है और खाने इंतज़ार करेंगे। उनमें बहुत, बहुत सब्र है।</string>
+    <string name="nudge_farewell_3_title">अगले अभियान तक अलविदा</string>
+    <string name="nudge_farewell_3_body">अब से हम खामोश रहेंगे। आपके अवशेष कहीं नहीं जा रहे — यही तो उनकी खासियत है।</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">नोटिफ़िकेशन</string>
+    <string name="settings_reminders">खुदाई रिमाइंडर</string>
+    <string name="settings_reminders_body">कभी-कभार एक दोस्ताना याद। दिन में एक से ज़्यादा कभी नहीं।</string>
+    <string name="settings_reminders_blocked_body">Relic के लिए नोटिफ़िकेशन बंद हैं। सिस्टम सेटिंग्स में इसे ठीक करने के लिए स्विच चालू करें।</string>
+
+</resources>

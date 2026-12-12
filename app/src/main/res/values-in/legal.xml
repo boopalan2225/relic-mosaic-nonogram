@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Terakhir diperbarui 23 November 2026</string>
+    <string name="legal_footer">Terima kasih sudah membaca tulisan kecilnya. Hampir tidak ada yang melakukannya. Sekarang, ayo gali sesuatu.</string>
+
+    <!-- ===================================================================== -->
+    <!-- PRIVACY POLICY                                                        -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Versi singkatnya</string>
+    <string name="privacy_short_body">Relic adalah game teka-teki, bukan penyedot data.\n\nProgres Anda tersimpan di ponsel Anda. Tidak ada akun, tidak ada pendaftaran, dan kami tidak pernah meminta nama, email, nomor telepon, kontak, foto, kamera, mikrofon, atau lokasi Anda.\n\nKami memang menggunakan layanan Google untuk menampilkan iklan, menangkap crash, dan mempelajari teka-teki mana yang terlalu sulit. Rinciannya ada di bawah, dan Anda tidak butuh gelar arkeologi untuk memahaminya.</string>
+
+    <string name="privacy_who_title">Siapa kami</string>
+    <string name="privacy_who_body">Relic dibuat oleh Clever Corner (\"kami\"). Kebijakan ini hanya mencakup aplikasi Relic untuk Android dan tidak mencakup hal lainnya.\n\nSaat kebijakan ini menyebut \"Anda\", yang dimaksud adalah orang yang memegang ponsel dan memegang kuas.</string>
+
+    <string name="privacy_device_title">Apa yang tetap berada di ponsel Anda</string>
+    <string name="privacy_device_body">Relic menyimpan file simpanan di penyimpanan pribadi aplikasi. File ini berisi:\n\n\u2022 Petak mana yang sudah Anda pulihkan dan ekspedisi mana yang sudah terbuka\n\u2022 Koin, hati, dan petunjuk Anda\n\u2022 Beruntun dan kalender Penggalian Harian Anda\n\u2022 Status bebas iklan Anda dan sisa waktu bebas iklan yang dimiliki\n\u2022 Pengaturan Anda, seperti tampilan dan pengingat\n\u2022 Kapan terakhir kali Anda bermain, agar pengingat tahu kapan harus diam\n\u2022 Apakah Anda sudah pernah ditanya tentang notifikasi atau ulasan\n\nFile ini tidak dikirimkan kepada kami. Kami tidak pernah melihatnya.\n\nJika pencadangan Android diaktifkan di perangkat Anda, Android dapat menyalin file ini ke akun Google Anda agar ponsel baru dapat melanjutkan dari titik terakhir Anda. Salinan tersebut ditangani oleh Google berdasarkan ketentuan Google sendiri.</string>
+
+    <string name="privacy_collect_title">Laporan penggunaan dan crash</string>
+    <string name="privacy_collect_body">Kami menggunakan Google Firebase untuk memahami cara Relic dimainkan dan memperbaikinya saat bermasalah.\n\nFirebase Analytics mencatat peristiwa anonim, misalnya:\n\n\u2022 Layar mana yang dibuka\n\u2022 Teka-teki yang dimulai dan diselesaikan, berapa lama waktu yang dibutuhkan, kesalahan yang dibuat, serta hati dan petunjuk yang digunakan\n\u2022 Koin yang diperoleh dan dibelanjakan\n\u2022 Apakah iklan ditampilkan atau ditonton\n\u2022 Pengaturan yang Anda pilih, seperti tampilan atau iklan aktif/nonaktif, dan apakah Anda memiliki bebas iklan\n\nFirebase Crashlytics mencatat laporan crash saat aplikasi mengalami gangguan: apa yang sedang dilakukan aplikasi, model perangkat Anda, versi Android, dan versi aplikasi.\n\nLaporan ini dikaitkan dengan ID acak yang dibuat Firebase untuk aplikasi di perangkat Anda, tidak pernah dengan nama atau email Anda. Kami menggunakannya untuk memperbaiki bug dan membuat teka-teki lebih adil.\n\nRelic tidak memiliki tombol dalam aplikasi untuk analitik. Jika Anda memilih untuk tidak ikut serta, caranya adalah dengan mencopot pemasangan aplikasi.</string>
+
+    <string name="privacy_ads_title">Iklan</string>
+    <string name="privacy_ads_body">Relic gratis karena adanya iklan. Kami menggunakan Google AdMob untuk banner di layar peta dan teka-teki, video di antara level, serta video opsional yang dapat Anda tonton untuk mendapatkan hadiah.\n\nUntuk menayangkan dan mengukur iklan, AdMob dapat mengumpulkan ID iklan perangkat Anda, alamat IP (beserta perkiraan lokasi yang tersirat darinya), detail perangkat dan Android, serta cara Anda berinteraksi dengan iklan. Iklan dapat dipersonalisasi kecuali Anda membatasinya. Kami tidak mengontrol atau menerima data tersebut. Kebijakan Google menjelaskannya.\n\nSelama dalam mode bebas iklan, Relic tidak menampilkan iklan.\n\nUntuk mengambil kendali, buka Pengaturan Android, lalu Google, lalu Iklan. Di sana Anda dapat mereset ID iklan atau menolak iklan yang dipersonalisasi.</string>
+
+    <string name="privacy_google_title">Layanan Google Play</string>
+    <string name="privacy_google_body">Beberapa fitur Google Play terpasang di dalam aplikasi. Google yang menjalankannya, dan kebijakan privasi Google mencakup apa yang dikumpulkannya.\n\n\u2022 Play Games: masuk bersifat opsional dan hanya terjadi jika Anda memilihnya. Google menampilkan layar persetujuannya sendiri terlebih dahulu.\n\u2022 Play Billing: pembelian bebas iklan satu kali diproses melalui Google Play. Detail pembayaran Anda dikirim ke Google. Kami tidak pernah melihat nomor kartu Anda.\n\u2022 Play In-App Review dan Update: Google menampilkan lembarnya sendiri untuk meminta rating atau menawarkan versi baru.</string>
+
+    <string name="privacy_reminders_title">Pengingat</string>
+    <string name="privacy_reminders_body">Pengingat penggalian adalah notifikasi yang dibuat sendiri oleh ponsel Anda. Tidak ada server dan tidak ada layanan push di baliknya, dan tidak ada data tentang Anda yang dikirim ke mana pun untuk membuatnya.\n\nRelic memasang satu alarm senyap di ponsel Anda, dan saat berbunyi, aplikasi memeriksa file simpanan Anda untuk memutuskan apakah pengingat perlu dikirim. Paling banyak hanya muncul satu kali sehari, dan berhenti sepenuhnya jika Anda tidak kembali.\n\nDi Android 13 dan yang lebih baru, Relic meminta izin satu kali. Anda dapat mematikan pengingat kapan saja lewat tombol Pengingat penggalian di Pengaturan atau di pengaturan notifikasi Android.</string>
+
+    <string name="privacy_creations_title">Karya kami lainnya</string>
+    <string name="privacy_creations_body">Pengaturan mencantumkan aplikasi kami yang lain. Agar daftarnya tetap segar tanpa pembaruan aplikasi, Relic memintanya dari Firebase Remote Config saat Anda membuka aplikasi. Itu adalah permintaan internet biasa: Google menerima alamat IP Anda, ID acak Firebase yang dijelaskan di atas, dan detail dasar perangkat. Tidak ada data tentang cara Anda bermain yang dikirim bersamanya.\n\nIkon-ikonnya diunduh dari alamat web dalam daftar tersebut, sehingga server yang menampungnya juga melihat alamat IP Anda, sebagaimana situs web mana pun. Mengetuk aplikasi akan membuka halamannya di Google Play. Kami tidak melihat apa yang Anda lakukan di sana.</string>
+
+    <string name="privacy_permissions_title">Izin yang diminta Relic</string>
+    <string name="privacy_permissions_body">\u2022 Internet dan status jaringan: untuk memuat iklan dan mengirim laporan di atas, serta membedakan gangguan jaringan dari permintaan yang gagal\n\u2022 Notifikasi: untuk pengingat penggalian, hanya jika Anda mengizinkannya\n\u2022 Jalankan saat memulai: agar satu pengingat Anda yang tertunda tetap bertahan setelah ponsel dimulai ulang\n\u2022 Getaran: untuk ketukan ringan di bawah jari Anda dan getaran saat garis selesai\n\nHanya itu seluruh daftarnya. Tanpa lokasi, tanpa kontak, tanpa penyimpanan, tanpa kamera, tanpa mikrofon.</string>
+
+    <string name="privacy_never_title">Apa yang tidak kami lakukan</string>
+    <string name="privacy_never_body">\u2022 Kami tidak menjual informasi pribadi Anda\n\u2022 Kami tidak mengumpulkan nama, email, alamat, atau nomor telepon Anda\n\u2022 Kami tidak melacak lokasi Anda\n\u2022 Kami tidak membaca kontak, foto, atau file Anda\n\u2022 Kami tidak menjalankan server kami sendiri yang menyimpan permainan Anda\n\nSatu-satunya pengecualian adalah layanan Google yang dijelaskan di atas, yang menangani datanya sendiri sesuai kebijakannya sendiri.</string>
+
+    <string name="privacy_keep_title">Berapa lama data disimpan</string>
+    <string name="privacy_keep_body">File simpanan Anda tetap berada di ponsel Anda sampai Anda menghapus data aplikasi atau mencopot pemasangan Relic. Setelah itu file hilang, dan karena kami tidak pernah memiliki salinannya, kami tidak dapat mengembalikannya.\n\nAnalitik, laporan crash, dan data iklan disimpan oleh Google untuk jangka waktu terbatas sesuai pengaturan retensinya.</string>
+
+    <string name="privacy_rights_title">Pilihan dan hak Anda</string>
+    <string name="privacy_rights_body">Anda memegang kendali atas:\n\n\u2022 Notifikasi: matikan Pengingat penggalian kapan saja\n\u2022 Iklan: reset ID iklan atau batasi personalisasi di Pengaturan Android\n\u2022 Play Games: cukup jangan masuk, atau keluar melalui aplikasi Play Games\n\u2022 Simpanan Anda: hapus data aplikasi atau copot pemasangan\n\nBergantung pada tempat tinggal Anda (misalnya di bawah GDPR, UK GDPR, atau CCPA California), Anda mungkin memiliki hak untuk menanyakan data apa yang kami simpan, memperbaikinya atau menghapusnya, menolak penggunaannya, atau membawanya bersama Anda. Kami tidak menyimpan profil yang terikat dengan nama Anda, sehingga biasanya tidak ada yang perlu dicari, tetapi jika Anda bertanya, kami akan melakukan segala hal yang wajar yang kami bisa.</string>
+
+    <string name="privacy_children_title">Penggali cilik</string>
+    <string name="privacy_children_body">Relic dibuat untuk khalayak umum. Aplikasi ini tidak dirancang untuk anak di bawah 13 tahun, atau di bawah 16 tahun jika hukum menetapkan usia tersebut, dan kami tidak secara sengaja mengumpulkan informasi pribadi dari mereka.\n\nJika Anda merasa seorang anak telah membagikan informasi pribadi kepada kami, beri tahu kami dan kami akan menyelesaikannya.</string>
+
+    <string name="privacy_security_title">Menjaga keamanan</string>
+    <string name="privacy_security_body">File simpanan Anda berada di penyimpanan pribadi aplikasi, yang dibatasi oleh Android dari aplikasi lain. Data yang dikirim ke layanan Google dilindungi oleh Google, termasuk enkripsi saat transit. Tidak ada sistem yang sepenuhnya aman, dan kami tidak akan jujur jika menjanjikan sebaliknya.</string>
+
+    <string name="privacy_world_title">Di seluruh dunia</string>
+    <string name="privacy_world_body">Google dapat memproses data yang dijelaskan di atas di negara selain negara Anda, termasuk Amerika Serikat, dengan menggunakan perlindungan yang diterapkan Google untuk transfer tersebut.</string>
+
+    <string name="privacy_changes_title">Perubahan pada kebijakan ini</string>
+    <string name="privacy_changes_body">Jika Relic mulai mengumpulkan sesuatu yang baru, kami akan memperbarui halaman ini dan tanggalnya terlebih dahulu. Jika perubahannya penting, kami akan menyebutkannya dalam catatan pembaruan.</string>
+
+    <string name="privacy_contact_title">Pertanyaan</string>
+    <string name="privacy_contact_body">Silakan tanyakan saja. Detail kontak pengembang ada di halaman Relic di Google Play. Ketuk Beri Rating Relic di Pengaturan untuk membukanya.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMS OF SERVICE                                                      -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Versi singkatnya</string>
+    <string name="terms_short_body">Relic adalah sebuah game, dan game seharusnya menyenangkan.\n\nMainkan untuk diri Anda sendiri, bersikaplah wajar, jangan merusaknya atau mengakali iklan maupun pembeliannya, dan ingat bahwa koin hanyalah khayalan. Dengan memasang atau memainkan Relic, Anda menyetujui ketentuan ini. Jika tidak, tidak masalah. Cukup copot pemasangannya.</string>
+
+    <string name="terms_what_title">Apa itu Relic</string>
+    <string name="terms_what_body">Relic adalah game teka-teki nonogram dari Clever Corner (\"kami\"). Anda memecahkan kisi petunjuk angka, dan setiap petak yang Anda pulihkan menyingkap bagian dari mosaik tersembunyi.\n\nKetentuan ini mencakup aplikasi Relic untuk Android. Anda juga tetap terikat oleh ketentuan Google Play, yang kedudukannya berada di atas ketentuan kami.</string>
+
+    <string name="terms_license_title">Lisensi Anda</string>
+    <string name="terms_license_body">Kami memberi Anda lisensi pribadi, non-eksklusif, tidak dapat dipindahtangankan, dan dapat dicabut untuk memasang Relic serta memainkannya di perangkat Anda sendiri, untuk hiburan Anda sendiri dan bukan untuk penggunaan bisnis.\n\nAplikasi ini dilisensikan, bukan dijual. Anda mendapatkan hak untuk memainkannya, bukan memilikinya.\n\nUntuk menggunakan Relic, Anda harus cukup umur untuk menyetujui ketentuan ini di tempat tinggal Anda, atau memiliki orang tua maupun wali yang menyetujuinya untuk Anda, dan Anda harus memenuhi aturan usia Google Play sendiri.</string>
+
+    <string name="terms_rules_title">Aturan main di situs penggalian</string>
+    <string name="terms_rules_body">Mohon jangan:\n\n\u2022 Melakukan rekayasa balik, dekompilasi, atau menyalin aplikasi, kecuali jika hukum mengizinkannya\n\u2022 Mengutak-atik file simpanan, koin, hati, petunjuk, atau status bebas iklan Anda, atau memalsukan pembelian\n\u2022 Menghindari iklan atau pembelian dengan trik apa pun\n\u2022 Menggunakan bot atau otomatisasi untuk mengumpulkan hadiah\n\u2022 Menyalin, menjual kembali, atau menerbitkan ulang aplikasi, teka-teki, maupun ilustrasinya\n\u2022 Menggunakan Relic untuk hal apa pun yang melanggar hukum\n\nIni adalah game pemain tunggal, jadi berbuat curang pada teka-teki Anda sendiri pada dasarnya hanya menipu diri sendiri. Mengakali sistem di sekitarnya adalah batas yang tidak boleh dilanggar.</string>
+
+    <string name="terms_coins_title">Koin, hati, dan petunjuk</string>
+    <string name="terms_coins_body">Koin, hati, dan petunjuk adalah item virtual dalam game. Anda mendapatkannya dengan bermain, dan membelanjakannya di dalam Relic.\n\nItem-item ini tidak memiliki nilai tunai, bukan milik Anda, dan tidak dapat dijual, ditukar, dipindahtangankan, atau diuangkan kembali. Kami dapat menyesuaikan harga, hadiah, dan batasannya dalam pembaruan agar permainan tetap seimbang.</string>
+
+    <string name="terms_ads_title">Iklan dan bebas iklan</string>
+    <string name="terms_ads_body">Relic gratis dimainkan dan dibiayai oleh iklan. Beberapa video bersifat opsional dan memberikan hadiah jika Anda menontonnya sampai selesai.\n\nAnda memiliki dua cara untuk membuatnya lebih tenang:\n\n\u2022 Menonton iklan untuk menabung waktu bebas iklan, hingga batas yang ditampilkan di aplikasi\n\u2022 Melakukan pembelian satu kali untuk bebas iklan selamanya\n\nPembelian ditangani oleh Google Play. Harganya ditampilkan dalam mata uang Anda sebelum Anda membeli, bukan merupakan langganan, dan terikat pada akun Google Anda. Pengembalian dana mengikuti kebijakan pengembalian dana Google Play. Bebas iklan mengubah seberapa sering Anda melihat iklan dan seberapa cepat sesuatu terisi ulang. Fitur ini tidak pernah mengubah teka-tekinya sendiri.</string>
+
+    <string name="terms_progress_title">Progres Anda</string>
+    <string name="terms_progress_body">Progres Anda disimpan di perangkat Anda. Tidak ada akun, jadi jika Anda menghapus data aplikasi atau mencopot pemasangan tanpa cadangan perangkat, kami tidak dapat memulihkannya.\n\nKami akan berusaha sebaik mungkin untuk tidak pernah menghapus progres dalam pembaruan, dan kami akan memberi tahu Anda jika suatu saat terpaksa melakukannya.</string>
+
+    <string name="terms_art_title">Karya seni dan hal lainnya</string>
+    <string name="terms_art_body">Kode, teka-teki, teks, desain, dan ilustrasi Relic adalah milik Clever Corner atau pihak yang melisensikannya kepada kami. Menggunakan Relic tidak memberi Anda hak apa pun atasnya.\n\nMosaik-mosaiknya terinspirasi oleh seni budaya kuno dan bersejarah. Semuanya adalah interpretasi kami sendiri, bukan reproduksi dari benda museum tertentu mana pun, dan Relic tidak terhubung dengan atau didukung oleh museum mana pun. Kami berupaya memperlakukan setiap budaya yang kami gambarkan dengan hormat.\n\nGoogle, Google Play, dan Android adalah merek dagang Google LLC.</string>
+
+    <string name="terms_third_title">Layanan pihak lain</string>
+    <string name="terms_third_body">Relic bekerja sama dengan layanan Google seperti AdMob, Google Play, Play Games, dan Firebase. Layanan-layanan tersebut memiliki ketentuan dan kebijakan privasinya sendiri, dan kami tidak bertanggung jawab atas cara kerja mereka.</string>
+
+    <string name="terms_notify_title">Pengingat</string>
+    <string name="terms_notify_body">Pengingat penggalian bersifat opsional dan selalu berada di bawah kendali Anda. Izinkan atau tidak, dan matikan kapan saja di Relic atau di pengaturan Android. Kebijakan Privasi kami menjelaskan cara kerjanya.</string>
+
+    <string name="terms_updates_title">Pembaruan dan ketersediaan</string>
+    <string name="terms_updates_body">Kami dapat memperbarui Relic, menambah atau menghapus fitur, menghentikan versi lama, atau suatu hari nanti berhenti menyediakan game ini. Relic sebagian besar dapat dimainkan offline, tetapi iklan, pembelian, dan layanan Play memerlukan koneksi.\n\nKami akan berusaha memberi tahu Anda secara wajar mengenai perubahan besar, tetapi kami tidak dapat menjanjikan Relic akan selalu tersedia.</string>
+
+    <string name="terms_comfort_title">Bermain dengan nyaman</string>
+    <string name="terms_comfort_body">Beristirahatlah, istirahatkan mata Anda, dan regangkan ibu jari Anda. Relic bukanlah pengganti tidur, air minum, atau gelar arkeologi sungguhan. Mohon jangan bermain saat Anda seharusnya melakukan sesuatu yang membutuhkan perhatian penuh, seperti mengemudi, menyeberang jalan, atau menggunakan sekop di dekat benda berharga.</string>
+
+    <string name="terms_warranty_title">Tanpa jaminan</string>
+    <string name="terms_warranty_body">Kami bekerja keras untuk membuat Relic bagus, tetapi aplikasi ini disediakan \"sebagaimana adanya\" dan \"sebagaimana tersedia\". Kami tidak menjanjikan bahwa aplikasi ini akan bebas bug, selalu berjalan tanpa gangguan, atau cocok untuk setiap perangkat.\n\nTidak ada ketentuan di sini yang mengurangi hak konsumen yang menurut hukum tidak dapat Anda lepaskan.</string>
+
+    <string name="terms_liability_title">Batasan tanggung jawab kami</string>
+    <string name="terms_liability_body">Sejauh diizinkan oleh hukum, kami tidak bertanggung jawab atas kerugian tidak langsung atau insidental, maupun atas hilangnya progres, data, atau item virtual. Total tanggung jawab kami kepada Anda untuk apa pun yang terkait dengan Relic dibatasi hingga jumlah yang Anda bayarkan kepada kami untuk aplikasi ini dalam 12 bulan sebelum klaim.\n\nTidak ada dalam ketentuan ini yang membatasi tanggung jawab yang tidak dapat dibatasi oleh hukum, seperti tanggung jawab atas penipuan, atau atas kematian maupun cedera pribadi yang disebabkan oleh kelalaian.</string>
+
+    <string name="terms_ending_title">Mengakhiri layanan</string>
+    <string name="terms_ending_body">Anda dapat berhenti kapan saja dengan mencopot pemasangan Relic. Kami dapat menangguhkan atau menghentikan akses Anda jika Anda melanggar ketentuan ini atau hukum. Hal apa pun dalam ketentuan ini yang secara wajar harus tetap berlaku setelahnya, seperti hak kami atas karya seni dan batasan tanggung jawab kami, akan tetap berlaku.</string>
+
+    <string name="terms_changes_title">Perubahan pada ketentuan ini</string>
+    <string name="terms_changes_body">Kami dapat memperbarui ketentuan ini, dan saat kami melakukannya, tanggal di bagian atas berubah. Jika Anda terus bermain setelah pembaruan, Anda menerima versi barunya. Jika perubahannya penting, kami akan menyebutkannya dalam catatan pembaruan.</string>
+
+    <string name="terms_law_title">Hukum yang berlaku</string>
+    <string name="terms_law_body">Ketentuan ini mengikuti hukum negara tempat Clever Corner didirikan, dan sengketa diselesaikan di pengadilan di sana. Hal ini tidak mengurangi perlindungan apa pun yang Anda miliki berdasarkan hukum konsumen di tempat Anda tinggal.</string>
+
+    <string name="terms_contact_title">Pertanyaan</string>
+    <string name="terms_contact_body">Detail kontak pengembang ada di halaman Relic di Google Play. Ketuk Beri Rating Relic di Pengaturan untuk membukanya.</string>
+
+</resources>

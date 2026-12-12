@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Le nostre altre creazioni</string>
+    <string name="studio_apps_open_description">Apre %1$s su Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Tocca e risolvi</string>
+    <string name="studio_arrow_escape_pitch">Tocca una freccia e volerà via dal tabellone. Griglie dritte o curve fluide, una fuga appagante alla volta.</string>
+
+</resources>

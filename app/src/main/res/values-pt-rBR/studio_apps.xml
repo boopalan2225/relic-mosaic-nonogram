@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Nossas outras criações</string>
+    <string name="studio_apps_open_description">Abre %1$s no Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Toque e Resolva</string>
+    <string name="studio_arrow_escape_pitch">Toque em uma seta e ela voa para fora do tabuleiro. Grades retas ou curvas fluidas, uma fuga satisfatória por vez.</string>
+
+</resources>

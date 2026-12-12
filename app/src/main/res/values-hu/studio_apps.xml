@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      "Our other creations": the apps that ship inside Relic.
+      Hungarian translation (values-hu).
+    -->
+
+    <string name="studio_apps_title">További alkotásaink</string>
+    <string name="studio_apps_open_description">Megnyitja a következőt a Google Playen: %1$s.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Koppints és oldd meg</string>
+    <string name="studio_arrow_escape_pitch">Koppints egy nyílra, és máris lerepül a tábláról. Egyenes rácsok vagy lágy ívek, egyszerre egy kielégítő szabadulás.</string>
+
+</resources>

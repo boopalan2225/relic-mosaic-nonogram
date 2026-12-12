@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Напоминания о раскопках</string>
+    <string name="nudge_channel_description">Редкие дружелюбные напоминания вернуться на место раскопок. Не чаще раза в день.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Ваша серия (%2$d дн.) уже нервничает</string>
+    <string name="nudge_streak_1_body">Сегодняшние ежедневные раскопки всё ещё запечатаны, и серия то и дело поглядывает на часы. Одни быстрые раскопки её успокоят.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d дн. подряд. Не упустите!</string>
+    <string name="nudge_streak_2_body">Сегодняшняя табличка займёт пару минут. Ваша серия совсем не хочет стать музейным экспонатом.</string>
+    <string name="nudge_streak_3_title">Срочные новости: найдена табличка</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">Сегодняшние ежедневные раскопки открыты. Разгадайте их до полуночи, и ваша серия (%2$d дн.) доживёт до завтрашних находок.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Так близко, что пыль на зубах скрипит</string>
+    <string name="nudge_almost_1_body">Экспедиция «%1$s» почти восстановлена. Последние участки смотрят на вас, как пёс у входной двери.</string>
+    <string name="nudge_almost_2_title">На финише уже расстелили коврик</string>
+    <string name="nudge_almost_2_body">В экспедиции «%1$s» осталось всего несколько участков — и сможете говорить в компаниях: \"Это я восстановил!\". Все будут в восторге.</string>
+    <string name="nudge_almost_3_title">Не бросайте на полпути!</string>
+    <string name="nudge_almost_3_body">Экспедиция «%1$s» почти собрана целиком. Археологи ненавидят интригу на самом интересном месте почти так же сильно, как и вы.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Ваша кисть подала заявление о пропаже</string>
+    <string name="nudge_unfinished_1_body">«%1$s» ждёт там же, где вы остановились. Несколько клеток — и откроется новый фрагмент картины.</string>
+    <string name="nudge_unfinished_2_title">Поворот сюжета: на очереди участок</string>
+    <string name="nudge_unfinished_2_body">Пара минут раскопок откроет ещё часть «%1$s». Сюжет сам себя не раскопает!</string>
+    <string name="nudge_unfinished_3_title">Песок шепчет ваше имя</string>
+    <string name="nudge_unfinished_3_body">Ладно, в основном он шепчет \"ещё клеток\". Каждый восстановленный участок открывает чуть больше из «%1$s».</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Ваша первая реликвия теряет терпение</string>
+    <string name="nudge_fresh_1_body">Она пролежала под землёй 2000 лет, так что ещё немного подождёт. Но пара клеток точно её порадует.</string>
+    <string name="nudge_fresh_2_title">Пробовали когда-нибудь копать?</string>
+    <string name="nudge_fresh_2_body">Опыт не нужен. Берите кисть и откройте своё первое скрытое произведение.</string>
+    <string name="nudge_fresh_3_title">Тс-с… под всей этой пылью — искусство</string>
+    <string name="nudge_fresh_3_body">Закрасьте пару клеток и посмотрите, что проявится. Удивительно приятно. И немного затягивает.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Ваш раскоп покрывается пылью</string>
+    <string name="nudge_dusty_1_body">Пыль — единственный настоящий враг археолога. Пара минут с кистью — и порядок.</string>
+    <string name="nudge_dusty_2_title">Песок никогда не спит</string>
+    <string name="nudge_dusty_2_body">Ваша экспедиция ждёт там же, где вы её оставили, медленно засыпаемая драмой. Быстрые раскопки?</string>
+    <string name="nudge_dusty_3_title">Инструменты по вам скучают</string>
+    <string name="nudge_dusty_3_body">Кисти заскучали, а клетки уже волнуются. Заглянете поздороваться?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">Полог палатки всегда открыт</string>
+    <string name="nudge_farewell_1_body">Больше не будем стучаться. Ваш раскоп и весь прогресс будут ждать здесь, когда вы будете готовы.</string>
+    <string name="nudge_farewell_2_title">Последняя записка с раскопок</string>
+    <string name="nudge_farewell_2_body">Больше никаких уведомлений, обещаем. Прогресс в безопасности, а клетки подождут. Они очень, очень терпеливые.</string>
+    <string name="nudge_farewell_3_title">До следующей экспедиции</string>
+    <string name="nudge_farewell_3_body">Дальше — тишина. Ваши реликвии никуда не убегут. В этом, в общем-то, и весь их смысл.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Уведомления</string>
+    <string name="settings_reminders">Напоминания о раскопках</string>
+    <string name="settings_reminders_body">Дружелюбное напоминание время от времени. Не чаще раза в день.</string>
+    <string name="settings_reminders_blocked_body">Уведомления для Relic заблокированы. Переключите тумблер, чтобы разрешить их в системных настройках.</string>
+
+</resources>

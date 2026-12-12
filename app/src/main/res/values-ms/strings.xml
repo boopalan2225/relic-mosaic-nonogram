@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="other">%1$d ekspedisi</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Muzium</string>
+    <string name="nav_daily_dig">Galian Harian</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Pilih Ekspedisi</string>
+    <string name="categories_subtitle">Setiap ekspedisi menyingkap karya seni besar melalui teka-teki yang saling berkaitan.</string>
+    <string name="expedition_locked">Terkunci</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="other">%1$d syiling</item>
+    </plurals>
+    <string name="coins_earned">+%1$d syiling</string>
+    <string name="unlock_title">Buka galian ini lebih awal?</string>
+    <string name="unlock_free_path">Selesaikan %1$s dan ekspedisi ini akan dibuka secara percuma.</string>
+    <string name="unlock_free_path_unknown">Selesaikan ekspedisi sebelum ini dan ia akan dibuka secara percuma.</string>
+    <string name="unlock_price_label">Harga</string>
+    <string name="unlock_purse_label">Dompet anda</string>
+    <string name="unlock_confirm">Buka dengan %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="other">Kurang %1$d syiling. Pulihkan beberapa bahagian lagi.</item>
+    </plurals>
+    <string name="unlock_earn_more">Kumpul lebih banyak syiling</string>
+    <string name="unlock_dismiss">Belum lagi</string>
+    <string name="expedition_price_tag">Buka dengan %1$d</string>
+    <string name="cd_open_wallet">Buka dompet anda</string>
+    <string name="settings_wallet_body">Baki, jumlah keseluruhan dan cara mengumpul lebih banyak syiling.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d bonus galian harian</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus galian harian — rentetan %2$d hari!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Dompet</string>
+    <string name="coins_balance_label">Boleh dibelanjakan</string>
+    <string name="coins_lifetime_earned_label">Jumlah diperoleh</string>
+    <string name="coins_lifetime_spent_label">Jumlah dibelanjakan</string>
+    <string name="coins_activity_title">Aktiviti terkini</string>
+    <string name="coins_activity_empty">Tiada apa-apa lagi di sini — gali satu bahagian untuk memulakan catatan.</string>
+    <string name="coins_source_PLOT_RESTORED">Bahagian dipulihkan</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Ekspedisi selesai</string>
+    <string name="coins_source_WELCOME_BONUS">Bonus alu-aluan</string>
+    <string name="coins_source_DAILY_PUZZLE">Galian pilihan harian</string>
+    <string name="coins_source_STREAK_MILESTONE">Pencapaian rentetan</string>
+    <string name="coins_source_REFERRAL">Rujukan ditebus</string>
+    <string name="coins_source_REWARDED_AD">Menonton iklan</string>
+    <string name="coins_source_PATRON_STIPEND">Syiling harian penaung</string>
+    <string name="coins_source_HINT_REFILL">Membeli petunjuk</string>
+    <string name="coins_source_HEARTS_REFILL">Mengisi semula hati</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Ekspedisi dibuka</string>
+    <string name="coins_source_DEBUG_GRANT">Pemberian pembangun</string>
+
+    <string name="coins_earn_title">Cara mengumpul syiling</string>
+
+    <string name="coins_ad_title">Tonton iklan ganjaran</string>
+    <string name="coins_ad_body">%1$d syiling untuk satu tontonan lengkap.</string>
+    <string name="coins_ad_remaining">%1$d daripada %2$d berbaki hari ini</string>
+    <string name="coins_ad_exhausted">Syiling iklan hari ini sudah dituntut. Lagi esok.</string>
+    <string name="coins_ad_watch">Tonton sekarang</string>
+    <string name="ad_try_again">Cuba lagi</string>
+    <string name="ad_status_preparing">Menyediakan iklan\u2026</string>
+    <string name="ad_status_playing">Iklan sedang dimainkan\u2026</string>
+    <string name="ad_status_offline">Anda di luar talian. Sambungkan ke internet untuk menonton iklan.</string>
+    <string name="ad_status_no_fill">Tiada iklan tersedia buat masa ini. Cuba sebentar lagi.</string>
+    <string name="ad_status_unreachable">Tidak dapat menghubungi perkhidmatan iklan. Semak sambungan anda.</string>
+
+    <string name="coins_daily_title">Galian pilihan hari ini</string>
+    <string name="coins_daily_body_available">Selesaikan satu tapak dalam %1$s hari ini untuk bonus tambahan di samping ganjaran biasa.</string>
+    <string name="coins_daily_body_claimed">Sudah dituntut untuk hari ini. Tapak baharu akan dipilih esok.</string>
+    <string name="coins_daily_body_none">Tiada yang dapat dipilih buat masa ini — semua tapak yang boleh dicapai telah pun dipulihkan.</string>
+    <string name="coins_daily_streak">Rentetan %1$d hari</string>
+    <string name="coins_daily_go_dig">Pergi gali</string>
+
+    <string name="coins_referral_title">Jemput rakan</string>
+    <string name="coins_referral_your_code">Kod anda</string>
+    <string name="coins_referral_share">Kongsi kod</string>
+    <string name="coins_referral_redeem_label">Ada kod rakan?</string>
+    <string name="coins_referral_redeem_hint">Masukkan kod mereka</string>
+    <string name="coins_referral_redeem_action">Tebus</string>
+    <string name="coins_referral_redeemed">Sudah ditebus — satu bagi setiap pemasangan.</string>
+    <string name="coins_referral_success">+%1$d syiling. Selamat menyertai ekspedisi!</string>
+    <string name="coins_referral_self">Itu kod anda sendiri.</string>
+    <string name="coins_referral_already">Anda sudah pun menebus satu kod.</string>
+    <string name="coins_referral_invalid">Masukkan kod dahulu.</string>
+    <string name="coins_referral_honesty_note">Dikongsi dari satu peranti ke peranti lain, tanpa semakan pelayan — aplikasi ini tidak menyimpan sebarang akaun.</string>
+    <string name="coins_share_text">Jom gali karya seni purba bersama saya dalam Relic! Gunakan kod %1$s saya untuk bonus syiling.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Ekspedisi Semasa</string>
+    <string name="home_plots_progress">%1$d / %2$d tapak</string>
+    <string name="home_start_expedition">Mulakan Ekspedisi</string>
+    <string name="home_continue_expedition">Teruskan Ekspedisi</string>
+    <string name="home_view_in_museum">Lihat di Muzium</string>
+    <string name="home_daily_dig_tagline">Teka-teki baharu setiap hari</string>
+    <string name="home_museum_tagline">Terokai semua ekspedisi</string>
+    <string name="home_empty">Tiada ekspedisi dipasang lagi.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d daripada %2$d bahagian dipulihkan</string>
+    <string name="museum_title">Muzium</string>
+    <string name="museum_empty">Tiada ekspedisi dipasang lagi.</string>
+    <string name="museum_lore">Tahukah anda?</string>
+    <string name="museum_exhibit_position">%1$d daripada %2$d</string>
+    <string name="museum_exhibit_close">Tutup galeri</string>
+    <string name="museum_coming_soon_title">Lebih banyak ekspedisi akan datang</string>
+    <string name="museum_coming_soon_body">Tapak galian baharu sedang disingkap sekarang. Nantikan, masih banyak lagi yang perlu dipulihkan.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Galian Harian</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Nota Lapangan</string>
+    <string name="archive_empty">Tiada nota lapangan lagi. Mulakan satu ekspedisi untuk memulakan rekod anda.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d tapak</string>
+    <string name="map_plots_cleared">Tapak disiapkan</string>
+    <string name="map_start_digging">Mula Menggali</string>
+    <string name="map_continue_digging">Terus Menggali</string>
+    <string name="map_expedition_complete">Ekspedisi selesai</string>
+    <string name="cd_more_expeditions">Lebih banyak ekspedisi untuk digali</string>
+    <string name="cd_locked_expedition">%1$s, terkunci. Membuka Muzium.</string>
+    <string name="cd_more_in_museum">%1$d lagi ekspedisi di Muzium</string>
+    <string name="museum_more_expeditions">Lagi di Muzium</string>
+    <string name="puzzle_plot">Tapak %1$d daripada %2$d</string>
+    <string name="puzzle_progress">%1$d%% daripada gambar dipulihkan</string>
+    <string name="puzzle_fill">Isi</string>
+    <string name="puzzle_cross">Pangkah</string>
+    <string name="puzzle_hint">Petunjuk</string>
+    <string name="puzzle_how_to_play">Cara bermain</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Bahagian dipulihkan</string>
+    <string name="puzzle_restored_body">%1$d kepingan tesera kembali ke tempat asalnya.</string>
+    <string name="puzzle_back_to_map">Kembali ke Peta</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="other">%1$d nyawa berbaki</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Kehabisan hati</string>
+    <string name="puzzle_lives_out_body">Tiga tesera tersalah letak, habislah semua hati. Isi semula hati untuk mengekalkan hasil kerja anda, atau kosongkan tapak dan mulakan galian semula.</string>
+    <string name="puzzle_lives_out_watch">Tonton iklan untuk isi semula</string>
+    <string name="puzzle_lives_out_free">Isi semula hati</string>
+    <string name="puzzle_lives_out_note">Iklan pendek, kemudian hati anda kembali penuh.</string>
+    <string name="puzzle_lives_out_restart">Mulakan tapak semula</string>
+    <string name="puzzle_hint_watch">Dapatkan satu lagi petunjuk</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Baris %1$d</string>
+    <string name="hint_line_column">Lajur %1$d</string>
+    <string name="hint_overlap">%1$s mempunyai klu %2$s. Walau ke mana pun deretan itu digerakkan, ia tetap meliputi petak yang diserlahkan — jadi petak itu mesti diisi.</string>
+    <string name="hint_forced">Dalam %1$s dengan klu %2$s, tanda yang telah anda buat hanya meninggalkan satu ruang untuk deretan itu berada. Petak yang diserlahkan adalah kepastiannya.</string>
+    <string name="hint_line_complete">%1$s sudah menunjukkan semua petak berisi yang diminta oleh klu %2$s, jadi petak yang diserlahkan mestilah kosong.</string>
+    <string name="hint_contradiction">Tanda pada baris %1$d, lajur %2$d bercanggah dengan jawapan. Tiada deduksi lain dapat dibuat selagi ia belum diubah.</string>
+    <string name="hint_nothing">Tiada deduksi satu baris tersedia buat masa ini.</string>
+    <string name="hint_dismiss">Faham</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Ekspedisi selesai</string>
+    <string name="complete_body">%1$s kini sempurna semula, dan kini tersimpan di muzium.</string>
+    <string name="complete_to_museum">Lihat di Muzium</string>
+    <string name="complete_next">Ekspedisi Seterusnya</string>
+    <string name="complete_to_home">Kembali ke Ekspedisi</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Tetapan</string>
+    <string name="settings_account">Akaun</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Disambungkan</string>
+    <string name="settings_play_games_connected_body">Log masuk dengan Google Play Games</string>
+    <string name="settings_play_games_sign_in">Log masuk</string>
+    <string name="settings_play_games_signed_out_body">Log masuk untuk menyimpan kemajuan anda</string>
+    <string name="settings_play_games_checking">Menyemak\u2026</string>
+    <string name="settings_play_games_checking_body">Menyemak akaun Google Play Games anda</string>
+    <string name="settings_theme">Penampilan</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Cerah</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_accessibility">Kebolehcapaian</string>
+    <string name="settings_solid_fill">Mod isian sekata</string>
+    <string name="settings_solid_fill_body">Paparkan petak yang diselesaikan sebagai warna rata semasa anda bekerja. Karya seni tetap disingkap sepenuhnya apabila bahagian itu selesai.</string>
+    <string name="settings_footer">Dibuat dengan \u2665 untuk pencinta teka-teki</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Bunyi &amp; Sentuhan</string>
+    <string name="settings_sound_effects">Kesan bunyi</string>
+    <string name="settings_sound_effects_body">Bunyi klik lembut apabila anda menanda petak.</string>
+    <string name="settings_haptics">Maklum balas haptik</string>
+    <string name="settings_haptics_body">Getaran ringan pada skrin apabila anda menanda petak.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Bebas iklan</string>
+    <string name="settings_adfree_body">Bermain dengan tenang. Tiada sepanduk, tiada gangguan.</string>
+    <string name="settings_adfree_body_pass">Mod tenang diaktifkan \u00B7 berbaki %1$s</string>
+    <string name="settings_adfree_body_owned">Terima kasih. Ketenangan ini milik anda.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dj %2$02dm</string>
+    <string name="adfree_timer_description">Baki masa bebas iklan %1$s. Membuka pilihan bebas iklan.</string>
+    <string name="cd_open_adfree">Buka pilihan bebas iklan</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Kemajuan</string>
+    <string name="settings_progress_current_label">Sedang menggali</string>
+    <string name="settings_progress_none">Tiada ekspedisi sedang berjalan</string>
+    <string name="settings_progress_expeditions">Ekspedisi</string>
+    <string name="settings_progress_plots">Tapak dipulihkan</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Nilaikan Relic</string>
+    <string name="settings_rate_body">Tinggalkan ulasan di Google Play</string>
+    <string name="settings_how_to_play">Cara Bermain</string>
+    <string name="settings_how_to_play_body">Pelajari nonogram dan cara menggali</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · Langkah %2$d daripada %3$d</string>
+    <string name="tutorial_part_nonogram">Asas nonogram</string>
+    <string name="tutorial_part_relic">Bermain Relic</string>
+    <string name="tutorial_next">Seterusnya</string>
+    <string name="tutorial_skip">Langkau</string>
+    <string name="tutorial_start">Mula menggali</string>
+
+    <string name="tutorial_goal_title">Singkap gambar tersembunyi</string>
+    <string name="tutorial_goal_body">Nonogram ialah teka-teki gambar. Setiap petak dalam grid sama ada sebahagian daripada gambar atau kosong, dan nombor di tepi memberitahu anda yang mana satu.</string>
+    <string name="tutorial_goal_cd">Papan lima kali lima dengan dua baris teratas sudah diisi. Jari mengisi petak yang tinggal satu demi satu sehingga bentuk cincin muncul.</string>
+    <string name="tutorial_goal_caption_1">Nonogram menyembunyikan gambar di dalam grid.</string>
+    <string name="tutorial_goal_caption_2">Setiap petak sama ada diisi atau dibiarkan kosong.</string>
+    <string name="tutorial_goal_caption_3">Nombor di tepi memberitahu anda yang mana satu.</string>
+    <string name="tutorial_goal_caption_4">Penuhi setiap klu dan gambar pun muncul!</string>
+
+    <string name="tutorial_lines_title">Baris dan lajur</string>
+    <string name="tutorial_lines_body">Nombor di sebelah kiri memberi klu bagi baris di sebelahnya. Nombor di bahagian atas memberi klu bagi lajur di bawahnya. Setiap petak berada dalam satu baris dan satu lajur, dan grid hanya selesai apabila setiap klu baris dan lajur dipenuhi serentak.</string>
+    <string name="tutorial_lines_cd">Papan lima kali lima. Baris kedua dengan klu 1 1 dan lajur pertama dengan klu 3 diserlahkan. Jari mengisi petak persilangannya, kemudian baki lajur, lalu petak terakhir baris itu.</string>
+    <string name="tutorial_lines_caption_1">Nombor kiri memberi klu baris. Nombor atas memberi klu lajur.</string>
+    <string name="tutorial_lines_caption_2">Setiap petak berada dalam satu baris dan satu lajur. Kedua-duanya mesti sepadan.</string>
+    <string name="tutorial_lines_caption_3">Klu lajur 3: tiga petak berisi, bersebelahan.</string>
+    <string name="tutorial_lines_caption_4">Baris dan lajur kedua-duanya siap. Grid yang lengkap memenuhi setiap klu serentak!</string>
+
+    <string name="tutorial_read_title">Baca nombor</string>
+    <string name="tutorial_read_body">Setiap nombor ialah satu deretan petak berisi dalam baris atau lajurnya. Lebih daripada satu nombor bermakna lebih daripada satu deretan, mengikut urutan, dengan sekurang-kurangnya satu petak kosong di antara deretan bersebelahan.</string>
+    <string name="tutorial_read_cd">Papan lima kali lima. Baris tengah dengan klu 1 1 1 diisi sebagai tiga petak tunggal dengan ruang kosong di antara setiap satu.</string>
+    <string name="tutorial_read_caption_1">Baris ini berklu 1 1 1: tiga petak tunggal.</string>
+    <string name="tutorial_read_caption_2">Deretan tidak pernah bersentuhan: sekurang-kurangnya satu petak kosong berada di antaranya.</string>
+    <string name="tutorial_read_caption_3">Tiga petak dan dua ruang menjadikan jumlahnya tepat lima. Muat dengan sempurna!</string>
+
+    <string name="tutorial_mark_title">Isi dan pangkah</string>
+    <string name="tutorial_mark_body">Isi petak yang menjadi sebahagian daripada gambar. Pangkah petak yang anda tahu kosong, seperti petak sebelum deretan pertama atau selepas deretan terakhir.</string>
+    <string name="tutorial_mark_tip">Seret untuk menanda satu deretan. Sentuh petak bertanda untuk memadamnya. Cubit untuk zum.</string>
+    <string name="tutorial_mark_cd">Jari mengisi tiga petak di baris atas, kemudian bertukar kepada Pangkah dan menanda dua petak hujung.</string>
+    <string name="tutorial_mark_caption_1">Isi petak yang tergolong dalam gambar.</string>
+    <string name="tutorial_mark_caption_2">Tukar kepada Pangkah. Petak sebelum deretan pertama dan selepas deretan terakhir adalah kosong.</string>
+    <string name="tutorial_mark_caption_3">Baris menyebut 3, dan tiga petak telah diisi. Selesai!</string>
+
+    <string name="tutorial_logic_title">Biarkan logik bekerja</string>
+    <string name="tutorial_logic_body">Tidak perlu meneka. Gerakkan deretan sepanjang barisnya dan lihat di mana ia boleh muat. Mana-mana petak yang sentiasa diliputinya adalah pasti.</string>
+    <string name="tutorial_logic_cd">Deretan tiga petak digerakkan ke kiri dan ke kanan sepanjang baris atas yang mempunyai lima petak. Petak tengah diliputi kedua-dua kali, jadi ia diisi.</string>
+    <string name="tutorial_logic_caption_1">Baris ini menyebut 3. Di manakah deretan 3 boleh berada dalam lima petak?</string>
+    <string name="tutorial_logic_caption_2">Ke kiri atau ke kanan, petak tengah sentiasa diliputi. Ia mesti diisi.</string>
+
+    <string name="tutorial_hearts_title">Jaga hati anda</string>
+    <string name="tutorial_hearts_body">Petak yang salah menelan satu hati, dan permainan membetulkannya untuk anda. Jika habis, anda boleh mengisinya semula dan meneruskan kerja anda.</string>
+    <string name="tutorial_hearts_cd">Jari mengisi petak yang sepatutnya kosong. Ia berkelip merah, satu daripada tiga hati menjadi gelap, dan petak itu bertukar menjadi pangkah.</string>
+    <string name="tutorial_hearts_caption_1">Bagaimana jika anda mengetik petak yang sebenarnya kosong?</string>
+    <string name="tutorial_hearts_caption_2">Alamak! Satu hati digunakan, dan permainan membetulkan petak itu untuk anda.</string>
+    <string name="tutorial_hearts_caption_3">Petak yang betul tidak menelan apa-apa. Fikir dahulu, ketik kemudian.</string>
+
+    <string name="tutorial_hint_title">Buntu? Minta petunjuk</string>
+    <string name="tutorial_hint_body">Petunjuk menunjukkan satu petak yang boleh anda pastikan dan menerangkan sebabnya. Setiap tapak dilengkapi beberapa petunjuk, dan anda boleh mengumpul lebih banyak lagi.</string>
+    <string name="tutorial_hint_tip">Lengkapkan setiap petak dan bahagian karya seni itu pun dipulihkan.</string>
+    <string name="tutorial_hint_cd">Lampu Petunjuk menyala dan gelang emas membulatkan satu petak, lalu ia diisi. Dua petak lagi menyusul, papan selesai, dan kilauan emas menyapu di atasnya.</string>
+    <string name="tutorial_hint_caption_1">Buntu? Ketik Petunjuk.</string>
+    <string name="tutorial_hint_caption_2">Ia membulatkan petak yang boleh anda pastikan. Isikan ia.</string>
+    <string name="tutorial_hint_caption_3">Setiap petak di tempatnya. Bahagian ini dipulihkan!</string>
+    <string name="settings_about">Perihal</string>
+    <string name="settings_about_relic">Perihal Relic</string>
+    <string name="settings_about_relic_body">Idea, peraturan dan gayanya</string>
+    <string name="settings_about_body">Relic mempersembahkan ilustrasi moden dalam gaya purba. Ia diinspirasikan oleh karya sejarah dan bukannya salinan semula.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Perihal</string>
+    <string name="about_tagline">Dunia purba yang indah tersembunyi di sebalik teka-teki.</string>
+    <string name="about_version">Versi %1$s · Binaan %2$d</string>
+    <string name="about_privacy_policy">Dasar Privasi</string>
+    <string name="about_privacy_policy_body">Apa yang kami simpan, dan apa yang tidak</string>
+    <string name="about_terms_of_service">Syarat Perkhidmatan</string>
+    <string name="about_terms_of_service_body">Peraturan menggunakan Relic</string>
+    <string name="about_section_museum">Dari muzium</string>
+    <string name="about_museum_empty">Selesaikan satu ekspedisi dan satu fakta sebenar mengenainya akan dipaparkan di sini.</string>
+
+    <!-- About: the hero -->
+    <string name="about_hero_cd">Teka-teki kecil yang mengisi petak demi petak untuk menyingkap sebuah amfora.</string>
+    <string name="about_hero_replay">Gali sekali lagi</string>
+    <string name="about_hero_blurb">Setiap gambar dalam Relic bermula sebagai segenggam nombor. Isi petak yang betul dan dunia purba kembali hidup, bahagian demi bahagian.</string>
+
+    <!-- About: the collection -->
+    <string name="about_section_collection">Koleksi</string>
+    <string name="about_stat_expeditions">Ekspedisi</string>
+    <string name="about_stat_plots">Tapak</string>
+    <string name="about_stat_cultures">Tamadun</string>
+    <string name="about_dig_progress">%1$d daripada %2$d tapak dipulihkan</string>
+    <string name="about_dig_recovered_none">Karya seni pertama anda menanti untuk disingkap.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="other">%1$d karya seni dibawa pulang ke muzium</item>
+    </plurals>
+
+    <!-- About: how a dig works -->
+    <string name="about_section_how">Cara penggalian berfungsi</string>
+    <string name="about_how_numbers_title">Baca nombor</string>
+    <string name="about_how_numbers_body">Setiap klu menyenaraikan deretan petak berisi dalam baris atau lajurnya, mengikut urutan, dengan ruang kosong di antara deretan.</string>
+    <string name="about_how_mark_title">Isi dan pangkah</string>
+    <string name="about_how_mark_body">Isi apa yang tergolong dalam gambar dan pangkah apa yang tidak. Siapkan satu bahagian dan cebisan karya seni itu pun dipulihkan.</string>
+    <string name="about_how_hearts_title">Hati, bukan pemasa</string>
+    <string name="about_how_hearts_body">Setiap penggalian memberi anda %1$d hati. Tanda yang salah menelan satu hati dan dibetulkan untuk anda. Kehabisan hati? Isi semula dengan iklan pendek.</string>
+    <string name="about_how_daily_title">Galian Harian</string>
+    <string name="about_how_daily_body">Satu ekskavasi pilihan setiap hari, masing-masing dengan kelainannya tersendiri. Kekalkan rentetan untuk bonus %1$d syiling setiap %2$d hari.</string>
+    <string name="about_how_coins_title">Syiling</string>
+    <string name="about_how_coins_body">Peroleh %1$d syiling bagi setiap tapak yang dipulihkan dan %2$d lagi apabila menamatkan ekspedisi. Belanjakannya untuk membuka ekspedisi sebelum gilirannya.</string>
+
+    <!-- About: field notes -->
+    <string name="about_section_notes">Nota lapangan</string>
+    <string name="about_note_big_title">Mulakan dengan nombor besar</string>
+    <string name="about_note_big_body">Klu yang hampir memenuhi barisnya hampir tidak meninggalkan ruang untuk bergerak, jadi beberapa petak sudah pasti sejak pandangan pertama.</string>
+    <string name="about_note_cross_title">Pangkah sambil berjalan</string>
+    <string name="about_note_cross_body">Menanda petak yang anda tahu kosong menjadikan setiap baris dan lajur yang bersilang dengannya lebih mudah.</string>
+    <string name="about_note_finish_title">Tutup baris apabila selesai</string>
+    <string name="about_note_finish_body">Setelah satu baris menunjukkan setiap deretan yang diminta oleh klunya, pangkahkan bakinya.</string>
+    <string name="about_note_hint_title">Buntu? Minta petunjuk</string>
+    <string name="about_note_hint_body">Petunjuk menerangkan satu langkah logik, supaya anda mempelajari tekniknya dan bukan sekadar jawapannya.</string>
+
+    <!-- About: the Daily Dig twists -->
+    <string name="about_section_daily">Kelainan Galian Harian</string>
+    <string name="about_daily_intro">Setiap hari membawakan satu ekskavasi pilihan dengan kelainan tersendiri.</string>
+    <string name="about_daily_restoration">Tinjauan lama telah dilakar dengan pensel. Sebahagiannya betul dan sebahagiannya salah, jadi semak setiap tanda dengan nombor klu.</string>
+    <string name="about_daily_sealed">Mendapan padat menutupi sebahagian tapak. Selesaikan baris berbingkai dan lapisan berikutnya akan terbuka.</string>
+    <string name="about_daily_lost">Sesetengah klu telah haus dan memaparkan tanda soal. Baris atau lajur yang bersilang dengannya tetap menentukan setiap petak.</string>
+    <string name="about_daily_mirror">Relik simetri: tandakan satu petak dan kembarnya di seberang lipatan turut ditanda.</string>
+    <string name="about_daily_corrupted">Satu klu adalah palsu. Kenal pasti yang mana satu dengan hanya menggunakan klu yang jujur.</string>
+
+    <!-- About: the worlds -->
+    <string name="about_section_worlds">Dunia untuk digali</string>
+    <plurals name="about_world_stats">
+        <item quantity="other">%1$d ekspedisi \u00B7 %2$d daripada %3$d tapak dipulihkan</item>
+    </plurals>
+    <string name="about_section_good">Elok diketahui</string>
+    <string name="about_good_free_title">Percuma untuk dimainkan</string>
+    <string name="about_good_free_body">Relic disokong oleh iklan: satu sepanduk, dan video pendek sekali-sekala di antara peringkat.</string>
+    <string name="about_good_adfree_title">Bebas iklan, cara anda</string>
+    <string name="about_good_adfree_body">Beli sekali dan simpan selama-lamanya, atau tonton iklan untuk menyimpan %1$d minit ketenangan setiap kali. Permainan bebas iklan juga mengisi semula hati dalam %2$ds dan petunjuk dalam %3$ds, serta memberi %4$d syiling percuma setiap hari. Ia tidak pernah mengunci atau menjual teka-teki.</string>
+    <string name="about_good_comfort_title">Bermain mengikut keselesaan anda</string>
+    <string name="about_good_comfort_body">Cerah, gelap, atau ikut telefon anda. Mod isian sekata mengekalkan petak selesai dalam warna rata semasa anda bekerja. Bunyi, maklum balas sentuhan dan peringatan semuanya pilihan.</string>
+    <string name="about_good_saved_title">Disimpan pada peranti ini</string>
+    <string name="about_good_saved_body">Tinggalkan penggalian separuh siap dan sambung semula nanti. Kemajuan, syiling dan tetapan anda sentiasa disimpan.</string>
+    <string name="about_good_pace_title">Tiada jam untuk dikejar</string>
+    <string name="about_good_pace_body">Ambil masa selama mana yang anda suka. Tiada pemasa pada mana-mana teka-teki.</string>
+
+    <!-- About: the footer -->
+    <string name="about_credit">Dicipta oleh Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Kemas kini baharu</string>
+    <string name="update_ribbon_ready">Sedia dipasang</string>
+    <string name="update_available_title">Penemuan segar menanti</string>
+    <string name="update_available_body">Teruskan menggali sementara kemas kini dimuat turun.</string>
+    <string name="update_downloading_title">Mengemas peti\u2026</string>
+    <string name="update_downloading_body">%1$d%% dimuat turun. Teruskan menggali sementara itu.</string>
+    <string name="update_downloading_body_unknown">Sedang memuat turun. Teruskan menggali sementara itu.</string>
+    <string name="update_ready_title">Kemas kini anda telah tiba</string>
+    <string name="update_ready_body">Mulakan semula Relic untuk membukanya. Kemajuan anda telah disimpan.</string>
+    <string name="update_action_update">Kemas kini</string>
+    <string name="update_action_downloading">Memuat turun\u2026</string>
+    <string name="update_action_later">Nanti</string>
+    <string name="update_action_restart">Mulakan semula</string>
+    <string name="update_action_play_later">Main nanti</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d daripada %2$d tapak dipulihkan</string>
+    <string name="cd_dig_bonus">Menamatkan galian ini memberi bonus %1$d syiling</string>
+    <string name="cd_dig_bonus_earned">Galian selesai. Bonus %1$d syiling diperoleh.</string>
+    <string name="cd_back">Kembali</string>
+    <string name="cd_settings">Tetapan</string>
+    <string name="cd_cell">Baris %1$d, lajur %2$d. Klu baris %3$s, klu lajur %4$s</string>
+    <string name="cd_cell_filled">Diisi</string>
+    <string name="cd_cell_crossed">Dipangkah</string>
+    <string name="cd_cell_unknown">Belum diputuskan</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Rekod ekskavasi hari ini tidak dapat dibuka.</string>
+    <string name="daily_retry">Cuba lagi</string>
+    <string name="daily_kind_restoration">Hari Pemulihan</string>
+    <string name="daily_kind_sealed">Penemuan Termeterai</string>
+    <string name="daily_kind_lost">Rekod Hilang</string>
+    <string name="daily_kind_mirror">Relik Cermin</string>
+    <string name="daily_kind_corrupted">Tablet Rosak</string>
+    <string name="daily_composition">Gubahan: %1$s</string>
+    <string name="daily_earlier_dig">Teruskan %1$s</string>
+    <string name="daily_today_ready">Galian hari ini sudah sedia</string>
+    <string name="daily_status_sealed">Selesaikan %1$s yang bertanda untuk melonggarkan lapisan berikutnya.</string>
+    <string name="daily_status_sealed_open">Semua lapisan telah dibuka.</string>
+    <string name="daily_status_twin">Klu bagi %1$s berbunyi \u201C%2$s\u201D atau \u201C%3$s\u201D. Hanya satu yang benar. Biarkan papan menentukannya, kemudian ketik untuk memilih.</string>
+    <string name="daily_status_seal">Meterai menyatakan %1$d petak. Jumlahkan baris dan lajur: bahagian yang tidak sepadan menyimpan klu palsu.</string>
+    <string name="daily_status_smudged">%1$d klu comot berbaki, dan satu daripadanya palsu. Ketik yang anda fikir menipu.</string>
+    <string name="daily_status_corrupted_found">Klu palsu telah ditemui dan dipulihkan.</string>
+    <string name="daily_flag_title">Tandakan klu ini?</string>
+    <string name="daily_flag_confirm">Adakah klu bagi %1$s yang palsu? Penandaan yang salah menelan satu hati.</string>
+    <string name="daily_flag_keep">Belum lagi</string>
+    <string name="daily_flag_action">Tandakan</string>
+    <string name="daily_flag_found">Klu %1$s itu memang palsu. Klu sebenar telah kembali.</string>
+    <string name="daily_flag_wrong">Klu bagi %1$s adalah tulen. Satu hati hilang, dan dakwatnya kini jelas.</string>
+    <string name="daily_reading_title">Bacaan manakah yang benar?</string>
+    <string name="daily_reading_body">Klu bagi %1$s ditulis dua kali. Pilihan yang salah menelan satu hati, tetapi klu sebenar tetap kembali.</string>
+    <string name="daily_reading_keep">Belum lagi</string>
+    <string name="daily_reading_found">Bacaan %1$s itu benar. Yang satu lagi ialah palsu.</string>
+    <string name="daily_reading_wrong">Bacaan %1$s itu palsu. Satu hati hilang, dan klu sebenar telah kembali.</string>
+    <string name="daily_clue_twin_spoken">%1$s atau %2$s, hanya satu yang benar</string>
+    <string name="daily_action_flag_row">Tandakan klu bagi baris %1$d sebagai palsu</string>
+    <string name="daily_action_flag_column">Tandakan klu bagi lajur %1$d sebagai palsu</string>
+    <string name="daily_clue_mirrored">sama seperti lajur cerminnya</string>
+    <string name="daily_line_row">baris %1$d</string>
+    <string name="daily_line_column">lajur %1$d</string>
+    <string name="daily_covered_notice">Mendapan padat. Selesaikan baris bertanda di parit terbuka untuk melonggarkannya.</string>
+    <string name="daily_intro_title">Galian hari ini ada kelainannya</string>
+    <string name="daily_intro_start">Mula menggali</string>
+    <string name="daily_intro_restoration">Petak berpensel ialah tinjauan lama. Ada yang salah, jadi semak setiap satu dengan nombor klu.</string>
+    <string name="daily_intro_sealed">Mendapan menyembunyikan sebahagian papan. Selesaikan baris berbingkai untuk mengangkat lapisan berikutnya.</string>
+    <string name="daily_intro_lost">Klu yang haus memaparkan \u201C?\u201D. Garis itu tiada klu, jadi bergantunglah pada garis yang bersilang dengannya.</string>
+    <string name="daily_intro_mirror">Tandakan satu petak dan kembarnya di seberang lipatan turut ditanda. Klu sebelah kanan tidak dipaparkan.</string>
+    <string name="daily_intro_corrupted_twin">Satu klu ditulis dua kali dan hanya satu bacaan benar. Ketik untuk memilih.</string>
+    <string name="daily_intro_corrupted_seal">Satu klu adalah palsu. Meterai menunjukkan jumlah sebenar, jadi jumlahkan baris dan lajur.</string>
+    <string name="daily_intro_corrupted_smudged">Satu klu comot adalah palsu. Ia adalah klu yang bercanggah dengan lajurnya.</string>
+    <string name="daily_help_title">Cara bermain</string>
+    <string name="daily_help_got_it">Faham</string>
+    <string name="daily_help_read_title">Baca nombor</string>
+    <string name="daily_help_read_1">Setiap nombor ialah deretan petak berisi dalam baris atau lajurnya.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D bermakna satu petak berisi, satu ruang kosong, kemudian satu lagi.</string>
+    <string name="daily_help_read_3">\u201C5\u201D dalam baris lima petak mengisi setiap petak.</string>
+    <string name="daily_help_mark_title">Tandakan petak</string>
+    <string name="daily_help_fill_body">Ketik atau seret pada petak yang menjadi sebahagian daripada gambar.</string>
+    <string name="daily_help_cross_body">Tandakan petak yang anda tahu kosong.</string>
+    <string name="daily_help_clear">Sentuh petak bertanda sekali lagi untuk memadamnya.</string>
+    <string name="daily_help_care_title">Hati dan petunjuk</string>
+    <string name="daily_help_hearts_title">3 hati</string>
+    <string name="daily_help_hearts_body">Tanda yang salah menelan satu hati, dan permainan membetulkan petak itu untuk anda. Kehabisan hati? Tonton iklan untuk isi semula.</string>
+    <string name="daily_help_hints_title">2 petunjuk</string>
+    <string name="daily_help_hints_body">Petunjuk menerangkan satu langkah logik. Kehabisan petunjuk? Tonton iklan untuk satu lagi.</string>
+    <string name="daily_help_twist_title">Kelainan hari ini</string>
+    <string name="daily_help_restoration">Petak berpensel (garis putus-putus) ialah tinjauan lama. Ada yang betul, ada yang salah. Semak setiap satu dengan nombor klu, kemudian kekalkan, ubah atau padamkannya.</string>
+    <string name="daily_help_sealed">Mendapan padat menutupi sebahagian tapak. Bingkai putus-putus emas menandakan baris yang perlu diselesaikan seterusnya. Siapkan ia dan lapisan berikutnya akan terangkat.</string>
+    <string name="daily_help_lost">Sesetengah klu telah haus dan memaparkan \u201C?\u201D. Baris atau lajur itu tiada klu, yang tidak sama dengan sifar. Klu yang bersilang dengannya tetap menentukan setiap petak.</string>
+    <string name="daily_help_mirror">Relik ini simetri: separuh kanannya mencerminkan separuh kirinya. Tandakan satu petak dan kembarnya di seberang lipatan putus-putus turut ditanda. Klu lajur sebelah kanan tidak disertakan kerana ia sepadan dengan sebelah kiri.</string>
+    <string name="daily_help_corrupted_twin">Satu klu ditulis dua kali, dan hanya satu bacaan yang benar. Selesaikan baki papan: hanya satu bacaan boleh muat dengan klu yang lain. Tanda pada baris itu percuma sehingga anda memilih. Ketik untuk memilih bacaan.</string>
+    <string name="daily_help_corrupted_seal">Satu klu adalah palsu, dan meterai di sudut memberitahu jumlah petak sebenar. Jumlahkan baris, kemudian lajur. Bahagian yang tidak sepadan dengan meterai menyimpan klu palsu. Ketik klu untuk menandakannya.</string>
+    <string name="daily_help_corrupted_smudged">Dakwat telah luntur pada beberapa klu, dan satu daripadanya palsu. Setiap klu lain adalah jujur. Tanda pada baris comot adalah percuma sehingga anda membuat keputusan. Ketik klu comot yang anda fikir menipu.</string>
+    <string name="daily_help_mirror_caption">Garis putus-putus ialah lipatan. Hanya lajur kiri mempunyai klu; anak panah mewakili klu sepadan di sebelah kanan.</string>
+    <string name="daily_help_corrupted_twin_caption">Baris berbingkai boleh dibaca sebagai 4 atau 3. Hanya satu daripadanya membolehkan lajur-lajurnya tepat.</string>
+    <string name="daily_help_corrupted_seal_caption">Meterai menyebut 14 petak. Baris berjumlah 14 tetapi lajur hanya 13, jadi satu klu lajur adalah palsu.</string>
+    <string name="daily_help_corrupted_smudged_caption">Baris berbingkai itu comot. Cuba setiap klu comot: yang palsu ialah satu-satunya yang bercanggah dengan lajurnya.</string>
+    <string name="daily_help_cd_mirror">Papan empat kali lima dibahagikan oleh lipatan putus-putus. Lajur kiri memaparkan klu; lajur kanan memaparkan anak panah cermin.</string>
+    <string name="daily_help_cd_corrupted">Papan lima kali lima yang sama dengan baris keempat dibingkai emas kerana klunya diragui.</string>
+    <string name="daily_help_restoration_caption">Di sini baris berklu 5, jadi setiap petak di dalamnya mesti diisi. Pangkah berpensel itu salah: ketik untuk membetulkannya.</string>
+    <string name="daily_help_sealed_caption">Baris coklat itu tertutup. Siapkan baris berbingkai dan penutup di bawahnya akan terbuka.</string>
+    <string name="daily_help_lost_caption">Dua klu lajur hilang. Klu baris dan lajur lain sudah cukup untuk menyelesaikan selebihnya.</string>
+    <string name="daily_help_cd_basics">Papan lima kali lima dengan nombor baris dan lajur, diisi sepenuhnya.</string>
+    <string name="daily_help_cd_restoration">Papan yang sama dengan tanda berpensel. Satu pangkah berpensel berada di baris berklu lima, yang merupakan kesilapan.</string>
+    <string name="daily_help_cd_sealed">Papan yang sama dengan dua baris bawah ditutupi mendapan dan baris ketiga dibingkai emas.</string>
+    <string name="daily_help_cd_lost">Papan yang sama dengan dua klu lajur digantikan oleh tanda soal.</string>
+    <string name="daily_lives_out_body">Satu tanda melanggar klu yang boleh anda lihat, dan hati terakhir anda telah habis. Isi semula hati dan kekalkan kerja anda, atau mulakan galian ini semula.</string>
+    <string name="daily_hints_left">%1$d berbaki</string>
+    <string name="daily_hints_get_more">Dapatkan lagi</string>
+    <string name="hints_out_title">Kehabisan petunjuk</string>
+    <string name="hints_out_body">Petunjuk menerangkan satu langkah logik. Peroleh satu lagi, atau terus menggali sendiri.</string>
+    <string name="hints_out_watch">Tonton iklan untuk petunjuk</string>
+    <string name="hints_out_free">Dapatkan petunjuk</string>
+    <string name="hints_out_note">Iklan pendek, kemudian satu lagi petunjuk.</string>
+    <string name="hints_out_dismiss">Terus menggali</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Bebas iklan</string>
+    <string name="adfree_title_time_up">Masa bebas iklan telah tamat</string>
+    <string name="adfree_body_time_up">Rindukan ketenangan? Jadikannya kekal dengan satu pembelian kecil, atau tonton iklan untuk sedikit lagi masa.</string>
+    <string name="adfree_ad_ready">Iklan sedia \u00B7 tonton lagi, simpan lagi</string>
+    <string name="adfree_ad_ready_banked">%1$d min disimpan \u00B7 tonton lagi untuk tambah</string>
+    <string name="adfree_ad_ready_progress">Iklan %1$d daripada %2$d sedia \u00B7 tamatkan untuk +%3$d min bonus</string>
+    <string name="adfree_pack_next">Tonton iklan %1$d daripada %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Tonton %1$s untuk %2$d minit bebas iklan</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="other">%1$d iklan</item>
+    </plurals>
+    <string name="adfree_done">Selesai</string>
+    <string name="adfree_pass_full">Anda telah mencapai had 3 jam. Nikmati ketenangan!</string>
+    <string name="refill_skip_wait">Langkau penantian \u00B7 %1$d syiling</string>
+    <string name="refill_coins_short">Perlukan %1$d syiling (anda ada %2$d)</string>
+    <string name="adfree_forever_title">Bebas iklan, selamanya</string>
+    <string name="adfree_forever_tag">Satu pembelian</string>
+    <string name="adfree_pass_title">Bebas iklan, buat sementara</string>
+    <string name="adfree_pass_tag">Percuma dengan iklan</string>
+    <string name="adfree_pass_body">Tonton iklan, simpan masa tenang. Tiada sepanduk atau video peringkat sehingga ia tamat.</string>
+    <string name="adfree_or">ATAU</string>
+    <string name="adfree_perk_no_ads">Tiada sepanduk dan tiada video di antara peringkat.</string>
+    <string name="adfree_perk_quick_refills">Isian semula pantas: hati dalam %1$ds dan petunjuk dalam %2$ds sebagai ganti iklan. Berfungsi di luar talian juga.</string>
+    <string name="adfree_perk_stipend">%1$d syiling percuma setiap hari.</string>
+    <string name="adfree_buy">Bebas iklan \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Bebas iklan</string>
+    <string name="adfree_buying">Membuka gedung\u2026</string>
+    <string name="adfree_keep_ads">Kekalkan iklan</string>
+    <string name="adfree_unavailable">Gedung tidak tersedia buat masa ini. Sila cuba lagi nanti.</string>
+    <string name="adfree_link">Penat dengan iklan? Bebas iklan</string>
+    <string name="refill_wait_running">Menyediakan isian semula anda\u2026 %1$ds</string>
+    <string name="refill_wait_done">Sedia</string>
+    <string name="coins_stipend_title">Syiling harian penaung</string>
+    <string name="coins_stipend_body">Terima kasih kerana memilih bebas iklan. Tuntut %1$d syiling setiap hari.</string>
+    <string name="coins_stipend_claim">Tuntut %1$d syiling</string>
+    <string name="coins_stipend_claimed">Sudah dituntut. Lagi esok.</string>
+    <string name="daily_restart">Mulakan galian semula</string>
+    <string name="daily_restart_title">Mulakan galian ini semula?</string>
+    <string name="daily_restart_confirm">Setiap tanda yang anda buat pada galian ini akan dipadamkan dan hati anda dipulihkan.</string>
+    <string name="daily_restart_keep">Terus menggali</string>
+    <string name="daily_save_failed">Langkah terbaru anda belum dapat disimpan lagi.</string>
+    <string name="daily_save_retry">Cuba simpan semula</string>
+    <string name="daily_unreadable">Kemajuan tersimpan bagi galian ini tidak dapat dibaca. Kemajuan anda yang lain selamat.</string>
+    <string name="daily_unreadable_reset">Mulakan galian ini semula</string>
+    <string name="daily_recording">Merekodkan penemuan\u2026</string>
+    <string name="daily_recorded">Ditambah ke kalendar anda</string>
+    <string name="daily_hints_used">Petunjuk digunakan: %1$d</string>
+    <string name="daily_calendar">Kalendar galian</string>
+    <string name="daily_calendar_button">Kalendar</string>
+    <string name="daily_calendar_empty">Selesaikan satu galian dan harinya akan menyala di sini.</string>
+    <string name="daily_calendar_pick">Ketik hari emas untuk melihat galian tersebut.</string>
+    <string name="daily_calendar_previous">Bulan sebelumnya</string>
+    <string name="daily_calendar_next">Bulan berikutnya</string>
+    <string name="daily_calendar_day_done">%1$s, galian selesai</string>
+    <string name="daily_calendar_day_started">%1$s, galian dimulakan tetapi belum selesai</string>
+    <string name="daily_calendar_legend_done">Selesai</string>
+    <string name="daily_calendar_legend_started">Dimulakan</string>
+    <string name="daily_calendar_legend_today">Hari ini</string>
+    <string name="daily_streak_current">Rentetan semasa</string>
+    <string name="daily_streak_best">Rentetan terbaik</string>
+    <string name="daily_streak_total">Galian selesai</string>
+    <string name="daily_dig_done">Selesai</string>
+    <string name="daily_celebration_kicker">Penemuan</string>
+    <string name="daily_hint_nothing">Tiada langkah satu baris tersedia daripada tanda semasa anda. Jika anda buntu, tanda terbaharu mungkin tersilap.</string>
+    <string name="daily_clue_missing">hilang</string>
+    <string name="daily_cell_pencilled">%1$s, dilakar oleh tinjauan lama</string>
+    <string name="daily_cell_covered">Ditutupi mendapan</string>
+    <string name="daily_action_fill">Isi</string>
+    <string name="daily_action_cross">Pangkah</string>
+    <string name="daily_action_clear">Padam</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">Kami tidak dapat membaca galian anda</string>
+    <string name="save_recovery_restored_body">Fail simpanan anda rosak, jadi kami telah memulihkan salinan terkini yang kami simpan. Anda mungkin perlu mengulangi beberapa minit terakhir penggalian. Maaf atas kesulitan ini.</string>
+    <string name="save_recovery_reset_body">Fail simpanan anda rosak dan kami tidak dapat membaikinya, jadi galian ini dimulakan dari awal. Sebarang pembelian yang telah anda buat kekal milik anda dan akan dipulihkan. Maaf atas kesulitan ini.</string>
+    <string name="save_recovery_acknowledge">Teruskan</string>
+
+    <!-- CelebrationBonusAd -->
+    <string name="celebration_bonus_ad">Tonton iklan untuk +%1$d syiling</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d syiling bonus. Terima kasih!</string>
+
+    <!-- ConsentManager -->
+    <string name="settings_privacy_choices">Pilihan privasi</string>
+    <string name="settings_privacy_choices_body">Ubah persetujuan anda mengenai iklan dan data</string>
+</resources>

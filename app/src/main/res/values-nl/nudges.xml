@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Graafherinneringen</string>
+    <string name="nudge_channel_description">Af en toe een vriendelijk seintje om terug te keren naar de opgraving. Nooit meer dan één per dag.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Je reeks van %2$d dagen begint te zweten</string>
+    <string name="nudge_streak_1_body">De Dagelijkse Opgraving van vandaag is nog verzegeld en je reeks kijkt steeds op de klok. Eén snelle graafbeurt stelt hem gerust.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d dagen op rij. Laat \'m niet glippen!</string>
+    <string name="nudge_streak_2_body">Het kleitablet van vandaag kost maar een paar minuten. Je reeks belandt liever nog niet in een museumvitrine.</string>
+    <string name="nudge_streak_3_title">Laatste nieuws: er is een tablet gevonden</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">De Dagelijkse Opgraving van vandaag is open. Kraak \'m voor middernacht, dan graaft je reeks van %2$d dagen morgen weer verder.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">Zo dichtbij dat je het stof kunt proeven</string>
+    <string name="nudge_almost_1_body">%1$s is bijna hersteld. De laatste vakken staren je aan als een hond bij de voordeur.</string>
+    <string name="nudge_almost_2_title">De finishlijn heeft een welkomstmat</string>
+    <string name="nudge_almost_2_body">Nog een paar vakken voor %1$s, en dan kun je op feestjes zeggen: \"Dat heb ik gerestaureerd.\" Iedereen zal razend enthousiast zijn.</string>
+    <string name="nudge_almost_3_title">Laat \'m niet half opgegraven liggen!</string>
+    <string name="nudge_almost_3_body">%1$s is bijna compleet. Archeologen haten een cliffhanger bijna net zo erg als jij.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">Je kwast heeft je als vermist opgegeven</string>
+    <string name="nudge_unfinished_1_body">%1$s ligt nog precies waar je gebleven was. Nog een paar hokjes en er verschijnt een nieuw stukje van het plaatje.</string>
+    <string name="nudge_unfinished_2_title">Plottwist: er wacht nog een vak</string>
+    <string name="nudge_unfinished_2_body">Een paar minuten graven legt alweer meer van %1$s bloot. En ja, die woordgrap was bedoeld.</string>
+    <string name="nudge_unfinished_3_title">Het zand fluistert je naam</string>
+    <string name="nudge_unfinished_3_body">Oké, eigenlijk fluistert het vooral \"meer hokjes\". Elk vak dat je herstelt, legt weer een stukje van %1$s bloot.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">Je eerste reliek wordt ongeduldig</string>
+    <string name="nudge_fresh_1_body">Het ligt al 2.000 jaar onder de grond, dus even wachten kan nog wel. Maar met een paar hokjes maak je z\'n dag goed.</string>
+    <string name="nudge_fresh_2_title">Ooit weleens iets opgegraven?</string>
+    <string name="nudge_fresh_2_body">Geen ervaring nodig. Pak een kwast en leg je eerste stuk verborgen kunst bloot.</string>
+    <string name="nudge_fresh_3_title">Psst\u2026 er zit kunst onder al dat stof</string>
+    <string name="nudge_fresh_3_body">Vul een paar hokjes in en zie het tevoorschijn komen. Vreemd bevredigend. Licht verslavend.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">Je opgraving begint stof te happen</string>
+    <string name="nudge_dusty_1_body">Stof is het enige waar archeologen echt tegen strijden. Een paar minuten vegen en het is opgelost.</string>
+    <string name="nudge_dusty_2_title">Het zand slaapt nooit</string>
+    <string name="nudge_dusty_2_body">Je expeditie ligt nog precies zoals je \'m achterliet, onder een fijn laagje drama. Snel even graven?</string>
+    <string name="nudge_dusty_3_title">Je gereedschap mist je</string>
+    <string name="nudge_dusty_3_body">De kwasten voelen zich eenzaam en de hokjes worden onrustig. Kom je even hallo zeggen?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">De tentflap staat altijd open</string>
+    <string name="nudge_farewell_1_body">We stoppen nu met aankloppen. Je opgraving en je voortgang liggen hier klaar zodra jij er weer zin in hebt.</string>
+    <string name="nudge_farewell_2_title">Laatste bericht van de opgraving</string>
+    <string name="nudge_farewell_2_body">Geen meldingen meer, beloofd. Je voortgang is veilig en de hokjes wachten wel. Ze hebben heel, heel veel geduld.</string>
+    <string name="nudge_farewell_3_title">Tot de volgende expeditie</string>
+    <string name="nudge_farewell_3_body">Vanaf nu houden we ons stil. Je relieken lopen niet weg. Dat is zo\'n beetje hun hele ding.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">Meldingen</string>
+    <string name="settings_reminders">Graafherinneringen</string>
+    <string name="settings_reminders_body">Af en toe een vriendelijk duwtje in de rug. Nooit meer dan één per dag.</string>
+    <string name="settings_reminders_blocked_body">Meldingen zijn geblokkeerd voor Relic. Zet de schakelaar om om dit aan te passen in de systeeminstellingen.</string>
+
+</resources>

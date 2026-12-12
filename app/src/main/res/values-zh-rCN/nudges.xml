@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">发掘提醒</string>
+    <string name="nudge_channel_description">偶尔发出友善的提醒，邀你回到发掘现场。每天最多一次。</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">连续 %2$d 天的记录正在冒汗</string>
+    <string name="nudge_streak_1_body">今天的每日发掘还没解封，你的连续记录一直在看表。快速发掘一下就能让它安心。</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">已经连续 %2$d 天了，别断在这里！</string>
+    <string name="nudge_streak_2_body">今天的石板只需几分钟。你的连续记录可不想变成博物馆里的展品。</string>
+    <string name="nudge_streak_3_title">突发消息：发现一块新石板</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">今天的每日发掘已经开启。在午夜前解开它，让你的连续 %2$d 天记录继续延续下去。</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">近得几乎能尝到尘土味了</string>
+    <string name="nudge_almost_1_body">%1$s 马上就要修复完成了。最后几块地块正像守在门口的小狗一样眼巴巴望着你。</string>
+    <string name="nudge_almost_2_title">终点线已经铺好迎宾垫了</string>
+    <string name="nudge_almost_2_body">%1$s 只剩几块地块了，搞定后你就可以在聚会上逢人就说\"那是我修复的\"。大家一定会惊叹不已。</string>
+    <string name="nudge_almost_3_title">别只挖一半就走呀！</string>
+    <string name="nudge_almost_3_body">%1$s 差不多完整了。考古学家和你一样讨厌悬而未决的结局。</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">你的刷子提交了一份失踪报告</string>
+    <string name="nudge_unfinished_1_body">%1$s 还好好待在原地等你。再填几个格子，画面就会多露出一角。</string>
+    <string name="nudge_unfinished_2_title">地块反转：这里还有新地块</string>
+    <string name="nudge_unfinished_2_body">花几分钟发掘，就能揭开更多%1$s。这次确实是一语双关。</string>
+    <string name="nudge_unfinished_3_title">黄沙正在轻声呼唤你的名字</string>
+    <string name="nudge_unfinished_3_body">好吧，它其实主要在念叨\"再填几个格子\"。你每修复一块地块，%1$s 就会多显现一分。</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">你的第一件遗迹快等不及了</string>
+    <string name="nudge_fresh_1_body">它已经被埋了 2,000 年，倒也不介意再等一会儿。不过填上几个格子一定会让它开心一整天。</string>
+    <string name="nudge_fresh_2_title">曾经亲手发掘过什么吗？</string>
+    <string name="nudge_fresh_2_body">无需任何经验。拿起刷子，揭开你的第一件隐藏艺术品吧。</string>
+    <string name="nudge_fresh_3_title">嘘…尘土下面藏着艺术品</string>
+    <string name="nudge_fresh_3_body">填上几个格子，看着图案慢慢浮现。莫名解压，还有点让人停不下来。</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">你的发掘现场都落灰了</string>
+    <string name="nudge_dusty_1_body">灰尘是考古学家唯一真正要对抗的东西。用刷子扫几分钟就能搞定。</string>
+    <string name="nudge_dusty_2_title">流沙可不会休息</string>
+    <string name="nudge_dusty_2_body">你的探险还留在原地，只是多了一层戏剧性的薄沙。来快速挖一会儿吗？</string>
+    <string name="nudge_dusty_3_title">你的工具想你了</string>
+    <string name="nudge_dusty_3_body">刷子孤单了，格子也有点坐不住了。回来打个招呼吧？</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">营地帐篷永远为你敞开</string>
+    <string name="nudge_farewell_1_body">我们就不继续敲门打扰啦。你的发掘现场和进度会一直留在这里，随时等你回来。</string>
+    <string name="nudge_farewell_2_title">发掘现场的最后一封信</string>
+    <string name="nudge_farewell_2_body">保证不再发通知啦。你的进度完好无损，格子也会静静等着。它们可是非常有耐心的。</string>
+    <string name="nudge_farewell_3_title">下一次探险再会</string>
+    <string name="nudge_farewell_3_body">接下来我们会保持安静。你的遗迹不会跑到别处去——这本来就是它们的拿手好戏。</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">通知</string>
+    <string name="settings_reminders">发掘提醒</string>
+    <string name="settings_reminders_body">偶尔发来友善的提醒。每天最多一次。</string>
+    <string name="settings_reminders_blocked_body">Relic 的通知已被屏蔽。拨动开关可在系统设置中开启。</string>
+</resources>

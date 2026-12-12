@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">ผลงานอื่นของเรา</string>
+    <string name="studio_apps_open_description">เปิด %1$s บน Google Play</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: แตะและไขปริศนา</string>
+    <string name="studio_arrow_escape_pitch">แตะลูกศรแล้วมันจะพุ่งออกจากกระดาน ไม่ว่าจะเป็นตารางเส้นตรงหรือเส้นโค้งลื่นไหล ก็พาหลุดได้ทีละขั้นอย่างเพลิดเพลิน</string>
+
+</resources>

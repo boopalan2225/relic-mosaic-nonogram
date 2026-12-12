@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Onze andere creaties</string>
+    <string name="studio_apps_open_description">Opent %1$s op Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Tik &amp; los op</string>
+    <string name="studio_arrow_escape_pitch">Tik op een pijl en hij vliegt van het bord. Rechte rasters of vloeiende bochten, één bevredigende ontsnapping tegelijk.</string>
+
+</resources>

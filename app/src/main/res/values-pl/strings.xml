@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d wyprawa</item>
+        <item quantity="few">%1$d wyprawy</item>
+        <item quantity="many">%1$d wypraw</item>
+        <item quantity="other">%1$d wypraw</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Muzeum</string>
+    <string name="nav_daily_dig">Wykop dnia</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Wybierz wyprawę</string>
+    <string name="categories_subtitle">Każda wyprawa odsłania wielkie dzieło sztuki poprzez powiązane łamigłówki.</string>
+    <string name="expedition_locked">Zablokowana</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d moneta</item>
+        <item quantity="few">%1$d monety</item>
+        <item quantity="many">%1$d monet</item>
+        <item quantity="other">%1$d monet</item>
+    </plurals>
+    <string name="coins_earned">+%1$d monet</string>
+    <string name="unlock_title">Otworzyć te wykopaliska wcześniej?</string>
+    <string name="unlock_free_path">Ukończ wyprawę „%1$s”, a ta otworzy się za darmo.</string>
+    <string name="unlock_free_path_unknown">Ukończ poprzednią wyprawę, a ta otworzy się za darmo.</string>
+    <string name="unlock_price_label">Cena</string>
+    <string name="unlock_purse_label">Twoja sakiewka</string>
+    <string name="unlock_confirm">Odblokuj za %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Brakuje %1$d monety. Odnów jeszcze kilka fragmentów.</item>
+        <item quantity="few">Brakuje %1$d monet. Odnów jeszcze kilka fragmentów.</item>
+        <item quantity="many">Brakuje %1$d monet. Odnów jeszcze kilka fragmentów.</item>
+        <item quantity="other">Brakuje %1$d monet. Odnów jeszcze kilka fragmentów.</item>
+    </plurals>
+    <string name="unlock_earn_more">Zdobądź więcej monet</string>
+    <string name="unlock_dismiss">Jeszcze nie</string>
+    <string name="expedition_price_tag">Odblokuj za %1$d</string>
+    <string name="cd_open_wallet">Otwórz portfel</string>
+    <string name="settings_wallet_body">Saldo, łączne statystyki i sposoby na zdobycie monet.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d premii za wykop dnia</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d premii za wykop dnia — seria %2$d dni!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Portfel</string>
+    <string name="coins_balance_label">Do wydania teraz</string>
+    <string name="coins_lifetime_earned_label">Zdobyte łącznie</string>
+    <string name="coins_lifetime_spent_label">Wydane łącznie</string>
+    <string name="coins_activity_title">Ostatnia aktywność</string>
+    <string name="coins_activity_empty">Na razie tu pusto — odkop pierwszy fragment, aby rozpocząć zapiski.</string>
+    <string name="coins_source_PLOT_RESTORED">Odnowiono fragment</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Ukończono wyprawę</string>
+    <string name="coins_source_WELCOME_BONUS">Premia powitalna</string>
+    <string name="coins_source_DAILY_PUZZLE">Wyróżniony wykop dnia</string>
+    <string name="coins_source_STREAK_MILESTONE">Kamień milowy serii</string>
+    <string name="coins_source_REFERRAL">Zrealizowano zaproszenie</string>
+    <string name="coins_source_REWARDED_AD">Obejrzano reklamę</string>
+    <string name="coins_source_PATRON_STIPEND">Codzienne monety mecenasa</string>
+    <string name="coins_source_HINT_REFILL">Kupiono podpowiedź</string>
+    <string name="coins_source_HEARTS_REFILL">Uzupełniono serca</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Odblokowano wyprawę</string>
+    <string name="coins_source_DEBUG_GRANT">Przyznanie deweloperskie</string>
+
+    <string name="coins_earn_title">Sposoby na zdobycie monet</string>
+
+    <string name="coins_ad_title">Obejrzyj reklamę z nagrodą</string>
+    <string name="coins_ad_body">%1$d monet za jedno obejrzenie do końca.</string>
+    <string name="coins_ad_remaining">Pozostało dziś: %1$d z %2$d</string>
+    <string name="coins_ad_exhausted">Dzisiejsze monety z reklam zostały odebrane. Więcej jutro.</string>
+    <string name="coins_ad_watch">Obejrzyj teraz</string>
+    <string name="ad_try_again">Spróbuj ponownie</string>
+    <string name="ad_status_preparing">Przygotowywanie reklamy\u2026</string>
+    <string name="ad_status_playing">Odtwarzanie reklamy\u2026</string>
+    <string name="ad_status_offline">Jesteś offline. Połącz się z internetem, aby obejrzeć reklamę.</string>
+    <string name="ad_status_no_fill">Brak dostępnych reklam. Spróbuj ponownie za chwilę.</string>
+    <string name="ad_status_unreachable">Nie można połączyć z usługą reklam. Sprawdź połączenie.</string>
+
+    <string name="coins_daily_title">Dzisiejszy wyróżniony wykop</string>
+    <string name="coins_daily_body_available">Rozwiąż dziś sektor w wyprawie „%1$s”, aby zdobyć premię oprócz zwykłej nagrody.</string>
+    <string name="coins_daily_body_claimed">Odebrano na dziś. Nowy sektor pojawi się jutro.</string>
+    <string name="coins_daily_body_none">Nie ma już nic do wyróżnienia — wszystkie dostępne sektory zostały odnowione.</string>
+    <string name="coins_daily_streak">Seria: %1$d dni</string>
+    <string name="coins_daily_go_dig">Ruszaj kopać</string>
+
+    <string name="coins_referral_title">Zaproś znajomego</string>
+    <string name="coins_referral_your_code">Twój kod</string>
+    <string name="coins_referral_share">Udostępnij kod</string>
+    <string name="coins_referral_redeem_label">Masz kod znajomego?</string>
+    <string name="coins_referral_redeem_hint">Wpisz kod znajomego</string>
+    <string name="coins_referral_redeem_action">Odbierz</string>
+    <string name="coins_referral_redeemed">Już zrealizowano — jeden na instalację.</string>
+    <string name="coins_referral_success">+%1$d monet. Witamy na pokładzie!</string>
+    <string name="coins_referral_self">To Twój własny kod.</string>
+    <string name="coins_referral_already">Kod został już wcześniej zrealizowany.</string>
+    <string name="coins_referral_invalid">Najpierw wpisz kod.</string>
+    <string name="coins_referral_honesty_note">Przekazywane między urządzeniami, bez weryfikacji na serwerze — ta aplikacja nie przechowuje kont.</string>
+    <string name="coins_share_text">Odkopuj ze mną starożytną sztukę w Relic! Użyj mojego kodu %1$s, aby otrzymać premię monet.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Bieżąca wyprawa</string>
+    <string name="home_plots_progress">%1$d / %2$d sektorów</string>
+    <string name="home_start_expedition">Rozpocznij wyprawę</string>
+    <string name="home_continue_expedition">Kontynuuj wyprawę</string>
+    <string name="home_view_in_museum">Zobacz w Muzeum</string>
+    <string name="home_daily_dig_tagline">Nowa łamigłówka każdego dnia</string>
+    <string name="home_museum_tagline">Przeglądaj wszystkie wyprawy</string>
+    <string name="home_empty">Nie zainstalowano jeszcze żadnych wypraw.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">Odnowiono %1$d z %2$d fragmentów</string>
+    <string name="museum_title">Muzeum</string>
+    <string name="museum_empty">Nie zainstalowano jeszcze żadnych wypraw.</string>
+    <string name="museum_lore">Czy wiesz, że?</string>
+    <string name="museum_exhibit_position">%1$d z %2$d</string>
+    <string name="museum_exhibit_close">Zamknij galerię</string>
+    <string name="museum_coming_soon_title">Więcej wypraw wkrótce</string>
+    <string name="museum_coming_soon_body">Nowe wykopaliska właśnie są odkrywane. Zaglądaj tu — jest jeszcze wiele do odnowienia.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Wykop dnia</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Notatki terenowe</string>
+    <string name="archive_empty">Brak notatek terenowych. Rozpocznij wyprawę, aby zacząć zapisy.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d sektorów</string>
+    <string name="map_plots_cleared">Oczyszczone sektory</string>
+    <string name="map_start_digging">Zacznij kopać</string>
+    <string name="map_continue_digging">Kop dalej</string>
+    <string name="map_expedition_complete">Wyprawa ukończona</string>
+    <string name="cd_more_expeditions">Więcej wypraw do odkopania</string>
+    <string name="cd_locked_expedition">%1$s, zablokowana. Otwiera Muzeum.</string>
+    <string name="cd_more_in_museum">Jeszcze %1$d wypraw w Muzeum</string>
+    <string name="museum_more_expeditions">Więcej w Muzeum</string>
+    <string name="puzzle_plot">Sektor %1$d z %2$d</string>
+    <string name="puzzle_progress">Odnowiono %1$d%% obrazu</string>
+    <string name="puzzle_fill">Wypełnij</string>
+    <string name="puzzle_cross">Przekreśl</string>
+    <string name="puzzle_hint">Podpowiedź</string>
+    <string name="puzzle_how_to_play">Jak grać</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Fragment odnowiony</string>
+    <string name="puzzle_restored_body">Tesery na swoim miejscu: %1$d.</string>
+    <string name="puzzle_back_to_map">Wróć na mapę</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">Pozostało %1$d życie</item>
+        <item quantity="few">Pozostały %1$d życia</item>
+        <item quantity="many">Pozostało %1$d żyć</item>
+        <item quantity="other">Pozostało %1$d żyć</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Brak serc</string>
+    <string name="puzzle_lives_out_body">Trzy błędne tesery i serca się wyczerpały. Uzupełnij je, aby zachować postępy, albo wyczyść sektor i zacznij wykop od nowa.</string>
+    <string name="puzzle_lives_out_watch">Obejrzyj reklamę, by uzupełnić</string>
+    <string name="puzzle_lives_out_free">Uzupełnij serca</string>
+    <string name="puzzle_lives_out_note">Krótka reklama i Twoje serca wrócą.</string>
+    <string name="puzzle_lives_out_restart">Zacznij sektor od nowa</string>
+    <string name="puzzle_hint_watch">Zdobądź jeszcze jedną podpowiedź</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Wiersz %1$d</string>
+    <string name="hint_line_column">Kolumna %1$d</string>
+    <string name="hint_overlap">%1$s ma wskazówkę %2$s. Niezależnie od tego, jak przesuniesz te bloki, zawsze zakryją podświetlone kratki — więc muszą być wypełnione.</string>
+    <string name="hint_forced">%1$s (wskazówka %2$s): to, co już zaznaczono, zostawia tylko jedno miejsce na bloki. Podświetlone kratki wynikają z tego układu.</string>
+    <string name="hint_line_complete">%1$s ma już wszystkie wypełnione kratki, których wymaga wskazówka %2$s, więc podświetlone kratki muszą być puste.</string>
+    <string name="hint_contradiction">Zaznaczenie w wierszu %1$d, kolumnie %2$d nie zgadza się z rozwiązaniem. Dopóki się nie zmieni, nie można wywnioskować nic więcej.</string>
+    <string name="hint_nothing">W tej chwili nie ma żadnego prostego wniosku dla pojedynczej linii.</string>
+    <string name="hint_dismiss">Rozumiem</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Wyprawa ukończona</string>
+    <string name="complete_body">„%1$s” jest znów w całości i spoczywa teraz w muzeum.</string>
+    <string name="complete_to_museum">Zobacz w Muzeum</string>
+    <string name="complete_next">Następna wyprawa</string>
+    <string name="complete_to_home">Wróć do wypraw</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ustawienia</string>
+    <string name="settings_account">Konto</string>
+    <string name="settings_play_games">Gry Google Play</string>
+    <string name="settings_play_games_connected">Połączono</string>
+    <string name="settings_play_games_connected_body">Zalogowano przez Gry Google Play</string>
+    <string name="settings_play_games_sign_in">Zaloguj się</string>
+    <string name="settings_play_games_signed_out_body">Zaloguj się, aby zapisywać postępy</string>
+    <string name="settings_play_games_checking">Sprawdzanie…</string>
+    <string name="settings_play_games_checking_body">Sprawdzanie konta Gry Google Play</string>
+    <string name="settings_theme">Wygląd</string>
+    <string name="settings_theme_system">Systemowy</string>
+    <string name="settings_theme_light">Jasny</string>
+    <string name="settings_theme_dark">Ciemny</string>
+    <string name="settings_accessibility">Ułatwienia dostępu</string>
+    <string name="settings_solid_fill">Tryb jednolitego wypełnienia</string>
+    <string name="settings_solid_fill_body">Podczas rozwiązywania pokazuj odgadnięte kratki jednolitym kolorem. Pełna grafika i tak odsłoni się po ukończeniu fragmentu.</string>
+    <string name="settings_footer">Stworzono z \u2665 dla miłośników łamigłówek</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Dźwięk i dotyk</string>
+    <string name="settings_sound_effects">Efekty dźwiękowe</string>
+    <string name="settings_sound_effects_body">Delikatne kliknięcie przy zaznaczeniu kratki.</string>
+    <string name="settings_haptics">Wibracje</string>
+    <string name="settings_haptics_body">Lekkie drgnięcie ekranu przy zaznaczeniu kratki.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Bez reklam</string>
+    <string name="settings_adfree_body">Graj w spokoju. Bez banerów i przerw.</string>
+    <string name="settings_adfree_body_pass">Tryb ciszy włączony \u00B7 pozostało %1$s</string>
+    <string name="settings_adfree_body_owned">Dziękujemy. Cisza należy do Ciebie.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">Pozostało %1$s czasu bez reklam. Otwiera opcje trybu bez reklam.</string>
+    <string name="cd_open_adfree">Otwórz opcje trybu bez reklam</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Postępy</string>
+    <string name="settings_progress_current_label">Obecne wykopaliska</string>
+    <string name="settings_progress_none">Brak wyprawy w toku</string>
+    <string name="settings_progress_expeditions">Wyprawy</string>
+    <string name="settings_progress_plots">Odnowione sektory</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Oceń Relic</string>
+    <string name="settings_rate_body">Wystaw opinię w Google Play</string>
+    <string name="settings_how_to_play">Jak grać</string>
+    <string name="settings_how_to_play_body">Poznaj nonogramy i zasady wykopalisk</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · Krok %2$d z %3$d</string>
+    <string name="tutorial_part_nonogram">Podstawy nonogramów</string>
+    <string name="tutorial_part_relic">Gra w Relic</string>
+    <string name="tutorial_next">Dalej</string>
+    <string name="tutorial_skip">Pomiń</string>
+    <string name="tutorial_start">Zacznij kopać</string>
+
+    <string name="tutorial_goal_title">Odkryj ukryty obrazek</string>
+    <string name="tutorial_goal_body">Nonogram to obrazkowa łamigłówka. Każda kratka na planszy jest częścią obrazka albo jest pusta, a liczby na krawędziach mówią, która to która.</string>
+    <string name="tutorial_goal_cd">Plansza pięć na pięć z już wypełnionymi dwoma górnymi wierszami. Palec wypełnia pozostałe kratki po kolei, aż wyłania się kształt pierścienia.</string>
+    <string name="tutorial_goal_caption_1">Nonogram kryje obrazek wewnątrz siatki.</string>
+    <string name="tutorial_goal_caption_2">Każda kratka jest wypełniona albo pusta.</string>
+    <string name="tutorial_goal_caption_3">Liczby na krawędziach podpowiadają, które wybrać.</string>
+    <string name="tutorial_goal_caption_4">Spełnij każdą wskazówkę, a pojawi się obrazek!</string>
+
+    <string name="tutorial_lines_title">Wiersze i kolumny</string>
+    <string name="tutorial_lines_body">Liczby po lewej opisują wiersz obok nich. Liczby u góry opisują kolumnę pod nimi. Każda kratka leży w jednym wierszu i jednej kolumnie, a plansza jest gotowa dopiero wtedy, gdy wszystkie wskazówki zgadzają się naraz.</string>
+    <string name="tutorial_lines_cd">Plansza pięć na pięć. Drugi wiersz ze wskazówką 1 1 i pierwsza kolumna ze wskazówką 3 są podświetlone. Palec wypełnia kratkę na ich przecięciu, potem resztę kolumny, a następnie ostatnią kratkę wiersza.</string>
+    <string name="tutorial_lines_caption_1">Liczby z lewej opisują wiersz. Liczby z góry opisują kolumnę.</string>
+    <string name="tutorial_lines_caption_2">Każda kratka należy do wiersza i kolumny. Oba muszą się zgadzać.</string>
+    <string name="tutorial_lines_caption_3">Wskazówka kolumny 3: trzy wypełnione kratki obok siebie.</string>
+    <string name="tutorial_lines_caption_4">Wiersz i kolumna gotowe. Ukończona plansza spełnia każdą wskazówkę naraz!</string>
+
+    <string name="tutorial_read_title">Odczytywanie liczb</string>
+    <string name="tutorial_read_body">Każda liczba to ciągły blok wypełnionych kratek w wierszu lub kolumnie. Kilka liczb oznacza kilka bloków w podanej kolejności, rozdzielonych przynajmniej jedną pustą kratką.</string>
+    <string name="tutorial_read_cd">Plansza pięć na pięć. Środkowy wiersz ze wskazówką 1 1 1 wypełnia się trzema pojedynczymi kratkami z przerwą między każdą z nich.</string>
+    <string name="tutorial_read_caption_1">Ten wiersz ma wskazówkę 1 1 1: trzy pojedyncze kratki.</string>
+    <string name="tutorial_read_caption_2">Bloki nigdy się nie stykają: dzieli je co najmniej jedna pusta kratka.</string>
+    <string name="tutorial_read_caption_3">Trzy kratki i dwie przerwy dają dokładnie pięć. Pasuje idealnie!</string>
+
+    <string name="tutorial_mark_title">Wypełniaj i przekreślaj</string>
+    <string name="tutorial_mark_body">Wypełniaj kratki należące do obrazka. Przekreślaj kratki, o których wiesz, że są puste — na przykład przed pierwszym blokiem albo po ostatnim.</string>
+    <string name="tutorial_mark_tip">Przeciągnij, aby zaznaczyć ciąg. Dotknij zaznaczonej kratki, by ją wyczyścić. Rozsuń palce, aby powiększyć.</string>
+    <string name="tutorial_mark_cd">Palec wypełnia trzy kratki w górnym wierszu, po czym przełącza na Przekreśl i oznacza dwie skrajne kratki.</string>
+    <string name="tutorial_mark_caption_1">Wypełnij kratki należące do obrazka.</string>
+    <string name="tutorial_mark_caption_2">Przełącz na „Przekreśl”. Kratki przed pierwszym i za ostatnim blokiem są puste.</string>
+    <string name="tutorial_mark_caption_3">Wiersz wskazuje 3 i trzy kratki są wypełnione. Rozwiązane!</string>
+
+    <string name="tutorial_logic_title">Zaufaj logice</string>
+    <string name="tutorial_logic_body">Bez zgadywania. Przesuń blok w myślach wzdłuż wiersza i zobacz, gdzie się mieści. Każda kratka, którą zawsze przykrywa, jest pewna.</string>
+    <string name="tutorial_logic_cd">Blok o długości trzech przesuwa się w lewo i w prawo wzdłuż górnego wiersza o pięciu kratkach. Środkowa kratka jest zakryta w obu położeniach, więc zostaje wypełniona.</string>
+    <string name="tutorial_logic_caption_1">Ten wiersz ma wskazówkę 3. Gdzie blok 3 zmieści się w pięciu kratkach?</string>
+    <string name="tutorial_logic_caption_2">Z lewej czy z prawej — środkowa kratka jest zawsze zakryta. Musi być wypełniona.</string>
+
+    <string name="tutorial_hearts_title">Uważaj na serca</string>
+    <string name="tutorial_hearts_body">Błędna kratka kosztuje serce, a gra poprawia ją za Ciebie. Jeśli zabraknie Ci serc, możesz je uzupełnić i zachować swoją pracę.</string>
+    <string name="tutorial_hearts_cd">Palec wypełnia kratkę, która powinna być pusta. Kratka błyska na czerwono, jedno z trzech serc gaśnie, a pole zamienia się w krzyżyk.</string>
+    <string name="tutorial_hearts_caption_1">Co się stanie, gdy dotkniesz kratki, która tak naprawdę jest pusta?</string>
+    <string name="tutorial_hearts_caption_2">Ups! Tracisz serce, a gra poprawia kratkę za Ciebie.</string>
+    <string name="tutorial_hearts_caption_3">Trafne kratki nic nie kosztują. Najpierw pomyśl, potem stuknij.</string>
+
+    <string name="tutorial_hint_title">Utknąłeś? Poproś o podpowiedź</string>
+    <string name="tutorial_hint_body">Podpowiedź wskaże kratkę, której możesz być pewien, i wyjaśni dlaczego. Każdy sektor ma na start kilka podpowiedzi, a możesz zdobyć ich więcej.</string>
+    <string name="tutorial_hint_tip">Uzupełnij wszystkie kratki, a ten fragment dzieła zostanie odnowiony.</string>
+    <string name="tutorial_hint_cd">Lampka podpowiedzi zapala się, a złoty pierścień otacza jedną kratkę, która się wypełnia. Dwie kolejne kratki dołączają, plansza jest gotowa i przebiega po niej złoty błysk.</string>
+    <string name="tutorial_hint_caption_1">Utknąłeś? Stuknij Podpowiedź.</string>
+    <string name="tutorial_hint_caption_2">Oznacza kratkę, której możesz być pewien. Wypełnij ją.</string>
+    <string name="tutorial_hint_caption_3">Wszystkie kratki na miejscu. Fragment odnowiony!</string>
+
+    <string name="settings_about">O grze</string>
+    <string name="settings_about_relic">O Relic</string>
+    <string name="settings_about_relic_body">Pomysł, zasady i oprawa</string>
+    <string name="settings_about_body">Relic prezentuje współczesne ilustracje w dawnym stylu. Są inspirowane dziełami historycznymi, a nie ich wiernymi reprodukcjami.</string>
+
+    <!-- About screen -->
+    <string name="about_title">O grze</string>
+    <string name="about_tagline">Piękny starożytny świat ukryty pod łamigłówką.</string>
+    <string name="about_version">Wersja %1$s · Kompilacja %2$d</string>
+    <string name="about_privacy_policy">Polityka prywatności</string>
+    <string name="about_privacy_policy_body">Co zachowujemy, a czego nie</string>
+    <string name="about_terms_of_service">Warunki korzystania z usługi</string>
+    <string name="about_terms_of_service_body">Zasady korzystania z Relic</string>
+    <string name="about_section_museum">Z muzeum</string>
+    <string name="about_museum_empty">Ukończ wyprawę, a przypniemy tu prawdziwą ciekawostkę na jej temat.</string>
+
+    <!-- About: hero -->
+    <string name="about_hero_cd">Mała łamigłówka, która wypełnia się kratka po kratce, odsłaniając amforę.</string>
+    <string name="about_hero_replay">Odkop jeszcze raz</string>
+    <string name="about_hero_blurb">Każdy obrazek w Relic zaczyna się od garści liczb. Wypełnij właściwe kratki, a starożytny świat powróci — fragment po fragmencie.</string>
+
+    <!-- About: collection -->
+    <string name="about_section_collection">Kolekcja</string>
+    <string name="about_stat_expeditions">Wyprawy</string>
+    <string name="about_stat_plots">Sektory</string>
+    <string name="about_stat_cultures">Kultury</string>
+    <string name="about_dig_progress">Odnowiono %1$d z %2$d sektorów</string>
+    <string name="about_dig_recovered_none">Pierwsze dzieło czeka na odkrycie.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d dzieło przywrócone do muzeum</item>
+        <item quantity="few">%1$d dzieła przywrócone do muzeum</item>
+        <item quantity="many">%1$d dzieł przywróconych do muzeum</item>
+        <item quantity="other">%1$d dzieł przywróconych do muzeum</item>
+    </plurals>
+
+    <!-- About: how a dig works -->
+    <string name="about_section_how">Jak działają wykopaliska</string>
+    <string name="about_how_numbers_title">Odczytuj liczby</string>
+    <string name="about_how_numbers_body">Każda wskazówka wymienia po kolei bloki wypełnionych kratek w swoim wierszu lub kolumnie, rozdzielone przerwą.</string>
+    <string name="about_how_mark_title">Wypełniaj i przekreślaj</string>
+    <string name="about_how_mark_body">Wypełnij to, co należy do obrazka, i przekreśl to, co do niego nie należy. Ukończ fragment, a ta część dzieła zostanie odnowiona.</string>
+    <string name="about_how_hearts_title">Serca zamiast zegara</string>
+    <string name="about_how_hearts_body">Każdy wykop daje Ci %1$d serca. Błędne oznaczenie kosztuje jedno z nich i zostaje od razu poprawione. Brak serc? Uzupełnij je krótką reklamą.</string>
+    <string name="about_how_daily_title">Wykop dnia</string>
+    <string name="about_how_daily_body">Jedne starannie dobrane wykopaliska dziennie, każde z własnym urozmaiceniem. Utrzymuj serię, by co %2$d dni zdobyć premię %1$d monet.</string>
+    <string name="about_how_coins_title">Monety</string>
+    <string name="about_how_coins_body">Zdobywaj %1$d monet za każdy odnowiony sektor i kolejne %2$d za ukończenie wyprawy. Wydawaj je, by otwierać wyprawy przed ich kolejką.</string>
+
+    <!-- About: field notes -->
+    <string name="about_section_notes">Notatki terenowe</string>
+    <string name="about_note_big_title">Zacznij od dużych liczb</string>
+    <string name="about_note_big_body">Wskazówka, która niemal wypełnia linię, zostawia niewiele miejsca na przesunięcia — część kratek jest pewna od pierwszego spojrzenia.</string>
+    <string name="about_note_cross_title">Przekreślaj na bieżąco</string>
+    <string name="about_note_cross_body">Oznaczanie kratek, które na pewno są puste, ułatwia rozwiązanie każdej przecinającej je linii.</string>
+    <string name="about_note_finish_title">Zamknij ukończoną linię</string>
+    <string name="about_note_finish_body">Gdy linia ma już wszystkie bloki ze swojej wskazówki, przekreśl resztę jej kratek.</string>
+    <string name="about_note_hint_title">Utknąłeś? Poproś o podpowiedź</string>
+    <string name="about_note_hint_body">Podpowiedź tłumaczy jeden krok rozumowania, więc uczysz się metody, a nie tylko poznajesz odpowiedź.</string>
+
+    <!-- About: Daily Dig twists -->
+    <string name="about_section_daily">Urozmaicenia Wykopu dnia</string>
+    <string name="about_daily_intro">Każdy dzień przynosi jedne ręcznie wybrane wykopaliska z własnym urozmaiceniem.</string>
+    <string name="about_daily_restoration">Stary szkic jest naniesiony ołówkiem. Część oznaczeń jest trafna, a część błędna — sprawdź każde względem liczb.</string>
+    <string name="about_daily_sealed">Zbity osad przykrywa część stanowiska. Rozwiąż zaznaczoną linię, a kolejna warstwa się podniesie.</string>
+    <string name="about_daily_lost">Część wskazówek starła się i pokazuje znak zapytania. Przecinające je linie nadal rozstrzygają o każdej kratce.</string>
+    <string name="about_daily_mirror">Symetryczny relikt: oznacz kratkę, a jej bliźniaczka po drugiej stronie osi też zostanie oznaczona.</string>
+    <string name="about_daily_corrupted">Jedna ze wskazówek jest fałszywa. Odkryj która, opierając się wyłącznie na tych uczciwych.</string>
+
+    <!-- About: worlds -->
+    <string name="about_section_worlds">Światy do odkrycia</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d wyprawa \u00B7 odnowiono %2$d z %3$d sektorów</item>
+        <item quantity="few">%1$d wyprawy \u00B7 odnowiono %2$d z %3$d sektorów</item>
+        <item quantity="many">%1$d wypraw \u00B7 odnowiono %2$d z %3$d sektorów</item>
+        <item quantity="other">%1$d wypraw \u00B7 odnowiono %2$d z %3$d sektorów</item>
+    </plurals>
+    <string name="about_section_good">Warto wiedzieć</string>
+    <string name="about_good_free_title">Gra za darmo</string>
+    <string name="about_good_free_body">Relic utrzymuje się z reklam: banera oraz krótkiego filmu raz na jakiś czas między poziomami.</string>
+    <string name="about_good_adfree_title">Bez reklam, po Twojemu</string>
+    <string name="about_good_adfree_body">Kup raz i zachowaj na stałe albo oglądaj reklamy, by odkładać po %1$d min spokoju. Gra bez reklam uzupełnia też serca w %2$ds i podpowiedzi w %3$ds oraz daje %4$d darmowych monet dziennie. Nigdy nie blokuje ani nie sprzedaje łamigłówek.</string>
+    <string name="about_good_comfort_title">Graj po swojemu</string>
+    <string name="about_good_comfort_body">Motyw jasny, ciemny lub systemowy. Tryb jednolitego wypełnienia zostawia ukończone kratki płaskie podczas pracy. Dźwięk, wibracje i przypomnienia są całkowicie opcjonalne.</string>
+    <string name="about_good_saved_title">Zapisane na urządzeniu</string>
+    <string name="about_good_saved_body">Przerwij wykop w połowie i wróć później. Twoje postępy, monety i ustawienia są bezpieczne.</string>
+    <string name="about_good_pace_title">Bez wyścigu z czasem</string>
+    <string name="about_good_pace_body">Poświęć tyle czasu, ile chcesz. Żadna łamigłówka nie ma limitu czasu.</string>
+
+    <!-- About: footer -->
+    <string name="about_credit">Stworzone przez Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Nowa aktualizacja</string>
+    <string name="update_ribbon_ready">Gotowa do instalacji</string>
+    <string name="update_available_title">Czekają nowe znaleziska</string>
+    <string name="update_available_body">Kop dalej, gdy aktualizacja się pobiera.</string>
+    <string name="update_downloading_title">Pakowanie skrzyni\u2026</string>
+    <string name="update_downloading_body">Pobrano %1$d%%. W międzyczasie kop dalej.</string>
+    <string name="update_downloading_body_unknown">Pobieranie. W międzyczasie kop dalej.</string>
+    <string name="update_ready_title">Aktualizacja dotarła</string>
+    <string name="update_ready_body">Uruchom ponownie Relic, aby ją rozpakować. Twoje postępy są zapisane.</string>
+    <string name="update_action_update">Aktualizuj</string>
+    <string name="update_action_downloading">Pobieranie\u2026</string>
+    <string name="update_action_later">Później</string>
+    <string name="update_action_restart">Uruchom ponownie</string>
+    <string name="update_action_play_later">Zagraj później</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">Odnowiono %1$d z %2$d sektorów</string>
+    <string name="cd_dig_bonus">Ukończenie tego wykopu daje premię %1$d monet</string>
+    <string name="cd_dig_bonus_earned">Wykop ukończony. Zdobyto premię %1$d monet.</string>
+    <string name="cd_back">Wstecz</string>
+    <string name="cd_settings">Ustawienia</string>
+    <string name="cd_cell">Wiersz %1$d, kolumna %2$d. Wskazówka wiersza: %3$s, wskazówka kolumny: %4$s</string>
+    <string name="cd_cell_filled">Wypełniona</string>
+    <string name="cd_cell_crossed">Przekreślona</string>
+    <string name="cd_cell_unknown">Nierozstrzygnięta</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Nie udało się otworzyć dzisiejszych zapisków wykopaliskowych.</string>
+    <string name="daily_retry">Spróbuj ponownie</string>
+    <string name="daily_kind_restoration">Dzień renowacji</string>
+    <string name="daily_kind_sealed">Zapieczętowane odkrycie</string>
+    <string name="daily_kind_lost">Zaginione zapiski</string>
+    <string name="daily_kind_mirror">Lustrzany relikt</string>
+    <string name="daily_kind_corrupted">Uszkodzona tabliczka</string>
+    <string name="daily_composition">Układ: %1$s</string>
+    <string name="daily_earlier_dig">Kontynuuj: %1$s</string>
+    <string name="daily_today_ready">Dzisiejszy wykop jest gotowy</string>
+    <string name="daily_status_sealed">Rozwiąż oznaczoną linię (%1$s), aby odsłonić kolejną warstwę.</string>
+    <string name="daily_status_sealed_open">Wszystkie warstwy zostały zdjęte.</string>
+    <string name="daily_status_twin">Wskazówka (%1$s) brzmi \u201C%2$s\u201D lub \u201C%3$s\u201D. Tylko jedna jest prawdziwa. Niech rozstrzygnie plansza, a potem stuknij ją, by wybrać.</string>
+    <string name="daily_status_seal">Pieczęć wskazuje %1$d kratek. Zsumuj wiersze i kolumny: strona, która się nie zgadza, skrywa fałszywą wskazówkę.</string>
+    <string name="daily_status_smudged">Pozostało %1$d zamazanych wskazówek, a jedna z nich jest fałszywa. Stuknij tę, która Twoim zdaniem kłamie.</string>
+    <string name="daily_status_corrupted_found">Fałszywa wskazówka została odnaleziona i przywrócona.</string>
+    <string name="daily_flag_title">Oznaczyć tę wskazówkę?</string>
+    <string name="daily_flag_confirm">Czy wskazówka (%1$s) jest fałszywa? Pomyłka kosztuje serce.</string>
+    <string name="daily_flag_keep">Jeszcze nie</string>
+    <string name="daily_flag_action">Oznacz</string>
+    <string name="daily_flag_found">Ta wskazówka (%1$s) była fałszywa. Prawdziwa wróciła na miejsce.</string>
+    <string name="daily_flag_wrong">Wskazówka (%1$s) jest prawdziwa. Tracisz jedno serce, a jej tusz jest już pewny.</string>
+    <string name="daily_reading_title">Który odczyt jest prawdziwy?</string>
+    <string name="daily_reading_body">Wskazówka (%1$s) została zapisana podwójnie. Błędny wybór kosztuje serce, ale prawdziwa wskazówka i tak wróci.</string>
+    <string name="daily_reading_keep">Jeszcze nie</string>
+    <string name="daily_reading_found">Ten odczyt (%1$s) jest prawdziwy. Drugi był fałszerstwem.</string>
+    <string name="daily_reading_wrong">Ten odczyt (%1$s) był fałszerstwem. Tracisz jedno serce, a prawdziwa wskazówka wróciła na miejsce.</string>
+    <string name="daily_clue_twin_spoken">%1$s lub %2$s, tylko jedna jest prawdziwa</string>
+    <string name="daily_action_flag_row">Oznacz wskazówkę wiersza %1$d jako fałszywą</string>
+    <string name="daily_action_flag_column">Oznacz wskazówkę kolumny %1$d jako fałszywą</string>
+    <string name="daily_clue_mirrored">taka sama jak lustrzana kolumna</string>
+    <string name="daily_line_row">wiersz %1$d</string>
+    <string name="daily_line_column">kolumna %1$d</string>
+    <string name="daily_covered_notice">Zbity osad. Rozwiąż zaznaczoną linię w odkrytym wykopie, aby go poluzować.</string>
+    <string name="daily_intro_title">Dzisiejszy wykop ma haczyk</string>
+    <string name="daily_intro_start">Zacznij kopać</string>
+    <string name="daily_intro_restoration">Kratki zaznaczone ołówkiem to stary szkic. Część jest błędna, więc sprawdź każdą względem liczb.</string>
+    <string name="daily_intro_sealed">Osad skrywa część planszy. Rozwiąż linię w ramce, aby zdjąć kolejną warstwę.</string>
+    <string name="daily_intro_lost">Starte wskazówki pokazują \u201C?\u201D. Ta linia nie ma podpowiedzi, więc oprzyj się na liniach, które ją przecinają.</string>
+    <string name="daily_intro_mirror">Oznacz kratkę, a jej bliźniaczka po drugiej stronie osi też zostanie oznaczona. Prawe wskazówki zostały pominięte.</string>
+    <string name="daily_intro_corrupted_twin">Jedna wskazówka została zapisana dwukrotnie i tylko jeden odczyt jest prawdziwy. Stuknij ją, aby wybrać.</string>
+    <string name="daily_intro_corrupted_seal">Jedna wskazówka jest fałszywa. Pieczęć pokazuje prawdziwą sumę, więc zlicz wiersze i kolumny.</string>
+    <string name="daily_intro_corrupted_smudged">Jedna zamazana wskazówka jest fałszywa. To ta, która przeczy swoim kolumnom.</string>
+    <string name="daily_help_title">Jak grać</string>
+    <string name="daily_help_got_it">Rozumiem</string>
+    <string name="daily_help_read_title">Odczytuj liczby</string>
+    <string name="daily_help_read_1">Każda liczba to ciągły blok wypełnionych kratek w wierszu lub kolumnie.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D oznacza jedną wypełnioną kratkę, przerwę, a potem kolejną.</string>
+    <string name="daily_help_read_3">\u201C5\u201D w wierszu o pięciu polach wypełnia każdą kratkę.</string>
+    <string name="daily_help_mark_title">Oznaczaj kratki</string>
+    <string name="daily_help_fill_body">Stuknij lub przeciągnij po kratkach, które są częścią obrazka.</string>
+    <string name="daily_help_cross_body">Oznaczaj kratki, o których wiesz, że są puste.</string>
+    <string name="daily_help_clear">Dotknij oznaczonej kratki ponownie, aby ją wyczyścić.</string>
+    <string name="daily_help_care_title">Serca i podpowiedzi</string>
+    <string name="daily_help_hearts_title">3 serca</string>
+    <string name="daily_help_hearts_body">Błędne oznaczenie kosztuje serce, a gra sama poprawia kratkę. Brak serc? Obejrzyj reklamę, by uzupełnić.</string>
+    <string name="daily_help_hints_title">2 podpowiedzi</string>
+    <string name="daily_help_hints_body">Podpowiedź wyjaśnia jeden krok rozumowania. Brak podpowiedzi? Obejrzyj reklamę po następną.</string>
+    <string name="daily_help_twist_title">Dzisiejsze urozmaicenie</string>
+    <string name="daily_help_restoration">Kratki naniesione ołówkiem (przerywana obwódka) to stary szkic. Część jest poprawna, a część błędna. Sprawdź każdą z liczbami, po czym zostaw, zmień lub wyczyść.</string>
+    <string name="daily_help_sealed">Zbity osad przykrywa część stanowiska. Złota przerywana ramka wskazuje linię do rozwiązania w następnej kolejności. Ukończ ją, a kolejna warstwa ustąpi.</string>
+    <string name="daily_help_lost">Część wskazówek starła się i pokazuje \u201C?\u201D. Ta linia nie ma wskazówki — co nie oznacza zera. Przecinające ją wskazówki nadal przesądzają o każdej kratce.</string>
+    <string name="daily_help_mirror">Ten relikt jest symetryczny: prawa połowa odbija lewą. Oznacz kratkę, a jej bliźniaczka po drugiej stronie przerywanej osi też zostanie oznaczona. Wskazówki prawych kolumn pominięto, bo są identyczne jak lewe.</string>
+    <string name="daily_help_corrupted_twin">Jedna wskazówka została zapisana dwukrotnie i tylko jeden odczyt jest prawdziwy. Rozwiąż resztę planszy: tylko jeden zapis pasuje do pozostałych wskazówek. Zaznaczenia w tej linii są darmowe, dopóki nie wybierzesz. Stuknij ją, aby wybrać odczyt.</string>
+    <string name="daily_help_corrupted_seal">Jedna wskazówka jest fałszywa, a pieczęć w rogu podaje prawdziwą liczbę kratek. Dodaj wiersze, a potem kolumny. Strona niezgodna z pieczęcią kryje fałszywą wskazówkę. Stuknij wskazówkę, aby ją oznaczyć.</string>
+    <string name="daily_help_corrupted_smudged">Tusz rozlał się na kilku wskazówkach i jedna z nich jest fałszywa. Wszystkie pozostałe są prawdziwe. Zaznaczenia na zamazanych liniach są darmowe, dopóki nie zdecydujesz. Stuknij zamazaną wskazówkę, która Twoim zdaniem kłamie.</string>
+    <string name="daily_help_mirror_caption">Przerywana linia to oś symetrii. Tylko lewe kolumny mają wskazówki; strzałki oznaczają pasujące wskazówki po prawej.</string>
+    <string name="daily_help_corrupted_twin_caption">Wiersz w ramce może brzmieć 4 lub 3. Tylko jedna z tych wartości pozwala kolumnom ułożyć się poprawnie.</string>
+    <string name="daily_help_corrupted_seal_caption">Pieczęć mówi 14 kratek. Wiersze sumują się do 14, ale kolumny tylko do 13 — więc wskazówka jednej z kolumn jest fałszywa.</string>
+    <string name="daily_help_corrupted_smudged_caption">Wiersz w ramce jest zamazany. Sprawdź każdą zamazaną wskazówkę: fałszywa jako jedyna przeczy swoim kolumnom.</string>
+    <string name="daily_help_cd_mirror">Plansza cztery na pięć przedzielona przerywaną osią. Lewe kolumny pokazują wskazówki; prawe kolumny pokazują zamiast nich strzałki lustrzane.</string>
+    <string name="daily_help_cd_corrupted">Ta sama plansza pięć na pięć z czwartym wierszem w złotej ramce, bo jego wskazówka budzi wątpliwości.</string>
+    <string name="daily_help_restoration_caption">Tutaj wiersz ma wskazówkę 5, więc każda jego kratka musi być wypełniona. Krzyżyk narysowany ołówkiem jest błędny: stuknij go, by naprawić.</string>
+    <string name="daily_help_sealed_caption">Brązowe wiersze są zasypane. Ukończ wiersz w ramce, a przykrycie pod nim się otworzy.</string>
+    <string name="daily_help_lost_caption">Brakuje dwóch wskazówek kolumn. Wskazówki wierszy i pozostałe kolumny wystarczą, aby wyliczyć resztę.</string>
+    <string name="daily_help_cd_basics">Plansza pięć na pięć z liczbami wierszy i kolumn, wypełniona w całości.</string>
+    <string name="daily_help_cd_restoration">Ta sama plansza ze szkicem ołówkiem. W wierszu ze wskazówką pięć stoi błędny krzyżyk ołówkiem.</string>
+    <string name="daily_help_cd_sealed">Ta sama plansza z dwoma dolnymi wierszami przysypanymi osadem i trzecim wierszem w złotej ramce.</string>
+    <string name="daily_help_cd_lost">Ta sama plansza z dwiema wskazówkami kolumn zastąpionymi znakami zapytania.</string>
+    <string name="daily_lives_out_body">Oznaczenie złamało widoczną wskazówkę i przepadło ostatnie serce. Uzupełnij serca, aby zachować pracę, albo zacznij ten wykop od nowa.</string>
+    <string name="daily_hints_left">Pozostało: %1$d</string>
+    <string name="daily_hints_get_more">Zdobądź więcej</string>
+    <string name="hints_out_title">Brak podpowiedzi</string>
+    <string name="hints_out_body">Podpowiedź tłumaczy jeden krok logiki. Zdobądź kolejną albo kop dalej samodzielnie.</string>
+    <string name="hints_out_watch">Obejrzyj reklamę za podpowiedź</string>
+    <string name="hints_out_free">Odbierz podpowiedź</string>
+    <string name="hints_out_note">Krótka reklama i masz kolejną podpowiedź.</string>
+    <string name="hints_out_dismiss">Kop dalej</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Wyłącz reklamy</string>
+    <string name="adfree_title_time_up">Czas bez reklam minął</string>
+    <string name="adfree_body_time_up">Tęsknisz za spokojem? Zachowaj go na stałe jednym małym zakupem albo obejrzyj reklamy, by zyskać trochę więcej czasu.</string>
+    <string name="adfree_ad_ready">Reklama gotowa \u00B7 oglądaj więcej, odkładaj więcej</string>
+    <string name="adfree_ad_ready_banked">Odłożono %1$d min \u00B7 obejrzyj więcej, by dodać</string>
+    <string name="adfree_ad_ready_progress">Reklama %1$d z %2$d gotowa \u00B7 dokończ po +%3$d min premii</string>
+    <string name="adfree_pack_next">Obejrzyj reklamę %1$d z %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Obejrzyj %1$s, aby grać bez reklam przez %2$d min</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d reklamę</item>
+        <item quantity="few">%1$d reklamy</item>
+        <item quantity="many">%1$d reklam</item>
+        <item quantity="other">%1$d reklam</item>
+    </plurals>
+    <string name="adfree_done">Gotowe</string>
+    <string name="adfree_pass_full">Osiągnięto limit 3 godzin. Ciesz się spokojem!</string>
+    <string name="refill_skip_wait">Pomiń czekanie \u00B7 %1$d monet</string>
+    <string name="refill_coins_short">Potrzeba %1$d monet (masz %2$d)</string>
+    <string name="adfree_forever_title">Bez reklam na zawsze</string>
+    <string name="adfree_forever_tag">Jeden zakup</string>
+    <string name="adfree_pass_title">Bez reklam na jakiś czas</string>
+    <string name="adfree_pass_tag">Za darmo z reklamami</string>
+    <string name="adfree_pass_body">Oglądaj reklamy, odkładaj czas spokoju. Zero banerów i filmów między poziomami, dopóki nie wygaśnie.</string>
+    <string name="adfree_or">LUB</string>
+    <string name="adfree_perk_no_ads">Brak banerów i filmów między poziomami.</string>
+    <string name="adfree_perk_quick_refills">Szybkie uzupełnienia: serca w %1$ds i podpowiedzi w %2$ds zamiast reklamy. Działa też offline.</string>
+    <string name="adfree_perk_stipend">%1$d darmowych monet każdego dnia.</string>
+    <string name="adfree_buy">Wyłącz reklamy \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Wyłącz reklamy</string>
+    <string name="adfree_buying">Otwieranie sklepu\u2026</string>
+    <string name="adfree_keep_ads">Zostaw reklamy</string>
+    <string name="adfree_unavailable">Sklep jest teraz niedostępny. Spróbuj ponownie później.</string>
+    <string name="adfree_link">Masz dość reklam? Wyłącz je</string>
+    <string name="refill_wait_running">Przygotowywanie uzupełnienia\u2026 %1$ds</string>
+    <string name="refill_wait_done">Gotowe</string>
+    <string name="coins_stipend_title">Codzienne monety mecenasa</string>
+    <string name="coins_stipend_body">Dziękujemy za wyłączenie reklam. Odbieraj %1$d monet każdego dnia.</string>
+    <string name="coins_stipend_claim">Odbierz %1$d monet</string>
+    <string name="coins_stipend_claimed">Odebrano. Więcej jutro.</string>
+
+    <!-- Daily Dig controls and calendar -->
+    <string name="daily_restart">Zacznij wykop od nowa</string>
+    <string name="daily_restart_title">Zacząć ten wykop od nowa?</string>
+    <string name="daily_restart_confirm">Wszystkie oznaczenia na tym wykopie zostaną wyczyszczone, a Twoje serca przywrócone.</string>
+    <string name="daily_restart_keep">Kop dalej</string>
+    <string name="daily_save_failed">Nie udało się jeszcze zapisać ostatniego ruchu.</string>
+    <string name="daily_save_retry">Ponów zapis</string>
+    <string name="daily_unreadable">Nie udało się odczytać zapisanych postępów tego wykopu. Pozostałe postępy są bezpieczne.</string>
+    <string name="daily_unreadable_reset">Zacznij ten wykop od nowa</string>
+    <string name="daily_recording">Zapisywanie odkrycia\u2026</string>
+    <string name="daily_recorded">Dodano do kalendarza</string>
+    <string name="daily_hints_used">Użyte podpowiedzi: %1$d</string>
+    <string name="daily_calendar">Kalendarz wykopalisk</string>
+    <string name="daily_calendar_button">Kalendarz</string>
+    <string name="daily_calendar_empty">Ukończ wykop, a jego dzień zaświeci się tutaj.</string>
+    <string name="daily_calendar_pick">Stuknij złoty dzień, aby zobaczyć tamte wykopaliska.</string>
+    <string name="daily_calendar_previous">Poprzedni miesiąc</string>
+    <string name="daily_calendar_next">Następny miesiąc</string>
+    <string name="daily_calendar_day_done">%1$s, wykop ukończony</string>
+    <string name="daily_calendar_day_started">%1$s, wykop rozpoczęty, ale nieukończony</string>
+    <string name="daily_calendar_legend_done">Ukończone</string>
+    <string name="daily_calendar_legend_started">Rozpoczęte</string>
+    <string name="daily_calendar_legend_today">Dziś</string>
+    <string name="daily_streak_current">Obecna seria</string>
+    <string name="daily_streak_best">Najlepsza seria</string>
+    <string name="daily_streak_total">Ukończone wykopy</string>
+    <string name="daily_dig_done">Gotowe</string>
+    <string name="daily_celebration_kicker">Odkrycie</string>
+    <string name="daily_hint_nothing">Z obecnych oznaczeń nie wynika żaden prosty krok dla jednej linii. Jeśli utknąłeś, jedno z ostatnich oznaczeń może być błędne.</string>
+    <string name="daily_clue_missing">brak</string>
+    <string name="daily_cell_pencilled">%1$s, naszkicowane ołówkiem ze starego planu</string>
+    <string name="daily_cell_covered">Przykryte osadem</string>
+    <string name="daily_action_fill">Wypełnij</string>
+    <string name="daily_action_cross">Przekreśl</string>
+    <string name="daily_action_clear">Wyczyść</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">Nie udało się odczytać wykopalisk</string>
+    <string name="save_recovery_restored_body">Twój plik zapisu był uszkodzony, więc przywróciliśmy najnowszą zachowaną kopię. Może być trzeba powtórzyć kilka ostatnich minut kopania. Przepraszamy za kłopot.</string>
+    <string name="save_recovery_reset_body">Twój plik zapisu był uszkodzony i nie udało się go naprawić, więc ten wykop zaczyna się od nowa. Wszystkie dokonane zakupy nadal należą do Ciebie i zostaną przywrócone. Przepraszamy za kłopot.</string>
+    <string name="save_recovery_acknowledge">Kontynuuj</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">Obejrzyj reklamę po +%1$d monet</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d dodatkowych monet. Dziękujemy!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">Ustawienia prywatności</string>
+    <string name="settings_privacy_choices_body">Zmień swoje zgody dotyczące reklam i danych</string>
+</resources>

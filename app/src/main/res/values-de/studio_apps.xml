@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Unsere weiteren Kreationen</string>
+    <string name="studio_apps_open_description">Öffnet %1$s bei Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Tippen &amp; Lösen</string>
+    <string name="studio_arrow_escape_pitch">Tippe auf einen Pfeil, und er fliegt vom Spielfeld. Gerade Raster oder fließende Kurven, ein befriedigendes Entkommen nach dem anderen.</string>
+
+</resources>

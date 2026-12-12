@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">การแจ้งเตือนขุด</string>
+    <string name="nudge_channel_description">ข้อความสะกิดแบบเป็นกันเองเป็นครั้งคราวให้กลับมาที่แหล่งขุด ไม่เกินวันละหนึ่งครั้งแน่นอน</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">สถิติต่อเนื่อง %2$d วันกำลังลุ้นตัวโก่ง</string>
+    <string name="nudge_streak_1_body">การขุดประจำวันของวันนี้ยังปิดผนึกอยู่ และสถิติต่อเนื่องก็เอาแต่มองนาฬิกา ขุดเร็ว ๆ สักรอบเดี๋ยวก็ใจเย็นลง</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">ต่อเนื่อง %2$d วันแล้ว อย่าเพิ่งพลาดเชียว!</string>
+    <string name="nudge_streak_2_body">แผ่นศิลาวันนี้ใช้เวลาไม่กี่นาที สถิติต่อเนื่องของคุณคงไม่อยากกลายเป็นของจัดแสดงในพิพิธภัณฑ์หรอก</string>
+    <string name="nudge_streak_3_title">ข่าวด่วน: พบแผ่นศิลาชิ้นใหม่</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">การขุดประจำวันเปิดให้ขุดแล้ว ไขให้ได้ก่อนเที่ยงคืน แล้วสถิติต่อเนื่อง %2$d วันของคุณจะได้ไปต่อ</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">ใกล้จนแทบจะได้กลิ่นฝุ่นแล้ว</string>
+    <string name="nudge_almost_1_body">%1$s ใกล้จะฟื้นฟูเสร็จแล้ว แปลงสุดท้ายกำลังจ้องคุณอยู่เหมือนน้องหมาที่มารอหน้าประตู</string>
+    <string name="nudge_almost_2_title">เส้นชัยปูพรมต้อนรับไว้แล้ว</string>
+    <string name="nudge_almost_2_body">เหลืออีกไม่กี่แปลงใน %1$s แล้วคุณจะได้เอาไปอวดในงานปาร์ตี้ว่า \"ฉันนี่แหละที่ฟื้นฟูชิ้นนี้\" ทุกคนจะต้องตื่นเต้นแน่</string>
+    <string name="nudge_almost_3_title">อย่าปล่อยให้ขุดค้างไว้ครึ่ง ๆ กลาง ๆ!</string>
+    <string name="nudge_almost_3_body">%1$s เกือบสมบูรณ์แล้ว นักโบราณคดีเกลียดการค้างคาพอ ๆ กับที่คุณเกลียดนั่นแหละ</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">แปรงของคุณแจ้งความคนหายแล้ว</string>
+    <string name="nudge_unfinished_1_body">%1$s ยังอยู่ที่เดิมไม่ไปไหน ขุดอีกไม่กี่ช่อง ชิ้นส่วนใหม่ของภาพก็จะโผล่ออกมาแล้ว</string>
+    <string name="nudge_unfinished_2_title">หักมุม: มีอีกแปลงรออยู่</string>
+    <string name="nudge_unfinished_2_body">ใช้เวลาขุดไม่กี่นาที ก็อาจเปิดเผย %1$s เพิ่มขึ้นอีกนิด แปลงนี้ไม่ได้มาเล่น ๆ นะ</string>
+    <string name="nudge_unfinished_3_title">ผืนทรายกำลังกระซิบเรียกชื่อคุณ</string>
+    <string name="nudge_unfinished_3_body">โอเค ส่วนใหญ่กระซิบว่า \"ขออีกสักช่องสิ\" ทุกแปลงที่คุณฟื้นฟูจะเผย %1$s ออกมาทีละนิด</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">โบราณวัตถุชิ้นแรกเริ่มใจร้อนแล้ว</string>
+    <string name="nudge_fresh_1_body">มันถูกฝังมา 2,000 ปีแล้ว จะรออีกหน่อยก็ได้ แต่ถ้าเติมสักสองสามช่อง มันคงดีใจทั้งวัน</string>
+    <string name="nudge_fresh_2_title">เคยขุดค้นอะไรบ้างหรือยัง?</string>
+    <string name="nudge_fresh_2_body">ไม่ต้องมีประสบการณ์ก็เล่นได้ หยิบแปรงขึ้นมาแล้วเปิดเผยงานศิลปะที่ซ่อนอยู่ชิ้นแรกของคุณเลย</string>
+    <string name="nudge_fresh_3_title">ชู่ว… มีงานศิลปะซ่อนอยู่ใต้ฝุ่นพวกนั้น</string>
+    <string name="nudge_fresh_3_body">เติมช่องไม่กี่ช่องแล้วดูภาพค่อย ๆ ปรากฏขึ้นมา เพลินอย่างน่าประหลาด และติดหนึบกว่าที่คิด</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">แหล่งขุดของคุณฝุ่นจับแล้ว</string>
+    <string name="nudge_dusty_1_body">ฝุ่นคือศัตรูตัวจริงของนักโบราณคดี ปัดแปรงสักไม่กี่นาทีก็เรียบร้อยแล้ว</string>
+    <string name="nudge_dusty_2_title">ทรายไม่เคยหลับใหล</string>
+    <string name="nudge_dusty_2_body">การสำรวจของคุณยังอยู่ที่เดิม เพิ่มเติมคือฝุ่นบาง ๆ ที่ชวนให้ดูลึกลับ แวะมาขุดสักหน่อยไหม?</string>
+    <string name="nudge_dusty_3_title">เครื่องมือของคุณคิดถึงคุณนะ</string>
+    <string name="nudge_dusty_3_body">แปรงกำลังเหงา ส่วนช่องต่าง ๆ ก็เริ่มอยู่ไม่สุขแล้ว แวะมาทักทายสักหน่อยไหม?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">ประตูเต็นท์เปิดต้อนรับเสมอ</string>
+    <string name="nudge_farewell_1_body">เราจะหยุดเคาะเรียกแล้วนะ แหล่งขุดและความคืบหน้าของคุณจะรออยู่ที่นี่เสมอเมื่อคุณพร้อม</string>
+    <string name="nudge_farewell_2_title">โน้ตฉบับสุดท้ายจากแหล่งขุด</string>
+    <string name="nudge_farewell_2_body">สัญญาว่าจะไม่ส่งเสียงเตือนอีกแล้ว ความคืบหน้าของคุณปลอดภัยดี และช่องต่าง ๆ จะรออยู่ พวกมันใจเย็นมาก ๆ</string>
+    <string name="nudge_farewell_3_title">จนกว่าจะถึงการสำรวจครั้งหน้า</string>
+    <string name="nudge_farewell_3_body">จากนี้เราจะเงียบไว้ก่อน โบราณวัตถุของคุณไม่หนีไปไหนหรอก ก็มันเป็นงานถนัดของพวกมันอยู่แล้ว</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">การแจ้งเตือน</string>
+    <string name="settings_reminders">การแจ้งเตือนขุด</string>
+    <string name="settings_reminders_body">ข้อความสะกิดแบบเป็นกันเองเป็นครั้งคราว ไม่เกินวันละหนึ่งครั้งแน่นอน</string>
+    <string name="settings_reminders_blocked_body">การแจ้งเตือนถูกบล็อกไว้สำหรับ Relic กดสวิตช์เพื่อไปตั้งค่าอนุญาตในการตั้งค่าระบบ</string>
+
+</resources>

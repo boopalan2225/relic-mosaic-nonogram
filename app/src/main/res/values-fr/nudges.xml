@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Rappels de fouille</string>
+    <string name="nudge_channel_description">De petits rappels amicaux pour revenir sur le chantier de fouille. Jamais plus d\'un par jour.</string>
+
+    <!-- Une série qui vaut la peine d'être gardée est sur le point d'expirer. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Votre série de %2$d jours s\'affole</string>
+    <string name="nudge_streak_1_body">La Fouille du jour est encore scellée et votre série n\'arrête pas de regarder l\'heure. Un petit coup de pinceau va la calmer.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d jours d\'affilée. Ne la lâchez pas !</string>
+    <string name="nudge_streak_2_body">La tablette du jour ne prend que quelques minutes. Votre série préférerait vraiment éviter de finir en pièce de musée.</string>
+    <string name="nudge_streak_3_title">Flash info : une tablette a été trouvée</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">La Fouille du jour est ouverte. Déchiffrez-la avant minuit et votre série de %2$d jours continuera l\'aventure.</string>
+
+    <!-- L'expédition est presque terminée. -->
+    <string name="nudge_almost_1_title">Si près qu\'on sent déjà la poussière</string>
+    <string name="nudge_almost_1_body">%1$s est presque restaurée. Les dernières parcelles vous fixent comme un chien devant la porte.</string>
+    <string name="nudge_almost_2_title">La ligne d\'arrivée a déroulé le tapis</string>
+    <string name="nudge_almost_2_body">Plus que quelques parcelles sur %1$s, puis vous pourrez dire « C\'est moi qui l\'ai restaurée » en soirée. Tout le monde sera ravi.</string>
+    <string name="nudge_almost_3_title">Ne la laissez pas à moitié déterrée !</string>
+    <string name="nudge_almost_3_body">%1$s est presque complète. Les archéologues détestent le suspense presque autant que vous.</string>
+
+    <!-- L'expédition est en cours. -->
+    <string name="nudge_unfinished_1_title">Votre pinceau a signalé une disparition</string>
+    <string name="nudge_unfinished_1_body">%1$s est exactement là où vous l\'avez laissée. Quelques cases et un nouveau morceau de l\'image apparaît.</string>
+    <string name="nudge_unfinished_2_title">Rebondissement : une autre parcelle</string>
+    <string name="nudge_unfinished_2_body">Quelques minutes de fouille pourraient révéler la suite de %1$s. Le terrain vous attend.</string>
+    <string name="nudge_unfinished_3_title">Le sable murmure votre nom</string>
+    <string name="nudge_unfinished_3_body">Bon, d\'accord, il murmure surtout « encore des cases ». Chaque parcelle restaurée révèle un peu plus de %1$s.</string>
+
+    <!-- Rien n'est encore restauré. -->
+    <string name="nudge_fresh_1_title">Votre première relique s\'impatiente</string>
+    <string name="nudge_fresh_1_body">Elle est enfouie depuis 2 000 ans, alors elle peut bien attendre encore un peu. Mais quelques cases lui feraient plaisir.</string>
+    <string name="nudge_fresh_2_title">Déjà mené des fouilles ?</string>
+    <string name="nudge_fresh_2_body">Aucune expérience requise. Attrapez un pinceau et mettez au jour votre première œuvre cachée.</string>
+    <string name="nudge_fresh_3_title">Psst… il y a de l\'art sous la poussière</string>
+    <string name="nudge_fresh_3_body">Remplissez quelques cases et regardez-le apparaître. Étrangement satisfaisant. Légèrement addictif.</string>
+
+    <!-- Quelques jours d'absence. -->
+    <string name="nudge_dusty_1_title">Votre site de fouille prend la poussière</string>
+    <string name="nudge_dusty_1_body">La poussière est le seul véritable ennemi des archéologues. Quelques minutes de pinceau et c\'est réglé.</string>
+    <string name="nudge_dusty_2_title">Le sable ne dort jamais</string>
+    <string name="nudge_dusty_2_body">Votre expédition est là où vous l\'avez laissée, recouverte d\'une fine couche de mystère. Petite fouille rapide ?</string>
+    <string name="nudge_dusty_3_title">Vous manquez à vos outils</string>
+    <string name="nudge_dusty_3_body">Les pinceaux s\'ennuient et les cases commencent à s\'agiter. Un petit bonjour ?</string>
+
+    <!-- Une semaine d'absence : le dernier mot. Après cela, silence. -->
+    <string name="nudge_farewell_1_title">La tente reste toujours ouverte</string>
+    <string name="nudge_farewell_1_body">On arrête de frapper à la porte. Votre site de fouille et votre progression vous attendront quand vous serez prêt.</string>
+    <string name="nudge_farewell_2_title">Dernier mot du chantier</string>
+    <string name="nudge_farewell_2_body">Plus de notifications, promis. Votre progression est en sécurité et les cases attendront. Elles sont très, très patientes.</string>
+    <string name="nudge_farewell_3_title">À la prochaine expédition</string>
+    <string name="nudge_farewell_3_body">On se tait à partir de maintenant. Vos reliques ne vont nulle part. C\'est un peu leur principe.</string>
+
+    <!-- Paramètres. -->
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_reminders">Rappels de fouille</string>
+    <string name="settings_reminders_body">Un petit clin d\'œil amical de temps à autre. Jamais plus d\'un par jour.</string>
+    <string name="settings_reminders_blocked_body">Les notifications sont bloquées pour Relic. Activez l\'interrupteur pour régler cela dans les paramètres du système.</string>
+
+</resources>

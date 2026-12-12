@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d αποστολή</item>
+        <item quantity="other">%1$d αποστολές</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Μουσείο</string>
+    <string name="nav_daily_dig">Ημερήσια Ανασκαφή</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Επιλέξτε αποστολή</string>
+    <string name="categories_subtitle">Κάθε αποστολή αποκαλύπτει ένα μεγάλο έργο τέχνης μέσα από συνδεδεμένα παζλ.</string>
+    <string name="expedition_locked">Κλειδωμένη</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d νόμισμα</item>
+        <item quantity="other">%1$d νομίσματα</item>
+    </plurals>
+    <string name="coins_earned">+%1$d νομίσματα</string>
+    <string name="unlock_title">Να ανοίξει αυτή η ανασκαφή νωρίτερα;</string>
+    <string name="unlock_free_path">Ολοκληρώστε την αποστολή «%1$s» και αυτή θα ανοίξει δωρεάν.</string>
+    <string name="unlock_free_path_unknown">Ολοκληρώστε την προηγούμενη αποστολή και αυτή θα ανοίξει δωρεάν.</string>
+    <string name="unlock_price_label">Τιμή</string>
+    <string name="unlock_purse_label">Το πορτοφόλι σας</string>
+    <string name="unlock_confirm">Ξεκλείδωμα με %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Λείπει %1$d νόμισμα. Αποκαταστήστε μερικά ακόμη τμήματα.</item>
+        <item quantity="other">Λείπουν %1$d νομίσματα. Αποκαταστήστε μερικά ακόμη τμήματα.</item>
+    </plurals>
+    <string name="unlock_earn_more">Κερδίστε περισσότερα νομίσματα</string>
+    <string name="unlock_dismiss">Όχι ακόμα</string>
+    <string name="expedition_price_tag">Ξεκλείδωμα με %1$d</string>
+    <string name="cd_open_wallet">Άνοιγμα πορτοφολιού</string>
+    <string name="settings_wallet_body">Υπόλοιπο, συνολικά κέρδη και τρόποι να αποκτήσετε περισσότερα.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d μπόνους ημερήσιας ανασκαφής</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d μπόνους ημερήσιας ανασκαφής — σερί %2$d ημερών!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Πορτοφόλι</string>
+    <string name="coins_balance_label">Διαθέσιμα τώρα</string>
+    <string name="coins_lifetime_earned_label">Συνολικά κέρδη</string>
+    <string name="coins_lifetime_spent_label">Συνολικές δαπάνες</string>
+    <string name="coins_activity_title">Πρόσφατη δραστηριότητα</string>
+    <string name="coins_activity_empty">Τίποτα ακόμη εδώ — σκάψτε ένα τμήμα για να ξεκινήσετε το αρχείο.</string>
+    <string name="coins_source_PLOT_RESTORED">Αποκατάσταση τμήματος</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Ολοκλήρωση αποστολής</string>
+    <string name="coins_source_WELCOME_BONUS">Μπόνους καλωσορίσματος</string>
+    <string name="coins_source_DAILY_PUZZLE">Ημερήσια επιλεγμένη ανασκαφή</string>
+    <string name="coins_source_STREAK_MILESTONE">Ορόσημο σερί</string>
+    <string name="coins_source_REFERRAL">Εξαργύρωση πρόσκλησης</string>
+    <string name="coins_source_REWARDED_AD">Προβολή διαφήμισης</string>
+    <string name="coins_source_PATRON_STIPEND">Ημερήσια νομίσματα υποστηρικτή</string>
+    <string name="coins_source_HINT_REFILL">Αγορά υπόδειξης</string>
+    <string name="coins_source_HEARTS_REFILL">Αναπλήρωση καρδιών</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Ξεκλείδωμα αποστολής</string>
+    <string name="coins_source_DEBUG_GRANT">Χορήγηση προγραμματιστή</string>
+
+    <string name="coins_earn_title">Τρόποι για να κερδίσετε νομίσματα</string>
+
+    <string name="coins_ad_title">Δείτε μια διαφήμιση ανταμοιβής</string>
+    <string name="coins_ad_body">%1$d νομίσματα για μία ολοκληρωμένη προβολή.</string>
+    <string name="coins_ad_remaining">Απομένουν %1$d από %2$d σήμερα</string>
+    <string name="coins_ad_exhausted">Τα σημερινά νομίσματα διαφημίσεων εξαντλήθηκαν. Περισσότερα αύριο.</string>
+    <string name="coins_ad_watch">Προβολή τώρα</string>
+    <string name="ad_try_again">Δοκιμάστε ξανά</string>
+    <string name="ad_status_preparing">Προετοιμασία διαφήμισης\u2026</string>
+    <string name="ad_status_playing">Αναπαραγωγή διαφήμισης\u2026</string>
+    <string name="ad_status_offline">Είστε εκτός σύνδεσης. Συνδεθείτε στο διαδίκτυο για να δείτε μια διαφήμιση.</string>
+    <string name="ad_status_no_fill">Δεν υπάρχει διαθέσιμη διαφήμιση αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγο.</string>
+    <string name="ad_status_unreachable">Αδύνατη η σύνδεση με την υπηρεσία διαφημίσεων. Ελέγξτε τη σύνδεσή σας.</string>
+
+    <string name="coins_daily_title">Η σημερινή επιλεγμένη ανασκαφή</string>
+    <string name="coins_daily_body_available">Λύστε σήμερα έναν τομέα στην αποστολή «%1$s» για ένα μπόνους, πέρα από τη συνηθισμένη ανταμοιβή.</string>
+    <string name="coins_daily_body_claimed">Το διεκδικήσατε για σήμερα. Ένας νέος τομέας επιλέγεται αύριο.</string>
+    <string name="coins_daily_body_none">Δεν υπάρχει κάτι διαθέσιμο τώρα — κάθε προσβάσιμος τομέας έχει ήδη αποκατασταθεί.</string>
+    <string name="coins_daily_streak">Σερί %1$d ημερών</string>
+    <string name="coins_daily_go_dig">Πάμε για σκάψιμο</string>
+
+    <string name="coins_referral_title">Προσκαλέστε έναν φίλο</string>
+    <string name="coins_referral_your_code">Ο κωδικός σας</string>
+    <string name="coins_referral_share">Κοινοποίηση κωδικού</string>
+    <string name="coins_referral_redeem_label">Έχετε κωδικό φίλου;</string>
+    <string name="coins_referral_redeem_hint">Εισαγάγετε τον κωδικό του</string>
+    <string name="coins_referral_redeem_action">Εξαργύρωση</string>
+    <string name="coins_referral_redeemed">Έχει ήδη εξαργυρωθεί — ένας ανά εγκατάσταση.</string>
+    <string name="coins_referral_success">+%1$d νομίσματα. Καλώς ήρθατε στην ομάδα!</string>
+    <string name="coins_referral_self">Αυτός είναι ο δικός σας κωδικός.</string>
+    <string name="coins_referral_already">Έχετε ήδη εξαργυρώσει έναν κωδικό.</string>
+    <string name="coins_referral_invalid">Εισαγάγετε πρώτα έναν κωδικό.</string>
+    <string name="coins_referral_honesty_note">Κοινοποιείται από συσκευή σε συσκευή, χωρίς έλεγχο σε διακομιστή — η εφαρμογή δεν διατηρεί λογαριασμούς.</string>
+    <string name="coins_share_text">Ανακαλύψτε αρχαία τέχνη μαζί μου στο Relic! Χρησιμοποιήστε τον κωδικό μου %1$s για ένα μπόνους νομισμάτων.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Τρέχουσα αποστολή</string>
+    <string name="home_plots_progress">%1$d / %2$d τομείς</string>
+    <string name="home_start_expedition">Έναρξη αποστολής</string>
+    <string name="home_continue_expedition">Συνέχιση αποστολής</string>
+    <string name="home_view_in_museum">Προβολή στο Μουσείο</string>
+    <string name="home_daily_dig_tagline">Ένα νέο παζλ κάθε μέρα</string>
+    <string name="home_museum_tagline">Εξερευνήστε όλες τις αποστολές</string>
+    <string name="home_empty">Δεν υπάρχουν ακόμη εγκατεστημένες αποστολές.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">Αποκαταστάθηκαν %1$d από %2$d τμήματα</string>
+    <string name="museum_title">Μουσείο</string>
+    <string name="museum_empty">Δεν υπάρχουν ακόμη εγκατεστημένες αποστολές.</string>
+    <string name="museum_lore">Το γνωρίζατε;</string>
+    <string name="museum_exhibit_position">%1$d από %2$d</string>
+    <string name="museum_exhibit_close">Κλείσιμο αίθουσας</string>
+    <string name="museum_coming_soon_title">Περισσότερες αποστολές έρχονται σύντομα</string>
+    <string name="museum_coming_soon_body">Νέες ανασκαφές αποκαλύπτονται αυτή τη στιγμή. Μείνετε συντονισμένοι, υπάρχουν κι άλλα για αποκατάσταση.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Ημερήσια Ανασκαφή</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Σημειώσεις Πεδίου</string>
+    <string name="archive_empty">Δεν υπάρχουν ακόμη σημειώσεις πεδίου. Ξεκινήστε μια αποστολή για να αρχίσετε την καταγραφή σας.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d τομείς</string>
+    <string name="map_plots_cleared">Τομείς που ολοκληρώθηκαν</string>
+    <string name="map_start_digging">Έναρξη ανασκαφής</string>
+    <string name="map_continue_digging">Συνέχιση ανασκαφής</string>
+    <string name="map_expedition_complete">Η αποστολή ολοκληρώθηκε</string>
+    <string name="cd_more_expeditions">Περισσότερες αποστολές για ανασκαφή</string>
+    <string name="cd_locked_expedition">%1$s, κλειδωμένη. Ανοίγει το Μουσείο.</string>
+    <string name="cd_more_in_museum">%1$d ακόμη αποστολές στο Μουσείο</string>
+    <string name="museum_more_expeditions">Περισσότερα στο Μουσείο</string>
+    <string name="puzzle_plot">Τομέας %1$d από %2$d</string>
+    <string name="puzzle_progress">Αποκαταστάθηκε το %1$d%% της εικόνας</string>
+    <string name="puzzle_fill">Γέμισμα</string>
+    <string name="puzzle_cross">Χιαστί</string>
+    <string name="puzzle_hint">Υπόδειξη</string>
+    <string name="puzzle_how_to_play">Πώς παίζεται</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Το τμήμα αποκαταστάθηκε</string>
+    <string name="puzzle_restored_body">%1$d ψηφίδες επέστρεψαν εκεί όπου ανήκουν.</string>
+    <string name="puzzle_back_to_map">Επιστροφή στον χάρτη</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">Απομένει %1$d ζωή</item>
+        <item quantity="other">Απομένουν %1$d ζωές</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Τέλος οι καρδιές</string>
+    <string name="puzzle_lives_out_body">Τρεις λανθασμένες ψηφίδες και οι καρδιές εξαντλήθηκαν. Αναπληρώστε τες και κρατήστε την πρόοδό σας, ή καθαρίστε τον τομέα και ξεκινήστε την ανασκαφή από την αρχή.</string>
+    <string name="puzzle_lives_out_watch">Δείτε διαφήμιση για αναπλήρωση</string>
+    <string name="puzzle_lives_out_free">Αναπλήρωση καρδιών</string>
+    <string name="puzzle_lives_out_note">Μια σύντομη διαφήμιση και οι καρδιές σας επιστρέφουν.</string>
+    <string name="puzzle_lives_out_restart">Επανεκκίνηση τομέα</string>
+    <string name="puzzle_hint_watch">Αποκτήστε μία ακόμη υπόδειξη</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Γραμμή %1$d</string>
+    <string name="hint_line_column">Στήλη %1$d</string>
+    <string name="hint_overlap">Η %1$s έχει ένδειξη %2$s. Όπως κι αν μετακινηθούν αυτές οι ομάδες, καλύπτουν πάντα τα επισημασμένα κελιά — άρα αυτά πρέπει να γεμιστούν.</string>
+    <string name="hint_forced">Στη %1$s, με ένδειξη %2$s, όσα έχετε ήδη σημειώσει αφήνουν μόνο μία θέση όπου χωρούν οι ομάδες. Τα επισημασμένα κελιά προκύπτουν αναγκαστικά.</string>
+    <string name="hint_line_complete">Η %1$s δείχνει ήδη κάθε γεμισμένο κελί που απαιτεί η ένδειξή της %2$s, οπότε τα επισημασμένα κελιά πρέπει να είναι άδεια.</string>
+    <string name="hint_contradiction">Ένα σημάδι στη γραμμή %1$d, στήλη %2$d έρχεται σε αντίθεση με τη λύση. Δεν μπορεί να βγει άλλο συμπέρασμα μέχρι να αλλάξει.</string>
+    <string name="hint_nothing">Δεν υπάρχει διαθέσιμο συμπέρασμα μίας γραμμής αυτή τη στιγμή.</string>
+    <string name="hint_dismiss">Κατάλαβα</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Η αποστολή ολοκληρώθηκε</string>
+    <string name="complete_body">Το έργο «%1$s» είναι ξανά ολόκληρο και πλέον αναπαύεται στο μουσείο.</string>
+    <string name="complete_to_museum">Προβολή στο Μουσείο</string>
+    <string name="complete_next">Επόμενη αποστολή</string>
+    <string name="complete_to_home">Επιστροφή στις Αποστολές</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Ρυθμίσεις</string>
+    <string name="settings_account">Λογαριασμός</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Συνδεδεμένος</string>
+    <string name="settings_play_games_connected_body">Συνδεδεμένοι με Google Play Games</string>
+    <string name="settings_play_games_sign_in">Σύνδεση</string>
+    <string name="settings_play_games_signed_out_body">Συνδεθείτε για να αποθηκεύσετε την πρόοδό σας</string>
+    <string name="settings_play_games_checking">Έλεγχος…</string>
+    <string name="settings_play_games_checking_body">Έλεγχος του λογαριασμού σας στο Google Play Games</string>
+    <string name="settings_theme">Εμφάνιση</string>
+    <string name="settings_theme_system">Σύστημα</string>
+    <string name="settings_theme_light">Φωτεινό</string>
+    <string name="settings_theme_dark">Σκοτεινό</string>
+    <string name="settings_accessibility">Προσβασιμότητα</string>
+    <string name="settings_solid_fill">Λειτουργία συμπαγούς γεμίσματος</string>
+    <string name="settings_solid_fill_body">Εμφανίζει τα λυμένα κελιά με ενιαίο χρώμα όσο δουλεύετε. Το έργο τέχνης αποκαλύπτεται κανονικά μόλις ολοκληρωθεί το τμήμα.</string>
+    <string name="settings_footer">Φτιαγμένο με \u2665 για τους λάτρεις των παζλ</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Ήχος &amp; Αφή</string>
+    <string name="settings_sound_effects">Ηχητικά εφέ</string>
+    <string name="settings_sound_effects_body">Ένα απαλό κλικ όταν σημειώνετε ένα κελί.</string>
+    <string name="settings_haptics">Απτική ανάδραση</string>
+    <string name="settings_haptics_body">Ένα ελαφρύ άγγιγμα στην οθόνη όταν σημειώνετε ένα κελί.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Χωρίς διαφημίσεις</string>
+    <string name="settings_adfree_body">Παίξτε με την ησυχία σας. Χωρίς μπάνερ, χωρίς διακοπές.</string>
+    <string name="settings_adfree_body_pass">Η λειτουργία ηρεμίας είναι ενεργή \u00B7 απομένουν %1$s</string>
+    <string name="settings_adfree_body_owned">Σας ευχαριστούμε. Η ηρεμία είναι δική σας.</string>
+    <string name="adfree_time_minutes">%1$dλ</string>
+    <string name="adfree_time_hours">%1$dώ %2$02dλ</string>
+    <string name="adfree_timer_description">Απομένουν %1$s χωρίς διαφημίσεις. Ανοίγει τις επιλογές για παιχνίδι χωρίς διαφημίσεις.</string>
+    <string name="cd_open_adfree">Άνοιγμα επιλογών χωρίς διαφημίσεις</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Πρόοδος</string>
+    <string name="settings_progress_current_label">Τρέχουσα ανασκαφή</string>
+    <string name="settings_progress_none">Καμία αποστολή σε εξέλιξη</string>
+    <string name="settings_progress_expeditions">Αποστολές</string>
+    <string name="settings_progress_plots">Τομείς που αποκαταστάθηκαν</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Αξιολογήστε το Relic</string>
+    <string name="settings_rate_body">Αφήστε μια κριτική στο Google Play</string>
+    <string name="settings_how_to_play">Πώς παίζεται</string>
+    <string name="settings_how_to_play_body">Μάθετε τα νονόγκραμ και πώς να σκάβετε</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · Βήμα %2$d από %3$d</string>
+    <string name="tutorial_part_nonogram">Βασικά του νονόγκραμ</string>
+    <string name="tutorial_part_relic">Παίζοντας Relic</string>
+    <string name="tutorial_next">Επόμενο</string>
+    <string name="tutorial_skip">Παράλειψη</string>
+    <string name="tutorial_start">Έναρξη ανασκαφής</string>
+
+    <string name="tutorial_goal_title">Αποκαλύψτε την κρυμμένη εικόνα</string>
+    <string name="tutorial_goal_body">Το νονόγκραμ είναι ένα παζλ εικόνας. Κάθε τετράγωνο στο πλέγμα είναι είτε μέρος της εικόνας είτε άδειο, και οι αριθμοί περιμετρικά σας δείχνουν ποιο.</string>
+    <string name="tutorial_goal_cd">Ένας πίνακας πέντε επί πέντε με τις δύο επάνω γραμμές ήδη γεμισμένες. Ένα δάχτυλο γεμίζει τα υπόλοιπα τετράγωνα ένα-ένα μέχρι να εμφανιστεί ένα δαχτυλίδι.</string>
+    <string name="tutorial_goal_caption_1">Ένα νονόγκραμ κρύβει μια εικόνα μέσα σε ένα πλέγμα.</string>
+    <string name="tutorial_goal_caption_2">Κάθε τετράγωνο είτε γεμίζεται είτε μένει άδειο.</string>
+    <string name="tutorial_goal_caption_3">Οι αριθμοί γύρω-γύρω σας δείχνουν ποιο ισχύει.</string>
+    <string name="tutorial_goal_caption_4">Ικανοποιήστε κάθε ένδειξη και η εικόνα εμφανίζεται!</string>
+
+    <string name="tutorial_lines_title">Γραμμές και στήλες</string>
+    <string name="tutorial_lines_body">Οι αριθμοί στα αριστερά δίνουν ενδείξεις για τη γραμμή δίπλα τους. Οι αριθμοί επάνω δίνουν ενδείξεις για τη στήλη κάτω τους. Κάθε τετράγωνο ανήκει και στα δύο, και το πλέγμα ολοκληρώνεται μόνο όταν συμφωνούν ταυτόχρονα όλες οι γραμμές και οι στήλες.</string>
+    <string name="tutorial_lines_cd">Ένας πίνακας πέντε επί πέντε. Η δεύτερη γραμμή, με ένδειξη 1 1, και η πρώτη στήλη, με ένδειξη 3, είναι επισημασμένες. Ένα δάχτυλο γεμίζει το τετράγωνο όπου τέμνονται, έπειτα την υπόλοιπη στήλη και τέλος το τελευταίο τετράγωνο της γραμμής.</string>
+    <string name="tutorial_lines_caption_1">Οι αριστεροί αριθμοί αφορούν τη γραμμή. Οι επάνω τη στήλη.</string>
+    <string name="tutorial_lines_caption_2">Κάθε τετράγωνο ανήκει σε μία γραμμή και μία στήλη. Και οι δύο πρέπει να συμφωνούν.</string>
+    <string name="tutorial_lines_caption_3">Ένδειξη στήλης 3: τρία γεμισμένα τετράγωνα, το ένα δίπλα στο άλλο.</string>
+    <string name="tutorial_lines_caption_4">Γραμμή και στήλη έτοιμες. Ένα λυμένο πλέγμα ικανοποιεί κάθε ένδειξη ταυτόχρονα!</string>
+
+    <string name="tutorial_read_title">Διαβάστε τους αριθμούς</string>
+    <string name="tutorial_read_body">Κάθε αριθμός είναι μια συνεχόμενη ομάδα γεμισμένων τετραγώνων στη γραμμή ή τη στήλη του. Περισσότεροι από ένας αριθμοί σημαίνουν περισσότερες ομάδες, με τη σειρά, και τουλάχιστον ένα άδειο τετράγωνο ανάμεσα σε γειτονικές ομάδες.</string>
+    <string name="tutorial_read_cd">Ένας πίνακας πέντε επί πέντε. Η μεσαία γραμμή, με ένδειξη 1 1 1, γεμίζει ως τρία μεμονωμένα τετράγωνα με ένα κενό ανάμεσα στο καθένα.</string>
+    <string name="tutorial_read_caption_1">Αυτή η γραμμή έχει ένδειξη 1 1 1: τρία μεμονωμένα τετράγωνα.</string>
+    <string name="tutorial_read_caption_2">Οι ομάδες δεν ακουμπούν ποτέ: υπάρχει τουλάχιστον ένα άδειο τετράγωνο ανάμεσά τους.</string>
+    <string name="tutorial_read_caption_3">Τρία τετράγωνα και δύο κενά κάνουν ακριβώς πέντε. Ταιριάζει τέλεια!</string>
+
+    <string name="tutorial_mark_title">Γέμισμα και χιαστί</string>
+    <string name="tutorial_mark_body">Γεμίστε τα τετράγωνα που ανήκουν στην εικόνα. Βάλτε Χ σε όσα ξέρετε ότι είναι άδεια, όπως αυτά πριν από την πρώτη ομάδα ή μετά την τελευταία.</string>
+    <string name="tutorial_mark_tip">Σύρετε για να σημειώσετε μια σειρά. Αγγίξτε ένα σημειωμένο τετράγωνο για να το καθαρίσετε. Κάντε τσίμπημα για ζουμ.</string>
+    <string name="tutorial_mark_cd">Ένα δάχτυλο γεμίζει τρία τετράγωνα στην επάνω γραμμή, έπειτα αλλάζει σε Χιαστί και σημειώνει τα δύο ακριανά τετράγωνα.</string>
+    <string name="tutorial_mark_caption_1">Γεμίστε τα τετράγωνα που ανήκουν στην εικόνα.</string>
+    <string name="tutorial_mark_caption_2">Αλλάξτε σε Χιαστί. Τα τετράγωνα πριν από την πρώτη ομάδα και μετά την τελευταία είναι άδεια.</string>
+    <string name="tutorial_mark_caption_3">Η γραμμή λέει 3 και τρία τετράγωνα είναι γεμισμένα. Λύθηκε!</string>
+
+    <string name="tutorial_logic_title">Αφήστε τη λογική να δουλέψει</string>
+    <string name="tutorial_logic_body">Δεν χρειάζεται να μαντεύετε. Σύρετε νοερά μια ομάδα κατά μήκος της γραμμής της και δείτε πού χωράει. Όποιο τετράγωνο καλύπτει πάντα είναι σίγουρο.</string>
+    <string name="tutorial_logic_cd">Μια ομάδα τριών τετραγώνων μετακινείται αριστερά και δεξιά στην επάνω γραμμή των πέντε. Το μεσαίο τετράγωνο καλύπτεται και τις δύο φορές, οπότε γεμίζει.</string>
+    <string name="tutorial_logic_caption_1">Αυτή η γραμμή λέει 3. Πού μπορεί να καθίσει μια ομάδα των 3 σε πέντε τετράγωνα;</string>
+    <string name="tutorial_logic_caption_2">Αριστερά ή δεξιά, το μεσαίο τετράγωνο καλύπτεται πάντα. Πρέπει να γεμιστεί.</string>
+
+    <string name="tutorial_hearts_title">Προσέξτε τις καρδιές σας</string>
+    <string name="tutorial_hearts_body">Ένα λάθος τετράγωνο κοστίζει μια καρδιά και το παιχνίδι το διορθώνει για εσάς. Αν τελειώσουν, μπορείτε να τις αναπληρώσετε και να κρατήσετε τη δουλειά σας.</string>
+    <string name="tutorial_hearts_cd">Ένα δάχτυλο γεμίζει ένα τετράγωνο που πρέπει να είναι άδειο. Αναβοσβήνει κόκκινο, μία από τις τρεις καρδιές σβήνει και το τετράγωνο γίνεται Χ.</string>
+    <string name="tutorial_hearts_caption_1">Τι γίνεται αν πατήσετε ένα τετράγωνο που στην πραγματικότητα είναι άδειο;</string>
+    <string name="tutorial_hearts_caption_2">Όπα! Χάνεται μια καρδιά και το παιχνίδι διορθώνει το τετράγωνο για εσάς.</string>
+    <string name="tutorial_hearts_caption_3">Τα σωστά τετράγωνα δεν κοστίζουν τίποτα. Σκεφτείτε πρώτα, πατήστε μετά.</string>
+
+    <string name="tutorial_hint_title">Κολλήσατε; Ζητήστε υπόδειξη</string>
+    <string name="tutorial_hint_body">Μια υπόδειξη δείχνει ένα τετράγωνο για το οποίο μπορείτε να είστε σίγουροι και εξηγεί το γιατί. Κάθε τομέας έρχεται με μερικές και μπορείτε να κερδίσετε κι άλλες.</string>
+    <string name="tutorial_hint_tip">Ολοκληρώστε κάθε τετράγωνο και αυτό το τμήμα του έργου αποκαθίσταται.</string>
+    <string name="tutorial_hint_cd">Η λάμπα της Υπόδειξης ανάβει και ένας χρυσός δακτύλιος κυκλώνει ένα τετράγωνο, το οποίο γεμίζει. Ακολουθούν δύο ακόμη τετράγωνα, ο πίνακας ολοκληρώνεται και μια χρυσή λάμψη τον διατρέχει.</string>
+    <string name="tutorial_hint_caption_1">Κολλήσατε; Πατήστε Υπόδειξη.</string>
+    <string name="tutorial_hint_caption_2">Κυκλώνει ένα τετράγωνο για το οποίο μπορείτε να είστε σίγουροι. Γεμίστε το.</string>
+    <string name="tutorial_hint_caption_3">Κάθε τετράγωνο στη θέση του. Το τμήμα αποκαταστάθηκε!</string>
+
+    <string name="settings_about">Σχετικά</string>
+    <string name="settings_about_relic">Σχετικά με το Relic</string>
+    <string name="settings_about_relic_body">Η ιδέα, οι κανόνες και η αισθητική</string>
+    <string name="settings_about_body">Το Relic παρουσιάζει σύγχρονες εικονογραφήσεις σε αρχαίο ύφος. Είναι εμπνευσμένες από ιστορικά έργα και δεν αποτελούν πιστά αντίγραφα.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Σχετικά</string>
+    <string name="about_tagline">Ένας όμορφος αρχαίος κόσμος κρυμμένος κάτω από ένα παζλ.</string>
+    <string name="about_version">Έκδοση %1$s · Δομή %2$d</string>
+    <string name="about_privacy_policy">Πολιτική απορρήτου</string>
+    <string name="about_privacy_policy_body">Τι κρατάμε και τι όχι</string>
+    <string name="about_terms_of_service">Όροι χρήσης</string>
+    <string name="about_terms_of_service_body">Οι κανόνες χρήσης του Relic</string>
+    <string name="about_section_museum">Από το μουσείο</string>
+    <string name="about_museum_empty">Ολοκληρώστε μια αποστολή και ένα αληθινό ιστορικό στοιχείο γι\' αυτήν θα καρφιτσωθεί εδώ.</string>
+
+    <string name="about_hero_cd">Ένα μικρό παζλ που γεμίζει τετράγωνο-τετράγωνο για να αποκαλύψει έναν αμφορέα.</string>
+    <string name="about_hero_replay">Σκάψτε το ξανά</string>
+    <string name="about_hero_blurb">Κάθε εικόνα στο Relic ξεκινά ως μια χούφτα αριθμοί. Γεμίστε τα σωστά τετράγωνα και ο αρχαίος κόσμος επιστρέφει, ένα τμήμα τη φορά.</string>
+
+    <string name="about_section_collection">Η συλλογή</string>
+    <string name="about_stat_expeditions">Αποστολές</string>
+    <string name="about_stat_plots">Τομείς</string>
+    <string name="about_stat_cultures">Πολιτισμοί</string>
+    <string name="about_dig_progress">Αποκαταστάθηκαν %1$d από %2$d τομείς</string>
+    <string name="about_dig_recovered_none">Το πρώτο σας έργο τέχνης περιμένει να αποκαλυφθεί.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d έργο τέχνης επέστρεψε στο μουσείο</item>
+        <item quantity="other">%1$d έργα τέχνης επέστρεψαν στο μουσείο</item>
+    </plurals>
+
+    <string name="about_section_how">Πώς λειτουργεί μια ανασκαφή</string>
+    <string name="about_how_numbers_title">Διαβάστε τους αριθμούς</string>
+    <string name="about_how_numbers_body">Κάθε ένδειξη απαριθμεί τις ομάδες γεμισμένων τετραγώνων στη γραμμή ή τη στήλη της, με τη σειρά και με ένα κενό ανάμεσα στις ομάδες.</string>
+    <string name="about_how_mark_title">Γέμισμα και χιαστί</string>
+    <string name="about_how_mark_body">Γεμίστε ό,τι ανήκει στην εικόνα και βάλτε Χ σε ό,τι δεν ανήκει. Ολοκληρώστε ένα τμήμα και αυτό το κομμάτι του έργου αποκαθίσταται.</string>
+    <string name="about_how_hearts_title">Καρδιές, όχι χρονόμετρα</string>
+    <string name="about_how_hearts_body">Κάθε ανασκαφή σας δίνει %1$d καρδιές. Ένα λάθος σημάδι κοστίζει μία και διορθώνεται για εσάς. Ξεμείνατε από καρδιές; Αναπληρώστε τες με μια σύντομη διαφήμιση.</string>
+    <string name="about_how_daily_title">Ημερήσια Ανασκαφή</string>
+    <string name="about_how_daily_body">Μία επιμελημένη ανασκαφή κάθε μέρα, καθεμία με τη δική της ανατροπή. Κρατήστε ένα σερί για ένα μπόνους %1$d νομισμάτων κάθε %2$d ημέρες.</string>
+    <string name="about_how_coins_title">Νομίσματα</string>
+    <string name="about_how_coins_body">Κερδίστε %1$d νομίσματα για κάθε αποκατεστημένο τομέα και %2$d επιπλέον όταν ολοκληρώνετε μια αποστολή. Ξοδέψτε τα για να ανοίξετε μια αποστολή πριν από τη σειρά της.</string>
+
+    <string name="about_section_notes">Σημειώσεις πεδίου</string>
+    <string name="about_note_big_title">Ξεκινήστε από τους μεγάλους αριθμούς</string>
+    <string name="about_note_big_body">Μια ένδειξη που σχεδόν γεμίζει τη γραμμή της αφήνει ελάχιστο περιθώριο μετακίνησης, οπότε κάποια τετράγωνα είναι βέβαια από την πρώτη ματιά.</string>
+    <string name="about_note_cross_title">Βάζετε Χ καθώς προχωράτε</string>
+    <string name="about_note_cross_body">Η επισήμανση των τετραγώνων που ξέρετε ότι είναι άδεια κάνει κάθε γραμμή που τα τέμνει πιο εύκολη.</string>
+    <string name="about_note_finish_title">Κλείστε μια γραμμή όταν τελειώσει</string>
+    <string name="about_note_finish_body">Μόλις μια γραμμή δείχνει κάθε ομάδα που ζητά η ένδειξή της, βάλτε Χ στα υπόλοιπα τετράγωνά της.</string>
+    <string name="about_note_hint_title">Κολλήσατε; Ζητήστε υπόδειξη</string>
+    <string name="about_note_hint_body">Μια υπόδειξη εξηγεί ένα βήμα της λογικής, ώστε να μαθαίνετε το κόλπο και όχι απλώς την απάντηση.</string>
+
+    <string name="about_section_daily">Ανατροπές Ημερήσιας Ανασκαφής</string>
+    <string name="about_daily_intro">Κάθε μέρα φέρνει μία προσεκτικά επιλεγμένη ανασκαφή με τη δική της ανατροπή.</string>
+    <string name="about_daily_restoration">Μια παλιά αποτύπωση έχει σχεδιαστεί με μολύβι. Κάποια σημάδια είναι σωστά και κάποια λάθος, γι\' αυτό ελέγξτε καθένα με τους αριθμούς.</string>
+    <string name="about_daily_sealed">Συμπαγές ίζημα καλύπτει μέρος του χώρου. Λύστε την πλαισιωμένη γραμμή και το επόμενο κάλυμμα σηκώνεται.</string>
+    <string name="about_daily_lost">Κάποιες ενδείξεις έχουν φθαρεί και δείχνουν ερωτηματικό. Οι γραμμές που τις τέμνουν εξακολουθούν να καθορίζουν κάθε τετράγωνο.</string>
+    <string name="about_daily_mirror">Ένα συμμετρικό κειμήλιο: σημειώστε ένα τετράγωνο και το δίδυμό του απέναντι από την πτύχωση σημειώνεται επίσης.</string>
+    <string name="about_daily_corrupted">Μία ένδειξη είναι ψευδής. Βρείτε ποια είναι, χρησιμοποιώντας μόνο τις ενδείξεις που είναι ειλικρινείς.</string>
+
+    <string name="about_section_worlds">Κόσμοι για ανασκαφή</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d αποστολή \u00B7 αποκαταστάθηκαν %2$d από %3$d τομείς</item>
+        <item quantity="other">%1$d αποστολές \u00B7 αποκαταστάθηκαν %2$d από %3$d τομείς</item>
+    </plurals>
+    <string name="about_section_good">Καλό είναι να γνωρίζετε</string>
+    <string name="about_good_free_title">Δωρεάν παιχνίδι</string>
+    <string name="about_good_free_body">Το Relic υποστηρίζεται από διαφημίσεις: ένα μπάνερ και πού και πού ένα σύντομο βίντεο ανάμεσα στα επίπεδα.</string>
+    <string name="about_good_adfree_title">Χωρίς διαφημίσεις, με τον τρόπο σας</string>
+    <string name="about_good_adfree_body">Αγοράστε το μία φορά και κρατήστε το για πάντα, ή δείτε διαφημίσεις για να αποθηκεύετε %1$d λεπτά ηρεμίας κάθε φορά. Το παιχνίδι χωρίς διαφημίσεις αναπληρώνει επίσης καρδιές σε %2$d δευτ. και υποδείξεις σε %3$d δευτ., και δίνει %4$d δωρεάν νομίσματα την ημέρα. Ποτέ δεν κλειδώνει και δεν πουλάει παζλ.</string>
+    <string name="about_good_comfort_title">Παίξτε όπως σας βολεύει</string>
+    <string name="about_good_comfort_body">Φωτεινό, σκοτεινό ή ακολουθώντας το τηλέφωνό σας. Η λειτουργία συμπαγούς γεμίσματος κρατά τα λυμένα τετράγωνα επίπεδα όσο δουλεύετε. Ο ήχος, η απτική ανάδραση και οι υπενθυμίσεις είναι όλα προαιρετικά.</string>
+    <string name="about_good_saved_title">Αποθηκευμένο σε αυτή τη συσκευή</string>
+    <string name="about_good_saved_body">Αφήστε μια ανασκαφή στη μέση και επιστρέψτε σε αυτήν. Η πρόοδος, τα νομίσματα και οι ρυθμίσεις σας διατηρούνται.</string>
+    <string name="about_good_pace_title">Χωρίς ρολόγια να σας κυνηγούν</string>
+    <string name="about_good_pace_body">Πάρτε όσο χρόνο θέλετε. Δεν υπάρχει χρονόμετρο σε κανένα παζλ.</string>
+
+    <string name="about_credit">Δημιουργήθηκε από την Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Νέα ενημέρωση</string>
+    <string name="update_ribbon_ready">Έτοιμη για εγκατάσταση</string>
+    <string name="update_available_title">Νέα ευρήματα σας περιμένουν</string>
+    <string name="update_available_body">Συνεχίστε το σκάψιμο όσο κατεβαίνει η ενημέρωση.</string>
+    <string name="update_downloading_title">Πακετάρισμα του κιβωτίου\u2026</string>
+    <string name="update_downloading_body">Λήψη %1$d%%. Συνεχίστε το σκάψιμο στο μεταξύ.</string>
+    <string name="update_downloading_body_unknown">Γίνεται λήψη. Συνεχίστε το σκάψιμο στο μεταξύ.</string>
+    <string name="update_ready_title">Η ενημέρωσή σας έφτασε</string>
+    <string name="update_ready_body">Επανεκκινήστε το Relic για να την ανοίξετε. Η πρόοδός σας είναι αποθηκευμένη.</string>
+    <string name="update_action_update">Ενημέρωση</string>
+    <string name="update_action_downloading">Λήψη\u2026</string>
+    <string name="update_action_later">Αργότερα</string>
+    <string name="update_action_restart">Επανεκκίνηση</string>
+    <string name="update_action_play_later">Παιχνίδι αργότερα</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">Αποκαταστάθηκαν %1$d από %2$d τομείς</string>
+    <string name="cd_dig_bonus">Η ολοκλήρωση αυτής της ανασκαφής δίνει μπόνους %1$d νομισμάτων</string>
+    <string name="cd_dig_bonus_earned">Η ανασκαφή ολοκληρώθηκε. Κερδίσατε μπόνους %1$d νομισμάτων.</string>
+    <string name="cd_back">Πίσω</string>
+    <string name="cd_settings">Ρυθμίσεις</string>
+    <string name="cd_cell">Γραμμή %1$d, στήλη %2$d. Ένδειξη γραμμής %3$s, ένδειξη στήλης %4$s</string>
+    <string name="cd_cell_filled">Γεμισμένο</string>
+    <string name="cd_cell_crossed">Με Χ</string>
+    <string name="cd_cell_unknown">Χωρίς επιλογή</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Τα σημερινά αρχεία ανασκαφής δεν μπόρεσαν να ανοίξουν.</string>
+    <string name="daily_retry">Δοκιμάστε ξανά</string>
+    <string name="daily_kind_restoration">Ημέρα Αποκατάστασης</string>
+    <string name="daily_kind_sealed">Σφραγισμένη Ανακάλυψη</string>
+    <string name="daily_kind_lost">Χαμένα Αρχεία</string>
+    <string name="daily_kind_mirror">Κατοπτρικό Κειμήλιο</string>
+    <string name="daily_kind_corrupted">Αλλοιωμένη Πινακίδα</string>
+    <string name="daily_composition">Σύνθεση: %1$s</string>
+    <string name="daily_earlier_dig">Συνέχιση: %1$s</string>
+    <string name="daily_today_ready">Η σημερινή ανασκαφή είναι έτοιμη</string>
+    <string name="daily_status_sealed">Λύστε τη σημειωμένη %1$s για να χαλαρώσει το επόμενο κάλυμμα.</string>
+    <string name="daily_status_sealed_open">Κάθε κάλυμμα έχει σηκωθεί.</string>
+    <string name="daily_status_twin">Η ένδειξη για τη %1$s γράφει \u201C%2$s\u201D ή \u201C%3$s\u201D. Μόνο μία είναι αληθινή. Αφήστε τον πίνακα να αποφασίσει και μετά πατήστε την για να επιλέξετε.</string>
+    <string name="daily_status_seal">Η σφραγίδα λέει %1$d τετράγωνα. Προσθέστε τις γραμμές και τις στήλες: η πλευρά που διαφωνεί κρύβει την ψευδή ένδειξη.</string>
+    <string name="daily_status_smudged">Απομένουν %1$d μουτζουρωμένες ενδείξεις και μία είναι ψευδής. Πατήστε αυτήν που πιστεύετε ότι ψεύδεται.</string>
+    <string name="daily_status_corrupted_found">Η ψευδής ένδειξη βρέθηκε και αποκαταστάθηκε.</string>
+    <string name="daily_flag_title">Επισήμανση αυτής της ένδειξης;</string>
+    <string name="daily_flag_confirm">Είναι η ένδειξη για τη %1$s η ψευδής; Μια λάθος επισήμανση κοστίζει μια καρδιά.</string>
+    <string name="daily_flag_keep">Όχι ακόμα</string>
+    <string name="daily_flag_action">Επισήμανση</string>
+    <string name="daily_flag_found">Αυτή η ένδειξη της %1$s ήταν ψευδής. Η αληθινή ένδειξη επέστρεψε.</string>
+    <string name="daily_flag_wrong">Η ένδειξη για τη %1$s είναι γνήσια. Χάθηκε μία καρδιά και το μελάνι της είναι πλέον καθαρό.</string>
+    <string name="daily_reading_title">Ποια ανάγνωση είναι αληθινή;</string>
+    <string name="daily_reading_body">Η ένδειξη για τη %1$s γράφτηκε δύο φορές. Μια λάθος επιλογή κοστίζει μια καρδιά, αλλά η αληθινή ένδειξη επιστρέφει όπως και να \'χει.</string>
+    <string name="daily_reading_keep">Όχι ακόμα</string>
+    <string name="daily_reading_found">Αυτή η ανάγνωση για τη %1$s είναι αληθινή. Η άλλη ήταν πλαστογραφία.</string>
+    <string name="daily_reading_wrong">Αυτή η ανάγνωση για τη %1$s ήταν η πλαστογραφία. Χάθηκε μία καρδιά και η αληθινή ένδειξη επέστρεψε.</string>
+    <string name="daily_clue_twin_spoken">%1$s ή %2$s, μόνο μία είναι αληθινή</string>
+    <string name="daily_action_flag_row">Επισήμανση της ένδειξης για τη γραμμή %1$d ως ψευδούς</string>
+    <string name="daily_action_flag_column">Επισήμανση της ένδειξης για τη στήλη %1$d ως ψευδούς</string>
+    <string name="daily_clue_mirrored">ίδια με την κατοπτρική της στήλη</string>
+    <string name="daily_line_row">γραμμή %1$d</string>
+    <string name="daily_line_column">στήλη %1$d</string>
+    <string name="daily_covered_notice">Συμπαγές ίζημα. Λύστε τη σημειωμένη γραμμή στο ανοιχτό όρυγμα για να το χαλαρώσετε.</string>
+    <string name="daily_intro_title">Η σημερινή ανασκαφή έχει μια ανατροπή</string>
+    <string name="daily_intro_start">Έναρξη ανασκαφής</string>
+    <string name="daily_intro_restoration">Τα τετράγωνα με μολύβι είναι μια παλιά αποτύπωση. Κάποια είναι λάθος, οπότε ελέγξτε καθένα με τους αριθμούς.</string>
+    <string name="daily_intro_sealed">Το ίζημα κρύβει μέρος του πίνακα. Λύστε την πλαισιωμένη γραμμή για να σηκωθεί το επόμενο στρώμα.</string>
+    <string name="daily_intro_lost">Οι φθαρμένες ενδείξεις δείχνουν \u201C?\u201D. Αυτή η γραμμή δεν έχει ένδειξη, γι\' αυτό βασιστείτε στις γραμμές που την τέμνουν.</string>
+    <string name="daily_intro_mirror">Σημειώστε ένα τετράγωνο και το δίδυμό του απέναντι από την πτύχωση σημειώνεται επίσης. Οι δεξιές ενδείξεις παραλείπονται.</string>
+    <string name="daily_intro_corrupted_twin">Μία ένδειξη είναι γραμμένη δύο φορές και μόνο μία ανάγνωση είναι αληθινή. Πατήστε την για να επιλέξετε.</string>
+    <string name="daily_intro_corrupted_seal">Μία ένδειξη είναι ψευδής. Η σφραγίδα δείχνει το αληθινό σύνολο, οπότε προσθέστε τις γραμμές και τις στήλες.</string>
+    <string name="daily_intro_corrupted_smudged">Μία μουτζουρωμένη ένδειξη είναι ψευδής. Είναι αυτή που έρχεται σε αντίθεση με τις στήλες της.</string>
+    <string name="daily_help_title">Πώς παίζεται</string>
+    <string name="daily_help_got_it">Κατάλαβα</string>
+    <string name="daily_help_read_title">Διαβάστε τους αριθμούς</string>
+    <string name="daily_help_read_1">Κάθε αριθμός είναι μια συνεχόμενη ομάδα γεμισμένων τετραγώνων στη γραμμή ή τη στήλη του.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D σημαίνει ένα γεμισμένο τετράγωνο, ένα κενό, και μετά ένα ακόμη.</string>
+    <string name="daily_help_read_3">Ένα \u201C5\u201D σε γραμμή πέντε τετραγώνων γεμίζει κάθε τετράγωνο.</string>
+    <string name="daily_help_mark_title">Σημειώστε τα τετράγωνα</string>
+    <string name="daily_help_fill_body">Πατήστε ή σύρετε πάνω σε τετράγωνα που ανήκουν στην εικόνα.</string>
+    <string name="daily_help_cross_body">Σημειώστε τα τετράγωνα που ξέρετε ότι είναι άδεια.</string>
+    <string name="daily_help_clear">Αγγίξτε ξανά ένα σημειωμένο τετράγωνο για να το καθαρίσετε.</string>
+    <string name="daily_help_care_title">Καρδιές και υποδείξεις</string>
+    <string name="daily_help_hearts_title">3 καρδιές</string>
+    <string name="daily_help_hearts_body">Ένα λάθος σημάδι κοστίζει μια καρδιά και το παιχνίδι διορθώνει το τετράγωνο για εσάς. Ξεμείνατε από καρδιές; Δείτε μια διαφήμιση για αναπλήρωση.</string>
+    <string name="daily_help_hints_title">2 υποδείξεις</string>
+    <string name="daily_help_hints_body">Η Υπόδειξη εξηγεί ένα βήμα της λογικής. Ξεμείνατε από υποδείξεις; Δείτε μια διαφήμιση για άλλη μία.</string>
+    <string name="daily_help_twist_title">Η σημερινή ανατροπή</string>
+    <string name="daily_help_restoration">Τα τετράγωνα με μολύβι (διακεκομμένο περίγραμμα) είναι μια παλιά αποτύπωση. Κάποια είναι σωστά, κάποια λάθος. Ελέγξτε καθένα με τους αριθμούς και μετά κρατήστε, αλλάξτε ή καθαρίστε το.</string>
+    <string name="daily_help_sealed">Συμπαγές ίζημα καλύπτει μέρος του χώρου. Ένα χρυσό διακεκομμένο πλαίσιο δείχνει τη γραμμή που πρέπει να λυθεί στη συνέχεια. Ολοκληρώστε την και το επόμενο κάλυμμα σηκώνεται.</string>
+    <string name="daily_help_lost">Κάποιες ενδείξεις έχουν φθαρεί και δείχνουν \u201C?\u201D. Αυτή η γραμμή δεν έχει ένδειξη, πράγμα που δεν σημαίνει μηδέν. Οι ενδείξεις που την τέμνουν εξακολουθούν να καθορίζουν κάθε τετράγωνο.</string>
+    <string name="daily_help_mirror">Αυτό το κειμήλιο είναι συμμετρικό: το δεξί του μισό καθρεφτίζει το αριστερό. Σημειώστε ένα τετράγωνο και το δίδυμό του απέναντι από τη διακεκομμένη πτύχωση σημειώνεται επίσης. Οι ενδείξεις των δεξιών στηλών παραλείπονται επειδή ταιριάζουν με τις αριστερές.</string>
+    <string name="daily_help_corrupted_twin">Μία ένδειξη είναι γραμμένη δύο φορές και μόνο μία ανάγνωση είναι αληθινή. Λύστε τον υπόλοιπο πίνακα: μόνο μία ανάγνωση μπορεί να ταιριάξει με τις άλλες ενδείξεις. Τα σημάδια σε αυτή τη γραμμή είναι ελεύθερα μέχρι να επιλέξετε. Πατήστε την για να διαλέξετε ανάγνωση.</string>
+    <string name="daily_help_corrupted_seal">Μία ένδειξη είναι ψευδής και μια σφραγίδα στη γωνία σάς λέει τον αληθινό αριθμό τετραγώνων. Προσθέστε τις γραμμές και έπειτα τις στήλες. Η πλευρά που διαφωνεί με τη σφραγίδα κρύβει την ψευδή ένδειξη. Πατήστε μια ένδειξη για να την επισημάνετε.</string>
+    <string name="daily_help_corrupted_smudged">Το μελάνι έχει τρέξει σε μερικές ενδείξεις και μία από αυτές είναι ψευδής. Κάθε άλλη ένδειξη είναι ειλικρινής. Τα σημάδια στις μουτζουρωμένες γραμμές είναι ελεύθερα μέχρι να αποφασίσετε. Πατήστε τη μουτζουρωμένη ένδειξη που πιστεύετε ότι ψεύδεται.</string>
+    <string name="daily_help_mirror_caption">Η διακεκομμένη γραμμή είναι η πτύχωση. Μόνο οι αριστερές στήλες έχουν ενδείξεις· τα βέλη αντιπροσωπεύουν τις αντίστοιχες ενδείξεις στα δεξιά.</string>
+    <string name="daily_help_corrupted_twin_caption">Η πλαισιωμένη γραμμή διαβάζεται 4 ή 3. Μόνο το ένα από τα δύο επιτρέπει στις στήλες της να βγουν σωστά.</string>
+    <string name="daily_help_corrupted_seal_caption">Η σφραγίδα λέει 14 τετράγωνα. Οι γραμμές αθροίζουν 14, αλλά οι στήλες μόνο 13, άρα μια ένδειξη στήλης είναι ψευδής.</string>
+    <string name="daily_help_corrupted_smudged_caption">Η πλαισιωμένη γραμμή είναι μουτζουρωμένη. Δοκιμάστε κάθε μουτζουρωμένη ένδειξη: η ψευδής είναι η μόνη που έρχεται σε αντίθεση με τις στήλες της.</string>
+    <string name="daily_help_cd_mirror">Ένας πίνακας τέσσερα επί πέντε χωρισμένος από μια διακεκομμένη πτύχωση. Οι αριστερές στήλες δείχνουν ενδείξεις· οι δεξιές στήλες δείχνουν αντ\' αυτού βέλη καθρεφτισμού.</string>
+    <string name="daily_help_cd_corrupted">Ο ίδιος πίνακας πέντε επί πέντε με την τέταρτη γραμμή πλαισιωμένη με χρυσό επειδή η ένδειξή της αμφισβητείται.</string>
+    <string name="daily_help_restoration_caption">Εδώ η γραμμή έχει ένδειξη 5, οπότε κάθε τετράγωνό της πρέπει να γεμιστεί. Το Χ με μολύβι είναι λάθος: πατήστε το για να το διορθώσετε.</string>
+    <string name="daily_help_sealed_caption">Οι καφέ γραμμές είναι καλυμμένες. Ολοκληρώστε την πλαισιωμένη γραμμή και το κάλυμμα από κάτω της ανοίγει.</string>
+    <string name="daily_help_lost_caption">Δύο ενδείξεις στηλών λείπουν. Οι ενδείξεις των γραμμών και οι άλλες στήλες αρκούν για να βρείτε τα υπόλοιπα.</string>
+    <string name="daily_help_cd_basics">Ένας πίνακας πέντε επί πέντε με αριθμούς γραμμών και στηλών, πλήρως γεμισμένος.</string>
+    <string name="daily_help_cd_restoration">Ο ίδιος πίνακας με σημάδια μολυβιού. Ένα Χ με μολύβι βρίσκεται σε γραμμή με ένδειξη πέντε, κάτι που είναι λάθος.</string>
+    <string name="daily_help_cd_sealed">Ο ίδιος πίνακας με τις δύο κάτω γραμμές καλυμμένες από ίζημα και την τρίτη γραμμή πλαισιωμένη με χρυσό.</string>
+    <string name="daily_help_cd_lost">Ο ίδιος πίνακας με δύο ενδείξεις στηλών αντικατεστημένες από ερωτηματικά.</string>
+    <string name="daily_lives_out_body">Ένα σημάδι παραβίασε μια ένδειξη που βλέπετε και η τελευταία σας καρδιά εξαντλήθηκε. Αναπληρώστε τις καρδιές και κρατήστε τη δουλειά σας, ή ξεκινήστε αυτή την ανασκαφή ξανά.</string>
+    <string name="daily_hints_left">Απομένουν %1$d</string>
+    <string name="daily_hints_get_more">Αποκτήστε κι άλλες</string>
+    <string name="hints_out_title">Τέλος οι υποδείξεις</string>
+    <string name="hints_out_body">Μια υπόδειξη εξηγεί ένα βήμα της λογικής. Κερδίστε άλλη μία ή συνεχίστε το σκάψιμο μόνοι σας.</string>
+    <string name="hints_out_watch">Δείτε διαφήμιση για μια υπόδειξη</string>
+    <string name="hints_out_free">Αποκτήστε μια υπόδειξη</string>
+    <string name="hints_out_note">Μια σύντομη διαφήμιση και έπειτα μία ακόμη υπόδειξη.</string>
+    <string name="hints_out_dismiss">Συνέχιση σκαψίματος</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Χωρίς διαφημίσεις</string>
+    <string name="adfree_title_time_up">Ο χρόνος χωρίς διαφημίσεις έληξε</string>
+    <string name="adfree_body_time_up">Σας έλειψε η ηρεμία; Κάντε την μόνιμη με μία μικρή αγορά ή δείτε διαφημίσεις για λίγο ακόμη χρόνο.</string>
+    <string name="adfree_ad_ready">Η διαφήμιση είναι έτοιμη \u00B7 δείτε κι άλλες, αποθηκεύστε κι άλλα</string>
+    <string name="adfree_ad_ready_banked">Αποθηκευμένα %1$d λεπτά \u00B7 δείτε κι άλλες για προσθήκη</string>
+    <string name="adfree_ad_ready_progress">Διαφήμιση %1$d από %2$d έτοιμη \u00B7 ολοκληρώστε για +%3$d μπόνους λεπτά</string>
+    <string name="adfree_pack_next">Δείτε τη διαφήμιση %1$d από %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d λεπτά</string>
+    <string name="adfree_pack_description">Δείτε %1$s για %2$d λεπτά χωρίς διαφημίσεις</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d διαφήμιση</item>
+        <item quantity="other">%1$d διαφημίσεις</item>
+    </plurals>
+    <string name="adfree_done">Τέλος</string>
+    <string name="adfree_pass_full">Φτάσατε το όριο των 3 ωρών. Απολαύστε την ηρεμία!</string>
+    <string name="refill_skip_wait">Παράλειψη αναμονής \u00B7 %1$d νομίσματα</string>
+    <string name="refill_coins_short">Χρειάζονται %1$d νομίσματα (έχετε %2$d)</string>
+    <string name="adfree_forever_title">Χωρίς διαφημίσεις, για πάντα</string>
+    <string name="adfree_forever_tag">Μία αγορά</string>
+    <string name="adfree_pass_title">Χωρίς διαφημίσεις, για λίγο</string>
+    <string name="adfree_pass_tag">Δωρεάν με διαφημίσεις</string>
+    <string name="adfree_pass_body">Δείτε διαφημίσεις, αποθηκεύστε χρόνο ηρεμίας. Κανένα μπάνερ ή βίντεο ανάμεσα στα επίπεδα μέχρι να τελειώσει.</string>
+    <string name="adfree_or">Ή</string>
+    <string name="adfree_perk_no_ads">Κανένα μπάνερ και κανένα βίντεο ανάμεσα στα επίπεδα.</string>
+    <string name="adfree_perk_quick_refills">Γρήγορες αναπληρώσεις: καρδιές σε %1$d δευτ. και υποδείξεις σε %2$d δευτ. αντί για διαφήμιση. Λειτουργεί και εκτός σύνδεσης.</string>
+    <string name="adfree_perk_stipend">%1$d δωρεάν νομίσματα κάθε μέρα.</string>
+    <string name="adfree_buy">Χωρίς διαφημίσεις \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Χωρίς διαφημίσεις</string>
+    <string name="adfree_buying">Άνοιγμα καταστήματος\u2026</string>
+    <string name="adfree_keep_ads">Κρατήστε τις διαφημίσεις</string>
+    <string name="adfree_unavailable">Το κατάστημα δεν είναι διαθέσιμο αυτή τη στιγμή. Παρακαλούμε δοκιμάστε ξανά αργότερα.</string>
+    <string name="adfree_link">Κουραστήκατε από τις διαφημίσεις; Παίξτε χωρίς διαφημίσεις</string>
+    <string name="refill_wait_running">Προετοιμασία αναπλήρωσης\u2026 %1$d δευτ.</string>
+    <string name="refill_wait_done">Έτοιμο</string>
+    <string name="coins_stipend_title">Ημερήσια νομίσματα υποστηρικτή</string>
+    <string name="coins_stipend_body">Ευχαριστούμε που επιλέξατε παιχνίδι χωρίς διαφημίσεις. Διεκδικήστε %1$d νομίσματα κάθε μέρα.</string>
+    <string name="coins_stipend_claim">Διεκδίκηση %1$d νομισμάτων</string>
+    <string name="coins_stipend_claimed">Διεκδικήθηκαν. Περισσότερα αύριο.</string>
+
+    <string name="daily_restart">Επανεκκίνηση ανασκαφής</string>
+    <string name="daily_restart_title">Επανεκκίνηση αυτής της ανασκαφής;</string>
+    <string name="daily_restart_confirm">Κάθε σημάδι που κάνατε σε αυτή την ανασκαφή καθαρίζεται και οι καρδιές σας αποκαθίστανται.</string>
+    <string name="daily_restart_keep">Συνέχιση σκαψίματος</string>
+    <string name="daily_save_failed">Η τελευταία σας κίνηση δεν μπόρεσε να αποθηκευτεί ακόμη.</string>
+    <string name="daily_save_retry">Επανάληψη αποθήκευσης</string>
+    <string name="daily_unreadable">Η αποθηκευμένη πρόοδος αυτής της ανασκαφής δεν μπόρεσε να διαβαστεί. Η υπόλοιπη πρόοδός σας είναι ασφαλής.</string>
+    <string name="daily_unreadable_reset">Ξεκινήστε ξανά αυτή την ανασκαφή</string>
+    <string name="daily_recording">Καταγραφή της ανακάλυψης\u2026</string>
+    <string name="daily_recorded">Προστέθηκε στο ημερολόγιό σας</string>
+    <string name="daily_hints_used">Υποδείξεις που χρησιμοποιήθηκαν: %1$d</string>
+    <string name="daily_calendar">Ημερολόγιο ανασκαφών</string>
+    <string name="daily_calendar_button">Ημερολόγιο</string>
+    <string name="daily_calendar_empty">Ολοκληρώστε μια ανασκαφή και η μέρα της θα φωτιστεί εδώ.</string>
+    <string name="daily_calendar_pick">Πατήστε μια χρυσή ημέρα για να δείτε εκείνη την ανασκαφή.</string>
+    <string name="daily_calendar_previous">Προηγούμενος μήνας</string>
+    <string name="daily_calendar_next">Επόμενος μήνας</string>
+    <string name="daily_calendar_day_done">%1$s, η ανασκαφή ολοκληρώθηκε</string>
+    <string name="daily_calendar_day_started">%1$s, η ανασκαφή ξεκίνησε αλλά δεν ολοκληρώθηκε</string>
+    <string name="daily_calendar_legend_done">Ολοκληρώθηκε</string>
+    <string name="daily_calendar_legend_started">Ξεκίνησε</string>
+    <string name="daily_calendar_legend_today">Σήμερα</string>
+    <string name="daily_streak_current">Τρέχον σερί</string>
+    <string name="daily_streak_best">Καλύτερο σερί</string>
+    <string name="daily_streak_total">Ανασκαφές που έγιναν</string>
+    <string name="daily_dig_done">Ολοκληρώθηκε</string>
+    <string name="daily_celebration_kicker">Ανακάλυψη</string>
+    <string name="daily_hint_nothing">Δεν υπάρχει διαθέσιμο βήμα μίας γραμμής από τα τρέχοντα σημάδια σας. Αν έχετε κολλήσει, ίσως κάποιο πρόσφατο σημάδι να είναι λανθασμένο.</string>
+    <string name="daily_clue_missing">λείπει</string>
+    <string name="daily_cell_pencilled">%1$s, σχεδιασμένο με μολύβι από την παλιά αποτύπωση</string>
+    <string name="daily_cell_covered">Καλυμμένο από ίζημα</string>
+    <string name="daily_action_fill">Γέμισμα</string>
+    <string name="daily_action_cross">Σημείωση με Χ</string>
+    <string name="daily_action_clear">Καθαρισμός</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">Δεν μπορέσαμε να διαβάσουμε την ανασκαφή σας</string>
+    <string name="save_recovery_restored_body">Το αρχείο αποθήκευσής σας υπέστη φθορά, οπότε επαναφέραμε το πιο πρόσφατο αντίγραφο που είχαμε κρατήσει. Ίσως χρειαστεί να ξανακάνετε τα τελευταία λεπτά σκαψίματος. Συγγνώμη γι\' αυτό.</string>
+    <string name="save_recovery_reset_body">Το αρχείο αποθήκευσής σας υπέστη φθορά και δεν μπορέσαμε να το επισκευάσουμε, οπότε αυτή η ανασκαφή ξεκινά από την αρχή. Κάθε αγορά που έχετε κάνει παραμένει δική σας και θα αποκατασταθεί. Συγγνώμη γι\' αυτό.</string>
+    <string name="save_recovery_acknowledge">Συνέχεια</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">Δείτε μια διαφήμιση για +%1$d νομίσματα</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d μπόνους νομίσματα. Ευχαριστούμε!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">Επιλογές απορρήτου</string>
+    <string name="settings_privacy_choices_body">Αλλάξτε όσα συμφωνήσατε σχετικά με τις διαφημίσεις και τα δεδομένα</string>
+</resources>

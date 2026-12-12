@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">Lembretes de escavação</string>
+    <string name="nudge_channel_description">Cutucadas amigáveis de vez em quando para voltar ao sítio de escavação. Nunca mais de uma por dia.</string>
+
+    <!-- Uma sequência que vale manter está prestes a acabar. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">Sua sequência de %2$d dias está suando</string>
+    <string name="nudge_streak_1_body">A Escavação diária de hoje ainda está lacrada e a sequência não para de olhar o relógio. Uma escavada rápida acalma os ânimos.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d dias seguidos. Não deixe cair!</string>
+    <string name="nudge_streak_2_body">A tabuleta de hoje leva só alguns minutos. Sua sequência preferiria muito não virar peça de museu.</string>
+    <string name="nudge_streak_3_title">Plantão: uma tabuleta foi encontrada</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">A Escavação diária de hoje está aberta. Decifre antes da meia-noite e sua sequência de %2$d dias segue firme para escavar mais um dia.</string>
+
+    <!-- A expedição está quase concluída. -->
+    <string name="nudge_almost_1_title">Tão perto que dá para sentir o gosto da poeira</string>
+    <string name="nudge_almost_1_body">%1$s está quase restaurada. As últimas parcelas estão olhando para você como cachorro na porta de casa.</string>
+    <string name="nudge_almost_2_title">A linha de chegada tem tapete de boas-vindas</string>
+    <string name="nudge_almost_2_body">Faltam poucas parcelas em %1$s, e aí você já pode dizer \"eu que restaurei\" nas festas. Todo mundo vai adorar.</string>
+    <string name="nudge_almost_3_title">Não deixe escavada pela metade!</string>
+    <string name="nudge_almost_3_body">%1$s está quase inteira. Arqueólogos odeiam um final em aberto quase tanto quanto você.</string>
+
+    <!-- A expedição está em andamento. -->
+    <string name="nudge_unfinished_1_title">Seu pincel registrou boletim de ocorrência</string>
+    <string name="nudge_unfinished_1_body">%1$s está bem onde você deixou. Mais alguns quadrados e um novo pedaço da imagem aparece.</string>
+    <string name="nudge_unfinished_2_title">Uma obra em suaves parcelas</string>
+    <string name="nudge_unfinished_2_body">Alguns minutos de escavação podem revelar mais de %1$s. Sim, o trocadilho foi intencional.</string>
+    <string name="nudge_unfinished_3_title">A areia está sussurrando o seu nome</string>
+    <string name="nudge_unfinished_3_body">Tudo bem, ela está sussurrando mais é \"mais quadrados\". Cada parcela que você restaura revela um pouco mais de %1$s.</string>
+
+    <!-- Nada restaurado ainda. -->
+    <string name="nudge_fresh_1_title">Sua primeira relíquia está ficando impaciente</string>
+    <string name="nudge_fresh_1_body">Ela ficou enterrada por 2.000 anos, então aguenta esperar mais um pouco. Mas uns quadrados já fariam o dia dela.</string>
+    <string name="nudge_fresh_2_title">Já escavou alguma coisa?</string>
+    <string name="nudge_fresh_2_body">Não precisa de experiência. Pegue um pincel e descubra sua primeira obra de arte escondida.</string>
+    <string name="nudge_fresh_3_title">Psst… tem arte debaixo dessa poeira toda</string>
+    <string name="nudge_fresh_3_body">Preencha alguns quadrados e veja aparecer. Estranhamente satisfatório. Levemente viciante.</string>
+
+    <!-- Alguns dias longe. -->
+    <string name="nudge_dusty_1_title">Seu sítio de escavação está juntando poeira</string>
+    <string name="nudge_dusty_1_body">Poeira é a única coisa que arqueólogos realmente combatem. Alguns minutos de pincel resolvem isso.</string>
+    <string name="nudge_dusty_2_title">A areia nunca dorme</string>
+    <string name="nudge_dusty_2_body">Sua expedição está bem onde você deixou, acumulando uma camada fina de drama. Uma escavada rápida?</string>
+    <string name="nudge_dusty_3_title">Suas ferramentas estão com saudade</string>
+    <string name="nudge_dusty_3_body">Os pincéis estão carentes e os quadrados estão ficando inquietos. Vem dar um oi?</string>
+
+    <!-- Uma semana longe: a última palavra. Depois disso, silêncio. -->
+    <string name="nudge_farewell_1_title">A lona da barraca está sempre aberta</string>
+    <string name="nudge_farewell_1_body">Vamos parar de bater na porta agora. Seu sítio de escavação e seu progresso estarão aqui quando você estiver pronto.</string>
+    <string name="nudge_farewell_2_title">Último recado do sítio de escavação</string>
+    <string name="nudge_farewell_2_body">Chega de avisos, prometido. Seu progresso está seguro e os quadrados vão esperar. Eles são muito, muito pacientes.</string>
+    <string name="nudge_farewell_3_title">Até a próxima expedição</string>
+    <string name="nudge_farewell_3_body">Vamos ficar quietinhos daqui em diante. Suas relíquias não vão a lugar nenhum. Esse é meio que o forte delas.</string>
+
+    <!-- Configurações. -->
+    <string name="settings_notifications">Notificações</string>
+    <string name="settings_reminders">Lembretes de escavação</string>
+    <string name="settings_reminders_body">Uma cutucada amigável de vez em quando. Nunca mais de uma por dia.</string>
+    <string name="settings_reminders_blocked_body">As notificações estão bloqueadas para o Relic. Ative a chave para resolver isso nas configurações do sistema.</string>
+
+</resources>

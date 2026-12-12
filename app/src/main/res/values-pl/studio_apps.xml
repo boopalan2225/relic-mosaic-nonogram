@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">Nasze inne dzieła</string>
+    <string name="studio_apps_open_description">Otwiera %1$s w Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: Stuknij i rozwiąż</string>
+    <string name="studio_arrow_escape_pitch">Stuknij strzałkę, a odleci z planszy. Proste siatki lub płynne łuki — jedna satysfakcjonująca ucieczka za drugą.</string>
+
+</resources>

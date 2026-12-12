@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Cập nhật lần cuối ngày 23 tháng 11 năm 2026</string>
+    <string name="legal_footer">Cảm ơn bạn đã đọc những dòng chữ nhỏ này. Hầu như chẳng ai đọc đâu. Giờ thì đi khai quật thứ gì đó thôi.</string>
+
+    <!-- ===================================================================== -->
+    <!-- CHÍNH SÁCH QUYỀN RIÊNG TƯ                                             -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Bản tóm tắt ngắn gọn</string>
+    <string name="privacy_short_body">Relic là một trò chơi giải đố, không phải máy hút dữ liệu.\n\nTiến trình của bạn nằm ngay trên điện thoại của bạn. Không cần tài khoản, không cần đăng ký, và chúng tôi không bao giờ hỏi tên, email, số điện thoại, danh bạ, ảnh, camera, micro hay vị trí của bạn.\n\nChúng tôi có sử dụng các dịch vụ của Google để hiển thị quảng cáo, ghi nhận sự cố và tìm hiểu xem câu đố nào quá khó. Chi tiết ở bên dưới, và bạn không cần bằng khảo cổ học mới đọc được đâu.</string>
+
+    <string name="privacy_who_title">Chúng tôi là ai</string>
+    <string name="privacy_who_body">Relic được tạo ra bởi Clever Corner (\"chúng tôi\"). Chính sách này chỉ áp dụng cho ứng dụng Relic trên Android và không áp dụng cho bất kỳ thứ gì khác.\n\nKhi chính sách nhắc đến \"bạn\", đó là người đang cầm điện thoại và cầm cây cọ.</string>
+
+    <string name="privacy_device_title">Những gì ở lại trên điện thoại của bạn</string>
+    <string name="privacy_device_body">Relic lưu một tệp lưu trữ trong bộ nhớ riêng của ứng dụng. Tệp này chứa:\n\n\u2022 Những ô đất bạn đã phục dựng và những cuộc thám hiểm nào đã mở khóa\n\u2022 Xu, tim và gợi ý của bạn\n\u2022 Chuỗi và lịch Khai quật hằng ngày của bạn\n\u2022 Trạng thái không quảng cáo và thời gian không quảng cáo còn lại (nếu có)\n\u2022 Các tùy chọn cài đặt của bạn, chẳng hạn như giao diện và lời nhắc\n\u2022 Thời điểm bạn chơi lần cuối, để lời nhắc biết khi nào nên giữ im lặng\n\u2022 Việc bạn đã được hỏi về thông báo hay đánh giá ứng dụng hay chưa\n\nTệp này không được gửi cho chúng tôi. Chúng tôi không bao giờ nhìn thấy nó.\n\nNếu tính năng sao lưu của Android được bật trên thiết bị của bạn, Android có thể sao chép tệp này vào tài khoản Google của bạn để điện thoại mới có thể tiếp tục từ chỗ bạn đang chơi dở. Bản sao đó do Google xử lý theo các điều khoản riêng của Google.</string>
+
+    <string name="privacy_collect_title">Báo cáo sử dụng và sự cố</string>
+    <string name="privacy_collect_body">Chúng tôi sử dụng Google Firebase để hiểu cách mọi người chơi Relic và sửa lỗi khi ứng dụng gặp sự cố.\n\nFirebase Analytics ghi nhận các sự kiện ẩn danh, ví dụ:\n\n\u2022 Những màn hình nào được mở\n\u2022 Các câu đố đã bắt đầu và hoàn thành, thời gian giải, số lỗi mắc phải, cũng như số tim và gợi ý đã dùng\n\u2022 Số xu kiếm được và đã tiêu\n\u2022 Việc quảng cáo có được hiển thị hay đã xem hay không\n\u2022 Các cài đặt bạn đã chọn, chẳng hạn như giao diện hoặc bật hay tắt quảng cáo, và việc bạn có sở hữu gói không quảng cáo hay không\n\nFirebase Crashlytics ghi lại báo cáo sự cố khi ứng dụng bị văng: ứng dụng đang làm gì lúc đó, mẫu thiết bị, phiên bản Android và phiên bản ứng dụng.\n\nCác báo cáo này được gắn với một mã định danh ngẫu nhiên mà Firebase tạo cho ứng dụng trên thiết bị của bạn, không bao giờ gắn với tên hay email của bạn. Chúng tôi dùng chúng để sửa lỗi và giúp các câu đố công bằng hơn.\n\nRelic không có nút tắt phân tích trong ứng dụng. Nếu bạn không muốn tham gia, cách thoát ra là gỡ cài đặt ứng dụng.</string>
+
+    <string name="privacy_ads_title">Quảng cáo</string>
+    <string name="privacy_ads_body">Relic miễn phí nhờ có quảng cáo. Chúng tôi sử dụng Google AdMob cho biểu ngữ trên màn hình bản đồ và câu đố, một video giữa các màn chơi, và các video tùy chọn mà bạn có thể xem để nhận phần thưởng.\n\nĐể phân phối và đo lường quảng cáo, AdMob có thể thu thập mã quảng cáo trên thiết bị của bạn, địa chỉ IP (và vị trí gần đúng suy ra từ đó), thông tin thiết bị và Android, cũng như cách bạn tương tác với quảng cáo. Quảng cáo có thể được cá nhân hóa trừ khi bạn giới hạn điều đó. Chúng tôi không kiểm soát hay nhận dữ liệu đó. Các chính sách của Google mô tả chi tiết về việc này.\n\nKhi bạn ở trạng thái không quảng cáo, Relic không hiển thị quảng cáo nào.\n\nĐể kiểm soát, hãy mở Cài đặt Android, chọn Google, rồi chọn Quảng cáo. Tại đó bạn có thể đặt lại mã quảng cáo hoặc tắt quảng cáo được cá nhân hóa.</string>
+
+    <string name="privacy_google_title">Các dịch vụ Google Play</string>
+    <string name="privacy_google_body">Một số tính năng Google Play được tích hợp sẵn. Google vận hành chúng, và chính sách quyền riêng tư của Google áp dụng cho dữ liệu mà chúng thu thập.\n\n\u2022 Play Games: việc đăng nhập là tùy chọn và chỉ diễn ra nếu bạn chọn. Google sẽ hiển thị màn hình xin phép riêng trước.\n\u2022 Play Billing: giao dịch mua gói không quảng cáo một lần được thực hiện qua Google Play. Thông tin thanh toán của bạn được gửi đến Google. Chúng tôi không bao giờ thấy số thẻ của bạn.\n\u2022 Play In-App Review and Update: Google hiển thị hộp thoại riêng để mời đánh giá hoặc đề xuất phiên bản mới.</string>
+
+    <string name="privacy_reminders_title">Lời nhắc</string>
+    <string name="privacy_reminders_body">Lời nhắc khai quật là thông báo do chính điện thoại của bạn tạo ra. Không có máy chủ hay dịch vụ đẩy nào đứng sau chúng, và không có thông tin nào về bạn được gửi đi bất cứ đâu để tạo thông báo.\n\nRelic đặt một báo thức im lặng trên điện thoại của bạn, và khi đến giờ, ứng dụng xem tệp lưu trữ của bạn rồi quyết định xem có đáng gửi lời nhắc hay không. Tối đa chỉ có một lời nhắc xuất hiện mỗi ngày, và chúng sẽ ngừng hẳn nếu bạn không quay lại.\n\nTrên Android 13 trở lên, Relic chỉ xin quyền một lần. Bạn có thể tắt lời nhắc bất cứ lúc nào bằng công tắc Lời nhắc khai quật trong Cài đặt hoặc trong cài đặt thông báo của Android.</string>
+
+    <string name="privacy_creations_title">Các tác phẩm khác của chúng tôi</string>
+    <string name="privacy_creations_body">Mục Cài đặt có liệt kê các ứng dụng khác của chúng tôi. Để danh sách này luôn mới mà không cần cập nhật ứng dụng, Relic hỏi Firebase Remote Config lấy danh sách khi bạn mở ứng dụng. Đó là một yêu cầu internet thông thường: Google nhận được địa chỉ IP của bạn, mã Firebase ngẫu nhiên nêu trên và thông tin thiết bị cơ bản. Không có thông tin nào về cách bạn chơi được gửi kèm.\n\nCác biểu tượng được tải về từ một địa chỉ web trong danh sách đó, nên máy chủ lưu trữ chúng cũng sẽ thấy địa chỉ IP của bạn, giống như bất kỳ trang web nào khác. Chạm vào một ứng dụng sẽ mở trang của ứng dụng đó trên Google Play. Chúng tôi không thấy bạn làm gì ở đó.</string>
+
+    <string name="privacy_permissions_title">Các quyền mà Relic yêu cầu</string>
+    <string name="privacy_permissions_body">\u2022 Internet và trạng thái mạng: để tải quảng cáo và gửi các báo cáo nêu trên, cũng như phân biệt lỗi mất mạng với yêu cầu thất bại\n\u2022 Thông báo: cho lời nhắc khai quật, chỉ khi bạn cho phép\n\u2022 Chạy khi khởi động: để một lời nhắc đang chờ của bạn vẫn còn sau khi khởi động lại điện thoại\n\u2022 Rung: để tạo cảm giác khẽ chạm dưới ngón tay và nhịp rung khi hoàn thành một hàng hoặc cột\n\nToàn bộ danh sách chỉ có vậy. Không vị trí, không danh bạ, không bộ nhớ, không camera, không micro.</string>
+
+    <string name="privacy_never_title">Những gì chúng tôi không làm</string>
+    <string name="privacy_never_body">\u2022 Chúng tôi không bán thông tin cá nhân của bạn\n\u2022 Chúng tôi không thu thập tên, email, địa chỉ hay số điện thoại của bạn\n\u2022 Chúng tôi không theo dõi vị trí của bạn\n\u2022 Chúng tôi không đọc danh bạ, ảnh hay tệp tin của bạn\n\u2022 Chúng tôi không vận hành máy chủ riêng để lưu trữ quá trình chơi của bạn\n\nNgoại lệ duy nhất là các dịch vụ của Google được mô tả ở trên, vốn xử lý dữ liệu theo các chính sách riêng của họ.</string>
+
+    <string name="privacy_keep_title">Thời gian lưu giữ dữ liệu</string>
+    <string name="privacy_keep_body">Tệp lưu trữ của bạn ở trên điện thoại cho đến khi bạn xóa dữ liệu ứng dụng hoặc gỡ cài đặt Relic. Khi đó tệp sẽ mất hẳn, và vì chúng tôi chưa từng có bản sao nào nên không thể khôi phục lại.\n\nDữ liệu phân tích, báo cáo sự cố và dữ liệu quảng cáo được Google lưu giữ trong một khoảng thời gian giới hạn theo cài đặt lưu giữ của Google.</string>
+
+    <string name="privacy_rights_title">Lựa chọn và quyền của bạn</string>
+    <string name="privacy_rights_body">Bạn toàn quyền quyết định đối với:\n\n\u2022 Thông báo: tắt Lời nhắc khai quật bất cứ lúc nào\n\u2022 Quảng cáo: đặt lại mã quảng cáo hoặc giới hạn cá nhân hóa trong Cài đặt Android\n\u2022 Play Games: chỉ cần không đăng nhập, hoặc đăng xuất trong ứng dụng Play Games\n\u2022 Bản lưu của bạn: xóa dữ liệu ứng dụng hoặc gỡ cài đặt\n\nTùy theo nơi bạn sinh sống (ví dụ theo GDPR, UK GDPR hoặc CCPA của California), bạn có thể có quyền yêu cầu biết chúng tôi đang giữ dữ liệu gì, yêu cầu chỉnh sửa hoặc xóa dữ liệu đó, phản đối việc sử dụng dữ liệu, hoặc mang dữ liệu đi. Chúng tôi không lưu hồ sơ gắn với tên của bạn nên thường không có gì để tra cứu, nhưng nếu bạn hỏi, chúng tôi sẽ làm mọi điều hợp lý có thể.</string>
+
+    <string name="privacy_children_title">Các nhà khảo cổ nhí</string>
+    <string name="privacy_children_body">Relic được làm cho đối tượng phổ thông. Ứng dụng không được thiết kế cho trẻ em dưới 13 tuổi, hoặc dưới 16 tuổi tại nơi pháp luật quy định độ tuổi đó, và chúng tôi không cố ý thu thập thông tin cá nhân từ các em.\n\nNếu bạn cho rằng một trẻ em đã chia sẻ thông tin cá nhân với chúng tôi, hãy báo cho chúng tôi để chúng tôi xử lý.</string>
+
+    <string name="privacy_security_title">Giữ an toàn cho mọi thứ</string>
+    <string name="privacy_security_body">Tệp lưu trữ của bạn nằm trong bộ nhớ riêng của ứng dụng, nơi Android ngăn cách khỏi các ứng dụng khác. Dữ liệu truyền tới các dịch vụ của Google được Google bảo vệ, bao gồm mã hóa khi truyền tải. Không có hệ thống nào an toàn tuyệt đối, và chúng tôi sẽ không trung thực nếu hứa hẹn khác đi.</string>
+
+    <string name="privacy_world_title">Trên khắp thế giới</string>
+    <string name="privacy_world_body">Google có thể xử lý dữ liệu nêu trên tại các quốc gia khác ngoài quốc gia của bạn, bao gồm Hoa Kỳ, bằng các biện pháp bảo vệ mà Google áp dụng cho những hoạt động chuyển dữ liệu đó.</string>
+
+    <string name="privacy_changes_title">Thay đổi đối với chính sách này</string>
+    <string name="privacy_changes_body">Nếu Relic bắt đầu thu thập thêm dữ liệu mới, chúng tôi sẽ cập nhật trang này và ngày ở đầu trang trước. Nếu thay đổi đó quan trọng, chúng tôi sẽ nêu rõ trong ghi chú cập nhật.</string>
+
+    <string name="privacy_contact_title">Câu hỏi</string>
+    <string name="privacy_contact_body">Cứ hỏi nhé. Thông tin liên hệ của nhà phát triển nằm trên trang của Relic tại Google Play. Chạm vào Đánh giá Relic trong Cài đặt để mở.</string>
+
+    <!-- ===================================================================== -->
+    <!-- ĐIỀU KHOẢN DỊCH VỤ                                                    -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Bản tóm tắt ngắn gọn</string>
+    <string name="terms_short_body">Relic là một trò chơi, và trò chơi thì phải vui.\n\nHãy chơi cho chính mình, cư xử đàng hoàng, đừng phá hoại hay lách qua quảng cáo hoặc giao dịch mua, và hãy nhớ rằng xu chỉ là ảo. Khi cài đặt hoặc chơi Relic, bạn đồng ý với các điều khoản này. Nếu không đồng ý, cũng chẳng sao cả. Chỉ cần gỡ cài đặt là được.</string>
+
+    <string name="terms_what_title">Relic là gì</string>
+    <string name="terms_what_body">Relic là trò chơi giải đố nonogram của Clever Corner (\"chúng tôi\"). Bạn giải các lưới gợi ý bằng số, và mỗi ô đất bạn phục dựng sẽ hé lộ một mảnh của bức khảm ẩn giấu.\n\nCác điều khoản này áp dụng cho ứng dụng Relic trên Android. Bạn vẫn chịu sự ràng buộc của các điều khoản của Google Play, vốn đứng trên điều khoản của chúng tôi.</string>
+
+    <string name="terms_license_title">Giấy phép của bạn</string>
+    <string name="terms_license_body">Chúng tôi cấp cho bạn một giấy phép cá nhân, không độc quyền, không thể chuyển nhượng và có thể thu hồi để cài đặt Relic và chơi trên thiết bị của riêng bạn, phục vụ niềm vui cá nhân chứ không vì mục đích kinh doanh.\n\nỨng dụng được cấp phép sử dụng chứ không phải bán đứt. Bạn có quyền chơi ứng dụng, không có quyền sở hữu nó.\n\nĐể sử dụng Relic, bạn phải đủ tuổi đồng ý với các điều khoản này tại nơi bạn sinh sống, hoặc có cha mẹ hay người giám hộ đồng ý thay cho bạn, đồng thời đáp ứng các quy định về độ tuổi của Google Play.</string>
+
+    <string name="terms_rules_title">Nội quy tại điểm khai quật</string>
+    <string name="terms_rules_body">Xin vui lòng không:\n\n\u2022 Dịch ngược, giải mã hoặc sao chép ứng dụng, trừ trường hợp pháp luật cho phép\n\u2022 Can thiệp trái phép vào tệp lưu trữ, xu, tim, gợi ý hoặc trạng thái không quảng cáo, hay giả mạo giao dịch mua\n\u2022 Lách qua quảng cáo hoặc giao dịch mua bằng bất kỳ mánh khóe nào\n\u2022 Dùng bot hoặc công cụ tự động hóa để cày phần thưởng\n\u2022 Sao chép, bán lại hoặc phát hành lại ứng dụng, các câu đố hay tác phẩm nghệ thuật của ứng dụng\n\u2022 Sử dụng Relic cho bất kỳ mục đích bất hợp pháp nào\n\nĐây là trò chơi một người chơi, nên gian lận câu đố của chính mình chủ yếu là tự lừa dối bản thân. Gian lận các hệ thống xung quanh mới là giới hạn mà chúng tôi đặt ra.</string>
+
+    <string name="terms_coins_title">Xu, tim và gợi ý</string>
+    <string name="terms_coins_body">Xu, tim và gợi ý là các vật phẩm ảo trong trò chơi. Bạn kiếm được chúng bằng cách chơi và chi tiêu chúng bên trong Relic.\n\nChúng không có giá trị tiền mặt, không phải tài sản của bạn, và không thể bán, trao đổi, chuyển nhượng hoặc hoàn tiền. Chúng tôi có thể điều chỉnh giá, phần thưởng và giới hạn trong các bản cập nhật để giữ cho trò chơi cân bằng.</string>
+
+    <string name="terms_ads_title">Quảng cáo và không quảng cáo</string>
+    <string name="terms_ads_body">Relic miễn phí để chơi và được duy trì bằng quảng cáo. Một số video là tùy chọn và sẽ tặng phần thưởng nếu bạn xem hết.\n\nBạn có hai cách để không gian yên tĩnh hơn:\n\n\u2022 Xem quảng cáo để tích lũy thời gian không quảng cáo, tối đa đến giới hạn hiển thị trong ứng dụng\n\u2022 Mua một lần để chơi không quảng cáo mãi mãi\n\nGiao dịch mua do Google Play xử lý. Giá được hiển thị bằng đơn vị tiền tệ của bạn trước khi bạn mua, đây không phải gói đăng ký định kỳ và được gắn với tài khoản Google của bạn. Việc hoàn tiền tuân theo chính sách hoàn tiền của Google Play. Trạng thái không quảng cáo thay đổi tần suất bạn thấy quảng cáo và tốc độ hồi phục của các vật phẩm, không bao giờ làm thay đổi bản thân các câu đố.</string>
+
+    <string name="terms_progress_title">Tiến trình của bạn</string>
+    <string name="terms_progress_body">Tiến trình của bạn được lưu trên thiết bị của bạn. Không có tài khoản, nên nếu bạn xóa dữ liệu ứng dụng hoặc gỡ cài đặt khi chưa sao lưu thiết bị, chúng tôi không thể khôi phục tiến trình đó.\n\nChúng tôi sẽ cố gắng hết sức để không bao giờ xóa mất tiến trình trong một bản cập nhật, và sẽ báo trước cho bạn nếu bắt buộc phải làm vậy.</string>
+
+    <string name="terms_art_title">Tác phẩm nghệ thuật và mọi thứ khác</string>
+    <string name="terms_art_body">Mã nguồn, câu đố, văn bản, thiết kế và hình minh họa của Relic thuộc về Clever Corner hoặc những bên cấp phép cho chúng tôi. Việc sử dụng Relic không trao cho bạn bất kỳ quyền nào đối với chúng.\n\nCác bức khảm được lấy cảm hứng từ nghệ thuật của những nền văn hóa cổ đại và lịch sử. Đây là cách diễn giải của riêng chúng tôi, không phải bản sao của bất kỳ hiện vật bảo tàng cụ thể nào, và Relic không liên kết với hay được bảo chứng bởi bất kỳ bảo tàng nào. Chúng tôi hướng tới việc đối xử tôn trọng với mọi nền văn hóa được khắc họa.\n\nGoogle, Google Play và Android là các thương hiệu của Google LLC.</string>
+
+    <string name="terms_third_title">Dịch vụ của bên khác</string>
+    <string name="terms_third_body">Relic hoạt động cùng các dịch vụ của Google như AdMob, Google Play, Play Games và Firebase. Các dịch vụ này có điều khoản và chính sách quyền riêng tư riêng, và chúng tôi không chịu trách nhiệm về cách chúng hoạt động.</string>
+
+    <string name="terms_notify_title">Lời nhắc</string>
+    <string name="terms_notify_body">Lời nhắc khai quật là tùy chọn và luôn nằm trong tầm kiểm soát của bạn. Bạn có thể bật hoặc tắt chúng bất cứ lúc nào trong Relic hoặc trong cài đặt của Android. Chính sách quyền riêng tư của chúng tôi giải thích cách chúng hoạt động.</string>
+
+    <string name="terms_updates_title">Cập nhật và khả năng cung cấp</string>
+    <string name="terms_updates_body">Chúng tôi có thể cập nhật Relic, thêm hoặc gỡ bỏ tính năng, ngừng hỗ trợ các phiên bản cũ hoặc một ngày nào đó ngừng cung cấp trò chơi. Relic phần lớn có thể chơi ngoại tuyến, nhưng quảng cáo, giao dịch mua và các dịch vụ Play cần kết nối mạng.\n\nChúng tôi sẽ cố gắng thông báo hợp lý cho bạn về những thay đổi lớn, nhưng không thể hứa Relic sẽ luôn khả dụng.</string>
+
+    <string name="terms_comfort_title">Chơi thật thoải mái</string>
+    <string name="terms_comfort_body">Hãy nghỉ ngơi, cho mắt thư giãn và duỗi ngón tay cái một chút. Relic không thể thay thế giấc ngủ, nước uống hay một tấm bằng khảo cổ học thật sự. Xin đừng chơi khi bạn cần làm việc đòi hỏi sự tập trung tối đa, như lái xe, sang đường hoặc dùng bay xẻng gần bất kỳ thứ gì quý giá.</string>
+
+    <string name="terms_warranty_title">Không có bảo đảm</string>
+    <string name="terms_warranty_body">Chúng tôi nỗ lực hết sức để Relic hoạt động tốt, nhưng ứng dụng được cung cấp theo nguyên trạng (\"as is\") và tùy theo tình trạng sẵn có (\"as available\"). Chúng tôi không hứa rằng ứng dụng sẽ không có lỗi, luôn chạy không gián đoạn hoặc phù hợp với mọi thiết bị.\n\nKhông có nội dung nào ở đây tước đi các quyền lợi người tiêu dùng mà pháp luật quy định bạn không thể từ bỏ.</string>
+
+    <string name="terms_liability_title">Giới hạn trách nhiệm của chúng tôi</string>
+    <string name="terms_liability_body">Trong phạm vi tối đa pháp luật cho phép, chúng tôi không chịu trách nhiệm đối với các tổn thất gián tiếp hoặc ngẫu nhiên, hay đối với việc mất tiến trình, dữ liệu hoặc vật phẩm ảo. Tổng trách nhiệm của chúng tôi đối với bạn cho bất kỳ vấn đề nào liên quan đến Relic được giới hạn ở số tiền bạn đã trả cho chúng tôi cho ứng dụng trong 12 tháng trước khi phát sinh khiếu nại.\n\nKhông có điều khoản nào ở đây giới hạn trách nhiệm mà pháp luật không cho phép giới hạn, chẳng hạn như trách nhiệm do gian lận, hoặc do tử vong hay thương tích cá nhân gây ra bởi sơ suất.</string>
+
+    <string name="terms_ending_title">Chấm dứt</string>
+    <string name="terms_ending_body">Bạn có thể dừng bất cứ lúc nào bằng cách gỡ cài đặt Relic. Chúng tôi có thể tạm ngừng hoặc chấm dứt quyền truy cập của bạn nếu bạn vi phạm các điều khoản này hoặc pháp luật. Mọi quy định trong các điều khoản này vốn hợp lý cần tiếp tục có hiệu lực sau đó, chẳng hạn như quyền của chúng tôi đối với tác phẩm nghệ thuật và các giới hạn trách nhiệm của chúng tôi, sẽ vẫn giữ nguyên hiệu lực.</string>
+
+    <string name="terms_changes_title">Thay đổi đối với các điều khoản này</string>
+    <string name="terms_changes_body">Chúng tôi có thể cập nhật các điều khoản này, và khi đó ngày ở đầu trang sẽ thay đổi. Nếu bạn tiếp tục chơi sau một bản cập nhật, điều đó đồng nghĩa với việc bạn chấp nhận phiên bản mới. Nếu một thay đổi có ý nghĩa quan trọng, chúng tôi sẽ nêu rõ trong ghi chú cập nhật.</string>
+
+    <string name="terms_law_title">Luật áp dụng</string>
+    <string name="terms_law_body">Các điều khoản này tuân theo luật pháp của quốc gia nơi Clever Corner được thành lập, và các tranh chấp sẽ được giải quyết tại tòa án ở đó. Điều này không làm mất đi bất kỳ sự bảo vệ nào mà bạn được hưởng theo luật bảo vệ người tiêu dùng tại nơi bạn sinh sống.</string>
+
+    <string name="terms_contact_title">Câu hỏi</string>
+    <string name="terms_contact_body">Thông tin liên hệ của nhà phát triển nằm trên trang của Relic tại Google Play. Chạm vào Đánh giá Relic trong Cài đặt để mở.</string>
+
+</resources>
