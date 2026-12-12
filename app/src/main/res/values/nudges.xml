@@ -82,6 +82,6 @@
     <string name="settings_reminders_blocked_body">Notifications are blocked for Relic. Flip the switch to sort that out in system settings.</string>
 
     <!-- Developer Tools. Each tap shows the next line of the whole bank. -->
-    <string name="settings_debug_preview_reminder">Preview a reminder</string>
-    <string name="settings_debug_preview_reminder_body">Shows the next line of the reminder bank, kind by kind. Needs notifications allowed.</string>
+    <string name="settings_debug_preview_reminder" translatable="false">Preview a reminder</string>
+    <string name="settings_debug_preview_reminder_body" translatable="false">Shows the next line of the reminder bank, kind by kind. Needs notifications allowed.</string>
 </resources>
