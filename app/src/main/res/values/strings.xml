@@ -29,7 +29,7 @@
     <string name="unlock_free_path">Finish %1$s and this one opens for nothing.</string>
     <string name="unlock_free_path_unknown">Finish the expedition before this one and it opens for nothing.</string>
     <string name="unlock_price_label">Price</string>
-    <string name="unlock_purse_label">Your purse</string>
+    <string name="unlock_purse_label">Your Collections</string>
     <string name="unlock_confirm">Unlock for %1$d</string>
     <plurals name="unlock_short_by">
         <item quantity="one">%1$d coin short. Restore a few more patches.</item>
