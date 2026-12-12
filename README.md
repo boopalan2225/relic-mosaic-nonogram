@@ -122,3 +122,4 @@ Run unit tests:
   ```
 - **Signing**: Copy `keystore.properties.template` to `keystore.properties` (gitignored) and provide your upload keystore path and credentials, or supply `RELIC_KEYSTORE_FILE`, `RELIC_KEYSTORE_PASSWORD`, `RELIC_KEY_ALIAS`, and `RELIC_KEY_PASSWORD` via environment variables.
 - **Firebase**: Telemetry is automatically gated on `app/google-services.json`. A real `google-services.json` activates Analytics, Crashlytics, and Remote Config; the placeholder config keeps telemetry disabled.
+
