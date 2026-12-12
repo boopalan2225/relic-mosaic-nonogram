@@ -111,13 +111,22 @@ class AdIds(val appId: String, val banner: String, val interstitial: String, val
             rewarded = "ca-app-pub-3940256099942544/5224354917",
         )
         val Production = AdIds(
-            appId = "ca-app-pub-1760636730140464~7775351451",
-            banner = "ca-app-pub-1760636730140464/4124201856",
-            interstitial = "ca-app-pub-1760636730140464/6640479163",
-            rewarded = "ca-app-pub-1760636730140464/5245711832",
+            appId = "ca-app-pub-1760636730140464~8043157760",
+            banner = "ca-app-pub-1760636730140464/9108827426",
+            interstitial = "ca-app-pub-1760636730140464/2463528026",
+            rewarded = "ca-app-pub-1760636730140464/4163622500",
         )
     }
 }
+
+
+/*
+val releaseAdMobAppId = getAdMobProp("admobAppId", "ADMOB_APP_ID", "ca-app-pub-3940256099942544~3347511713")
+val releaseRewardedAdUnitId = getAdMobProp("admobRewardedId", "ADMOB_REWARDED_AD_UNIT_ID", "ca-app-pub-3940256099942544/5224354917")
+val releaseInterstitialAdUnitId = getAdMobProp("admobInterstitialId", "ADMOB_INTERSTITIAL_AD_UNIT_ID", "ca-app-pub-3940256099942544/1033173712")
+val releaseBannerAdUnitId = getAdMobProp("admobBannerId", "ADMOB_BANNER_AD_UNIT_ID", "ca-app-pub-3940256099942544/6300978111")
+
+ */
 
 /** Applies one set of [AdIds] to a build type or to the default config. */
 fun com.android.build.api.dsl.VariantDimension.applyAdIds(ids: AdIds) {
@@ -320,8 +329,10 @@ android {
         // Indonesian is listed as both "id" and "in": Android's legacy code
         // is "in" and the res folder is values-in.
         localeFilters += listOf(
-            "en", "hi", "es", "pt", "pt-rBR", "id", "in", "fr", "de",
-            "ja", "ko", "ru", "tr", "ar", "th", "vi", "zh-rCN",
+            "en", "ar", "bn", "cs", "da", "de", "el", "es", "fa", "fi",
+            "fil", "tl", "fr", "he", "iw", "hi", "hu", "id", "in", "it",
+            "ja", "ko", "ms", "nb", "no", "nl", "pl", "pt", "pt-rBR", "ro",
+            "ru", "sv", "th", "tr", "uk", "ur", "vi", "zh-rCN", "zh-rTW",
         )
     }
 
