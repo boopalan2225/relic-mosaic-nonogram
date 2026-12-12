@@ -196,9 +196,9 @@ private fun ctaPulse(active: Boolean): State<Float> = rememberAmbientPulse(
     // which is what makes it read as breathing rather than as something
     // being inflated and let go.
     easing = EaseInOutSine,
-    // One breath per ambient beat. An invitation that never stops moving is
-    // one the eye learns to ignore -- and one that keeps the GPU busy forever.
-    burstCycles = 1,
+    // Continuous breathing while active (respects system motion settings and
+    // screen transitions via rememberAmbientPulse).
+    burstCycles = 0,
 )
 
 /**

@@ -210,6 +210,6 @@ fun openPlayStoreListing(context: Context, packageName: String = context.package
             Intent.ACTION_VIEW,
             "https://play.google.com/store/apps/details?id=$packageName".toUri(),
         )
-        context.startActivity(webIntent)
+        runCatching { context.startActivity(webIntent) }
     }
 }
