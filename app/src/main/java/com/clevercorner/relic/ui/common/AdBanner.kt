@@ -3,7 +3,10 @@ package com.clevercorner.relic.ui.common
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -67,12 +70,19 @@ fun AdBanner(
 ) {
     val context = LocalContext.current
 
+    var needsRetry by remember(context) { mutableStateOf(false) }
+
     val adView = remember(context) {
         AdView(context).apply {
             setAdSize(AdBannerSize)
             adUnitId = BuildConfig.ADMOB_BANNER_ID
             adListener = object : AdListener() {
+                override fun onAdLoaded() {
+                    needsRetry = false
+                }
+
                 override fun onAdFailedToLoad(error: LoadAdError) {
+                    needsRetry = true
                     AppLog.w(TAG) { "Banner failed to load: code=${error.code} ${error.message}" }
                 }
             }
@@ -87,8 +97,25 @@ fun AdBanner(
                     )
                 )
             }
-            loadAd(AdRequest.Builder().build())
+            if (context.isOnline()) {
+                runCatching { loadAd(AdRequest.Builder().build()) }
+                    .onFailure { needsRetry = true }
+            } else {
+                needsRetry = true
+            }
         }
+    }
+
+    // Retry immediately once connectivity returns if the banner missed its load while offline.
+    DisposableEffect(context, adView) {
+        val stopListening = context.onNetworkAvailable {
+            if (needsRetry) {
+                needsRetry = false
+                runCatching { adView.loadAd(AdRequest.Builder().build()) }
+                    .onFailure { needsRetry = true }
+            }
+        }
+        onDispose(stopListening)
     }
 
     // Stop refreshing while the app is away; resume when it is back.
@@ -96,8 +123,8 @@ fun AdBanner(
     DisposableEffect(lifecycleOwner, adView) {
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
-                Lifecycle.Event.ON_PAUSE -> adView.pause()
-                Lifecycle.Event.ON_RESUME -> adView.resume()
+                Lifecycle.Event.ON_PAUSE -> runCatching { adView.pause() }
+                Lifecycle.Event.ON_RESUME -> runCatching { adView.resume() }
                 else -> Unit
             }
         }
@@ -108,7 +135,7 @@ fun AdBanner(
     AndroidView(
         modifier = modifier.size(AdBannerSize.width.dp, AdBannerSize.height.dp),
         factory = { adView },
-        onRelease = { it.destroy() },
+        onRelease = { runCatching { it.destroy() } },
     )
 }
 

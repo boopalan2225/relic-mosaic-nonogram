@@ -90,40 +90,45 @@ class InterstitialAdController internal constructor(
             return
         }
         state = InterstitialState.LOADING
-        InterstitialAd.load(
-            context,
-            BuildConfig.ADMOB_INTERSTITIAL_ID,
-            AdRequest.Builder().build(),
-            object : InterstitialAdLoadCallback() {
-                override fun onAdLoaded(ad: InterstitialAd) {
-                    // Switched off while it was in flight: let it go.
-                    if (!enabled) {
-                        state = InterstitialState.IDLE
-                        return
-                    }
-                    // What the impression earns, if it is ever shown. The
-                    // only route this figure has into the app's own
-                    // analytics; see Events.adRevenue.
-                    ad.setOnPaidEventListener { value ->
-                        analytics.log(
-                            Events.adRevenue(
-                                format = "interstitial",
-                                valueMicros = value.valueMicros,
-                                currency = value.currencyCode,
-                                precision = value.precisionType,
+        runCatching {
+            InterstitialAd.load(
+                context,
+                BuildConfig.ADMOB_INTERSTITIAL_ID,
+                AdRequest.Builder().build(),
+                object : InterstitialAdLoadCallback() {
+                    override fun onAdLoaded(ad: InterstitialAd) {
+                        // Switched off while it was in flight: let it go.
+                        if (!enabled) {
+                            state = InterstitialState.IDLE
+                            return
+                        }
+                        // What the impression earns, if it is ever shown. The
+                        // only route this figure has into the app's own
+                        // analytics; see Events.adRevenue.
+                        ad.setOnPaidEventListener { value ->
+                            analytics.log(
+                                Events.adRevenue(
+                                    format = "interstitial",
+                                    valueMicros = value.valueMicros,
+                                    currency = value.currencyCode,
+                                    precision = value.precisionType,
+                                )
                             )
-                        )
+                        }
+                        loadedAd = ad
+                        state = InterstitialState.READY
                     }
-                    loadedAd = ad
-                    state = InterstitialState.READY
-                }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    AppLog.w(TAG) { "Interstitial failed to load: code=${error.code} ${error.message}" }
-                    state = InterstitialState.FAILED
-                }
-            },
-        )
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        AppLog.w(TAG) { "Interstitial failed to load: code=${error.code} ${error.message}" }
+                        state = InterstitialState.FAILED
+                    }
+                },
+            )
+        }.onFailure {
+            AppLog.w(TAG, it) { "Interstitial load threw synchronously" }
+            state = InterstitialState.FAILED
+        }
     }
 
     internal fun retryQuietly() {
@@ -179,7 +184,10 @@ class InterstitialAdController internal constructor(
             }
         }
         state = InterstitialState.SHOWING
-        ad.show(activity)
+        runCatching { ad.show(activity) }.onFailure {
+            AppLog.w(TAG, it) { "Interstitial show threw synchronously" }
+            finish()
+        }
     }
 
     private companion object {

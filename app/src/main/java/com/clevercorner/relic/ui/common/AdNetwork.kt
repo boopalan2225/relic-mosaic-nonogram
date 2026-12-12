@@ -11,6 +11,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalContext
+import com.clevercorner.relic.log.AppLog
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.MobileAds
 import com.google.android.gms.ads.AgeRestrictedTreatment
@@ -63,11 +64,11 @@ internal fun adFailureFor(errorCode: Int, online: Boolean): AdFailure = when {
 }
 
 /** Whether the device claims to have a route to the internet right now. */
-internal fun Context.isOnline(): Boolean {
+internal fun Context.isOnline(): Boolean = runCatching {
     val manager = getSystemService(ConnectivityManager::class.java) ?: return true
     val capabilities = manager.getNetworkCapabilities(manager.activeNetwork) ?: return false
-    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-}
+    capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+}.getOrDefault(false)
 
 /**
  * Calls [onAvailable] on the main thread whenever the default network
@@ -79,8 +80,11 @@ internal fun Context.onNetworkAvailable(onAvailable: () -> Unit): () -> Unit {
     val callback = object : ConnectivityManager.NetworkCallback() {
         override fun onAvailable(network: Network) = onAvailable()
     }
-    manager.registerDefaultNetworkCallback(callback, Handler(Looper.getMainLooper()))
-    return { manager.unregisterNetworkCallback(callback) }
+    val registered = runCatching {
+        manager.registerDefaultNetworkCallback(callback, Handler(Looper.getMainLooper()))
+    }.isSuccess
+    if (!registered) return {}
+    return { runCatching { manager.unregisterNetworkCallback(callback) } }
 }
 
 /**
@@ -169,27 +173,32 @@ private object AdsSdk {
         // Declared before the first request, because both of these change
         // which demand is eligible and a late change would apply to the
         // second ad but not the first.
-        MobileAds.setRequestConfiguration(
-            RequestConfiguration.Builder()
-                // Relic is a general-audience puzzle game, not a children's
-                // app, and saying otherwise to Google is a legal statement
-                // rather than a setting.
-                //
-                // Ads SDK 25 replaced the two separate int flags
-                // (setTagForChildDirectedTreatment / setTagForUnderAgeOfConsent)
-                // with this one enum, and in doing so dropped the ability to
-                // say "explicitly not child-directed": the only values are
-                // UNSPECIFIED, CHILD and TEEN. UNSPECIFIED is what the old
-                // TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE now maps to. The
-                // declaration that matters legally is the one on the Play
-                // Data Safety form, not this call.
-                .setAgeRestrictedTreatment(AgeRestrictedTreatment.UNSPECIFIED)
-                // Teen. A mosaic puzzle about museum artefacts should not
-                // be serving gambling or dating creatives next to a player
-                // restoring a Roman floor. Costs some fill; worth it.
-                .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T)
-                .build()
-        )
-        MobileAds.initialize(context)
+        runCatching {
+            MobileAds.setRequestConfiguration(
+                RequestConfiguration.Builder()
+                    // Relic is a general-audience puzzle game, not a children's
+                    // app, and saying otherwise to Google is a legal statement
+                    // rather than a setting.
+                    //
+                    // Ads SDK 25 replaced the two separate int flags
+                    // (setTagForChildDirectedTreatment / setTagForUnderAgeOfConsent)
+                    // with this one enum, and in doing so dropped the ability to
+                    // say "explicitly not child-directed": the only values are
+                    // UNSPECIFIED, CHILD and TEEN. UNSPECIFIED is what the old
+                    // TAG_FOR_CHILD_DIRECTED_TREATMENT_FALSE now maps to. The
+                    // declaration that matters legally is the one on the Play
+                    // Data Safety form, not this call.
+                    .setAgeRestrictedTreatment(AgeRestrictedTreatment.UNSPECIFIED)
+                    // Teen. A mosaic puzzle about museum artefacts should not
+                    // be serving gambling or dating creatives next to a player
+                    // restoring a Roman floor. Costs some fill; worth it.
+                    .setMaxAdContentRating(RequestConfiguration.MAX_AD_CONTENT_RATING_T)
+                    .build()
+            )
+            MobileAds.initialize(context)
+        }.onFailure {
+            started.set(false)
+            AppLog.w("AdsSdk", it) { "MobileAds initialization failed" }
+        }
     }
 }

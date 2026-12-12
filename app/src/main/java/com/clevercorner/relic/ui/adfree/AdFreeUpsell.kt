@@ -25,7 +25,9 @@ import com.clevercorner.relic.domain.model.AdFreePerks
 import com.clevercorner.relic.domain.model.AdPack
 import com.clevercorner.relic.domain.model.ClockReading
 import com.clevercorner.relic.domain.model.PassDeadline
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -158,13 +160,24 @@ class AdFreeUpsell(
         }
         phase = UpsellPhase.PURCHASING
         scope.launch {
-            val result = gateway.buyAdFree(activity)
+            val result = try {
+                gateway.buyAdFree(activity)
+            } catch (cancelled: CancellationException) {
+                withContext(Dispatchers.Main.immediate) { phase = UpsellPhase.IDLE }
+                throw cancelled
+            } catch (_: Throwable) {
+                PurchaseResult.UNAVAILABLE
+            }
             analytics.log(Events.adFreePurchaseResult(from, result.name.lowercase()))
             when (result) {
                 // Closing is left to ownership flipping; see the class doc.
                 PurchaseResult.PURCHASED -> repository.grant()
-                PurchaseResult.CANCELLED -> phase = UpsellPhase.IDLE
-                PurchaseResult.UNAVAILABLE -> phase = UpsellPhase.UNAVAILABLE
+                PurchaseResult.CANCELLED -> withContext(Dispatchers.Main.immediate) {
+                    phase = UpsellPhase.IDLE
+                }
+                PurchaseResult.UNAVAILABLE -> withContext(Dispatchers.Main.immediate) {
+                    phase = UpsellPhase.UNAVAILABLE
+                }
             }
         }
     }

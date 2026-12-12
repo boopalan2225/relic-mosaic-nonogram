@@ -109,49 +109,54 @@ class RewardedAdController(
             return
         }
 
-        RewardedAd.load(
-            context,
-            BuildConfig.ADMOB_REWARDED_ID,
-            AdRequest.Builder().build(),
-            object : RewardedAdLoadCallback() {
-                override fun onAdLoaded(ad: RewardedAd) {
-                    // What the impression earns, if it is ever shown.
-                    // Rewarded is usually the highest-value format in the
-                    // app, so leaving it unreported would skew every
-                    // revenue-per-player number downwards.
-                    ad.setOnPaidEventListener { value ->
-                        analytics.log(
-                            Events.adRevenue(
-                                format = "rewarded",
-                                valueMicros = value.valueMicros,
-                                currency = value.currencyCode,
-                                precision = value.precisionType,
+        runCatching {
+            RewardedAd.load(
+                context,
+                BuildConfig.ADMOB_REWARDED_ID,
+                AdRequest.Builder().build(),
+                object : RewardedAdLoadCallback() {
+                    override fun onAdLoaded(ad: RewardedAd) {
+                        // What the impression earns, if it is ever shown.
+                        // Rewarded is usually the highest-value format in the
+                        // app, so leaving it unreported would skew every
+                        // revenue-per-player number downwards.
+                        ad.setOnPaidEventListener { value ->
+                            analytics.log(
+                                Events.adRevenue(
+                                    format = "rewarded",
+                                    valueMicros = value.valueMicros,
+                                    currency = value.currencyCode,
+                                    precision = value.precisionType,
+                                )
                             )
-                        )
+                        }
+                        loadedAd = ad
+                        failure = null
+                        playerRetrying = false
+                        state = RewardedAdState.READY
                     }
-                    loadedAd = ad
-                    failure = null
-                    playerRetrying = false
-                    state = RewardedAdState.READY
-                }
 
-                override fun onAdFailedToLoad(error: LoadAdError) {
-                    // Never silent: "no ad shows" has several causes (no
-                    // network, an emulator image without Play services, a
-                    // DNS filter, no fill) and the code is the only thing
-                    // that tells them apart. Logged, not shown: the player
-                    // gets [AdFailure], the developer gets the log.
-                    AppLog.w(TAG) { "Rewarded ad failed to load: code=${error.code} ${error.message}" }
-                    val reason = adFailureFor(error.code, context.isOnline())
-                    // `failure` is held until an ad loads, so while it is
-                    // set this is a retry of the same outage, not news.
-                    if (failure == null) {
-                        analytics.log(Events.adLoadFailed(error.code, reason.name.lowercase()))
+                    override fun onAdFailedToLoad(error: LoadAdError) {
+                        // Never silent: "no ad shows" has several causes (no
+                        // network, an emulator image without Play services, a
+                        // DNS filter, no fill) and the code is the only thing
+                        // that tells them apart. Logged, not shown: the player
+                        // gets [AdFailure], the developer gets the log.
+                        AppLog.w(TAG) { "Rewarded ad failed to load: code=${error.code} ${error.message}" }
+                        val reason = adFailureFor(error.code, context.isOnline())
+                        // `failure` is held until an ad loads, so while it is
+                        // set this is a retry of the same outage, not news.
+                        if (failure == null) {
+                            analytics.log(Events.adLoadFailed(error.code, reason.name.lowercase()))
+                        }
+                        fail(reason)
                     }
-                    fail(reason)
-                }
-            },
-        )
+                },
+            )
+        }.onFailure {
+            AppLog.w(TAG, it) { "Rewarded ad load threw synchronously" }
+            fail(if (context.isOnline()) AdFailure.UNREACHABLE else AdFailure.OFFLINE)
+        }
     }
 
     private fun fail(reason: AdFailure) {
@@ -201,9 +206,14 @@ class RewardedAdController(
         state = RewardedAdState.SHOWING
         pacer.fullScreenAdShown()
         analytics.log(Events.adShown(placement))
-        ad.show(activity) {
-            analytics.log(Events.adRewardEarned(placement))
-            onEarned()
+        runCatching {
+            ad.show(activity) {
+                analytics.log(Events.adRewardEarned(placement))
+                onEarned()
+            }
+        }.onFailure {
+            AppLog.w(TAG, it) { "Rewarded ad show threw synchronously" }
+            fail(AdFailure.UNREACHABLE)
         }
     }
 
