@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">תזכורות חפירה</string>
+    <string name="nudge_channel_description">תזכורות ידידותיות מדי פעם לחזור לאתר החפירה. לעולם לא יותר מאחת ביום.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">הרצף של %2$d הימים שלך מזיע</string>
+    <string name="nudge_streak_1_body">החפירה היומית של היום עדיין חתומה והרצף לא מפסיק להציץ בשעון. חפירה קצרה אחת מרגיעה אותו.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d ימים ברצף. לא לפשל עכשיו!</string>
+    <string name="nudge_streak_2_body">הלוח של היום לוקח כמה דקות. הרצף שלך ממש מעדיף לא להפוך למוצג במוזיאון.</string>
+    <string name="nudge_streak_3_title">מבזק חדשות: נמצא לוח עתיק</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">החפירה היומית של היום פתוחה. פצחו אותה לפני חצות והרצף של %2$d הימים יחיה לחפור יום נוסף.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">כל כך קרוב שאפשר לטעום את האבק</string>
+    <string name="nudge_almost_1_body">%1$s כמעט שוחזר. החלקות האחרונות בוהות בכם כמו כלב ליד דלת הכניסה.</string>
+    <string name="nudge_almost_2_title">קו הסיום פרש שטיח כניסה</string>
+    <string name="nudge_almost_2_body">עוד כמה חלקות ב-%1$s, ואז תוכלו להגיד \"אני שחזרתי את זה\" במסיבות. כולם יתלהבו.</string>
+    <string name="nudge_almost_3_title">אל תשאירו את זה חפור למחצה!</string>
+    <string name="nudge_almost_3_body">%1$s כמעט שלם. ארכיאולוגים שונאים מתח באוויר כמעט כמוכם.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">המברשת שלכם הגישה תלונה על היעדרות</string>
+    <string name="nudge_unfinished_1_body">%1$s מחכה בדיוק איפה שעזבתם. כמה משבצות ופיסה חדשה מהתמונה מופיעה.</string>
+    <string name="nudge_unfinished_2_title">טוויסט בעלילה: יש עוד חלקה</string>
+    <string name="nudge_unfinished_2_body">כמה דקות של חפירה יכולות לחשוף עוד מ-%1$s. משחק המילים מכוון לגמרי.</string>
+    <string name="nudge_unfinished_3_title">החול לוחש את שמכם</string>
+    <string name="nudge_unfinished_3_body">טוב, הוא בעיקר לוחש \"עוד משבצות\". כל חלקה שאתם משחזרים חושפת עוד קצת מ-%1$s.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">הממצא הראשון שלכם מאבד סבלנות</string>
+    <string name="nudge_fresh_1_body">הוא קבור כבר 2,000 שנה, אז הוא יכול לחכות עוד קצת. אבל כמה משבצות יעשו לו את היום.</string>
+    <string name="nudge_fresh_2_title">חפרתם פעם משהו?</string>
+    <string name="nudge_fresh_2_body">לא צריך ניסיון. קחו מברשת וחשפו את יצירת האמנות הנסתרת הראשונה שלכם.</string>
+    <string name="nudge_fresh_3_title">פססט\u2026 יש אמנות מתחת לכל האבק הזה</string>
+    <string name="nudge_fresh_3_body">מלאו כמה משבצות וצפו בה מופיעה. מספק באופן מוזר. ממכר קלות.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">אתר החפירה שלכם צובר אבק</string>
+    <string name="nudge_dusty_1_body">אבק הוא הדבר היחיד שארכיאולוגים באמת נלחמים בו. כמה דקות של הברשה מסדרות את זה.</string>
+    <string name="nudge_dusty_2_title">החול אף פעם לא ישן</string>
+    <string name="nudge_dusty_2_body">המשלחת שלכם נמצאת בדיוק איפה שעזבתם אותה, וצוברת שכבה עדינה של דרמה. חפירה זריזה?</string>
+    <string name="nudge_dusty_3_title">הכלים שלכם מתגעגעים אליכם</string>
+    <string name="nudge_dusty_3_body">המברשות בודדות והמשבצות חסרות מנוחה. תקפצו להגיד שלום?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">פתח האוהל תמיד פתוח</string>
+    <string name="nudge_farewell_1_body">נפסיק לדפוק בדלת מעכשיו. אתר החפירה וההתקדמות שלכם יהיו כאן מתי שתהיו מוכנים.</string>
+    <string name="nudge_farewell_2_title">הודעה אחרונה מאתר החפירה</string>
+    <string name="nudge_farewell_2_body">בלי עוד התראות, מבטיחים. ההתקדמות שלכם שמורה והמשבצות יחכו. הן מאוד, מאוד סבלניות.</string>
+    <string name="nudge_farewell_3_title">עד למשלחת הבאה</string>
+    <string name="nudge_farewell_3_body">נשמור על שקט מכאן. הממצאים שלכם לא הולכים לשום מקום. זה די הקטע שלהם.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">התראות</string>
+    <string name="settings_reminders">תזכורות חפירה</string>
+    <string name="settings_reminders_body">דחיפה ידידותית מדי פעם. לעולם לא יותר מאחת ביום.</string>
+    <string name="settings_reminders_blocked_body">ההתראות חסומות עבור Relic. הפעילו את המתג כדי לסדר את זה בהגדרות המערכת.</string>
+
+</resources>

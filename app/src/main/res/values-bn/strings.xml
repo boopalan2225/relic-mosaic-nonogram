@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$dটি অভিযান</item>
+        <item quantity="other">%1$dটি অভিযান</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">জাদুঘর</string>
+    <string name="nav_daily_dig">দৈনিক খনন</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">একটি অভিযান বেছে নিন</string>
+    <string name="categories_subtitle">প্রতিটি অভিযানে যুক্ত ধাঁধার মাধ্যমে একটি বড় শিল্পকর্ম উন্মোচিত হয়।</string>
+    <string name="expedition_locked">তালাবদ্ধ</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d কয়েন</item>
+        <item quantity="other">%1$d কয়েন</item>
+    </plurals>
+    <string name="coins_earned">+%1$d কয়েন</string>
+    <string name="unlock_title">আগেই এই খননকাজ খুলবেন?</string>
+    <string name="unlock_free_path">%1$s শেষ করলে এটি বিনা খরচেই খুলে যাবে।</string>
+    <string name="unlock_free_path_unknown">আগের অভিযানটি শেষ করলে এটি বিনা খরচেই খুলে যাবে।</string>
+    <string name="unlock_price_label">মূল্য</string>
+    <string name="unlock_purse_label">আপনার থলি</string>
+    <string name="unlock_confirm">%1$d দিয়ে আনলক করুন</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">আরও %1$d কয়েন কম আছে। আরও কয়েকটি অংশ পুনরুদ্ধার করুন।</item>
+        <item quantity="other">আরও %1$d কয়েন কম আছে। আরও কয়েকটি অংশ পুনরুদ্ধার করুন।</item>
+    </plurals>
+    <string name="unlock_earn_more">আরও কয়েন আয় করুন</string>
+    <string name="unlock_dismiss">এখন নয়</string>
+    <string name="expedition_price_tag">%1$d দিয়ে আনলক করুন</string>
+    <string name="cd_open_wallet">আপনার ওয়ালেট খুলুন</string>
+    <string name="settings_wallet_body">ব্যালেন্স, মোট হিসাব এবং আরও আয়ের উপায়।</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d দৈনিক খনন বোনাস</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d দৈনিক খনন বোনাস — %2$d দিনের ধারা!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">ওয়ালেট</string>
+    <string name="coins_balance_label">এখনই খরচযোগ্য</string>
+    <string name="coins_lifetime_earned_label">সর্বমোট আয়</string>
+    <string name="coins_lifetime_spent_label">সর্বমোট খরচ</string>
+    <string name="coins_activity_title">সাম্প্রতিক কার্যক্রম</string>
+    <string name="coins_activity_empty">এখানে এখনো কিছু নেই — খাতা শুরু করতে একটি অংশ খনন করুন।</string>
+    <string name="coins_source_PLOT_RESTORED">অংশ পুনরুদ্ধার</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">অভিযান সম্পন্ন</string>
+    <string name="coins_source_WELCOME_BONUS">স্বাগতম বোনাস</string>
+    <string name="coins_source_DAILY_PUZZLE">আজকের বিশেষ খনন</string>
+    <string name="coins_source_STREAK_MILESTONE">ধারাবাহিকতার মাইলফলক</string>
+    <string name="coins_source_REFERRAL">রেফারেল ব্যবহৃত</string>
+    <string name="coins_source_REWARDED_AD">বিজ্ঞাপন দেখা হয়েছে</string>
+    <string name="coins_source_PATRON_STIPEND">পৃষ্ঠপোষকের দৈনিক কয়েন</string>
+    <string name="coins_source_HINT_REFILL">ইঙ্গিত কেনা হয়েছে</string>
+    <string name="coins_source_HEARTS_REFILL">প্রাণ পূর্ণ করা হয়েছে</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">অভিযান আনলক</string>
+    <string name="coins_source_DEBUG_GRANT">ডেভেলপার অনুদান</string>
+
+    <string name="coins_earn_title">কয়েন আয়ের উপায়</string>
+
+    <string name="coins_ad_title">পুরস্কারমূলক বিজ্ঞাপন দেখুন</string>
+    <string name="coins_ad_body">একটি বিজ্ঞাপন পুরো দেখলে %1$d কয়েন।</string>
+    <string name="coins_ad_remaining">আজ %2$dটির মধ্যে %1$dটি বাকি আছে</string>
+    <string name="coins_ad_exhausted">আজকের বিজ্ঞাপনের কয়েন নেওয়া হয়ে গেছে। আগামীকাল আরও পাবেন।</string>
+    <string name="coins_ad_watch">এখনই দেখুন</string>
+    <string name="ad_try_again">আবার চেষ্টা করুন</string>
+    <string name="ad_status_preparing">বিজ্ঞাপন প্রস্তুত করা হচ্ছে\u2026</string>
+    <string name="ad_status_playing">বিজ্ঞাপন চলছে\u2026</string>
+    <string name="ad_status_offline">আপনি অফলাইনে আছেন। বিজ্ঞাপন দেখতে ইন্টারনেটে যুক্ত হোন।</string>
+    <string name="ad_status_no_fill">এই মুহূর্তে কোনো বিজ্ঞাপন পাওয়া যাচ্ছে না। কিছুক্ষণ পর আবার চেষ্টা করুন।</string>
+    <string name="ad_status_unreachable">বিজ্ঞাপন পরিষেবায় পৌঁছানো যাচ্ছে না। আপনার সংযোগ পরীক্ষা করুন।</string>
+
+    <string name="coins_daily_title">আজকের বিশেষ খনন</string>
+    <string name="coins_daily_body_available">স্বাভাবিক পুরস্কারের পাশাপাশি বোনাস পেতে আজ %1$s-এ একটি খণ্ড সমাধান করুন।</string>
+    <string name="coins_daily_body_claimed">আজকেরটি নেওয়া হয়ে গেছে। আগামীকাল নতুন একটি খণ্ড দেওয়া হবে।</string>
+    <string name="coins_daily_body_none">এই মুহূর্তে বিশেষ কিছু নেই — নাগালের মধ্যে থাকা সব খণ্ড ইতিমধ্যেই পুনরুদ্ধার করা হয়েছে।</string>
+    <string name="coins_daily_streak">%1$d দিনের ধারা</string>
+    <string name="coins_daily_go_dig">খনন করতে যান</string>
+
+    <string name="coins_referral_title">বন্ধুকে আমন্ত্রণ জানান</string>
+    <string name="coins_referral_your_code">আপনার কোড</string>
+    <string name="coins_referral_share">কোড শেয়ার করুন</string>
+    <string name="coins_referral_redeem_label">বন্ধুর কোড আছে?</string>
+    <string name="coins_referral_redeem_hint">তাঁর কোড লিখুন</string>
+    <string name="coins_referral_redeem_action">ব্যবহার করুন</string>
+    <string name="coins_referral_redeemed">ইতিমধ্যেই ব্যবহৃত — প্রতি ইনস্টলে একবার।</string>
+    <string name="coins_referral_success">+%1$d কয়েন। দলে স্বাগতম!</string>
+    <string name="coins_referral_self">এটি আপনার নিজেরই কোড।</string>
+    <string name="coins_referral_already">আপনি ইতিমধ্যেই একটি কোড ব্যবহার করেছেন।</string>
+    <string name="coins_referral_invalid">আগে একটি কোড লিখুন।</string>
+    <string name="coins_referral_honesty_note">এক ডিভাইস থেকে অন্য ডিভাইসে শেয়ার করা হয়, কোনো সার্ভারে যাচাই করা হয় না — এই অ্যাপ কোনো অ্যাকাউন্ট রাখে না।</string>
+    <string name="coins_share_text">Relic-এ আমার সাথে প্রাচীন শিল্পকর্ম খুঁজে বের করুন! কয়েন বোনাসের জন্য আমার কোড %1$s ব্যবহার করুন।</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">চলমান অভিযান</string>
+    <string name="home_plots_progress">%1$d / %2$d খণ্ড</string>
+    <string name="home_start_expedition">অভিযান শুরু করুন</string>
+    <string name="home_continue_expedition">অভিযান চালিয়ে যান</string>
+    <string name="home_view_in_museum">জাদুঘরে দেখুন</string>
+    <string name="home_daily_dig_tagline">প্রতিদিন একটি নতুন ধাঁধা</string>
+    <string name="home_museum_tagline">সব অভিযান ঘুরে দেখুন</string>
+    <string name="home_empty">এখনো কোনো অভিযান ইনস্টল করা হয়নি।</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%2$dটির মধ্যে %1$dটি অংশ পুনরুদ্ধার হয়েছে</string>
+    <string name="museum_title">জাদুঘর</string>
+    <string name="museum_empty">এখনো কোনো অভিযান ইনস্টল করা হয়নি।</string>
+    <string name="museum_lore">আপনি কি জানতেন?</string>
+    <string name="museum_exhibit_position">%2$dটির মধ্যে %1$d</string>
+    <string name="museum_exhibit_close">গ্যালারি বন্ধ করুন</string>
+    <string name="museum_coming_soon_title">শীঘ্রই আরও অভিযান আসছে</string>
+    <string name="museum_coming_soon_body">এখন নতুন খননক্ষেত্র উন্মোচিত হচ্ছে। চোখ রাখুন, পুনরুদ্ধারের আরও অনেক কিছু বাকি আছে।</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">দৈনিক খনন</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">খনন নোট</string>
+    <string name="archive_empty">এখনো কোনো খনন নোট নেই। আপনার নথি শুরু করতে একটি অভিযান আরম্ভ করুন।</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d খণ্ড</string>
+    <string name="map_plots_cleared">খণ্ড পরিষ্কার হয়েছে</string>
+    <string name="map_start_digging">খনন শুরু করুন</string>
+    <string name="map_continue_digging">খনন চালিয়ে যান</string>
+    <string name="map_expedition_complete">অভিযান সম্পন্ন</string>
+    <string name="cd_more_expeditions">খননের জন্য আরও অভিযান</string>
+    <string name="cd_locked_expedition">%1$s, তালাবদ্ধ। জাদুঘর খোলে।</string>
+    <string name="cd_more_in_museum">জাদুঘরে আরও %1$dটি অভিযান আছে</string>
+    <string name="museum_more_expeditions">জাদুঘরে আরও</string>
+    <string name="puzzle_plot">%2$dটির মধ্যে %1$d নম্বর খণ্ড</string>
+    <string name="puzzle_progress">ছবিটির %1$d%% পুনরুদ্ধার হয়েছে</string>
+    <string name="puzzle_fill">পূরণ</string>
+    <string name="puzzle_cross">ক্রস</string>
+    <string name="puzzle_hint">ইঙ্গিত</string>
+    <string name="puzzle_how_to_play">খেলার নিয়ম</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">অংশ পুনরুদ্ধার হয়েছে</string>
+    <string name="puzzle_restored_body">%1$dটি মোজাইক টুকরো আবার তাদের সঠিক জায়গায় ফিরেছে।</string>
+    <string name="puzzle_back_to_map">মানচিত্রে ফিরুন</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$dটি প্রাণ বাকি</item>
+        <item quantity="other">%1$dটি প্রাণ বাকি</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">প্রাণ শেষ হয়ে গেছে</string>
+    <string name="puzzle_lives_out_body">তিনটি ভুল মোজাইক টুকরোর পর প্রাণ শেষ হয়ে গেছে। সেগুলো পূর্ণ করে আপনার করা কাজ ধরে রাখুন, অথবা খণ্ডটি মুছে আবার খনন শুরু করুন।</string>
+    <string name="puzzle_lives_out_watch">পূর্ণ করতে বিজ্ঞাপন দেখুন</string>
+    <string name="puzzle_lives_out_free">প্রাণ পূর্ণ করুন</string>
+    <string name="puzzle_lives_out_note">একটি ছোট বিজ্ঞাপন, তারপর আপনার প্রাণ ফিরে আসবে।</string>
+    <string name="puzzle_lives_out_restart">খণ্ডটি আবার শুরু করুন</string>
+    <string name="puzzle_hint_watch">আরও একটি ইঙ্গিত নিন</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">সারি %1$d</string>
+    <string name="hint_line_column">কলাম %1$d</string>
+    <string name="hint_overlap">%1$s-এর সূত্র হলো %2$s। সারিবদ্ধ ঘরগুলো যেভাবেই সরানো হোক না কেন, চিহ্নিত ঘরগুলো সব সময়ই ঢাকা পড়ে — তাই সেগুলো অবশ্যই পূরণ করতে হবে।</string>
+    <string name="hint_forced">%1$s-এ, যার সূত্র %2$s, আপনি ইতিমধ্যেই যা চিহ্নিত করেছেন তাতে গুচ্ছগুলো বসার মাত্র একটিই জায়গা বাকি থাকে। চিহ্নিত ঘরগুলো তারই অংশ।</string>
+    <string name="hint_line_complete">%1$s-এ তার সূত্র %2$s অনুযায়ী প্রয়োজনীয় সব পূরণ করা ঘর ইতিমধ্যেই দেখা যাচ্ছে, তাই চিহ্নিত ঘরগুলো অবশ্যই খালি থাকবে।</string>
+    <string name="hint_contradiction">সারি %1$d, কলাম %2$d-এর একটি চিহ্ন উত্তরের সাথে মিলছে না। এটি পরিবর্তন না করা পর্যন্ত আর কোনো যুক্তি দাঁড় করানো যাবে না।</string>
+    <string name="hint_nothing">এই মুহূর্তে একক-সারির কোনো যুক্তি পাওয়া যাচ্ছে না।</string>
+    <string name="hint_dismiss">বুঝেছি</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">অভিযান সম্পন্ন</string>
+    <string name="complete_body">%1$s আবার সম্পূর্ণ হয়েছে, এবং এখন জাদুঘরে স্থান পেয়েছে।</string>
+    <string name="complete_to_museum">জাদুঘরে দেখুন</string>
+    <string name="complete_next">পরবর্তী অভিযান</string>
+    <string name="complete_to_home">অভিযানগুলোতে ফিরুন</string>
+
+    <!-- Settings -->
+    <string name="settings_title">সেটিংস</string>
+    <string name="settings_account">অ্যাকাউন্ট</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">সংযুক্ত</string>
+    <string name="settings_play_games_connected_body">Google Play Games দিয়ে সাইন ইন করা আছে</string>
+    <string name="settings_play_games_sign_in">সাইন ইন করুন</string>
+    <string name="settings_play_games_signed_out_body">আপনার অগ্রগতি সংরক্ষণ করতে সাইন ইন করুন</string>
+    <string name="settings_play_games_checking">যাচাই করা হচ্ছে…</string>
+    <string name="settings_play_games_checking_body">আপনার Google Play Games অ্যাকাউন্ট যাচাই করা হচ্ছে</string>
+    <string name="settings_theme">চেহারা</string>
+    <string name="settings_theme_system">সিস্টেম</string>
+    <string name="settings_theme_light">হালকা</string>
+    <string name="settings_theme_dark">গাঢ়</string>
+    <string name="settings_accessibility">অ্যাক্সেসিবিলিটি</string>
+    <string name="settings_solid_fill">সলিড-ফিল মোড</string>
+    <string name="settings_solid_fill_body">কাজ করার সময় সমাধান করা ঘরগুলো একরঙা দেখান। অংশটি শেষ হলে পুরো শিল্পকর্ম ঠিকই উন্মোচিত হবে।</string>
+    <string name="settings_footer">ধাঁধাপ্রেমীদের জন্য \u2665 দিয়ে তৈরি</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">শব্দ ও স্পর্শ</string>
+    <string name="settings_sound_effects">শব্দের প্রভাব</string>
+    <string name="settings_sound_effects_body">কোনো ঘর চিহ্নিত করলে একটি মৃদু ক্লিক শব্দ।</string>
+    <string name="settings_haptics">হ্যাপটিক প্রতিক্রিয়া</string>
+    <string name="settings_haptics_body">কোনো ঘর চিহ্নিত করলে পর্দায় হালকা কম্পন।</string>
+
+    <!-- Ad-free -->
+    <string name="settings_adfree">বিজ্ঞাপন-মুক্ত</string>
+    <string name="settings_adfree_body">শান্তিতে খেলুন। কোনো ব্যানার নয়, কোনো বিরতি নয়।</string>
+    <string name="settings_adfree_body_pass">নীরব মোড চালু আছে \u00B7 %1$s বাকি</string>
+    <string name="settings_adfree_body_owned">ধন্যবাদ। এই নীরবতা আপনারই।</string>
+    <string name="adfree_time_minutes">%1$dমি</string>
+    <string name="adfree_time_hours">%1$dঘ %2$02dমি</string>
+    <string name="adfree_timer_description">বিজ্ঞাপন-মুক্ত সময় %1$s বাকি আছে। বিজ্ঞাপন-মুক্ত বিকল্পগুলো খোলে।</string>
+    <string name="cd_open_adfree">বিজ্ঞাপন-মুক্ত বিকল্পগুলো খুলুন</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">অগ্রগতি</string>
+    <string name="settings_progress_current_label">এখন খনন চলছে</string>
+    <string name="settings_progress_none">কোনো অভিযান চলমান নেই</string>
+    <string name="settings_progress_expeditions">অভিযান</string>
+    <string name="settings_progress_plots">পুনরুদ্ধার করা খণ্ড</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Relic-কে রেটিং দিন</string>
+    <string name="settings_rate_body">Google Play-তে একটি রিভিউ লিখুন</string>
+    <string name="settings_how_to_play">খেলার নিয়ম</string>
+    <string name="settings_how_to_play_body">ননোগ্রাম এবং খননের কৌশল শিখুন</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · ধাপ %2$d / %3$d</string>
+    <string name="tutorial_part_nonogram">ননোগ্রামের মূল কথা</string>
+    <string name="tutorial_part_relic">Relic খেলা</string>
+    <string name="tutorial_next">পরবর্তী</string>
+    <string name="tutorial_skip">এড়িয়ে যান</string>
+    <string name="tutorial_start">খনন শুরু করুন</string>
+
+    <string name="tutorial_goal_title">লুকানো ছবিটি উন্মোচন করুন</string>
+    <string name="tutorial_goal_body">ননোগ্রাম হলো একটি ছবির ধাঁধা। ছকের প্রতিটি ঘর হয় ছবির অংশ অথবা খালি, আর কিনারার সংখ্যাগুলো আপনাকে বলে দেয় কোনটি কী।</string>
+    <string name="tutorial_goal_cd">পাঁচ বাই পাঁচ একটি বোর্ড যার ওপরের দুটি সারি ইতিমধ্যেই পূরণ করা। একটি আঙুল একে একে বাকি ঘরগুলো পূরণ করে যতক্ষণ না একটি আংটির আকৃতি ফুটে ওঠে।</string>
+    <string name="tutorial_goal_caption_1">ননোগ্রাম একটি ছকের ভেতর ছবি লুকিয়ে রাখে।</string>
+    <string name="tutorial_goal_caption_2">প্রতিটি ঘর হয় পূরণ করা থাকে অথবা খালি রাখা হয়।</string>
+    <string name="tutorial_goal_caption_3">কিনারার সংখ্যাগুলো আপনাকে বলে দেয় কোনটি কী।</string>
+    <string name="tutorial_goal_caption_4">সব সূত্র মেলালেই ছবিটি ফুটে উঠবে!</string>
+
+    <string name="tutorial_lines_title">সারি ও কলাম</string>
+    <string name="tutorial_lines_body">বাম দিকের সংখ্যাগুলো পাশের সারির সূত্র দেয়। ওপরের সংখ্যাগুলো নিচের কলামের সূত্র দেয়। প্রতিটি ঘর একটি সারি ও একটি কলামের মধ্যে থাকে, আর ছক তখনই শেষ হয় যখন সারি ও কলামের সব সূত্র একসাথে মেলে।</string>
+    <string name="tutorial_lines_cd">পাঁচ বাই পাঁচ একটি বোর্ড। দ্বিতীয় সারি, যার সূত্র ১ ১, এবং প্রথম কলাম, যার সূত্র ৩, চিহ্নিত করা হয়েছে। একটি আঙুল যেখানে তারা মিলিত হয়েছে সেই ঘরটি পূরণ করে, তারপর কলামের বাকি অংশ এবং সারির শেষ ঘরটি পূরণ করে।</string>
+    <string name="tutorial_lines_caption_1">বামের সংখ্যা সারির সূত্র দেয়। ওপরের সংখ্যা কলামের সূত্র দেয়।</string>
+    <string name="tutorial_lines_caption_2">প্রতিটি ঘর একটি সারি ও একটি কলামে থাকে। দুটিরই মিল থাকতে হবে।</string>
+    <string name="tutorial_lines_caption_3">কলামের সূত্র ৩: পাশাপাশি তিনটি পূরণ করা ঘর।</string>
+    <string name="tutorial_lines_caption_4">সারি ও কলাম দুটিই শেষ। সম্পূর্ণ ছকে সব সূত্র একসাথে মিলে যায়!</string>
+
+    <string name="tutorial_read_title">সংখ্যাগুলো পড়ুন</string>
+    <string name="tutorial_read_body">প্রতিটি সংখ্যা তার সারি বা কলামের পূরণ করা ঘরের একটি গুচ্ছ বোঝায়। একাধিক সংখ্যা মানে ক্রমানুসারে একাধিক গুচ্ছ, যাদের মাঝে অন্তত একটি খালি ঘর থাকবে।</string>
+    <string name="tutorial_read_cd">পাঁচ বাই পাঁচ একটি বোর্ড। মাঝের সারি, যার সূত্র ১ ১ ১, মাঝে একটি করে ফাঁকা রেখে তিনটি একক ঘর হিসেবে পূরণ হয়।</string>
+    <string name="tutorial_read_caption_1">এই সারির সূত্র ১ ১ ১: তিনটি একক ঘর।</string>
+    <string name="tutorial_read_caption_2">গুচ্ছগুলো কখনো স্পর্শ করে না: তাদের মাঝে অন্তত একটি খালি ঘর থাকে।</string>
+    <string name="tutorial_read_caption_3">তিনটি ঘর ও দুটি ফাঁকা মিলে ঠিক পাঁচ হয়। একদম নিখুঁতভাবে মিলে গেছে!</string>
+
+    <string name="tutorial_mark_title">পূরণ ও ক্রস</string>
+    <string name="tutorial_mark_body">যে ঘরগুলো ছবির অংশ সেগুলো পূরণ করুন। যেগুলো খালি বলে জানেন, যেমন প্রথম গুচ্ছের আগের বা শেষ গুচ্ছের পরের ঘর, সেগুলোতে ক্রস দিন।</string>
+    <string name="tutorial_mark_tip">টেনে এনে একটানা অনেকগুলো ঘর চিহ্নিত করুন। চিহ্নিত ঘরে ছুঁলে তা মুছে যাবে। জুম করতে চিমটি কাটুন।</string>
+    <string name="tutorial_mark_cd">একটি আঙুল ওপরের সারিতে তিনটি ঘর পূরণ করে, তারপর ক্রস মোডে গিয়ে দুই প্রান্তের দুটি ঘর চিহ্নিত করে।</string>
+    <string name="tutorial_mark_caption_1">ছবির অন্তর্গত ঘরগুলো পূরণ করুন।</string>
+    <string name="tutorial_mark_caption_2">ক্রস মোডে যান। প্রথম গুচ্ছের আগের এবং শেষ গুচ্ছের পরের ঘরগুলো খালি।</string>
+    <string name="tutorial_mark_caption_3">সারিতে ৩ লেখা আছে, আর তিনটি ঘর পূরণ হয়েছে। সমাধান!</string>
+
+    <string name="tutorial_logic_title">যুক্তিকে কাজ করতে দিন</string>
+    <string name="tutorial_logic_body">অনুমানের দরকার নেই। সারির বরাবর একটি গুচ্ছকে সরিয়ে দেখুন কোথায় বসতে পারে। যে ঘরটি সব অবস্থাতেই ঢাকা পড়ে, সেটি নিশ্চিত।</string>
+    <string name="tutorial_logic_cd">পাঁচ ঘরের ওপরের সারিতে তিন ঘরের একটি গুচ্ছ ডানে ও বাঁয়ে সরে যায়। মাঝের ঘরটি দুবারই ঢাকা পড়ে, তাই সেটি পূরণ হয়ে যায়।</string>
+    <string name="tutorial_logic_caption_1">এই সারিতে ৩ লেখা। পাঁচটি ঘরে ৩-এর একটি গুচ্ছ কোথায় বসতে পারে?</string>
+    <string name="tutorial_logic_caption_2">বাঁয়ে বা ডানে, মাঝের ঘরটি সব সময়ই ঢাকা পড়ে। এটি অবশ্যই পূরণ হবে।</string>
+
+    <string name="tutorial_hearts_title">প্রাণ সামলে রাখুন</string>
+    <string name="tutorial_hearts_body">একটি ভুল ঘরে একটি প্রাণ খরচ হয়, আর গেম আপনার হয়ে সেটি ঠিক করে দেয়। প্রাণ শেষ হলে তা পূর্ণ করে নিজের কাজ ধরে রাখতে পারবেন।</string>
+    <string name="tutorial_hearts_cd">একটি আঙুল এমন একটি ঘর পূরণ করে যা খালি থাকার কথা। সেটি লাল জ্বলে ওঠে, তিনটি প্রাণের একটি নিভে যায় এবং ঘরটি ক্রস হয়ে যায়।</string>
+    <string name="tutorial_hearts_caption_1">যদি এমন কোনো ঘরে ট্যাপ করেন যা আসলে খালি?</string>
+    <string name="tutorial_hearts_caption_2">ইশ! একটি প্রাণ খরচ হলো, আর গেম ঘরটি আপনার জন্য ঠিক করে দিল।</string>
+    <string name="tutorial_hearts_caption_3">সঠিক ঘরে কোনো খরচ নেই। আগে ভাবুন, পরে ট্যাপ করুন।</string>
+
+    <string name="tutorial_hint_title">আটকে গেছেন? ইঙ্গিত চান</string>
+    <string name="tutorial_hint_body">ইঙ্গিত আপনাকে নিশ্চিত হওয়া যায় এমন একটি ঘর দেখিয়ে দেয় এবং কারণ ব্যাখ্যা করে। প্রতিটি খণ্ডেই কয়েকটি ইঙ্গিত থাকে, আর আপনি আরও অর্জন করতে পারেন।</string>
+    <string name="tutorial_hint_tip">প্রতিটি ঘর শেষ করলেই শিল্পকর্মের সেই অংশটি পুনরুদ্ধার হয়ে যাবে।</string>
+    <string name="tutorial_hint_cd">ইঙ্গিত বাতি জ্বলে ওঠে এবং একটি সোনালি বৃত্ত একটি ঘর ঘিরে ধরে, যা পূরণ হয়ে যায়। আরও দুটি ঘর পূরণ হয়, বোর্ড সম্পূর্ণ হয় এবং এর ওপর দিয়ে সোনালি আভা বয়ে যায়।</string>
+    <string name="tutorial_hint_caption_1">আটকে গেছেন? ইঙ্গিতে ট্যাপ করুন।</string>
+    <string name="tutorial_hint_caption_2">এটি এমন একটি ঘর ঘিরে ধরে যা নিয়ে আপনি নিশ্চিত হতে পারেন। সেটি পূরণ করুন।</string>
+    <string name="tutorial_hint_caption_3">প্রতিটি ঘর জায়গামতো বসেছে। অংশটি পুনরুদ্ধার হলো!</string>
+    <string name="settings_about">সম্পর্কে</string>
+    <string name="settings_about_relic">Relic সম্পর্কে</string>
+    <string name="settings_about_relic_body">ধারণা, নিয়ম এবং রূপ</string>
+    <string name="settings_about_body">Relic প্রাচীন শৈলীতে আধুনিক অলঙ্করণ তুলে ধরে। এগুলো ঐতিহাসিক কাজের অনুকরণ নয়, বরং তা থেকে অনুপ্রাণিত।</string>
+
+    <!-- About screen -->
+    <string name="about_title">সম্পর্কে</string>
+    <string name="about_tagline">একটি ধাঁধার নিচে লুকিয়ে থাকা সুন্দর প্রাচীন পৃথিবী।</string>
+    <string name="about_version">সংস্করণ %1$s · বিল্ড %2$d</string>
+    <string name="about_privacy_policy">গোপনীয়তা নীতি</string>
+    <string name="about_privacy_policy_body">আমরা কী রাখি, আর কী রাখি না</string>
+    <string name="about_terms_of_service">পরিষেবার শর্তাবলি</string>
+    <string name="about_terms_of_service_body">Relic ব্যবহারের নিয়মাবলি</string>
+    <string name="about_section_museum">জাদুঘর থেকে</string>
+    <string name="about_museum_empty">একটি অভিযান শেষ করলে সেটির একটি সত্য তথ্য এখানে সাঁটানো হবে।</string>
+
+    <!-- About: hero -->
+    <string name="about_hero_cd">একটি ছোট ধাঁধা যা ঘরে ঘরে পূরণ হয়ে একটি অ্যাম্ফোরা ফুটিয়ে তোলে।</string>
+    <string name="about_hero_replay">আবার খনন করুন</string>
+    <string name="about_hero_blurb">Relic-এর প্রতিটি ছবি শুরু হয় কয়েকটি সংখ্যা দিয়ে। সঠিক ঘরগুলো পূরণ করলেই প্রাচীন পৃথিবী ফিরে আসে, একটির পর একটি অংশে।</string>
+
+    <!-- About: collection -->
+    <string name="about_section_collection">সংগ্রহ</string>
+    <string name="about_stat_expeditions">অভিযান</string>
+    <string name="about_stat_plots">খণ্ড</string>
+    <string name="about_stat_cultures">সংস্কৃতি</string>
+    <string name="about_dig_progress">%2$dটির মধ্যে %1$dটি খণ্ড পুনরুদ্ধার হয়েছে</string>
+    <string name="about_dig_recovered_none">আপনার প্রথম শিল্পকর্ম উন্মোচিত হওয়ার অপেক্ষায় আছে।</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$dটি শিল্পকর্ম জাদুঘরে ফিরিয়ে আনা হয়েছে</item>
+        <item quantity="other">%1$dটি শিল্পকর্ম জাদুঘরে ফিরিয়ে আনা হয়েছে</item>
+    </plurals>
+
+    <!-- About: how a dig works -->
+    <string name="about_section_how">খনন যেভাবে কাজ করে</string>
+    <string name="about_how_numbers_title">সংখ্যাগুলো পড়ুন</string>
+    <string name="about_how_numbers_body">প্রতিটি সূত্র তার সারি বা কলামে থাকা পূরণ করা ঘরের গুচ্ছগুলো ক্রমানুসারে তালিকাভুক্ত করে, মাঝে ফাঁকা রেখে।</string>
+    <string name="about_how_mark_title">পূরণ ও ক্রস</string>
+    <string name="about_how_mark_body">যা ছবির অংশ তা পূরণ করুন এবং যা নয় তা ক্রস দিন। একটি অংশ শেষ করলেই শিল্পকর্মের সেই টুকরোটি পুনরুদ্ধার হয়।</string>
+    <string name="about_how_hearts_title">সময়সীমা নয়, প্রাণ</string>
+    <string name="about_how_hearts_body">প্রতিটি খননে আপনি %1$dটি প্রাণ পান। একটি ভুল চিহ্নে একটি প্রাণ যায় এবং সেটি আপনার হয়ে ঠিক করে দেওয়া হয়। প্রাণ শেষ? একটি ছোট বিজ্ঞাপনেই পূর্ণ করুন।</string>
+    <string name="about_how_daily_title">দৈনিক খনন</string>
+    <string name="about_how_daily_body">প্রতিদিন একটি বাছাই করা খননকাজ, প্রতিটির নিজস্ব মোচড় সহ। প্রতি %2$d দিনে %1$d কয়েন বোনাস পেতে ধারাবাহিকতা বজায় রাখুন।</string>
+    <string name="about_how_coins_title">কয়েন</string>
+    <string name="about_how_coins_body">প্রতিটি পুনরুদ্ধার করা খণ্ডের জন্য %1$d কয়েন এবং একটি অভিযান শেষ করলে আরও %2$d কয়েন পান। নির্ধারিত সময়ের আগেই কোনো অভিযান খুলতে এগুলো খরচ করুন।</string>
+
+    <!-- About: field notes -->
+    <string name="about_section_notes">খনন নোট</string>
+    <string name="about_note_big_title">বড় সংখ্যা দিয়ে শুরু করুন</string>
+    <string name="about_note_big_body">যে সূত্র তার সারির প্রায় পুরোটা জুড়ে থাকে, তাতে সরানোর জায়গা খুব কম থাকে—তাই প্রথম দেখাতেই কিছু ঘর নিশ্চিত হওয়া যায়।</string>
+    <string name="about_note_cross_title">এগোনোর সাথে সাথে ক্রস দিন</string>
+    <string name="about_note_cross_body">যে ঘরগুলো খালি বলে জানেন সেগুলো চিহ্নিত করলে, এর সাথে আড়াআড়িভাবে যুক্ত প্রতিটি সারি-কলাম সহজ হয়ে যায়।</string>
+    <string name="about_note_finish_title">শেষ হলে লাইন বন্ধ করুন</string>
+    <string name="about_note_finish_body">কোনো সারি বা কলামে সূত্র অনুযায়ী সব গুচ্ছ বসে গেলে বাকি ঘরগুলো ক্রস দিয়ে দিন।</string>
+    <string name="about_note_hint_title">আটকে গেছেন? ইঙ্গিত চান</string>
+    <string name="about_note_hint_body">ইঙ্গিত যুক্তির একটি ধাপ বুঝিয়ে দেয়, যাতে আপনি শুধু উত্তর নয়, কৌশলটিও শিখতে পারেন।</string>
+
+    <!-- About: Daily Dig twists -->
+    <string name="about_section_daily">দৈনিক খননের মোচড়</string>
+    <string name="about_daily_intro">প্রতিদিন নিজস্ব মোচড় সহ হাতে বাছাই করা একটি খননকাজ আসে।</string>
+    <string name="about_daily_restoration">একটি পুরোনো জরিপ পেন্সিলে আঁকা আছে। এর কিছু ঠিক আর কিছু ভুল, তাই সংখ্যার সাথে মিলিয়ে প্রতিটি চিহ্ন যাচাই করুন।</string>
+    <string name="about_daily_sealed">জমাট পলিমাটি ক্ষেত্রটির একাংশ ঢেকে রেখেছে। ফ্রেম করা লাইনটি সমাধান করলেই পরের আবরণ সরে যাবে।</string>
+    <string name="about_daily_lost">কিছু সূত্র ক্ষয়ে গিয়ে প্রশ্নবোধক চিহ্ন দেখাচ্ছে। তবে সেগুলোর আড়াআড়ি লাইনগুলোই প্রতিটি ঘর নির্ধারণ করে দেয়।</string>
+    <string name="about_daily_mirror">একটি প্রতিসম নিদর্শন: একটি ঘর চিহ্নিত করলে ভাঁজের ওপাশে তার যমজ ঘরটিও চিহ্নিত হয়।</string>
+    <string name="about_daily_corrupted">একটি সূত্র মিথ্যা। শুধু সৎ সূত্রগুলো ব্যবহার করে বের করুন কোনটি।</string>
+
+    <!-- About: worlds -->
+    <string name="about_section_worlds">খননের জগৎ</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$dটি অভিযান \u00B7 %3$dটির মধ্যে %2$dটি খণ্ড পুনরুদ্ধার হয়েছে</item>
+        <item quantity="other">%1$dটি অভিযান \u00B7 %3$dটির মধ্যে %2$dটি খণ্ড পুনরুদ্ধার হয়েছে</item>
+    </plurals>
+    <string name="about_section_good">জেনে রাখা ভালো</string>
+    <string name="about_good_free_title">বিনামূল্যে খেলা যায়</string>
+    <string name="about_good_free_body">Relic বিজ্ঞাপনের মাধ্যমে চলে: একটি ব্যানার, এবং মাঝে মাঝে ধাপের ফাঁকে একটি ছোট ভিডিও।</string>
+    <string name="about_good_adfree_title">বিজ্ঞাপন-মুক্ত, আপনার মতো করে</string>
+    <string name="about_good_adfree_body">একবার কিনে চিরতরে রাখুন, অথবা প্রতিটি বিজ্ঞাপন দেখে %1$d মিনিট নীরব সময় জমা করুন। বিজ্ঞাপন-মুক্ত খেলায় %2$d সেকেন্ডে প্রাণ ও %3$d সেকেন্ডে ইঙ্গিত পূর্ণ হয় এবং প্রতিদিন %4$d কয়েন বিনামূল্যে পাওয়া যায়। এটি কখনোই ধাঁধা আটকে রাখে না বা বিক্রি করে না।</string>
+    <string name="about_good_comfort_title">নিজের মতো খেলুন</string>
+    <string name="about_good_comfort_body">হালকা, গাঢ়, অথবা আপনার ফোনের সাথে মিলিয়ে। সলিড-ফিল মোড কাজ করার সময় সমাধান করা ঘরগুলো সমতল রাখে। শব্দ, স্পর্শ প্রতিক্রিয়া এবং রিমাইন্ডার সবই ঐচ্ছিক।</string>
+    <string name="about_good_saved_title">এই ডিভাইসে সংরক্ষিত</string>
+    <string name="about_good_saved_body">অর্ধেক খনন রেখে চলে যান আর পরে ফিরে আসুন। আপনার অগ্রগতি, কয়েন এবং সেটিংস সংরক্ষিত থাকে।</string>
+    <string name="about_good_pace_title">ঘড়ির তাড়া নেই</string>
+    <string name="about_good_pace_body">যত খুশি সময় নিন। কোনো ধাঁধাতেই সময়সীমা নেই।</string>
+
+    <!-- About: footer -->
+    <string name="about_credit">Clever Corner দ্বারা নির্মিত</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">নতুন আপডেট</string>
+    <string name="update_ribbon_ready">ইনস্টলের জন্য প্রস্তুত</string>
+    <string name="update_available_title">নতুন আবিষ্কার অপেক্ষা করছে</string>
+    <string name="update_available_body">আপডেট ডাউনলোড হতে হতে খনন চালিয়ে যান।</string>
+    <string name="update_downloading_title">বাক্স গোছানো হচ্ছে\u2026</string>
+    <string name="update_downloading_body">%1$d%% ডাউনলোড হয়েছে। ততক্ষণ খনন চালিয়ে যান।</string>
+    <string name="update_downloading_body_unknown">ডাউনলোড হচ্ছে। ততক্ষণ খনন চালিয়ে যান।</string>
+    <string name="update_ready_title">আপনার আপডেট পৌঁছে গেছে</string>
+    <string name="update_ready_body">এটি খুলতে Relic পুনরায় চালু করুন। আপনার অগ্রগতি সংরক্ষিত আছে।</string>
+    <string name="update_action_update">আপডেট</string>
+    <string name="update_action_downloading">ডাউনলোড হচ্ছে\u2026</string>
+    <string name="update_action_later">পরে</string>
+    <string name="update_action_restart">পুনরায় চালু</string>
+    <string name="update_action_play_later">পরে খেলুন</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%2$dটির মধ্যে %1$dটি খণ্ড পুনরুদ্ধার হয়েছে</string>
+    <string name="cd_dig_bonus">এই খনন শেষ করলে %1$d কয়েন বোনাস পাওয়া যাবে</string>
+    <string name="cd_dig_bonus_earned">খনন সম্পন্ন। %1$d কয়েন বোনাস অর্জিত হয়েছে।</string>
+    <string name="cd_back">পিছনে</string>
+    <string name="cd_settings">সেটিংস</string>
+    <string name="cd_cell">সারি %1$d, কলাম %2$d। সারির সূত্র %3$s, কলামের সূত্র %4$s</string>
+    <string name="cd_cell_filled">পূরণ করা</string>
+    <string name="cd_cell_crossed">ক্রস দেওয়া</string>
+    <string name="cd_cell_unknown">অমীমাংসিত</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">আজকের খনন নথি খোলা যায়নি।</string>
+    <string name="daily_retry">আবার চেষ্টা করুন</string>
+    <string name="daily_kind_restoration">পুনরুদ্ধার দিবস</string>
+    <string name="daily_kind_sealed">সিল করা আবিষ্কার</string>
+    <string name="daily_kind_lost">হারানো নথি</string>
+    <string name="daily_kind_mirror">দর্পণ নিদর্শন</string>
+    <string name="daily_kind_corrupted">বিকৃত ফলক</string>
+    <string name="daily_composition">গঠন: %1$s</string>
+    <string name="daily_earlier_dig">%1$s চালিয়ে যান</string>
+    <string name="daily_today_ready">আজকের খনন প্রস্তুত</string>
+    <string name="daily_status_sealed">পরের আবরণ আলগা করতে চিহ্নিত %1$s সমাধান করুন।</string>
+    <string name="daily_status_sealed_open">সব আবরণ সরে গেছে।</string>
+    <string name="daily_status_twin">%1$s-এর সূত্র বলছে \u201C%2$s\u201D অথবা \u201C%3$s\u201D। কেবল একটিই সত্য। বোর্ডকে সিদ্ধান্ত নিতে দিন, তারপর বেছে নিতে ট্যাপ করুন।</string>
+    <string name="daily_status_seal">সিলমোহরে %1$dটি ঘরের কথা বলা আছে। সারি ও কলামগুলো যোগ করুন: যে দিকটি মিলবে না, সেখানেই মিথ্যা সূত্রটি আছে।</string>
+    <string name="daily_status_smudged">%1$dটি লেপ্টে যাওয়া সূত্র বাকি আছে, আর একটি মিথ্যা। যেটি মিথ্যা বলে মনে হয় সেটিতে ট্যাপ করুন।</string>
+    <string name="daily_status_corrupted_found">মিথ্যা সূত্রটি খুঁজে পাওয়া গেছে এবং পুনরুদ্ধার করা হয়েছে।</string>
+    <string name="daily_flag_title">এই সূত্রটি চিহ্নিত করবেন?</string>
+    <string name="daily_flag_confirm">%1$s-এর সূত্রটিই কি মিথ্যা? ভুল চিহ্নিত করলে একটি প্রাণ খরচ হবে।</string>
+    <string name="daily_flag_keep">এখন নয়</string>
+    <string name="daily_flag_action">চিহ্নিত করুন</string>
+    <string name="daily_flag_found">%1$s-এর ওই সূত্রটি মিথ্যা ছিল। আসল সূত্র ফিরে এসেছে।</string>
+    <string name="daily_flag_wrong">%1$s-এর সূত্রটি আসল। একটি প্রাণ হারালেন, এবং এর কালি এখন স্পষ্ট।</string>
+    <string name="daily_reading_title">কোন পাঠটি সত্য?</string>
+    <string name="daily_reading_body">%1$s-এর সূত্রটি দুবার লেখা হয়েছে। ভুল পছন্দে একটি প্রাণ খরচ হবে, তবে যেভাবেই হোক আসল সূত্র ফিরে আসবে।</string>
+    <string name="daily_reading_keep">এখন নয়</string>
+    <string name="daily_reading_found">%1$s-এর ওই পাঠটি সত্য। অন্যটি ছিল জাল।</string>
+    <string name="daily_reading_wrong">%1$s-এর ওই পাঠটি জাল ছিল। একটি প্রাণ হারালেন, এবং আসল সূত্র ফিরে এসেছে।</string>
+    <string name="daily_clue_twin_spoken">%1$s অথবা %2$s, কেবল একটিই সত্য</string>
+    <string name="daily_action_flag_row">সারি %1$d-এর সূত্রটি মিথ্যা হিসেবে চিহ্নিত করুন</string>
+    <string name="daily_action_flag_column">কলাম %1$d-এর সূত্রটি মিথ্যা হিসেবে চিহ্নিত করুন</string>
+    <string name="daily_clue_mirrored">প্রতিসম কলামের মতোই</string>
+    <string name="daily_line_row">সারি %1$d</string>
+    <string name="daily_line_column">কলাম %1$d</string>
+    <string name="daily_covered_notice">জমাট পলিমাটি। এটি আলগা করতে খোলা পরিখার চিহ্নিত লাইনটি সমাধান করুন।</string>
+    <string name="daily_intro_title">আজকের খননে একটি মোচড় আছে</string>
+    <string name="daily_intro_start">খনন শুরু করুন</string>
+    <string name="daily_intro_restoration">পেন্সিলে আঁকা ঘরগুলো একটি পুরোনো জরিপ। কিছু ভুল আছে, তাই সংখ্যার সাথে মিলিয়ে প্রতিটি যাচাই করুন।</string>
+    <string name="daily_intro_sealed">পলিমাটি বোর্ডের একাংশ ঢেকে রেখেছে। পরের স্তর তুলতে ফ্রেম করা লাইনটি সমাধান করুন।</string>
+    <string name="daily_intro_lost">ক্ষয়ে যাওয়া সূত্রে \u201C?\u201D দেখায়। ওই লাইনের কোনো সূত্র নেই, তাই আড়াআড়ি লাইনগুলোর ওপর ভরসা করুন।</string>
+    <string name="daily_intro_mirror">একটি ঘর চিহ্নিত করলে ভাঁজের ওপাশে তার যমজ ঘরটিও চিহ্নিত হয়। ডান দিকের সূত্রগুলো দেওয়া হয়নি।</string>
+    <string name="daily_intro_corrupted_twin">একটি সূত্র দুবার লেখা হয়েছে এবং কেবল একটি পাঠই সত্য। বেছে নিতে সেটিতে ট্যাপ করুন।</string>
+    <string name="daily_intro_corrupted_seal">একটি সূত্র মিথ্যা। সিলমোহর আসল মোট সংখ্যা দেখায়, তাই সারি ও কলামগুলো যোগ করুন।</string>
+    <string name="daily_intro_corrupted_smudged">একটি লেপ্টে যাওয়া সূত্র মিথ্যা। এটি সেই সূত্র যা তার কলামগুলোর সাথে মেলে না।</string>
+    <string name="daily_help_title">খেলার নিয়ম</string>
+    <string name="daily_help_got_it">বুঝেছি</string>
+    <string name="daily_help_read_title">সংখ্যাগুলো পড়ুন</string>
+    <string name="daily_help_read_1">প্রতিটি সংখ্যা তার সারি বা কলামে পূরণ করা ঘরের একটি গুচ্ছ।</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D মানে একটি পূরণ করা ঘর, একটি ফাঁকা, তারপর আরও একটি।</string>
+    <string name="daily_help_read_3">পাঁচ ঘরের সারিতে \u201C5\u201D থাকলে প্রতিটি ঘরই পূরণ হয়।</string>
+    <string name="daily_help_mark_title">ঘরগুলো চিহ্নিত করুন</string>
+    <string name="daily_help_fill_body">যে ঘরগুলো ছবির অংশ সেগুলোতে ট্যাপ করুন বা টেনে নিয়ে যান।</string>
+    <string name="daily_help_cross_body">যে ঘরগুলো খালি বলে জানেন সেগুলো চিহ্নিত করুন।</string>
+    <string name="daily_help_clear">চিহ্নিত ঘরে আবার ছুঁলে তা মুছে যাবে।</string>
+    <string name="daily_help_care_title">প্রাণ ও ইঙ্গিত</string>
+    <string name="daily_help_hearts_title">৩টি প্রাণ</string>
+    <string name="daily_help_hearts_body">একটি ভুল চিহ্নে একটি প্রাণ খরচ হয়, আর গেম ঘরটি আপনার জন্য ঠিক করে দেয়। প্রাণ শেষ? পূর্ণ করতে বিজ্ঞাপন দেখুন।</string>
+    <string name="daily_help_hints_title">২টি ইঙ্গিত</string>
+    <string name="daily_help_hints_body">ইঙ্গিত যুক্তির একটি ধাপ বুঝিয়ে দেয়। ইঙ্গিত শেষ? আরেকটির জন্য বিজ্ঞাপন দেখুন।</string>
+    <string name="daily_help_twist_title">আজকের মোচড়</string>
+    <string name="daily_help_restoration">পেন্সিলে আঁকা ঘরগুলো (ড্যাশ দেওয়া সীমারেখা) একটি পুরোনো জরিপ। কিছু ঠিক, কিছু ভুল। সংখ্যার সাথে মিলিয়ে প্রতিটি যাচাই করুন, তারপর রাখুন, বদলান অথবা মুছে ফেলুন।</string>
+    <string name="daily_help_sealed">জমাট পলিমাটি ক্ষেত্রটির একাংশ ঢেকে রেখেছে। একটি সোনালি ড্যাশ ফ্রেম পরের সমাধানযোগ্য লাইনটি দেখায়। সেটি শেষ করলেই পরের আবরণ সরে যাবে।</string>
+    <string name="daily_help_lost">কিছু সূত্র ক্ষয়ে গিয়ে \u201C?\u201D দেখাচ্ছে। ওই লাইনের কোনো সূত্র নেই, তবে এর মানে শূন্য নয়। আড়াআড়ি সূত্রগুলোই প্রতিটি ঘর নির্ধারণ করে দেয়।</string>
+    <string name="daily_help_mirror">এই নিদর্শনটি প্রতিসম: এর ডান অর্ধেক বাম অর্ধেকের প্রতিবিম্ব। একটি ঘর চিহ্নিত করলে ড্যাশ দেওয়া ভাঁজের ওপাশে তার যমজ ঘরটিও চিহ্নিত হয়। বামের সাথে মিলে যায় বলে ডান দিকের কলাম সূত্রগুলো দেওয়া হয়নি।</string>
+    <string name="daily_help_corrupted_twin">একটি সূত্র দুবার লেখা হয়েছে, আর কেবল একটি পাঠই সত্য। বোর্ডের বাকি অংশ সমাধান করুন: কেবল একটি পাঠই অন্য সূত্রগুলোর সাথে মিলবে। আপনি বেছে না নেওয়া পর্যন্ত ওই লাইনের চিহ্নগুলো বিনা খরচে দেওয়া যাবে। পাঠ বেছে নিতে সেটিতে ট্যাপ করুন।</string>
+    <string name="daily_help_corrupted_seal">একটি সূত্র মিথ্যা, আর কোণার একটি সিলমোহর আপনাকে আসল ঘরের সংখ্যা বলে দেয়। সারিগুলো যোগ করুন, তারপর কলামগুলো। যে দিকটি সিলমোহরের সাথে মিলবে না, সেখানেই মিথ্যা সূত্রটি আছে। চিহ্নিত করতে একটি সূত্রে ট্যাপ করুন।</string>
+    <string name="daily_help_corrupted_smudged">কয়েকটি সূত্রের কালি লেপ্টে গেছে, এবং তার মধ্যে একটি মিথ্যা। বাকি সব সূত্র সৎ। আপনি সিদ্ধান্ত না নেওয়া পর্যন্ত লেপ্টে যাওয়া লাইনের চিহ্নগুলো বিনা খরচে দেওয়া যাবে। যেটি মিথ্যা বলে মনে হয় সেই লেপ্টে যাওয়া সূত্রে ট্যাপ করুন।</string>
+    <string name="daily_help_mirror_caption">ড্যাশ দেওয়া লাইনটি হলো ভাঁজ। শুধু বামের কলামগুলোতে সূত্র আছে; তীর চিহ্নগুলো ডানের সমান সূত্র নির্দেশ করে।</string>
+    <string name="daily_help_corrupted_twin_caption">ফ্রেম করা সারিতে ৪ অথবা ৩ লেখা থাকতে পারে। কেবল একটিই তার কলামগুলোকে ঠিকভাবে মেলাতে দেয়।</string>
+    <string name="daily_help_corrupted_seal_caption">সিলমোহরে ১৪টি ঘর বলা আছে। সারিগুলোর যোগফল ১৪ কিন্তু কলামগুলোর মাত্র ১৩, তাই কোনো একটি কলামের সূত্র মিথ্যা।</string>
+    <string name="daily_help_corrupted_smudged_caption">ফ্রেম করা সারিটি লেপ্টে গেছে। প্রতিটি লেপ্টে যাওয়া সূত্র যাচাই করুন: মিথ্যাটি হলো সেটিই যা তার কলামগুলোর সাথে সাংঘর্ষিক।</string>
+    <string name="daily_help_cd_mirror">ড্যাশ দেওয়া ভাঁজে বিভক্ত চার বাই পাঁচ একটি বোর্ড। বামের কলামগুলোতে সূত্র দেখা যাচ্ছে; ডানের কলামগুলোতে তার বদলে দর্পণ তীর দেখা যাচ্ছে।</string>
+    <string name="daily_help_cd_corrupted">একই পাঁচ বাই পাঁচ বোর্ড, যেখানে চতুর্থ সারিটি সোনালি ফ্রেমে ঘেরা কারণ এর সূত্রটি সন্দেহজনক।</string>
+    <string name="daily_help_restoration_caption">এখানে সারির সূত্র ৫, তাই এর প্রতিটি ঘরই পূরণ করতে হবে। পেন্সিলের ক্রসটি ভুল: ঠিক করতে সেটিতে ট্যাপ করুন।</string>
+    <string name="daily_help_sealed_caption">বাদামি সারিগুলো ঢাকা আছে। ফ্রেম করা সারিটি শেষ করলে এর নিচের আবরণ খুলে যাবে।</string>
+    <string name="daily_help_lost_caption">দুটি কলামের সূত্র অনুপস্থিত। বাকিগুলো বের করার জন্য সারির সূত্র ও অন্য কলামগুলোই যথেষ্ট।</string>
+    <string name="daily_help_cd_basics">সারি ও কলামের সংখ্যাসহ পাঁচ বাই পাঁচ একটি বোর্ড, সম্পূর্ণ পূরণ করা।</string>
+    <string name="daily_help_cd_restoration">পেন্সিলের চিহ্নসহ একই বোর্ড। ৫ সূত্রওয়ালা একটি সারিতে পেন্সিলের ক্রস রয়েছে, যা ভুল।</string>
+    <string name="daily_help_cd_sealed">একই বোর্ড, যার নিচের দুটি সারি পলিমাটিতে ঢাকা এবং তৃতীয় সারিটি সোনালি ফ্রেমে ঘেরা।</string>
+    <string name="daily_help_cd_lost">একই বোর্ড, যেখানে দুটি কলামের সূত্রের জায়গায় প্রশ্নবোধক চিহ্ন বসানো আছে।</string>
+    <string name="daily_lives_out_body">একটি চিহ্ন আপনার দৃশ্যমান একটি সূত্র ভেঙে দিয়েছে, এবং আপনার শেষ প্রাণটিও খরচ হয়ে গেছে। প্রাণ পূর্ণ করে কাজ ধরে রাখুন, অথবা এই খননটি আবার শুরু করুন।</string>
+    <string name="daily_hints_left">%1$dটি বাকি</string>
+    <string name="daily_hints_get_more">আরও নিন</string>
+    <string name="hints_out_title">ইঙ্গিত শেষ হয়ে গেছে</string>
+    <string name="hints_out_body">ইঙ্গিত যুক্তির একটি ধাপ বুঝিয়ে দেয়। আরেকটি অর্জন করুন, অথবা নিজেই খনন চালিয়ে যান।</string>
+    <string name="hints_out_watch">ইঙ্গিতের জন্য বিজ্ঞাপন দেখুন</string>
+    <string name="hints_out_free">একটি ইঙ্গিত নিন</string>
+    <string name="hints_out_note">একটি ছোট বিজ্ঞাপন, তারপর আরও একটি ইঙ্গিত।</string>
+    <string name="hints_out_dismiss">খনন চালিয়ে যান</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">বিজ্ঞাপন-মুক্ত হোন</string>
+    <string name="adfree_title_time_up">বিজ্ঞাপন-মুক্ত সময় শেষ</string>
+    <string name="adfree_body_time_up">নীরবতার অভাব বোধ করছেন? একটি ছোট কেনাকাটায় এটি স্থায়ী করুন, অথবা আরও কিছু সময়ের জন্য বিজ্ঞাপন দেখুন।</string>
+    <string name="adfree_ad_ready">বিজ্ঞাপন প্রস্তুত \u00B7 আরও দেখুন, আরও জমা করুন</string>
+    <string name="adfree_ad_ready_banked">%1$d মি জমা হয়েছে \u00B7 যোগ করতে আরও দেখুন</string>
+    <string name="adfree_ad_ready_progress">%2$dটির মধ্যে %1$d নম্বর বিজ্ঞাপন প্রস্তুত \u00B7 +%3$d বোনাস মি-এর জন্য শেষ করুন</string>
+    <string name="adfree_pack_next">%2$dটির মধ্যে %1$d নম্বর বিজ্ঞাপন দেখুন</string>
+    <string name="adfree_pack_minutes">+%1$d মি</string>
+    <string name="adfree_pack_description">%2$d মিনিট বিজ্ঞাপন-মুক্ত থাকতে %1$s দেখুন</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$dটি বিজ্ঞাপন</item>
+        <item quantity="other">%1$dটি বিজ্ঞাপন</item>
+    </plurals>
+    <string name="adfree_done">সম্পন্ন</string>
+    <string name="adfree_pass_full">আপনি ৩ ঘণ্টার সীমায় পৌঁছেছেন। নীরবতা উপভোগ করুন!</string>
+    <string name="refill_skip_wait">অপেক্ষা এড়িয়ে যান \u00B7 %1$d কয়েন</string>
+    <string name="refill_coins_short">%1$d কয়েন প্রয়োজন (আপনার আছে %2$d)</string>
+    <string name="adfree_forever_title">বিজ্ঞাপন-মুক্ত, চিরতরে</string>
+    <string name="adfree_forever_tag">এককালীন ক্রয়</string>
+    <string name="adfree_pass_title">বিজ্ঞাপন-মুক্ত, কিছু সময়ের জন্য</string>
+    <string name="adfree_pass_tag">বিজ্ঞাপনসহ বিনামূল্যে</string>
+    <string name="adfree_pass_body">বিজ্ঞাপন দেখুন, নীরব সময় জমা করুন। শেষ না হওয়া পর্যন্ত কোনো ব্যানার বা ধাপের ভিডিও নেই।</string>
+    <string name="adfree_or">অথবা</string>
+    <string name="adfree_perk_no_ads">কোনো ব্যানার নেই এবং ধাপগুলোর মাঝে কোনো ভিডিও নেই।</string>
+    <string name="adfree_perk_quick_refills">দ্রুত পূরণ: বিজ্ঞাপনের বদলে %1$d সেকেন্ডে প্রাণ ও %2$d সেকেন্ডে ইঙ্গিত। অফলাইনেও কাজ করে।</string>
+    <string name="adfree_perk_stipend">প্রতিদিন %1$d কয়েন বিনামূল্যে।</string>
+    <string name="adfree_buy">বিজ্ঞাপন-মুক্ত হোন \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">বিজ্ঞাপন-মুক্ত হোন</string>
+    <string name="adfree_buying">স্টোর খোলা হচ্ছে\u2026</string>
+    <string name="adfree_keep_ads">বিজ্ঞাপন রাখুন</string>
+    <string name="adfree_unavailable">এই মুহূর্তে স্টোর পাওয়া যাচ্ছে না। অনুগ্রহ করে পরে আবার চেষ্টা করুন।</string>
+    <string name="adfree_link">বিজ্ঞাপনে ক্লান্ত? বিজ্ঞাপন-মুক্ত হোন</string>
+    <string name="refill_wait_running">আপনার রিফিল প্রস্তুত হচ্ছে\u2026 %1$d সে</string>
+    <string name="refill_wait_done">প্রস্তুত</string>
+    <string name="coins_stipend_title">পৃষ্ঠপোষকের দৈনিক কয়েন</string>
+    <string name="coins_stipend_body">বিজ্ঞাপন-মুক্ত হওয়ার জন্য ধন্যবাদ। প্রতিদিন %1$d কয়েন সংগ্রহ করুন।</string>
+    <string name="coins_stipend_claim">%1$d কয়েন সংগ্রহ করুন</string>
+    <string name="coins_stipend_claimed">সংগ্রহ করা হয়েছে। আগামীকাল আরও পাবেন।</string>
+    <string name="daily_restart">খনন আবার শুরু করুন</string>
+    <string name="daily_restart_title">এই খননটি আবার শুরু করবেন?</string>
+    <string name="daily_restart_confirm">এই খননে আপনার দেওয়া সব চিহ্ন মুছে যাবে এবং প্রাণ ফিরে আসবে।</string>
+    <string name="daily_restart_keep">খনন চালিয়ে যান</string>
+    <string name="daily_save_failed">আপনার সর্বশেষ চালটি এখনো সংরক্ষণ করা যায়নি।</string>
+    <string name="daily_save_retry">আবার সংরক্ষণের চেষ্টা করুন</string>
+    <string name="daily_unreadable">এই খননের সংরক্ষিত অগ্রগতি পড়া যায়নি। আপনার বাকি অগ্রগতি নিরাপদ আছে।</string>
+    <string name="daily_unreadable_reset">এই খননটি আবার শুরু করুন</string>
+    <string name="daily_recording">আবিষ্কারটি নথিভুক্ত করা হচ্ছে\u2026</string>
+    <string name="daily_recorded">আপনার ক্যালেন্ডারে যুক্ত হয়েছে</string>
+    <string name="daily_hints_used">ব্যবহৃত ইঙ্গিত: %1$d</string>
+    <string name="daily_calendar">খনন ক্যালেন্ডার</string>
+    <string name="daily_calendar_button">ক্যালেন্ডার</string>
+    <string name="daily_calendar_empty">একটি খনন শেষ করলেই তার দিনটি এখানে উজ্জ্বল হয়ে উঠবে।</string>
+    <string name="daily_calendar_pick">সেই খননটি দেখতে একটি সোনালি দিনে ট্যাপ করুন।</string>
+    <string name="daily_calendar_previous">আগের মাস</string>
+    <string name="daily_calendar_next">পরের মাস</string>
+    <string name="daily_calendar_day_done">%1$s, খনন সম্পন্ন হয়েছে</string>
+    <string name="daily_calendar_day_started">%1$s, খনন শুরু হয়েছে কিন্তু শেষ হয়নি</string>
+    <string name="daily_calendar_legend_done">সম্পন্ন</string>
+    <string name="daily_calendar_legend_started">শুরু হয়েছে</string>
+    <string name="daily_calendar_legend_today">আজ</string>
+    <string name="daily_streak_current">বর্তমান ধারা</string>
+    <string name="daily_streak_best">সেরা ধারা</string>
+    <string name="daily_streak_total">সম্পন্ন খনন</string>
+    <string name="daily_dig_done">সম্পন্ন</string>
+    <string name="daily_celebration_kicker">আবিষ্কার</string>
+    <string name="daily_hint_nothing">আপনার বর্তমান চিহ্নগুলো থেকে কোনো একক-সারির ধাপ পাওয়া যাচ্ছে না। আটকে থাকলে, সাম্প্রতিক কোনো চিহ্ন ভুল হতে পারে।</string>
+    <string name="daily_clue_missing">অনুপস্থিত</string>
+    <string name="daily_cell_pencilled">%1$s, পুরোনো জরিপে পেন্সিলে আঁকা</string>
+    <string name="daily_cell_covered">পলিমাটিতে ঢাকা</string>
+    <string name="daily_action_fill">পূরণ</string>
+    <string name="daily_action_cross">ক্রস দিন</string>
+    <string name="daily_action_clear">মুছুন</string>
+
+    <!-- SaveRecovery -->
+    <string name="save_recovery_title">আমরা আপনার খননটি পড়তে পারিনি</string>
+    <string name="save_recovery_restored_body">আপনার সেভ ফাইলটি ক্ষতিগ্রস্ত হয়েছিল, তাই আমাদের রাখা সাম্প্রতিকতম অনুলিপিটি পুনরুদ্ধার করা হয়েছে। আপনাকে হয়তো শেষ কয়েক মিনিটের খনন আবার করতে হতে পারে। এর জন্য দুঃখিত।</string>
+    <string name="save_recovery_reset_body">আপনার সেভ ফাইলটি ক্ষতিগ্রস্ত হয়েছিল এবং আমরা তা মেরামত করতে পারিনি, তাই এই খননটি নতুন করে শুরু হচ্ছে। আপনার করা যেকোনো ক্রয় এখনো আপনারই আছে এবং তা পুনরুদ্ধার করা হবে। এর জন্য দুঃখিত।</string>
+    <string name="save_recovery_acknowledge">চালিয়ে যান</string>
+
+    <!-- CelebrationBonusAd -->
+    <string name="celebration_bonus_ad">+%1$d কয়েনের জন্য বিজ্ঞাপন দেখুন</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d বোনাস কয়েন। ধন্যবাদ!</string>
+
+    <!-- ConsentManager -->
+    <string name="settings_privacy_choices">গোপনীয়তার পছন্দ</string>
+    <string name="settings_privacy_choices_body">বিজ্ঞাপন ও ডেটা সম্পর্কে আপনার সম্মতি পরিবর্তন করুন</string>
+</resources>

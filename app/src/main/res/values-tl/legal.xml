@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="legal_updated">Huling na-update noong 23 Nobyembre 2026</string>
+    <string name="legal_footer">Salamat sa pagbabasa ng maliliit na letra. Halos walang gumagawa nito. Ngayon, maghukay na tayo.</string>
+
+    <!-- ===================================================================== -->
+    <!-- PRIVACY POLICY                                                        -->
+    <!-- ===================================================================== -->
+
+    <string name="privacy_short_title">Ang maikling bersyon</string>
+    <string name="privacy_short_body">Ang Relic ay isang larong palaisipan, hindi tagahigop ng data.\n\nNananatili sa telepono mo ang iyong progreso. Walang account, walang pag-sign up, at hinding-hindi kami humihingi ng iyong pangalan, email, numero ng telepono, mga contact, larawan, camera, mikropono, o lokasyon.\n\nGumagamit kami ng mga serbisyo ng Google para magpakita ng mga ad, makahuli ng mga pag-crash, at malaman kung aling mga palaisipan ang masyadong mahirap. Nasa ibaba ang mga detalye, at hindi kailangan ng degree sa arkeolohiya.</string>
+
+    <string name="privacy_who_title">Sino kami</string>
+    <string name="privacy_who_body">Ang Relic ay gawa ng Clever Corner (\"kami\", \"namin\"). Saklaw ng patakarang ito ang Relic app para sa Android at wala nang iba.\n\nKapag sinabing \"ikaw\" o \"mo\", ikaw iyon na may hawak ng telepono at may hawak ng brush.</string>
+
+    <string name="privacy_device_title">Ano ang nananatili sa telepono mo</string>
+    <string name="privacy_device_body">Nagtatago ang Relic ng save file sa pribadong storage ng app. Naglalaman ito ng:\n\n\u2022 Kung aling mga lote ang naibalik mo na at kung aling mga ekspedisyon ang naka-unlock\n\u2022 Ang iyong mga barya, puso, at pahiwatig\n\u2022 Ang iyong Daily Dig streak at kalendaryo\n\u2022 Ang iyong status na walang ad at anumang natitirang oras na walang ad\n\u2022 Ang iyong mga setting, tulad ng tema at mga paalala\n\u2022 Kung kailan ka huling naglaro, para alam ng mga paalala kung kailan mananahimik\n\u2022 Kung natanong ka na tungkol sa mga abiso o pagsusuri\n\nHindi ipinapadala sa amin ang file na ito. Hindi namin ito nakikita kailanman.\n\nKung naka-on ang Android backup sa device mo, maaaring kopyahin ng Android ang file sa iyong Google account para maituloy ng bagong telepono kung saan ka tumigil. Ang kopyang iyon ay pinangangasiwaan ng Google sa ilalim ng sariling mga tuntunin ng Google.</string>
+
+    <string name="privacy_collect_title">Mga ulat ng paggamit at pag-crash</string>
+    <string name="privacy_collect_body">Gumagamit kami ng Google Firebase para maunawaan kung paano nilalaro ang Relic at maayos ito kapag nasira.\n\nNagtatala ang Firebase Analytics ng mga hindi nagpapakilalang event, halimbawa:\n\n\u2022 Kung aling mga screen ang binubuksan\n\u2022 Mga palaisipang sinimulan at natapos, gaano katagal ang inabot, mga pagkakamaling nagawa, at mga puso at pahiwatig na ginamit\n\u2022 Mga baryang nakuha at nagastos\n\u2022 Kung may ipinakita o pinanood na ad\n\u2022 Mga setting na pinili mo, tulad ng tema o naka-on o naka-off ang mga ad, at kung mayroon kang walang ad\n\nNagtatala ang Firebase Crashlytics ng ulat ng pag-crash kapag bumagsak ang app: ano ang ginagawa ng app, modelo ng device mo, bersyon ng Android, at bersyon ng app.\n\nNakaugnay ang mga ulat na ito sa isang random na ID na ginagawa ng Firebase para sa app sa device mo, hindi sa iyong pangalan o email. Ginagamit namin ang mga ito para mag-ayos ng mga bug at gawing mas patas ang mga palaisipan.\n\nWalang in-app na switch ang Relic para sa analytics. Kung mas gusto mong hindi makilahok, ang paraan ay i-uninstall ang app.</string>
+
+    <string name="privacy_ads_title">Mga Ad</string>
+    <string name="privacy_ads_body">Libre ang Relic dahil sa mga ad. Gumagamit kami ng Google AdMob para sa banner sa mapa at mga screen ng palaisipan, isang video sa pagitan ng mga level, at mga opsyonal na video na mapapanood mo para sa mga gantimpala.\n\nPara maghatid at magsukat ng mga ad, maaaring mangolekta ang AdMob ng advertising ID ng device mo, IP address (at ang tinatayang lokasyong ipinapahiwatig nito), mga detalye ng device at Android, at kung paano ka nakikipag-ugnayan sa mga ad. Maaaring maging naka-personalize ang mga ad maliban kung lilimitahan mo iyon. Hindi namin kinokontrol o natatanggap ang data na iyon. Inilalarawan ito ng mga patakaran ng Google.\n\nHabang naka-walang ad ka, walang ipinapakitang ad ang Relic.\n\nPara makontrol ito, buksan ang Mga Setting ng Android, pagkatapos ay Google, pagkatapos ay Mga Ad. Doon mo maaaring i-reset ang iyong advertising ID o mag-opt out sa mga naka-personalize na ad.</string>
+
+    <string name="privacy_google_title">Mga serbisyo ng Google Play</string>
+    <string name="privacy_google_body">May ilang feature ng Google Play na nakapaloob. Ang Google ang nagpapatakbo sa mga ito, at saklaw ng patakaran sa privacy ng Google ang kinokolekta ng mga ito.\n\n\u2022 Play Games: opsyonal ang pag-sign in at mangyayari lang kung pipiliin mo ito. Ipinapakita muna ng Google ang sarili nitong screen ng pahintulot.\n\u2022 Play Billing: dumadaan sa Google Play ang isang beses na pagbili ng walang ad. Napupunta sa Google ang mga detalye ng iyong pagbabayad. Hindi namin nakikita ang numero ng card mo.\n\u2022 Play In-App Review at Update: nagpapakita ang Google ng sarili nitong mga sheet na humihingi ng rating o nag-aalok ng bagong bersyon.</string>
+
+    <string name="privacy_reminders_title">Mga Paalala</string>
+    <string name="privacy_reminders_body">Ang mga paalala sa paghuhukay ay mga abisong ginagawa ng telepono mo nang mag-isa. Walang server at walang push service sa likod nito, at walang ipinapadala kahit saan tungkol sa iyo para makagawa nito.\n\nNagtatakda ang Relic ng isang tahimik na alarm sa telepono mo, at kapag tumunog ito, tinitingnan ng app ang iyong save file at nagpapasya kung sulit bang magpadala ng paalala. Isa lang ang pinakamaraming lalabas bawat araw, at tuluyan itong hihinto kung hindi ka babalik.\n\nSa Android 13 at mas bago, humihingi ng pahintulot ang Relic nang isang beses. Maaari mong i-off ang mga paalala anumang oras gamit ang switch ng Mga paalala sa paghuhukay sa Mga Setting o sa mga setting ng abiso ng Android.</string>
+
+    <string name="privacy_creations_title">Iba pa naming mga likha</string>
+    <string name="privacy_creations_body">Inililista sa Mga Setting ang iba pa naming mga app. Para manatiling bago ang listahan kahit walang update ng app, humihiling ang Relic sa Firebase Remote Config para dito kapag binuksan mo ang app. Isa itong karaniwang kahilingan sa internet: natatanggap ng Google ang iyong IP address, ang random na Firebase ID na inilarawan sa itaas, at mga pangunahing detalye ng device. Walang ipinapadalang impormasyon tungkol sa kung paano ka naglalaro.\n\nDina-download ang mga icon mula sa isang web address sa listahang iyon, kaya nakikita rin ng server na nagho-host sa mga ito ang iyong IP address, gaya ng anumang website. Ang pag-tap sa isang app ay nagbubukas ng pahina nito sa Google Play. Hindi namin nakikita ang ginagawa mo roon.</string>
+
+    <string name="privacy_permissions_title">Mga pahintulot na hinihingi ng Relic</string>
+    <string name="privacy_permissions_body">\u2022 Internet at status ng network: para mag-load ng mga ad at magpadala ng mga ulat sa itaas, at para matukoy ang pagka-offline mula sa nabigong kahilingan\n\u2022 Mga Abiso: para sa mga paalala sa paghuhukay, kung papayagan mo lang\n\u2022 Paggana sa pag-start up: para manatili ang isang nakabinbing paalala kahit mag-restart ang telepono\n\u2022 Vibration: para sa pitik sa ilalim ng daliri mo at sa tugon ng natapos na linya\n\nIyon lang ang buong listahan. Walang lokasyon, walang contact, walang storage, walang camera, walang mikropono.</string>
+
+    <string name="privacy_never_title">Ang hindi namin ginagawa</string>
+    <string name="privacy_never_body">\u2022 Hindi namin ibinebenta ang iyong personal na impormasyon\n\u2022 Hindi namin kinokolekta ang iyong pangalan, email, tirahan, o numero ng telepono\n\u2022 Hindi namin sinusubaybayan ang iyong lokasyon\n\u2022 Hindi namin binabasa ang iyong mga contact, larawan, o file\n\u2022 Hindi kami nagpapatakbo ng sariling mga server na nag-iimbak ng iyong paglalaro\n\nAng mga tanging eksepsiyon ay ang mga serbisyo ng Google na inilarawan sa itaas, na humahawak sa sarili nilang data sa ilalim ng sarili nilang mga patakaran.</string>
+
+    <string name="privacy_keep_title">Gaano katagal pinapanatili ang data</string>
+    <string name="privacy_keep_body">Nananatili sa telepono mo ang iyong save file hanggang sa i-clear mo ang data ng app o i-uninstall ang Relic. Pagkatapos ay mawawala na ito, at dahil wala kaming kopya kailanman, hindi namin ito maibabalik.\n\nAng analytics, mga ulat ng pag-crash, at data ng ad ay pinapanatili ng Google sa limitadong panahon sa ilalim ng mga setting nito sa pagpapanatili.</string>
+
+    <string name="privacy_rights_title">Ang iyong mga pagpipilian at karapatan</string>
+    <string name="privacy_rights_body">Ikaw ang may kontrol sa:\n\n\u2022 Mga Abiso: i-off ang Mga paalala sa paghuhukay anumang oras\n\u2022 Mga Ad: i-reset ang iyong advertising ID o limitahan ang pag-personalize sa Mga Setting ng Android\n\u2022 Play Games: huwag na lang mag-sign in, o mag-sign out sa Play Games app\n\u2022 Ang iyong save: i-clear ang data ng app o i-uninstall\n\nDepende sa kung saan ka nakatira (halimbawa sa ilalim ng GDPR, UK GDPR, o CCPA ng California), maaaring may karapatan kang itanong kung anong data ang hawak namin, itama o burahin ito, tutulan ang paggamit nito, o dalhin ito. Hindi kami nagpapanatili ng profile na nakaugnay sa iyong pangalan, kaya karaniwang walang hahanapin, ngunit kung magtatanong ka, gagawin namin ang lahat ng makatuwirang magagawa namin.</string>
+
+    <string name="privacy_children_title">Mga batang tagapaghukay</string>
+    <string name="privacy_children_body">Ginawa ang Relic para sa pangkalahatang manonood. Hindi ito idinisenyo para sa mga batang wala pang 13 taong gulang, o wala pang 16 kung saan itinatakda ng batas ang edad na iyon, at hindi kami sinasadyang nangongolekta ng personal na impormasyon mula sa kanila.\n\nKung sa tingin mo ay nakapagbahagi ang isang bata ng personal na impormasyon sa amin, sabihin sa amin at aayusin namin ito.</string>
+
+    <string name="privacy_security_title">Pagpapanatiling ligtas ng mga bagay</string>
+    <string name="privacy_security_body">Nasa pribadong storage ng app ang iyong save file, na hinaharangan ng Android mula sa ibang mga app. Ang data na naglalakbay papunta sa mga serbisyo ng Google ay pinoprotektahan ng Google, kabilang ang pag-encrypt habang ipinapadala. Walang sistemang ganap na ligtas, at hindi kami magiging tapat kung mangangako kami ng iba.</string>
+
+    <string name="privacy_world_title">Sa buong mundo</string>
+    <string name="privacy_world_body">Maaaring iproseso ng Google ang data na inilarawan sa itaas sa mga bansang iba sa iyo, kabilang ang Estados Unidos, gamit ang mga pananggalang na inilalagay ng Google para sa mga paglilipat na iyon.</string>
+
+    <string name="privacy_changes_title">Mga pagbabago sa patakarang ito</string>
+    <string name="privacy_changes_body">Kung magsisimulang mangolekta ng bagong impormasyon ang Relic, ia-update muna namin ang pahinang ito at ang petsa nito. Kung mahalaga ang pagbabago, babanggitin namin ito sa mga tala ng update.</string>
+
+    <string name="privacy_contact_title">Mga Tanong</string>
+    <string name="privacy_contact_body">Magtanong lang. Nasa pahina ng Relic sa Google Play ang mga detalye sa pakikipag-ugnayan ng developer. I-tap ang I-rate ang Relic sa Mga Setting para buksan ito.</string>
+
+    <!-- ===================================================================== -->
+    <!-- TERMS OF SERVICE                                                      -->
+    <!-- ===================================================================== -->
+
+    <string name="terms_short_title">Ang maikling bersyon</string>
+    <string name="terms_short_body">Isang laro ang Relic, at dapat masaya ang mga laro.\n\nMaglaro para sa sarili mo, maging maayos, huwag itong sirain o lusutan ang mga ad o pagbili, at tandaang kunwari lang ang mga barya. Sa pag-install o paglalaro ng Relic, sumasang-ayon ka sa mga tuntuning ito. Kung hindi, walang samaan ng loob. I-uninstall na lang.</string>
+
+    <string name="terms_what_title">Ano ang Relic</string>
+    <string name="terms_what_body">Ang Relic ay isang larong palaisipan na nonogram mula sa Clever Corner (\"kami\", \"namin\"). Nilulutas mo ang mga grid na may pahiwatig na numero, at bawat loteng naibabalik mo ay naglalantad ng bahagi ng isang nakatagong mosaic.\n\nSaklaw ng mga tuntuning ito ang Relic app para sa Android. Nakatali ka pa rin sa mga tuntunin ng Google Play, na mas mataas kaysa sa amin.</string>
+
+    <string name="terms_license_title">Ang iyong lisensya</string>
+    <string name="terms_license_body">Binibigyan ka namin ng personal, hindi eksklusibo, hindi maililipat, at mababawing lisensya para i-install ang Relic at laruin ito sa sarili mong mga device, para sa sarili mong kasiyahan at hindi para sa negosyo.\n\nLisensyado ang app, hindi ibinebenta. Nakukuha mo ang karapatang laruin ito, hindi ang pagmamay-ari nito.\n\nPara magamit ang Relic, dapat sapat na ang edad mo para sumang-ayon sa mga tuntuning ito sa lugar kung saan ka nakatira, o may magulang o tagapag-alaga na sumasang-ayon para sa iyo, at dapat matugunan mo ang sariling mga panuntunan sa edad ng Google Play.</string>
+
+    <string name="terms_rules_title">Mga panuntunan sa lugar ng paghuhukay</string>
+    <string name="terms_rules_body">Mangyaring huwag:\n\n\u2022 I-reverse-engineer, i-decompile, o kopyahin ang app, maliban kung pinapayagan ng batas\n\u2022 Pakialaman ang iyong save file, mga barya, puso, pahiwatig, o status na walang ad, o magpeke ng pagbili\n\u2022 Lusutan ang mga ad o ang pagbili sa pamamagitan ng anumang panlilinlang\n\u2022 Gumamit ng mga bot o automation para mag-ipon ng mga gantimpala\n\u2022 Kopyahin, ibenta muli, o ilathala muli ang app, mga palaisipan nito, o mga likhang sining nito\n\u2022 Gamitin ang Relic sa anumang labag sa batas\n\nSingle-player na laro ito, kaya ang pandaraya sa sarili mong palaisipan ay pandaraya lang sa sarili mo. Ang pandaraya sa mga sistemang nakapaligid dito ang hindi namin pinapayagan.</string>
+
+    <string name="terms_coins_title">Mga barya, puso, at pahiwatig</string>
+    <string name="terms_coins_body">Ang mga barya, puso, at pahiwatig ay mga virtual na item sa laro. Kinikita mo ang mga ito sa paglalaro, at ginagastos mo sa loob ng Relic.\n\nWala silang halagang pera, hindi mo sila pag-aari, at hindi maaaring ibenta, ipagpalit, ilipat, o i-refund. Maaari naming ayusin ang mga presyo, gantimpala, at limitasyon sa mga update para manatiling balanse ang laro.</string>
+
+    <string name="terms_ads_title">Mga ad at walang ad</string>
+    <string name="terms_ads_body">Libreng laruin ang Relic at binabayaran ng mga ad. May ilang video na opsyonal at nagbibigay ng gantimpala kung papanoorin mo hanggang dulo.\n\nMay dalawa kang paraan para patahimikin ang mga bagay:\n\n\u2022 Manood ng mga ad para mag-ipon ng oras na walang ad, hanggang sa limitasyong ipinapakita sa app\n\u2022 Bumili nang isang beses para maging walang ad nang tuluyan\n\nPinangangasiwaan ng Google Play ang pagbili. Ipinapakita ang presyo sa iyong pera bago ka bumili, hindi ito subscription, at nakaugnay ito sa iyong Google account. Sumusunod ang mga refund sa patakaran sa refund ng Google Play. Binabago ng walang ad kung gaano kadalas ka makakita ng mga ad at kung gaano kabilis mapuno ang mga bagay. Hindi nito binabago ang mga palaisipan mismo.</string>
+
+    <string name="terms_progress_title">Ang iyong progreso</string>
+    <string name="terms_progress_body">Naka-save sa device mo ang iyong progreso. Walang mga account, kaya kung iki-clear mo ang data ng app o mag-a-uninstall nang walang backup ng device, hindi namin ito maibabalik.\n\nGagawin namin ang lahat para hindi mabura ang progreso sa isang update, at sasabihin namin sa iyo kung sakaling kailanganin namin itong gawin.</string>
+
+    <string name="terms_art_title">Ang likhang sining at lahat ng iba pa</string>
+    <string name="terms_art_body">Ang code, mga palaisipan, teksto, disenyo, at mga ilustrasyon ng Relic ay pagmamay-ari ng Clever Corner o ng mga taong naglisensya nito sa amin. Hindi ka binibigyan ng paggamit ng Relic ng anumang karapatan sa mga ito.\n\nAng mga mosaic ay hango sa sining ng mga sinauna at makasaysayang kultura. Sarili naming interpretasyon ang mga ito, hindi mga kopya ng anumang partikular na bagay sa museo, at walang kaugnayan o pag-endorso ang Relic mula sa anumang museo. Layunin naming ituring nang may paggalang ang bawat kulturang aming inilalarawan.\n\nAng Google, Google Play, at Android ay mga trademark ng Google LLC.</string>
+
+    <string name="terms_third_title">Mga serbisyo ng ibang tao</string>
+    <string name="terms_third_body">Gumagana ang Relic kasama ang mga serbisyo ng Google tulad ng AdMob, Google Play, Play Games, at Firebase. May sarili silang mga tuntunin at patakaran sa privacy, at hindi kami responsable sa kung paano sila kumikilos.</string>
+
+    <string name="terms_notify_title">Mga Paalala</string>
+    <string name="terms_notify_body">Opsyonal ang mga paalala sa paghuhukay at palaging nasa kontrol mo. Payagan man o hindi, at i-off anumang oras sa Relic o sa mga setting ng Android. Ipinaliliwanag ng aming Patakaran sa Privacy kung paano sila gumagana.</string>
+
+    <string name="terms_updates_title">Mga update at pagkakaroon</string>
+    <string name="terms_updates_body">Maaari naming i-update ang Relic, magdagdag o mag-alis ng mga feature, magretiro ng mga lumang bersyon, o balang araw ay ihinto ang pag-aalok ng laro. Halos malalaro nang offline ang Relic, ngunit kailangan ng koneksyon para sa mga ad, pagbili, at mga serbisyo ng Play.\n\nSusubukan naming bigyan ka ng patas na abiso para sa malalaking pagbabago, ngunit hindi namin maipapangako na palaging magiging available ang Relic.</string>
+
+    <string name="terms_comfort_title">Maglaro nang komportable</string>
+    <string name="terms_comfort_body">Magpahinga, ipahinga ang mga mata, at iunat ang mga hinlalaki. Hindi pamalit ang Relic sa tulog, tubig, o tunay na degree sa arkeolohiya. Mangyaring huwag maglaro habang dapat mong ibigay ang buong atensyon mo sa isang bagay, tulad ng pagmamaneho, pagtawid sa kalsada, o paggamit ng trowel malapit sa anumang mahalaga.</string>
+
+    <string name="terms_warranty_title">Walang mga garantiya</string>
+    <string name="terms_warranty_body">Nagsusumikap kaming gawing maganda ang Relic, ngunit ibinibigay ito nang \"as is\" at \"as available\". Hindi namin ipinapangakong wala itong mga bug, palaging tatakbo nang walang abala, o babagay sa bawat device.\n\nWalang anumang dito ang nag-aalis ng mga karapatan ng mamimili na ayon sa batas ay hindi mo maaaring isuko.</string>
+
+    <string name="terms_liability_title">Mga limitasyon sa aming pananagutan</string>
+    <string name="terms_liability_body">Hanggang sa pinahihintulutan ng batas, hindi kami mananagot para sa hindi direkta o insidental na pagkawala, o para sa pagkawala ng progreso, data, o mga virtual na item. Ang kabuuang pananagutan namin sa iyo para sa anumang nauugnay sa Relic ay limitado sa halagang ibinayad mo sa amin para dito sa loob ng 12 buwan bago ang paghabol.\n\nWalang anumang sa mga tuntuning ito ang naglilimita sa pananagutang hindi maaaring limitahan ng batas, tulad ng pananagutan para sa pandaraya, o para sa pagkamatay o personal na pinsala dahil sa kapabayaan.</string>
+
+    <string name="terms_ending_title">Pagtatapos ng mga bagay</string>
+    <string name="terms_ending_body">Maaari kang huminto anumang oras sa pamamagitan ng pag-uninstall ng Relic. Maaari naming suspindihin o tapusin ang iyong access kung lalabag ka sa mga tuntuning ito o sa batas. Anumang bagay sa mga tuntuning ito na makatuwirang dapat magpatuloy pagkatapos nito, tulad ng aming mga karapatan sa likhang sining at mga limitasyon sa aming pananagutan, ay magpapatuloy.</string>
+
+    <string name="terms_changes_title">Mga pagbabago sa mga tuntuning ito</string>
+    <string name="terms_changes_body">Maaari naming i-update ang mga tuntuning ito, at kapag ginawa namin iyon, magbabago ang petsa sa itaas. Kung patuloy kang maglalaro pagkatapos ng update, tinatanggap mo ang bagong bersyon. Kung mahalaga ang pagbabago, babanggitin namin ito sa mga tala ng update.</string>
+
+    <string name="terms_law_title">Aling mga batas ang naaangkop</string>
+    <string name="terms_law_body">Sumusunod ang mga tuntuning ito sa mga batas ng bansang kinatatayuan ng Clever Corner, at dinadala sa mga korte roon ang mga alitan. Hindi nito inaalis ang anumang proteksyong mayroon ka sa ilalim ng batas ng mamimili sa lugar kung saan ka nakatira.</string>
+
+    <string name="terms_contact_title">Mga Tanong</string>
+    <string name="terms_contact_body">Nasa pahina ng Relic sa Google Play ang mga detalye sa pakikipag-ugnayan ng developer. I-tap ang I-rate ang Relic sa Mga Setting para buksan ito.</string>
+
+</resources>

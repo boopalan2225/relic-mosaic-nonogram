@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      "Our other creations": the apps that ship inside Relic, for the first
+      launch before any list has been fetched. Newer apps arrive through
+      Remote Config with their own text; see data/studio.
+    -->
+
+    <string name="studio_apps_title">Iba pa naming mga likha</string>
+    <string name="studio_apps_open_description">Binubuksan ang %1$s sa Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: I-tap at Lutasin</string>
+    <string name="studio_arrow_escape_pitch">I-tap ang isang palaso at lilipad ito palabas ng board. Mga tuwid na grid o dumadaloy na kurba, isang nakakasiyang pagtakas sa bawat pagkakataon.</string>
+
+</resources>

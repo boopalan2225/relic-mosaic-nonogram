@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">یادآورهای کاوش</string>
+    <string name="nudge_channel_description">تلنگرهای دوستانه و گاه‌به‌گاه برای بازگشت به محوطه کاوش. هرگز بیش از روزی یک بار نیست.</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">زنجیره %2$d روزه‌ات زیر فشار است</string>
+    <string name="nudge_streak_1_body">کاوش روزانه امروز هنوز مهروموم است و زنجیره‌ات مدام به ساعت نگاه می‌کند. یک کاوش کوتاه آرامش می‌کند.</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">%2$d روز پیاپی. از دستش نده!</string>
+    <string name="nudge_streak_2_body">لوح امروز فقط چند دقیقه وقت می‌گیرد. زنجیره‌ات اصلاً دلش نمی‌خواهد به یک اثر موزه‌ای تبدیل شود.</string>
+    <string name="nudge_streak_3_title">خبر فوری: یک لوح پیدا شد</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">کاوش روزانه امروز باز است. پیش از نیمه‌شب حلش کن تا زنجیره %2$d روزه‌ات برای کاوشی دیگر زنده بماند.</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">آن‌قدر نزدیکی که طعم گردوخاک را حس می‌کنی</string>
+    <string name="nudge_almost_1_body">«%1$s» تقریباً مرمت شده است. آخرین قطعات مثل سگ منتظر پشت در به تو خیره شده‌اند.</string>
+    <string name="nudge_almost_2_title">خط پایان فرش قرمز پهن کرده</string>
+    <string name="nudge_almost_2_body">فقط چند قطعه از «%1$s» مانده، بعدش می‌توانی در مهمانی‌ها بگویی \"این را من مرمت کردم\". همه ذوق‌زده می‌شوند.</string>
+    <string name="nudge_almost_3_title">نصفه‌کاره رهایش نکن!</string>
+    <string name="nudge_almost_3_body">«%1$s» تقریباً کامل شده. باستان‌شناس‌ها تقریباً به اندازه تو از داستان نیمه‌تمام بیزارند.</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">قلم‌مویت گزارش مفقودی رد کرده</string>
+    <string name="nudge_unfinished_1_body">«%1$s» دقیقاً همان‌جاست که رهایش کردی. چند خانه دیگر و تکه‌ای تازه از تصویر نمایان می‌شود.</string>
+    <string name="nudge_unfinished_2_title">پیچش داستانی: یک قطعه دیگر هست</string>
+    <string name="nudge_unfinished_2_body">چند دقیقه کاوش می‌تواند بخش بیشتری از «%1$s» را آشکار کند. جناس کاملاً عمدی بود.</string>
+    <string name="nudge_unfinished_3_title">شن‌ها نامت را زمزمه می‌کنند</string>
+    <string name="nudge_unfinished_3_body">خب، بیشتر زمزمه می‌کنند \"خانه‌های بیشتر\". هر قطعه‌ای که مرمت می‌کنی بخش بیشتری از «%1$s» را نمایان می‌کند.</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">اولین عتیقه‌ات بی‌قرار شده</string>
+    <string name="nudge_fresh_1_body">۲٬۰۰۰ سال زیر خاک بوده، پس کمی دیگر هم می‌تواند صبر کند. اما چند خانه حسابی خوشحالش می‌کند.</string>
+    <string name="nudge_fresh_2_title">تا حالا کاوشی انجام داده‌ای؟</string>
+    <string name="nudge_fresh_2_body">نیازی به تجربه نیست. یک قلم‌مو بردار و اولین تکه هنر پنهان را بیرون بیاور.</string>
+    <string name="nudge_fresh_3_title">هیس… زیر این همه گردوخاک هنر خوابیده</string>
+    <string name="nudge_fresh_3_body">چند خانه را پر کن و تماشا کن چطور پدیدار می‌شود. به‌طرز عجیبی لذت‌بخش و کمی اعتیادآور است.</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">محوطه کاوشت دارد خاک می‌خورد</string>
+    <string name="nudge_dusty_1_body">گردوخاک تنها چیزی است که باستان‌شناس‌ها واقعاً با آن می‌جنگند. چند دقیقه قلم‌مو زدن کار را جمع می‌کند.</string>
+    <string name="nudge_dusty_2_title">شن‌ها هیچ‌وقت نمی‌خوابند</string>
+    <string name="nudge_dusty_2_body">کاوشت دقیقاً همان‌جاست که رهایش کردی و لایه ظریفی از درام رویش نشسته. یک کاوش کوتاه؟</string>
+    <string name="nudge_dusty_3_title">ابزارهایت دلتنگت شده‌اند</string>
+    <string name="nudge_dusty_3_body">قلم‌موها تنها مانده‌اند و خانه‌ها بی‌تابند. می‌آیی سری بزنی؟</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">در چادر همیشه باز است</string>
+    <string name="nudge_farewell_1_body">دیگر در نمی‌زنیم. محوطه کاوش و پیشرفتت هر وقت آماده بودی همین‌جا منتظرت می‌مانند.</string>
+    <string name="nudge_farewell_2_title">آخرین یادداشت از محوطه کاوش</string>
+    <string name="nudge_farewell_2_body">قول می‌دهیم دیگر پیامی نفرستیم. پیشرفتت محفوظ است و خانه‌ها صبر می‌کنند. خیلی، خیلی صبورند.</string>
+    <string name="nudge_farewell_3_title">تا کاوش بعدی</string>
+    <string name="nudge_farewell_3_body">از این به بعد سکوت می‌کنیم. عتیقه‌هایت جایی نمی‌روند. اصلاً کل کارشان همین است.</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">اعلان‌ها</string>
+    <string name="settings_reminders">یادآورهای کاوش</string>
+    <string name="settings_reminders_body">گاه‌به‌گاه یک تلنگر دوستانه. هرگز بیش از روزی یک بار نیست.</string>
+    <string name="settings_reminders_blocked_body">اعلان‌ها برای Relic مسدود شده‌اند. کلید را بزنید تا در تنظیمات سیستم درستش کنید.</string>
+
+</resources>

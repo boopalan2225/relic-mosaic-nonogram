@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">سایر ساخته‌های ما</string>
+    <string name="studio_apps_open_description">%1$s را در Google Play باز می‌کند.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: لمس و حل</string>
+    <string name="studio_arrow_escape_pitch">روی یک فلش بزنید تا از صفحه پرواز کند و برود. جدول‌های صاف یا مسیرهای منحنی روان، هر بار یک فرار لذت‌بخش.</string>
+
+</resources>

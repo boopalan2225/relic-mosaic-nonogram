@@ -1,0 +1,586 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">משלחת %1$d</item>
+        <item quantity="two">%1$d משלחות</item>
+        <item quantity="many">%1$d משלחות</item>
+        <item quantity="other">%1$d משלחות</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">מוזיאון</string>
+    <string name="nav_daily_dig">חפירה יומית</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">בחרו משלחת</string>
+    <string name="categories_subtitle">כל משלחת חושפת יצירת אמנות גדולה בסדרת חידות מקושרות.</string>
+    <string name="expedition_locked">נעול</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">מטבע %1$d</item>
+        <item quantity="two">%1$d מטבעות</item>
+        <item quantity="many">%1$d מטבעות</item>
+        <item quantity="other">%1$d מטבעות</item>
+    </plurals>
+    <string name="coins_earned">+%1$d מטבעות</string>
+    <string name="unlock_title">לפתוח את החפירה מוקדם?</string>
+    <string name="unlock_free_path">סיימו את %1$s וזו תיפתח בחינם.</string>
+    <string name="unlock_free_path_unknown">סיימו את המשלחת שלפניה והיא תיפתח בחינם.</string>
+    <string name="unlock_price_label">מחיר</string>
+    <string name="unlock_purse_label">הארנק שלך</string>
+    <string name="unlock_confirm">פתיחה ב-%1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">חסר מטבע %1$d. שחזרו עוד כמה קטעים.</item>
+        <item quantity="two">חסרים %1$d מטבעות. שחזרו עוד כמה קטעים.</item>
+        <item quantity="many">חסרים %1$d מטבעות. שחזרו עוד כמה קטעים.</item>
+        <item quantity="other">חסרים %1$d מטבעות. שחזרו עוד כמה קטעים.</item>
+    </plurals>
+    <string name="unlock_earn_more">הרוויחו עוד מטבעות</string>
+    <string name="unlock_dismiss">עדיין לא</string>
+    <string name="expedition_price_tag">פתיחה ב-%1$d</string>
+    <string name="cd_open_wallet">פתיחת הארנק</string>
+    <string name="settings_wallet_body">יתרה, סך הכול שנצבר ודרכים להרוויח עוד.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d בונוס חפירה יומית</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d בונוס חפירה יומית — רצף של %2$d ימים!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">ארנק</string>
+    <string name="coins_balance_label">זמין לשימוש</string>
+    <string name="coins_lifetime_earned_label">סה\"כ נצבר</string>
+    <string name="coins_lifetime_spent_label">סה\"כ נוצל</string>
+    <string name="coins_activity_title">פעילות אחרונה</string>
+    <string name="coins_activity_empty">עדיין אין כאן כלום — חפרו קטע כדי להתחיל את הפנקס.</string>
+    <string name="coins_source_PLOT_RESTORED">קטע שוחזר</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">משלחת הושלמה</string>
+    <string name="coins_source_WELCOME_BONUS">בונוס ברוכים הבאים</string>
+    <string name="coins_source_DAILY_PUZZLE">חפירת היום</string>
+    <string name="coins_source_STREAK_MILESTONE">אבן דרך ברצף</string>
+    <string name="coins_source_REFERRAL">הזמנת חבר מומשה</string>
+    <string name="coins_source_REWARDED_AD">צפייה בפרסומת</string>
+    <string name="coins_source_PATRON_STIPEND">מטבעות יומיים לפטרון</string>
+    <string name="coins_source_HINT_REFILL">רכישת רמז</string>
+    <string name="coins_source_HEARTS_REFILL">מילוי לבבות</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">פתיחת משלחת</string>
+    <string name="coins_source_DEBUG_GRANT">מענק מפתחים</string>
+
+    <string name="coins_earn_title">דרכים להרוויח מטבעות</string>
+
+    <string name="coins_ad_title">צפייה בפרסומת מתגמלת</string>
+    <string name="coins_ad_body">%1$d מטבעות עבור צפייה מלאה אחת.</string>
+    <string name="coins_ad_remaining">נותרו %1$d מתוך %2$d להיום</string>
+    <string name="coins_ad_exhausted">מטבעות הפרסומות להיום כבר נאספו. עוד מחר.</string>
+    <string name="coins_ad_watch">צפו עכשיו</string>
+    <string name="ad_try_again">נסו שוב</string>
+    <string name="ad_status_preparing">מכין פרסומת\u2026</string>
+    <string name="ad_status_playing">הפרסומת מתנגנת\u2026</string>
+    <string name="ad_status_offline">אין חיבור לרשת. התחברו לאינטרנט כדי לצפות בפרסומת.</string>
+    <string name="ad_status_no_fill">אין פרסומת זמינה כרגע. נסו שוב בעוד רגע.</string>
+    <string name="ad_status_unreachable">לא ניתן להתחבר לשירות הפרסומות. בדקו את החיבור.</string>
+
+    <string name="coins_daily_title">חפירת היום</string>
+    <string name="coins_daily_body_available">פתרו חלקה ב-%1$s היום לקבלת בונוס, נוסף על התגמול הרגיל.</string>
+    <string name="coins_daily_body_claimed">כבר נאסף להיום. מחר תוצג חלקה חדשה.</string>
+    <string name="coins_daily_body_none">אין מה להציג כרגע — כל החלקות הנגישות כבר שוחזרו.</string>
+    <string name="coins_daily_streak">רצף של %1$d ימים</string>
+    <string name="coins_daily_go_dig">קדימה לחפירה</string>
+
+    <string name="coins_referral_title">הזמנת חבר</string>
+    <string name="coins_referral_your_code">הקוד שלך</string>
+    <string name="coins_referral_share">שיתוף קוד</string>
+    <string name="coins_referral_redeem_label">יש לך קוד מחבר?</string>
+    <string name="coins_referral_redeem_hint">הזינו את הקוד</string>
+    <string name="coins_referral_redeem_action">מימוש</string>
+    <string name="coins_referral_redeemed">כבר מומש — פעם אחת לכל התקנה.</string>
+    <string name="coins_referral_success">+%1$d מטבעות. ברוכים הבאים למשלחת!</string>
+    <string name="coins_referral_self">זה הקוד שלך.</string>
+    <string name="coins_referral_already">כבר מימשתם קוד.</string>
+    <string name="coins_referral_invalid">הזינו קוד קודם.</string>
+    <string name="coins_referral_honesty_note">משותף ממכשיר למכשיר, ללא בדיקה מול שרת — האפליקציה אינה שומרת חשבונות.</string>
+    <string name="coins_share_text">בואו לחשוף אמנות עתיקה איתי ב-Relic! השתמשו בקוד שלי %1$s לבונוס מטבעות.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">המשלחת הנוכחית</string>
+    <string name="home_plots_progress">%1$d / %2$d חלקות</string>
+    <string name="home_start_expedition">התחלת משלחת</string>
+    <string name="home_continue_expedition">המשך משלחת</string>
+    <string name="home_view_in_museum">צפייה במוזיאון</string>
+    <string name="home_daily_dig_tagline">חידה חדשה בכל יום</string>
+    <string name="home_museum_tagline">גלו את כל המשלחות</string>
+    <string name="home_empty">עדיין לא הותקנו משלחות.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d מתוך %2$d קטעים שוחזרו</string>
+    <string name="museum_title">מוזיאון</string>
+    <string name="museum_empty">עדיין לא הותקנו משלחות.</string>
+    <string name="museum_lore">הידעתם?</string>
+    <string name="museum_exhibit_position">%1$d מתוך %2$d</string>
+    <string name="museum_exhibit_close">סגירת הגלריה</string>
+    <string name="museum_coming_soon_title">משלחות נוספות בקרוב</string>
+    <string name="museum_coming_soon_body">אתרי חפירה חדשים נחשפים ממש עכשיו. הישארו עם היד על הדופק, יש עוד הרבה מה לשחזר.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">חפירה יומית</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">רשימות שטח</string>
+    <string name="archive_empty">עדיין אין רשימות שטח. התחילו משלחת כדי לפתוח את התיעוד.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d חלקות</string>
+    <string name="map_plots_cleared">חלקות שנוקו</string>
+    <string name="map_start_digging">התחלת חפירה</string>
+    <string name="map_continue_digging">המשך חפירה</string>
+    <string name="map_expedition_complete">המשלחת הושלמה</string>
+    <string name="cd_more_expeditions">עוד משלחות לחפור</string>
+    <string name="cd_locked_expedition">%1$s, נעול. פותח את המוזיאון.</string>
+    <string name="cd_more_in_museum">עוד %1$d משלחות במוזיאון</string>
+    <string name="museum_more_expeditions">עוד במוזיאון</string>
+    <string name="puzzle_plot">חלקה %1$d מתוך %2$d</string>
+    <string name="puzzle_progress">%1$d%% מהתמונה שוחזרה</string>
+    <string name="puzzle_fill">מילוי</string>
+    <string name="puzzle_cross">סימון X</string>
+    <string name="puzzle_hint">רמז</string>
+    <string name="puzzle_how_to_play">איך משחקים</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">הקטע שוחזר</string>
+    <string name="puzzle_restored_body">%1$d אבני פסיפס חזרו למקומן.</string>
+    <string name="puzzle_back_to_map">חזרה למפה</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">נותר לב %1$d</item>
+        <item quantity="two">נותרו %1$d לבבות</item>
+        <item quantity="many">נותרו %1$d לבבות</item>
+        <item quantity="other">נותרו %1$d לבבות</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">נגמרו הלבבות</string>
+    <string name="puzzle_lives_out_body">שלוש אבני פסיפס שגויות והלבבות נגמרו. מלאו אותם מחדש כדי לשמור על ההתקדמות, או נקו את החלקה והתחילו את החפירה מחדש.</string>
+    <string name="puzzle_lives_out_watch">צפו בפרסומת למילוי</string>
+    <string name="puzzle_lives_out_free">מילוי לבבות</string>
+    <string name="puzzle_lives_out_note">פרסומת קצרה, והלבבות חוזרים.</string>
+    <string name="puzzle_lives_out_restart">התחלת החלקה מחדש</string>
+    <string name="puzzle_hint_watch">קבלו עוד רמז</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">שורה %1$d</string>
+    <string name="hint_line_column">עמודה %1$d</string>
+    <string name="hint_overlap">הרמז של %1$s הוא %2$s. לא משנה איך הרצפים יזוזו, הם תמיד מכסים את המשבצות המודגשות — לכן הן חייבות להיות מלאות.</string>
+    <string name="hint_forced">ב-%1$s, עם הרמז %2$s, מה שכבר סימנתם משאיר מקום אחד בלבד שבו הרצפים יכולים לשבת. המשבצות המודגשות נובעות מכך.</string>
+    <string name="hint_line_complete">ב-%1$s כבר מופיעות כל המשבצות המלאות שהרמז %2$s דורש, לכן המשבצות המודגשות חייבות להיות ריקות.</string>
+    <string name="hint_contradiction">הסימון בשורה %1$d, עמודה %2$d סותר את הפתרון. לא ניתן להסיק דבר נוסף עד שישתנה.</string>
+    <string name="hint_nothing">אין כרגע מסקנה שאפשר להסיק משורה או עמודה בודדת.</string>
+    <string name="hint_dismiss">הבנתי</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">המשלחת הושלמה</string>
+    <string name="complete_body">%1$s שלמה שוב, וכעת מוצגת במוזיאון.</string>
+    <string name="complete_to_museum">צפייה במוזיאון</string>
+    <string name="complete_next">למשלחת הבאה</string>
+    <string name="complete_to_home">חזרה למשלחות</string>
+
+    <!-- Settings -->
+    <string name="settings_title">הגדרות</string>
+    <string name="settings_account">חשבון</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">מחובר</string>
+    <string name="settings_play_games_connected_body">מחובר באמצעות Google Play Games</string>
+    <string name="settings_play_games_sign_in">התחברות</string>
+    <string name="settings_play_games_signed_out_body">התחברו כדי לשמור את ההתקדמות</string>
+    <string name="settings_play_games_checking">בודק…</string>
+    <string name="settings_play_games_checking_body">בודק את חשבון Google Play Games שלך</string>
+    <string name="settings_theme">מראה</string>
+    <string name="settings_theme_system">מערכת</string>
+    <string name="settings_theme_light">בהיר</string>
+    <string name="settings_theme_dark">כהה</string>
+    <string name="settings_accessibility">נגישות</string>
+    <string name="settings_solid_fill">מצב מילוי אחיד</string>
+    <string name="settings_solid_fill_body">מציג משבצות פתורות בצבע אחיד בזמן העבודה. היצירה תיחשף במלואה כשהקטע יושלם.</string>
+    <string name="settings_footer">נוצר ב-\u2665 לחובבי חידות</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">צליל ומגע</string>
+    <string name="settings_sound_effects">אפקטים קוליים</string>
+    <string name="settings_sound_effects_body">נקישה עדינה בעת סימון משבצת.</string>
+    <string name="settings_haptics">רטט במגע</string>
+    <string name="settings_haptics_body">רטט קל בעת סימון משבצת.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">ללא פרסומות</string>
+    <string name="settings_adfree_body">שחקו בשקט. בלי באנרים ובלי הפסקות.</string>
+    <string name="settings_adfree_body_pass">מצב שקט פעיל \u00B7 נותרו %1$s</string>
+    <string name="settings_adfree_body_owned">תודה. השקט שלכם.</string>
+    <string name="adfree_time_minutes">%1$d דק\'</string>
+    <string name="adfree_time_hours">%1$d ש\' %2$02d ד\'</string>
+    <string name="adfree_timer_description">נותרו %1$s ללא פרסומות. פותח את אפשרויות ההסרה.</string>
+    <string name="cd_open_adfree">פתיחת אפשרויות ללא פרסומות</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">התקדמות</string>
+    <string name="settings_progress_current_label">חופרים כעת</string>
+    <string name="settings_progress_none">אין משלחת פעילה</string>
+    <string name="settings_progress_expeditions">משלחות</string>
+    <string name="settings_progress_plots">חלקות ששוחזרו</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">דרגו את Relic</string>
+    <string name="settings_rate_body">השאירו ביקורת ב-Google Play</string>
+    <string name="settings_how_to_play">איך משחקים</string>
+    <string name="settings_how_to_play_body">למדו נונוגרם ואיך לחפור</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · שלב %2$d מתוך %3$d</string>
+    <string name="tutorial_part_nonogram">יסודות הנונוגרם</string>
+    <string name="tutorial_part_relic">איך משחקים ב-Relic</string>
+    <string name="tutorial_next">הבא</string>
+    <string name="tutorial_skip">דילוג</string>
+    <string name="tutorial_start">התחילו לחפור</string>
+
+    <string name="tutorial_goal_title">חשפו את התמונה הנסתרת</string>
+    <string name="tutorial_goal_body">נונוגרם היא חידת תמונה. כל משבצת בלוח היא חלק מהתמונה או ריקה, והמספרים שמסביב מגלים לכם איזו מהן.</string>
+    <string name="tutorial_goal_cd">לוח של חמש על חמש שבו שתי השורות העליונות כבר מלאות. אצבע ממלאת את המשבצות הנותרות אחת אחת עד שמופיעה צורת טבעת.</string>
+    <string name="tutorial_goal_caption_1">נונוגרם מסתיר תמונה בתוך רשת.</string>
+    <string name="tutorial_goal_caption_2">כל משבצת היא או מלאה או ריקה.</string>
+    <string name="tutorial_goal_caption_3">המספרים מסביב מגלים לכם איזו.</string>
+    <string name="tutorial_goal_caption_4">פתרו כל רמז והתמונה תופיע!</string>
+
+    <string name="tutorial_lines_title">שורות ועמודות</string>
+    <string name="tutorial_lines_body">המספרים בצד שמאל רומזים על השורה שלידם. המספרים למעלה רומזים על העמודה שמתחתם. כל משבצת שייכת לשניהם, והלוח מושלם רק כשכל רמזי השורות והעמודות מתקיימים יחד.</string>
+    <string name="tutorial_lines_cd">לוח של חמש על חמש. השורה השנייה, עם הרמז 1 1, והעמודה הראשונה, עם הרמז 3, מודגשות. אצבע ממלאת את משבצת ההצטלבות, אחר כך את שאר העמודה, ואז את המשבצת האחרונה בשורה.</string>
+    <string name="tutorial_lines_caption_1">מספרים משמאל רומזים לשורה. מספרים למעלה לעמודה.</string>
+    <string name="tutorial_lines_caption_2">כל משבצת נמצאת בשורה ובעמודה. שתיהן חייבות להסכים.</string>
+    <string name="tutorial_lines_caption_3">רמז עמודה 3: שלוש משבצות מלאות, זו לצד זו.</string>
+    <string name="tutorial_lines_caption_4">השורה והעמודה הושלמו. לוח פתור עונה על כל הרמזים יחד!</string>
+
+    <string name="tutorial_read_title">קראו את המספרים</string>
+    <string name="tutorial_read_body">כל מספר מציין רצף של משבצות מלאות בשורה או בעמודה שלו. יותר ממספר אחד פירושו יותר מרצף אחד, לפי הסדר, עם לפחות משבצת ריקה אחת בין רצפים סמוכים.</string>
+    <string name="tutorial_read_cd">לוח של חמש על חמש. השורה האמצעית, עם הרמז 1 1 1, מתמלאת כשלוש משבצות בודדות עם רווח ביניהן.</string>
+    <string name="tutorial_read_caption_1">הרמז בשורה זו הוא 1 1 1: שלוש משבצות בודדות.</string>
+    <string name="tutorial_read_caption_2">רצפים לעולם אינם נוגעים: יש ביניהם לפחות משבצת ריקה אחת.</string>
+    <string name="tutorial_read_caption_3">שלוש משבצות ושני רווחים הם בדיוק חמש. נכנס בול!</string>
+
+    <string name="tutorial_mark_title">מלאו וסמנו X</string>
+    <string name="tutorial_mark_body">מלאו משבצות השייכות לתמונה. סמנו X במשבצות שאתם יודעים שהן ריקות, כמו אלה שלפני הרצף הראשון או אחרי האחרון.</string>
+    <string name="tutorial_mark_tip">גררו כדי לסמן רצף. געו במשבצת מסומנת כדי לנקות אותה. צבטו כדי להתקרב.</string>
+    <string name="tutorial_mark_cd">אצבע ממלאת שלוש משבצות בשורה העליונה, ואז עוברת לסימון X ומסמנת את שתי המשבצות בקצוות.</string>
+    <string name="tutorial_mark_caption_1">מלאו את המשבצות ששייכות לתמונה.</string>
+    <string name="tutorial_mark_caption_2">עברו ל-X. משבצות לפני הרצף הראשון ואחרי האחרון ריקות.</string>
+    <string name="tutorial_mark_caption_3">השורה אומרת 3, ושלוש משבצות מלאות. נפתר!</string>
+
+    <string name="tutorial_logic_title">תנו להיגיון לעבוד</string>
+    <string name="tutorial_logic_body">אין צורך לנחש. החליקו רצף לאורך השורה ובדקו היכן הוא יכול לשבת. כל משבצת שהוא תמיד מכסה היא ודאית.</string>
+    <string name="tutorial_logic_cd">רצף של שלוש מחליק ימינה ושמאלה לאורך שורה עליונה של חמש. המשבצת האמצעית מכוסה בשני המקרים, ולכן היא מתמלאת.</string>
+    <string name="tutorial_logic_caption_1">השורה הזו אומרת 3. היכן רצף של 3 יכול לשבת בחמש משבצות?</string>
+    <string name="tutorial_logic_caption_2">ימינה או שמאלה, המשבצת האמצעית תמיד מכוסה. היא חייבת להיות מלאה.</string>
+
+    <string name="tutorial_hearts_title">שמרו על הלבבות</string>
+    <string name="tutorial_hearts_body">משבצת שגויה עולה בלב, והמשחק מתקן אותה עבורכם. נגמרו הלבבות? אפשר למלא אותם מחדש ולהמשיך מהמקום שבו עצרתם.</string>
+    <string name="tutorial_hearts_cd">אצבע ממלאת משבצת שאמורה להיות ריקה. היא מהבהבת באדום, אחד משלושת הלבבות כבה, והמשבצת הופכת ל-X.</string>
+    <string name="tutorial_hearts_caption_1">מה קורה אם מקישים על משבצת שבאמת ריקה?</string>
+    <string name="tutorial_hearts_caption_2">אופס! לב אחד אבד, והמשחק מתקן את המשבצת עבורכם.</string>
+    <string name="tutorial_hearts_caption_3">משבצות נכונות אינן עולות דבר. חשבו קודם, הקישו אחר כך.</string>
+
+    <string name="tutorial_hint_title">תקועים? בקשו רמז</string>
+    <string name="tutorial_hint_body">רמז מצביע על משבצת שאפשר להיות בטוחים לגביה ומסביר למה. כל חלקה מגיעה עם כמה רמזים, ואפשר להרוויח עוד.</string>
+    <string name="tutorial_hint_tip">סיימו את כל המשבצות והקטע הזה של היצירה ישוחזר.</string>
+    <string name="tutorial_hint_cd">נורת הרמז נדלקת וטבעת זהובה מקיפה משבצת אחת, שמתמלאת. שתי משבצות נוספות מתמלאות, הלוח מושלם, וברק זהוב חולף עליו.</string>
+    <string name="tutorial_hint_caption_1">תקועים? הקישו על רמז.</string>
+    <string name="tutorial_hint_caption_2">הוא מסמן משבצת שאפשר להיות בטוחים בה. מלאו אותה.</string>
+    <string name="tutorial_hint_caption_3">כל המשבצות במקומן. הקטע שוחזר!</string>
+
+    <string name="settings_about">אודות</string>
+    <string name="settings_about_relic">אודות Relic</string>
+    <string name="settings_about_relic_body">הרעיון, הכללים והמראה</string>
+    <string name="settings_about_body">Relic מציג איורים מודרניים בסגנון עתיק. הם שואבים השראה מיצירות היסטוריות, ואינם שחזור מדויק שלהן.</string>
+
+    <!-- About screen -->
+    <string name="about_title">אודות</string>
+    <string name="about_tagline">עולם עתיק ויפהפה המסתתר מתחת לחידה.</string>
+    <string name="about_version">גרסה %1$s · בילד %2$d</string>
+    <string name="about_privacy_policy">מדיניות פרטיות</string>
+    <string name="about_privacy_policy_body">מה אנחנו שומרים, ומה לא</string>
+    <string name="about_terms_of_service">תנאי שימוש</string>
+    <string name="about_terms_of_service_body">הכללים לשימוש ב-Relic</string>
+    <string name="about_section_museum">מן המוזיאון</string>
+    <string name="about_museum_empty">השלימו משלחת ועובדה אמיתית עליה תיתלה כאן.</string>
+
+    <string name="about_hero_cd">חידה קטנה שמתמלאת משבצת אחר משבצת וחושפת אמפורה.</string>
+    <string name="about_hero_replay">חפרו שוב</string>
+    <string name="about_hero_blurb">כל תמונה ב-Relic מתחילה מקומץ מספרים. מלאו את המשבצות הנכונות והעולם העתיק חוזר לחיים, קטע אחר קטע.</string>
+
+    <string name="about_section_collection">האוסף</string>
+    <string name="about_stat_expeditions">משלחות</string>
+    <string name="about_stat_plots">חלקות</string>
+    <string name="about_stat_cultures">תרבויות</string>
+    <string name="about_dig_progress">%1$d מתוך %2$d חלקות שוחזרו</string>
+    <string name="about_dig_recovered_none">יצירת האמנות הראשונה שלכם מחכה להיחשף.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">יצירת אמנות %1$d הושבה למוזיאון</item>
+        <item quantity="two">%1$d יצירות אמנות הושבו למוזיאון</item>
+        <item quantity="many">%1$d יצירות אמנות הושבו למוזיאון</item>
+        <item quantity="other">%1$d יצירות אמנות הושבו למוזיאון</item>
+    </plurals>
+
+    <string name="about_section_how">איך עובדת חפירה</string>
+    <string name="about_how_numbers_title">קראו את המספרים</string>
+    <string name="about_how_numbers_body">כל רמז מפרט את רצפי המשבצות המלאות בשורה או בעמודה שלו, לפי הסדר, עם רווח ביניהם.</string>
+    <string name="about_how_mark_title">מלאו וסמנו X</string>
+    <string name="about_how_mark_body">מלאו מה ששייך לתמונה וסמנו X על מה שלא. השלימו קטע והחלק הזה של היצירה משוחזר.</string>
+    <string name="about_how_hearts_title">לבבות, לא שעון עצר</string>
+    <string name="about_how_hearts_body">כל חפירה נותנת לכם %1$d לבבות. סימון שגוי עולה בלב ומתוקן עבורכם. נגמרו הלבבות? מלאו אותם עם פרסומת קצרה.</string>
+    <string name="about_how_daily_title">חפירה יומית</string>
+    <string name="about_how_daily_body">חפירה אוצרותית אחת בכל יום, עם טוויסט ייחודי משלה. שמרו על רצף לבונוס של %1$d מטבעות כל %2$d ימים.</string>
+    <string name="about_how_coins_title">מטבעות</string>
+    <string name="about_how_coins_body">הרוויחו %1$d מטבעות על כל חלקה משוחזרת ועוד %2$d על השלמת משלחת. השתמשו בהם כדי לפתוח משלחת לפני תורה.</string>
+
+    <string name="about_section_notes">רשימות שטח</string>
+    <string name="about_note_big_title">התחילו מהמספרים הגדולים</string>
+    <string name="about_note_big_body">רמז שכמעט ממלא את השורה משאיר מעט מאוד מקום להחלקה, כך שחלק מהמשבצות ודאיות כבר ממבט ראשון.</string>
+    <string name="about_note_cross_title">סמנו X תוך כדי תנועה</string>
+    <string name="about_note_cross_body">סימון המשבצות שאתם יודעים שהן ריקות הופך כל שורה ועמודה שחוצות אותן לקלות יותר.</string>
+    <string name="about_note_finish_title">סגרו שורה כשהיא מוכנה</string>
+    <string name="about_note_finish_body">ברגע ששורה מציגה את כל הרצפים שהרמז דורש, סמנו X על שאר המשבצות בה.</string>
+    <string name="about_note_hint_title">תקועים? בקשו רמז</string>
+    <string name="about_note_hint_body">רמז מסביר צעד אחד של היגיון, כך שתלמדו את הטריק ולא רק את התשובה.</string>
+
+    <string name="about_section_daily">טוויסטים בחפירה היומית</string>
+    <string name="about_daily_intro">כל יום מביא איתו חפירה שנבחרה בקפידה עם טוויסט משלה.</string>
+    <string name="about_daily_restoration">סקר ישן סומן בעיפרון. חלקו נכון וחלקו שגוי, לכן בדקו כל סימון מול המספרים.</string>
+    <string name="about_daily_sealed">משקע דחוס מכסה חלק מהאתר. פתרו את השורה הממוסגרת והכיסוי הבא יתרומם.</string>
+    <string name="about_daily_lost">חלק מהרמזים נשחקו ומציגים סימן שאלה. השורות והעמודות החוצות אותם עדיין קובעות כל משבצת.</string>
+    <string name="about_daily_mirror">שריד סימטרי: סמנו משבצת וגם התאומה שלה מעבר לקיפול תסומן.</string>
+    <string name="about_daily_corrupted">רמז אחד שקרי. גלו איזה מהם, בעזרת הרמזים האמינים בלבד.</string>
+
+    <string name="about_section_worlds">עולמות לחפור בהם</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">משלחת %1$d \u00B7 %2$d מתוך %3$d חלקות שוחזרו</item>
+        <item quantity="two">%1$d משלחות \u00B7 %2$d מתוך %3$d חלקות שוחזרו</item>
+        <item quantity="many">%1$d משלחות \u00B7 %2$d מתוך %3$d חלקות שוחזרו</item>
+        <item quantity="other">%1$d משלחות \u00B7 %2$d מתוך %3$d חלקות שוחזרו</item>
+    </plurals>
+    <string name="about_section_good">טוב לדעת</string>
+    <string name="about_good_free_title">משחק חינמי</string>
+    <string name="about_good_free_body">Relic נתמך על ידי פרסומות: באנר, וסרטון קצר מדי פעם בין שלבים.</string>
+    <string name="about_good_adfree_title">ללא פרסומות, בדרך שלך</string>
+    <string name="about_good_adfree_body">רכשו פעם אחת ושמרו לתמיד, או צפו בפרסומות כדי לצבור %1$d דקות של שקט בכל פעם. משחק ללא פרסומות גם ממלא לבבות תוך %2$d שנ\' ורמזים תוך %3$d שנ\', ומעניק %4$d מטבעות חינם בכל יום. הוא לעולם לא נועל או מוכר חידות.</string>
+    <string name="about_good_comfort_title">שחקו בדרך שלכם</string>
+    <string name="about_good_comfort_body">מצב בהיר, כהה או לפי הטלפון. מצב מילוי אחיד שומר על משבצות פתורות בצבע שטוח בזמן העבודה. צליל, רטט ותזכורות הם כולם לבחירתכם.</string>
+    <string name="about_good_saved_title">נשמר במכשיר זה</string>
+    <string name="about_good_saved_body">עצרו חפירה באמצע וחזרו אליה אחר כך. ההתקדמות, המטבעות וההגדרות שלכם נשמרים.</string>
+    <string name="about_good_pace_title">בלי שעון על הראש</string>
+    <string name="about_good_pace_body">קחו כמה זמן שתרצו. אין טיימר באף חידה.</string>
+
+    <string name="about_credit">נוצר על ידי Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">עדכון חדש</string>
+    <string name="update_ribbon_ready">מוכן להתקנה</string>
+    <string name="update_available_title">ממצאים חדשים מחכים</string>
+    <string name="update_available_body">המשיכו לחפור בזמן שהעדכון יורד.</string>
+    <string name="update_downloading_title">אורזים את הארגז\u2026</string>
+    <string name="update_downloading_body">%1$d%% ירדו. המשיכו לחפור בינתיים.</string>
+    <string name="update_downloading_body_unknown">מוריד. המשיכו לחפור בינתיים.</string>
+    <string name="update_ready_title">העדכון שלכם הגיע</string>
+    <string name="update_ready_body">הפעילו מחדש את Relic כדי לפרוק אותו. ההתקדמות שלכם שמורה.</string>
+    <string name="update_action_update">עדכון</string>
+    <string name="update_action_downloading">מוריד\u2026</string>
+    <string name="update_action_later">אחר כך</string>
+    <string name="update_action_restart">הפעלה מחדש</string>
+    <string name="update_action_play_later">לשחק אחר כך</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d מתוך %2$d חלקות שוחזרו</string>
+    <string name="cd_dig_bonus">השלמת החפירה הזו מעניקה בונוס של %1$d מטבעות</string>
+    <string name="cd_dig_bonus_earned">החפירה הושלמה. בונוס של %1$d מטבעות נצבר.</string>
+    <string name="cd_back">חזרה</string>
+    <string name="cd_settings">הגדרות</string>
+    <string name="cd_cell">שורה %1$d, עמודה %2$d. רמז שורה %3$s, רמז עמודה %4$s</string>
+    <string name="cd_cell_filled">מלאה</string>
+    <string name="cd_cell_crossed">מסומנת ב-X</string>
+    <string name="cd_cell_unknown">לא הוחלט</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">לא ניתן היה לפתוח את תיעוד החפירה של היום.</string>
+    <string name="daily_retry">נסו שוב</string>
+    <string name="daily_kind_restoration">יום שחזור</string>
+    <string name="daily_kind_sealed">תגלית חתומה</string>
+    <string name="daily_kind_lost">רשומות אבודות</string>
+    <string name="daily_kind_mirror">שריד מראה</string>
+    <string name="daily_kind_corrupted">לוח משובש</string>
+    <string name="daily_composition">הרכב: %1$s</string>
+    <string name="daily_earlier_dig">המשיכו את %1$s</string>
+    <string name="daily_today_ready">החפירה של היום מוכנה</string>
+    <string name="daily_status_sealed">פתרו את %1$s המסומן כדי לשחרר את הכיסוי הבא.</string>
+    <string name="daily_status_sealed_open">כל הכיסויים הוסרו.</string>
+    <string name="daily_status_twin">הרמז עבור %1$s מראה \u201C%2$s\u201D או \u201C%3$s\u201D. רק אחד מהם נכון. תנו ללוח להכריע, ואז הקישו עליו כדי לבחור.</string>
+    <string name="daily_status_seal">החותם מורה %1$d משבצות. חברו את השורות ואת העמודות: הצד שאינו תואם מחזיק את הרמז השקרי.</string>
+    <string name="daily_status_smudged">נותרו %1$d רמזים מרוחים, ואחד מהם שקרי. הקישו על זה שלדעתכם משקר.</string>
+    <string name="daily_status_corrupted_found">הרמז השקרי נמצא ושוחזר.</string>
+    <string name="daily_flag_title">לסמן רמז זה?</string>
+    <string name="daily_flag_confirm">האם הרמז עבור %1$s הוא השקרי? סימון שגוי עולה בלב.</string>
+    <string name="daily_flag_keep">עדיין לא</string>
+    <string name="daily_flag_action">סמנו אותו</string>
+    <string name="daily_flag_found">הרמז של %1$s היה שקרי. הרמז האמיתי חזר.</string>
+    <string name="daily_flag_wrong">הרמז עבור %1$s אמיתי. לב אחד אבד, והדיו שלו אמין כעת.</string>
+    <string name="daily_reading_title">איזו קריאה אמיתית?</string>
+    <string name="daily_reading_body">הרמז עבור %1$s נכתב פעמיים. בחירה שגויה עולה בלב, אבל הרמז האמיתי חוזר בכל מקרה.</string>
+    <string name="daily_reading_keep">עדיין לא</string>
+    <string name="daily_reading_found">הקריאה הזו של %1$s אמיתית. השנייה הייתה זיוף.</string>
+    <string name="daily_reading_wrong">הקריאה הזו של %1$s הייתה הזיוף. לב אחד אבד, והרמז האמיתי חזר.</string>
+    <string name="daily_clue_twin_spoken">%1$s או %2$s, רק אחד נכון</string>
+    <string name="daily_action_flag_row">סמנו את הרמז של שורה %1$d כשקרי</string>
+    <string name="daily_action_flag_column">סמנו את הרמז של עמודה %1$d כשקרי</string>
+    <string name="daily_clue_mirrored">זהה לעמודת המראה שלה</string>
+    <string name="daily_line_row">שורה %1$d</string>
+    <string name="daily_line_column">עמודה %1$d</string>
+    <string name="daily_covered_notice">משקע דחוס. פתרו את השורה המסומנת בתעלה הפתוחה כדי לשחרר אותו.</string>
+    <string name="daily_intro_title">לחפירה של היום יש טוויסט</string>
+    <string name="daily_intro_start">התחילו לחפור</string>
+    <string name="daily_intro_restoration">משבצות בעיפרון הן סקר ישן. חלקן שגויות, לכן בדקו כל אחת מול המספרים.</string>
+    <string name="daily_intro_sealed">משקע מסתיר חלק מהלוח. פתרו את השורה הממוסגרת כדי להרים את השכבה הבאה.</string>
+    <string name="daily_intro_lost">רמזים שחוקים מציגים \u201C?\u201D. לקו הזה אין רמז, לכן היעזרו בקווים שחוצים אותו.</string>
+    <string name="daily_intro_mirror">סמנו משבצת וגם התאומה שלה מעבר לקיפול תסומן. הרמזים בצד ימין הושמטו.</string>
+    <string name="daily_intro_corrupted_twin">רמז אחד נכתב פעמיים ורק קריאה אחת אמיתית. הקישו עליו כדי לבחור.</string>
+    <string name="daily_intro_corrupted_seal">רמז אחד שקרי. החותם מציג את הסכום האמיתי, לכן חברו את השורות והעמודות.</string>
+    <string name="daily_intro_corrupted_smudged">רמז מרוח אחד שקרי. זהו הרמז שסותר את העמודות שלו.</string>
+    <string name="daily_help_title">איך משחקים</string>
+    <string name="daily_help_got_it">הבנתי</string>
+    <string name="daily_help_read_title">קראו את המספרים</string>
+    <string name="daily_help_read_1">כל מספר הוא רצף של משבצות מלאות בשורה או בעמודה שלו.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D פירושו משבצת מלאה אחת, רווח, ואז עוד אחת.</string>
+    <string name="daily_help_read_3">\u201C5\u201D בשורה של חמש ממלא את כל המשבצות.</string>
+    <string name="daily_help_mark_title">סמנו את המשבצות</string>
+    <string name="daily_help_fill_body">הקישו או גררו מעל משבצות שהן חלק מהתמונה.</string>
+    <string name="daily_help_cross_body">סמנו משבצות שאתם יודעים שהן ריקות.</string>
+    <string name="daily_help_clear">געו שוב במשבצת מסומנת כדי לנקות אותה.</string>
+    <string name="daily_help_care_title">לבבות ורמזים</string>
+    <string name="daily_help_hearts_title">3 לבבות</string>
+    <string name="daily_help_hearts_body">סימון שגוי עולה בלב, והמשחק מתקן את המשבצת עבורכם. נגמרו הלבבות? צפו בפרסומת למילוי.</string>
+    <string name="daily_help_hints_title">2 רמזים</string>
+    <string name="daily_help_hints_body">רמז מסביר צעד אחד של היגיון. נגמרו הרמזים? צפו בפרסומת לעוד אחד.</string>
+    <string name="daily_help_twist_title">הטוויסט של היום</string>
+    <string name="daily_help_restoration">משבצות בעיפרון (קווים מקווקווים) הן סקר ישן. חלקן נכונות, חלקן שגויות. בדקו כל אחת מול המספרים, ואז שמרו, שנו או נקו אותה.</string>
+    <string name="daily_help_sealed">משקע דחוס מכסה חלק מהאתר. מסגרת זהובה מקווקוות מסמנת את השורה שיש לפתור כעת. סיימו אותה והכיסוי הבא יתרומם.</string>
+    <string name="daily_help_lost">חלק מהרמזים נשחקו ומציגים \u201C?\u201D. לקו הזה אין רמז, וזה לא אותו דבר כמו אפס. הרמזים שחוצים אותו עדיין קובעים כל משבצת.</string>
+    <string name="daily_help_mirror">השריד הזה סימטרי: חציו הימני משקף את חציו השמאלי. סמנו משבצת וגם התאומה שלה מעבר לקיפול המקווקו תסומן. רמזי העמודות הימניים הושמטו כי הם תואמים לשמאל.</string>
+    <string name="daily_help_corrupted_twin">רמז אחד נכתב פעמיים, ורק קריאה אחת אמיתית. פתרו את שאר הלוח: רק קריאה אחת יכולה להתאים לשאר הרמזים. סימונים בקו הזה הם חינמיים עד שתבחרו. הקישו עליו כדי לבחור קריאה.</string>
+    <string name="daily_help_corrupted_seal">רמז אחד שקרי, וחותם בפינה מראה לכם את מספר המשבצות האמיתי. חברו את השורות, ואז את העמודות. הצד שאינו תואם לחותם מחזיק את הרמז השקרי. הקישו על רמז כדי לסמן אותו.</string>
+    <string name="daily_help_corrupted_smudged">הדיו נמרח על כמה רמזים, ואחד מהם שקרי. כל שאר הרמזים אמינים. סימונים בקווים מרוחים הם חינמיים עד שתחליטו. הקישו על הרמז המרוח שלדעתכם משקר.</string>
+    <string name="daily_help_mirror_caption">הקו המקווקו הוא הקיפול. רק לעמודות השמאליות יש רמזים; החיצים מייצגים את הרמזים התואמים מימין.</string>
+    <string name="daily_help_corrupted_twin_caption">השורה הממוסגרת תיקרא 4 או 3. רק אחד מהם מאפשר לעמודות להסתדר.</string>
+    <string name="daily_help_corrupted_seal_caption">החותם מורה 14 משבצות. השורות מסתכמות ל-14 אבל העמודות רק ל-13, לכן רמז עמודה שקרי.</string>
+    <string name="daily_help_corrupted_smudged_caption">השורה הממוסגרת מרוחה. נסו כל רמז מרוח: השקרי הוא היחיד שסותר את העמודות שלו.</string>
+    <string name="daily_help_cd_mirror">לוח של ארבע על חמש המחולק בקו קיפול מקווקו. העמודות השמאליות מציגות רמזים; הימניות מציגות חיצי מראה במקום.</string>
+    <string name="daily_help_cd_corrupted">אותו לוח של חמש על חמש כשהשורה הרביעית ממוסגרת בזהב כי הרמז שלה מוטל בספק.</string>
+    <string name="daily_help_restoration_caption">כאן הרמז של השורה הוא 5, לכן כל משבצת בה חייבת להיות מלאה. ה-X בעיפרון שגוי: הקישו עליו כדי לתקן.</string>
+    <string name="daily_help_sealed_caption">השורות החומות מכוסות. סיימו את השורה הממוסגרת והכיסוי שמתחתיה ייפתח.</string>
+    <string name="daily_help_lost_caption">שני רמזי עמודות חסרים. רמזי השורות ושאר העמודות מספיקים כדי לפתור את השאר.</string>
+    <string name="daily_help_cd_basics">לוח של חמש על חמש עם מספרי שורות ועמודות, מלא לגמרי.</string>
+    <string name="daily_help_cd_restoration">אותו לוח עם סימוני עיפרון. X בעיפרון נמצא בשורה עם רמז חמש, וזה שגוי.</string>
+    <string name="daily_help_cd_sealed">אותו לוח כששתי השורות התחתונות מכוסות במשקע והשורה השלישית ממוסגרת בזהב.</string>
+    <string name="daily_help_cd_lost">אותו לוח כששני רמזי עמודות הוחלפו בסימני שאלה.</string>
+    <string name="daily_lives_out_body">סימון שבר רמז גלוי, והלב האחרון שלכם נגמר. מלאו את הלבבות כדי לשמור על העבודה, או התחילו את החפירה מחדש.</string>
+    <string name="daily_hints_left">נותרו %1$d</string>
+    <string name="daily_hints_get_more">קבלו עוד</string>
+    <string name="hints_out_title">נגמרו הרמזים</string>
+    <string name="hints_out_body">רמז מסביר צעד אחד של היגיון. הרוויחו עוד אחד, או המשיכו לחפור בכוחות עצמכם.</string>
+    <string name="hints_out_watch">צפו בפרסומת לרמז</string>
+    <string name="hints_out_free">קבלו רמז</string>
+    <string name="hints_out_note">פרסומת קצרה, ואז עוד רמז.</string>
+    <string name="hints_out_dismiss">המשיכו לחפור</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">מעבר לללא פרסומות</string>
+    <string name="adfree_title_time_up">הזמן ללא פרסומות נגמר</string>
+    <string name="adfree_body_time_up">מתגעגעים לשקט? הפכו אותו לקבוע ברכישה קטנה אחת, או צפו בפרסומות לעוד קצת זמן.</string>
+    <string name="adfree_ad_ready">פרסומת מוכנה \u00B7 צפו בעוד, צברו עוד</string>
+    <string name="adfree_ad_ready_banked">%1$d דק\' נצברו \u00B7 צפו בעוד כדי להוסיף</string>
+    <string name="adfree_ad_ready_progress">פרסומת %1$d מתוך %2$d מוכנה \u00B7 השלימו ל-+%3$d דק\' בונוס</string>
+    <string name="adfree_pack_next">צפו בפרסומת %1$d מתוך %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d דק\'</string>
+    <string name="adfree_pack_description">צפו ב-%1$s וקבלו %2$d דקות ללא פרסומות</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">פרסומת %1$d</item>
+        <item quantity="two">%1$d פרסומות</item>
+        <item quantity="many">%1$d פרסומות</item>
+        <item quantity="other">%1$d פרסומות</item>
+    </plurals>
+    <string name="adfree_done">סיום</string>
+    <string name="adfree_pass_full">הגעתם למגבלת 3 השעות. תיהנו מהשקט!</string>
+    <string name="refill_skip_wait">דלגו על ההמתנה \u00B7 %1$d מטבעות</string>
+    <string name="refill_coins_short">נדרשים %1$d מטבעות (יש לכם %2$d)</string>
+    <string name="adfree_forever_title">ללא פרסומות, לתמיד</string>
+    <string name="adfree_forever_tag">רכישה אחת</string>
+    <string name="adfree_pass_title">ללא פרסומות, לזמן מה</string>
+    <string name="adfree_pass_tag">חינם עם פרסומות</string>
+    <string name="adfree_pass_body">צפו בפרסומות, צברו זמן שקט. בלי באנרים ובלי סרטונים בין שלבים עד שיסתיים.</string>
+    <string name="adfree_or">או</string>
+    <string name="adfree_perk_no_ads">ללא באנר וללא סרטונים בין שלבים.</string>
+    <string name="adfree_perk_quick_refills">מילוי מהיר: לבבות תוך %1$d שנ\' ורמזים תוך %2$d שנ\' במקום פרסומת. עובד גם אופליין.</string>
+    <string name="adfree_perk_stipend">%1$d מטבעות חינם בכל יום.</string>
+    <string name="adfree_buy">ללא פרסומות \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">ללא פרסומות</string>
+    <string name="adfree_buying">פותח את החנות\u2026</string>
+    <string name="adfree_keep_ads">להשאיר פרסומות</string>
+    <string name="adfree_unavailable">החנות אינה זמינה כרגע. נסו שוב מאוחר יותר.</string>
+    <string name="adfree_link">נמאס מפרסומות? עברו לללא פרסומות</string>
+    <string name="refill_wait_running">מכין את המילוי שלכם\u2026 %1$d שנ\'</string>
+    <string name="refill_wait_done">מוכן</string>
+    <string name="coins_stipend_title">מטבעות יומיים לפטרון</string>
+    <string name="coins_stipend_body">תודה שעברתם לללא פרסומות. אספו %1$d מטבעות בכל יום.</string>
+    <string name="coins_stipend_claim">איסוף %1$d מטבעות</string>
+    <string name="coins_stipend_claimed">נאסף. עוד מחר.</string>
+
+    <string name="daily_restart">התחלת החפירה מחדש</string>
+    <string name="daily_restart_title">להתחיל את החפירה מחדש?</string>
+    <string name="daily_restart_confirm">כל סימון שעשיתם בחפירה הזו יימחק והלבבות שלכם יוחזרו.</string>
+    <string name="daily_restart_keep">להמשיך לחפור</string>
+    <string name="daily_save_failed">המהלך האחרון שלכם עדיין לא נשמר.</string>
+    <string name="daily_save_retry">נסו לשמור שוב</string>
+    <string name="daily_unreadable">לא ניתן היה לקרוא את ההתקדמות השמורה של החפירה הזו. שאר ההתקדמות שלכם שמורה.</string>
+    <string name="daily_unreadable_reset">התחילו את החפירה מחדש</string>
+    <string name="daily_recording">מתעד את התגלית\u2026</string>
+    <string name="daily_recorded">נוסף ללוח השנה שלכם</string>
+    <string name="daily_hints_used">רמזים שנוצלו: %1$d</string>
+    <string name="daily_calendar">לוח השנה של החפירות</string>
+    <string name="daily_calendar_button">לוח שנה</string>
+    <string name="daily_calendar_empty">השלימו חפירה והיום שלה יאיר כאן.</string>
+    <string name="daily_calendar_pick">הקישו על יום זהוב כדי לראות את החפירה שלו.</string>
+    <string name="daily_calendar_previous">החודש הקודם</string>
+    <string name="daily_calendar_next">החודש הבא</string>
+    <string name="daily_calendar_day_done">%1$s, החפירה הושלמה</string>
+    <string name="daily_calendar_day_started">%1$s, החפירה התחילה אך לא הסתיימה</string>
+    <string name="daily_calendar_legend_done">הושלם</string>
+    <string name="daily_calendar_legend_started">הותחל</string>
+    <string name="daily_calendar_legend_today">היום</string>
+    <string name="daily_streak_current">רצף נוכחי</string>
+    <string name="daily_streak_best">רצף שיא</string>
+    <string name="daily_streak_total">חפירות שהושלמו</string>
+    <string name="daily_dig_done">הושלם</string>
+    <string name="daily_celebration_kicker">תגלית</string>
+    <string name="daily_hint_nothing">אין צעד משורה או עמודה בודדת שאפשר להסיק מהסימונים הנוכחיים. אם אתם תקועים, ייתכן שסימון אחרון שגוי.</string>
+    <string name="daily_clue_missing">חסר</string>
+    <string name="daily_cell_pencilled">%1$s, סומן בעיפרון מהסקר הישן</string>
+    <string name="daily_cell_covered">מכוסה במשקע</string>
+    <string name="daily_action_fill">מלא</string>
+    <string name="daily_action_cross">סמן X</string>
+    <string name="daily_action_clear">נקה</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">לא הצלחנו לקרוא את החפירה שלכם</string>
+    <string name="save_recovery_restored_body">קובץ השמירה שלכם נפגם, לכן שחזרנו את העותק העדכני ביותר ששמרנו. ייתכן שתצטרכו לחזור על הדקות האחרונות של החפירה. מצטערים על כך.</string>
+    <string name="save_recovery_reset_body">קובץ השמירה שלכם נפגם ולא הצלחנו לתקן אותו, לכן החפירה הזו מתחילה מחדש. כל רכישה שביצעתם עדיין שלכם ותשוחזר. מצטערים על כך.</string>
+    <string name="save_recovery_acknowledge">המשיכו</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">צפו בפרסומת ל-+%1$d מטבעות</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d מטבעות בונוס. תודה!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">העדפות פרטיות</string>
+    <string name="settings_privacy_choices_body">שנו את מה שהסכמתם לו לגבי פרסומות ונתונים</string>
+</resources>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">আমাদের অন্যান্য সৃষ্টি</string>
+    <string name="studio_apps_open_description">Google Play-তে %1$s খোলে।</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: ট্যাপ করুন ও সমাধান করুন</string>
+    <string name="studio_arrow_escape_pitch">একটি তীরে ট্যাপ করুন, আর সেটি বোর্ড থেকে উড়ে যাবে। সোজা গ্রিড হোক বা প্রবাহমান বাঁক, প্রতিবারই এক তৃপ্তিদায়ক মুক্তি।</string>
+
+</resources>

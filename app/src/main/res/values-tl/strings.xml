@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d ekspedisyon</item>
+        <item quantity="other">%1$d na ekspedisyon</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">Museo</string>
+    <string name="nav_daily_dig">Araw-araw na Paghukay</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">Pumili ng Ekspedisyon</string>
+    <string name="categories_subtitle">Bawat ekspedisyon ay nagbubunyag ng isang malaking likhang-sining sa magkakaugnay na mga puzzle.</string>
+    <string name="expedition_locked">Naka-lock</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d barya</item>
+        <item quantity="other">%1$d na barya</item>
+    </plurals>
+    <string name="coins_earned">+%1$d barya</string>
+    <string name="unlock_title">Buksan nang maaga ang hukay na ito?</string>
+    <string name="unlock_free_path">Tapusin ang %1$s at magbubukas ito nang libre.</string>
+    <string name="unlock_free_path_unknown">Tapusin ang ekspedisyon bago ito at magbubukas ito nang libre.</string>
+    <string name="unlock_price_label">Presyo</string>
+    <string name="unlock_purse_label">Iyong pitaka</string>
+    <string name="unlock_confirm">Buksan sa halagang %1$d</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">Kulang ng %1$d barya. Mag-restore pa ng ilang bahagi.</item>
+        <item quantity="other">Kulang ng %1$d na barya. Mag-restore pa ng ilang bahagi.</item>
+    </plurals>
+    <string name="unlock_earn_more">Kumita ng mas maraming barya</string>
+    <string name="unlock_dismiss">Hindi pa ngayon</string>
+    <string name="expedition_price_tag">Buksan sa halagang %1$d</string>
+    <string name="cd_open_wallet">Buksan ang iyong pitaka</string>
+    <string name="settings_wallet_body">Balanse, kabuuang kinita, at mga paraan para kumita pa.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d bonus sa araw-araw na paghukay</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d bonus sa araw-araw na paghukay — %2$d araw na sunod-sunod!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">Pitaka</string>
+    <string name="coins_balance_label">Puwedeng gastusin ngayon</string>
+    <string name="coins_lifetime_earned_label">Kabuuang kinita</string>
+    <string name="coins_lifetime_spent_label">Kabuuang nagastos</string>
+    <string name="coins_activity_title">Kamakailang aktibidad</string>
+    <string name="coins_activity_empty">Wala pang laman dito — maghukay ng isang bahagi para masimulan ang talaan.</string>
+    <string name="coins_source_PLOT_RESTORED">Na-restore na bahagi</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">Natapos na ekspedisyon</string>
+    <string name="coins_source_WELCOME_BONUS">Welcome bonus</string>
+    <string name="coins_source_DAILY_PUZZLE">Tampok na paghukay ngayong araw</string>
+    <string name="coins_source_STREAK_MILESTONE">Milestone ng sunod-sunod na araw</string>
+    <string name="coins_source_REFERRAL">Na-redeem na referral</string>
+    <string name="coins_source_REWARDED_AD">Nanonood ng ad</string>
+    <string name="coins_source_PATRON_STIPEND">Araw-araw na barya ng Patron</string>
+    <string name="coins_source_HINT_REFILL">Bumili ng gabay</string>
+    <string name="coins_source_HEARTS_REFILL">Nagpuno ng mga puso</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">Binuksang ekspedisyon</string>
+    <string name="coins_source_DEBUG_GRANT">Bigay ng developer</string>
+
+    <string name="coins_earn_title">Mga paraan para kumita ng barya</string>
+
+    <string name="coins_ad_title">Manood ng rewarded ad</string>
+    <string name="coins_ad_body">%1$d na barya para sa isang natapos na panonood.</string>
+    <string name="coins_ad_remaining">%1$d sa %2$d ang natitira ngayong araw</string>
+    <string name="coins_ad_exhausted">Nakuha na lahat ng barya mula sa ad ngayong araw. Mayroon ulit bukas.</string>
+    <string name="coins_ad_watch">Manood ngayon</string>
+    <string name="ad_try_again">Subukan ulit</string>
+    <string name="ad_status_preparing">Inihahanda ang ad\u2026</string>
+    <string name="ad_status_playing">Nagpe-play ang ad\u2026</string>
+    <string name="ad_status_offline">Offline ka. Kumonekta sa internet para makapanood ng ad.</string>
+    <string name="ad_status_no_fill">Walang available na ad ngayon. Subukan ulit maya-maya.</string>
+    <string name="ad_status_unreachable">Hindi maabot ang serbisyo ng ad. Suriin ang iyong koneksyon.</string>
+
+    <string name="coins_daily_title">Tampok na paghukay ngayong araw</string>
+    <string name="coins_daily_body_available">Lutasin ang isang lote sa %1$s ngayong araw para sa bonus, bukod pa sa karaniwang gantimpala nito.</string>
+    <string name="coins_daily_body_claimed">Nakuha na para sa araw na ito. May bagong tampok na lote bukas.</string>
+    <string name="coins_daily_body_none">Walang maitampok ngayon — na-restore na ang lahat ng naaabot na lote.</string>
+    <string name="coins_daily_streak">%1$d araw na sunod-sunod</string>
+    <string name="coins_daily_go_dig">Hukayin na</string>
+
+    <string name="coins_referral_title">Mag-imbita ng kaibigan</string>
+    <string name="coins_referral_your_code">Iyong code</string>
+    <string name="coins_referral_share">Ibahagi ang code</string>
+    <string name="coins_referral_redeem_label">May code mula sa kaibigan?</string>
+    <string name="coins_referral_redeem_hint">Ilagay ang kanilang code</string>
+    <string name="coins_referral_redeem_action">I-redeem</string>
+    <string name="coins_referral_redeemed">Na-redeem na — isa lang bawat pag-install.</string>
+    <string name="coins_referral_success">+%1$d na barya. Maligayang pagdating!</string>
+    <string name="coins_referral_self">Sarili mong code iyan.</string>
+    <string name="coins_referral_already">Nakapag-redeem ka na ng code.</string>
+    <string name="coins_referral_invalid">Maglagay muna ng code.</string>
+    <string name="coins_referral_honesty_note">Ibinabahagi mula sa isang device papunta sa isa pa, hindi sinusuri sa server — walang itinatagong account ang app na ito.</string>
+    <string name="coins_share_text">Maghukay ng sinaunang sining kasama ko sa Relic! Gamitin ang aking code na %1$s para sa bonus na barya.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">Kasalukuyang Ekspedisyon</string>
+    <string name="home_plots_progress">%1$d / %2$d lote</string>
+    <string name="home_start_expedition">Simulan ang Ekspedisyon</string>
+    <string name="home_continue_expedition">Ipagpatuloy ang Ekspedisyon</string>
+    <string name="home_view_in_museum">Tingnan sa Museo</string>
+    <string name="home_daily_dig_tagline">Bagong puzzle araw-araw</string>
+    <string name="home_museum_tagline">Tuklasin ang lahat ng ekspedisyon</string>
+    <string name="home_empty">Wala pang naka-install na ekspedisyon.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d sa %2$d bahagi ang na-restore</string>
+    <string name="museum_title">Museo</string>
+    <string name="museum_empty">Wala pang naka-install na ekspedisyon.</string>
+    <string name="museum_lore">Alam mo ba?</string>
+    <string name="museum_exhibit_position">%1$d sa %2$d</string>
+    <string name="museum_exhibit_close">Isara ang galeriya</string>
+    <string name="museum_coming_soon_title">Mas maraming ekspedisyon ang paparating</string>
+    <string name="museum_coming_soon_body">May mga bagong hukay na natutuklasan ngayon. Abangan, marami pang dapat i-restore.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">Araw-araw na Paghukay</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">Mga Tala sa Hukay</string>
+    <string name="archive_empty">Wala pang mga tala sa hukay. Magsimula ng ekspedisyon para masimulan ang iyong mga rekord.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d lote</string>
+    <string name="map_plots_cleared">Mga loteng natapos</string>
+    <string name="map_start_digging">Simulan ang Paghukay</string>
+    <string name="map_continue_digging">Ipagpatuloy ang Paghukay</string>
+    <string name="map_expedition_complete">Tapos na ang ekspedisyon</string>
+    <string name="cd_more_expeditions">Mas maraming ekspedisyong huhukayin</string>
+    <string name="cd_locked_expedition">%1$s, naka-lock. Bubuksan ang Museo.</string>
+    <string name="cd_more_in_museum">%1$d pang ekspedisyon sa Museo</string>
+    <string name="museum_more_expeditions">Marami pa sa Museo</string>
+    <string name="puzzle_plot">Lote %1$d sa %2$d</string>
+    <string name="puzzle_progress">%1$d%% ng larawan ang na-restore</string>
+    <string name="puzzle_fill">Punan</string>
+    <string name="puzzle_cross">Ekis</string>
+    <string name="puzzle_hint">Gabay</string>
+    <string name="puzzle_how_to_play">Paano laruin</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">Na-restore ang bahagi</string>
+    <string name="puzzle_restored_body">%1$d na tesserae ang naibalik sa tamang lugar.</string>
+    <string name="puzzle_back_to_map">Bumalik sa Mapa</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d buhay ang natitira</item>
+        <item quantity="other">%1$d na buhay ang natitira</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">Ubos na ang mga puso</string>
+    <string name="puzzle_lives_out_body">Tatlong maling tesserae at ubos na ang mga puso. Punuin muli ang mga ito at ipagpatuloy ang nasimulan mo, o linisin ang lote at simulan muli ang paghukay.</string>
+    <string name="puzzle_lives_out_watch">Manood ng ad para mapuno</string>
+    <string name="puzzle_lives_out_free">Punuin ang mga puso</string>
+    <string name="puzzle_lives_out_note">Isang maikling ad, tapos babalik na ang mga puso mo.</string>
+    <string name="puzzle_lives_out_restart">Ulitin ang lote</string>
+    <string name="puzzle_hint_watch">Kumuha ng isa pang gabay</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">Hilera %1$d</string>
+    <string name="hint_line_column">Kolum %1$d</string>
+    <string name="hint_overlap">Ang %1$s ay may pahiwatig na %2$s. Saan man i-usog ang mga hanay na iyan, palagi nilang nasasakop ang mga naka-highlight na kuwadrado — kaya dapat punan ang mga ito.</string>
+    <string name="hint_forced">Sa %1$s, na may pahiwatig na %2$s, ang mga namarkahan mo na ay nag-iiwan ng iisang puwesto para sa mga hanay. Ang mga naka-highlight na kuwadrado ay tiyak na.</string>
+    <string name="hint_line_complete">Naipapakita na ng %1$s ang bawat punong kuwadrado na hinihingi ng pahiwatig na %2$s, kaya dapat walang laman ang mga naka-highlight na kuwadrado.</string>
+    <string name="hint_contradiction">May markang nasa hilera %1$d, kolum %2$d na salungat sa sagot. Walang ibang mahihinuha hangga\'t hindi ito binabago.</string>
+    <string name="hint_nothing">Walang available na lohika para sa iisang linya sa ngayon.</string>
+    <string name="hint_dismiss">Nakuha ko</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">Tapos na ang ekspedisyon</string>
+    <string name="complete_body">Buo na muli ang %1$s, at nakalagak na ngayon sa museo.</string>
+    <string name="complete_to_museum">Tingnan sa Museo</string>
+    <string name="complete_next">Susunod na Ekspedisyon</string>
+    <string name="complete_to_home">Bumalik sa mga Ekspedisyon</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Mga Setting</string>
+    <string name="settings_account">Account</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">Nakakonekta</string>
+    <string name="settings_play_games_connected_body">Naka-sign in gamit ang Google Play Games</string>
+    <string name="settings_play_games_sign_in">Mag-sign in</string>
+    <string name="settings_play_games_signed_out_body">Mag-sign in para ma-save ang iyong progreso</string>
+    <string name="settings_play_games_checking">Sinusuri…</string>
+    <string name="settings_play_games_checking_body">Sinusuri ang iyong Google Play Games account</string>
+    <string name="settings_theme">Hitsura</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Maliwanag</string>
+    <string name="settings_theme_dark">Madilim</string>
+    <string name="settings_accessibility">Accessibility</string>
+    <string name="settings_solid_fill">Solid-fill mode</string>
+    <string name="settings_solid_fill_body">Ipakita ang mga nasagot na kuwadrado bilang patag na kulay habang nagtatrabaho ka. Mabubunyag pa rin nang buo ang likhang-sining kapag natapos ang bahagi.</string>
+    <string name="settings_footer">Ginawa nang may \u2665 para sa mga mahilig sa puzzle</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">Tunog at Pagpindot</string>
+    <string name="settings_sound_effects">Mga sound effect</string>
+    <string name="settings_sound_effects_body">Isang mahinang lagitik kapag nagmarka ka ng kuwadrado.</string>
+    <string name="settings_haptics">Haptic feedback</string>
+    <string name="settings_haptics_body">Isang magaan na tapik sa screen kapag nagmarka ka ng kuwadrado.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">Walang ad</string>
+    <string name="settings_adfree_body">Maglaro nang payapa. Walang banner, walang patid.</string>
+    <string name="settings_adfree_body_pass">Naka-on ang tahimik na mode \u00B7 %1$s na lang</string>
+    <string name="settings_adfree_body_owned">Salamat. Iyo na ang katahimikan.</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">%1$s ng oras na walang ad ang natitira. Binubuksan ang mga opsyon para sa walang ad.</string>
+    <string name="cd_open_adfree">Buksan ang mga opsyon para sa walang ad</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">Progreso</string>
+    <string name="settings_progress_current_label">Kasalukuyang hinuhukay</string>
+    <string name="settings_progress_none">Walang ginagawang ekspedisyon</string>
+    <string name="settings_progress_expeditions">Mga Ekspedisyon</string>
+    <string name="settings_progress_plots">Mga loteng na-restore</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">I-rate ang Relic</string>
+    <string name="settings_rate_body">Mag-iwan ng review sa Google Play</string>
+    <string name="settings_how_to_play">Paano Laruin</string>
+    <string name="settings_how_to_play_body">Matuto ng nonogram at kung paano maghukay</string>
+
+    <!-- The animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · Hakbang %2$d sa %3$d</string>
+    <string name="tutorial_part_nonogram">Mga batayan ng nonogram</string>
+    <string name="tutorial_part_relic">Paglalaro ng Relic</string>
+    <string name="tutorial_next">Susunod</string>
+    <string name="tutorial_skip">Laktawan</string>
+    <string name="tutorial_start">Simulan ang paghukay</string>
+
+    <string name="tutorial_goal_title">Tuklasin ang nakatagong larawan</string>
+    <string name="tutorial_goal_body">Ang nonogram ay isang picture puzzle. Bawat kuwadrado sa grid ay bahagi ng larawan o walang laman, at ang mga numero sa gilid ang magsasabi kung alin.</string>
+    <string name="tutorial_goal_cd">Isang lima por limang board na puno na ang unang dalawang hilera. Pinupunan ng isang daliri ang natitirang mga kuwadrado isa-isa hanggang sa lumitaw ang hugis singsing.</string>
+    <string name="tutorial_goal_caption_1">Ang nonogram ay nagtatago ng larawan sa loob ng grid.</string>
+    <string name="tutorial_goal_caption_2">Bawat kuwadrado ay pupunan o iiwang walang laman.</string>
+    <string name="tutorial_goal_caption_3">Ang mga numero sa gilid ang magsasabi kung alin.</string>
+    <string name="tutorial_goal_caption_4">Sundin ang bawat pahiwatig at lilitaw ang larawan!</string>
+
+    <string name="tutorial_lines_title">Mga hilera at kolum</string>
+    <string name="tutorial_lines_body">Ang mga numero sa kaliwa ay pahiwatig para sa hilera sa tabi nila. Ang mga numero sa itaas ay pahiwatig para sa kolum sa ibaba nila. Bawat kuwadrado ay nasa isang hilera at isang kolum, at matatapos lang ang grid kapag nasunod nang sabay ang bawat pahiwatig ng hilera at kolum.</string>
+    <string name="tutorial_lines_cd">Isang lima por limang board. Naka-highlight ang ikalawang hilera na may pahiwatig na 1 1, at ang unang kolum na may pahiwatig na 3. Pinupunan ng daliri ang kuwadrado kung saan sila nagtatagpo, pagkatapos ang natitirang bahagi ng kolum, at ang huling kuwadrado ng hilera.</string>
+    <string name="tutorial_lines_caption_1">Mga numero sa kaliwa para sa hilera. Sa itaas para sa kolum.</string>
+    <string name="tutorial_lines_caption_2">Bawat kuwadrado ay nasa isang hilera at isang kolum. Dapat magtugma ang dalawa.</string>
+    <string name="tutorial_lines_caption_3">Pahiwatig ng kolum na 3: tatlong punong kuwadrado na magkatabi.</string>
+    <string name="tutorial_lines_caption_4">Tapos na pareho ang hilera at kolum. Sinusunod ng tapos na grid ang bawat pahiwatig nang sabay!</string>
+
+    <string name="tutorial_read_title">Basahin ang mga numero</string>
+    <string name="tutorial_read_body">Bawat numero ay isang sunod-sunod na hanay ng punong kuwadrado sa hilera o kolum nito. Kapag higit sa isa ang numero, ibig sabihin ay higit sa isang hanay, nang sunod-sunod, na may kahit isang bakanteng kuwadrado sa pagitan ng magkatabing hanay.</string>
+    <string name="tutorial_read_cd">Isang lima por limang board. Ang gitnang hilera na may pahiwatig na 1 1 1 ay napupuno bilang tatlong magkakahiwalay na kuwadrado na may puwang sa pagitan.</string>
+    <string name="tutorial_read_caption_1">Ang hilerang ito ay may pahiwatig na 1 1 1: tatlong tig-iisang kuwadrado.</string>
+    <string name="tutorial_read_caption_2">Hindi kailanman nagdidikit ang mga hanay: may kahit isang bakanteng kuwadrado sa pagitan nila.</string>
+    <string name="tutorial_read_caption_3">Tatlong kuwadrado at dalawang puwang ay eksaktong lima. Sakto ito!</string>
+
+    <string name="tutorial_mark_title">Punan at ekisan</string>
+    <string name="tutorial_mark_body">Punan ang mga kuwadradong bahagi ng larawan. Ekisan ang mga kuwadradong alam mong walang laman, tulad ng mga nasa unahan ng unang hanay o pagkatapos ng huli.</string>
+    <string name="tutorial_mark_tip">I-drag para magmarka ng isang hanay. Pindutin ang may markang kuwadrado para burahin ito. Mag-pinch para mag-zoom.</string>
+    <string name="tutorial_mark_cd">Pinupunan ng daliri ang tatlong kuwadrado sa pinakataas na hilera, pagkatapos ay lumilipat sa Ekis at minamarkahan ang dalawang kuwadrado sa dulo.</string>
+    <string name="tutorial_mark_caption_1">Punan ang mga kuwadradong kabilang sa larawan.</string>
+    <string name="tutorial_mark_caption_2">Lumipat sa Ekis. Walang laman ang mga kuwadrado bago ang unang hanay at pagkatapos ng huli.</string>
+    <string name="tutorial_mark_caption_3">3 ang sabi ng hilera, at tatlong kuwadrado ang napunan. Nasagot na!</string>
+
+    <string name="tutorial_logic_title">Hayaan ang lohika ang gumawa</string>
+    <string name="tutorial_logic_body">Hindi kailangang manghula. I-usog ang isang hanay sa kahabaan ng hilera nito at tingnan kung saan ito kasya. Ang anumang kuwadradong palagi nitong nasasakop ay tiyak na.</string>
+    <string name="tutorial_logic_cd">Isang hanay ng tatlo ang umuusog pakaliwa at pakanan sa pinakataas na hilera ng lima. Nasasakop ang gitnang kuwadrado sa parehong pagkakataon, kaya napupuno ito.</string>
+    <string name="tutorial_logic_caption_1">3 ang sabi ng hilerang ito. Saan puwedeng pumwesto ang hanay ng 3 sa limang kuwadrado?</string>
+    <string name="tutorial_logic_caption_2">Kaliwa o kanan, palaging nasasakop ang gitnang kuwadrado. Dapat itong punan.</string>
+
+    <string name="tutorial_hearts_title">Ingatan ang iyong mga puso</string>
+    <string name="tutorial_hearts_body">Ang maling kuwadrado ay nagbabawas ng isang puso, at inaayos ito ng laro para sa iyo. Kapag naubos, puwede mo itong punuin muli at ipagpatuloy ang nasimulan mo.</string>
+    <string name="tutorial_hearts_cd">Pinupunan ng daliri ang isang kuwadradong dapat ay walang laman. Kumikislap ito ng pula, dumidilim ang isa sa tatlong puso, at nagiging ekis ang kuwadrado.</string>
+    <string name="tutorial_hearts_caption_1">Paano kung mapindot mo ang kuwadradong talagang walang laman?</string>
+    <string name="tutorial_hearts_caption_2">Naku! Nabawasan ng isang puso, at itinama ng laro ang kuwadrado para sa iyo.</string>
+    <string name="tutorial_hearts_caption_3">Walang bawas sa tamang kuwadrado. Mag-isip muna bago pumindot.</string>
+
+    <string name="tutorial_hint_title">Nabarang? Humingi ng gabay</string>
+    <string name="tutorial_hint_body">Itinuturo ng gabay ang isang kuwadradong tiyak ka at ipinapaliwanag kung bakit. Bawat lote ay may kasamang ilan, at puwede kang kumita pa.</string>
+    <string name="tutorial_hint_tip">Tapusin ang bawat kuwadrado at mare-restore ang bahaging iyon ng likhang-sining.</string>
+    <string name="tutorial_hint_cd">Umiilaw ang lampara ng Gabay at isang gintong singsing ang bumibilog sa isang kuwadrado, na napupuno. Sumusunod ang dalawa pang kuwadrado, natatapos ang board, at may gintong kinang na dumadaan dito.</string>
+    <string name="tutorial_hint_caption_1">Nabarang? Pindutin ang Gabay.</string>
+    <string name="tutorial_hint_caption_2">Binibilugan nito ang isang kuwadradong tiyak ka. Punan ito.</string>
+    <string name="tutorial_hint_caption_3">Nasa puwesto na ang lahat ng kuwadrado. Na-restore na ang bahagi!</string>
+    <string name="settings_about">Tungkol sa</string>
+    <string name="settings_about_relic">Tungkol sa Relic</string>
+    <string name="settings_about_relic_body">Ang ideya, ang mga patakaran, at ang hitsura</string>
+    <string name="settings_about_body">Nagpapakita ang Relic ng mga modernong ilustrasyon sa sinaunang istilo. Hango ang mga ito sa mga makasaysayang likha sa halip na mga kopya nito.</string>
+
+    <!-- About screen -->
+    <string name="about_title">Tungkol sa</string>
+    <string name="about_tagline">Isang magandang sinaunang mundo na nagtatago sa ilalim ng puzzle.</string>
+    <string name="about_version">Bersyon %1$s · Build %2$d</string>
+    <string name="about_privacy_policy">Patakaran sa Privacy</string>
+    <string name="about_privacy_policy_body">Kung ano ang itinatago namin, at kung ano ang hindi</string>
+    <string name="about_terms_of_service">Mga Tuntunin ng Serbisyo</string>
+    <string name="about_terms_of_service_body">Ang mga patakaran sa paggamit ng Relic</string>
+    <string name="about_section_museum">Mula sa museo</string>
+    <string name="about_museum_empty">Tapusin ang isang ekspedisyon at may totoong impormasyon tungkol dito na ipapaskil dito.</string>
+
+    <!-- About: the hero -->
+    <string name="about_hero_cd">Isang maliit na puzzle na napupuno kuwadrado por kuwadrado para ibunyag ang isang amphora.</string>
+    <string name="about_hero_replay">Hukayin ulit</string>
+    <string name="about_hero_blurb">Bawat larawan sa Relic ay nagsisimula bilang ilang numero lang. Punan ang mga tamang kuwadrado at babalik ang sinaunang mundo, isang bahagi sa bawat pagkakataon.</string>
+
+    <!-- About: the collection -->
+    <string name="about_section_collection">Ang koleksyon</string>
+    <string name="about_stat_expeditions">Mga Ekspedisyon</string>
+    <string name="about_stat_plots">Mga Lote</string>
+    <string name="about_stat_cultures">Mga Kultura</string>
+    <string name="about_dig_progress">%1$d sa %2$d lote ang na-restore</string>
+    <string name="about_dig_recovered_none">Naghihintay na matuklasan ang iyong unang likhang-sining.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d likhang-sining ang naibalik sa museo</item>
+        <item quantity="other">%1$d na likhang-sining ang naibalik sa museo</item>
+    </plurals>
+
+    <!-- About: how a dig works -->
+    <string name="about_section_how">Paano gumagana ang paghukay</string>
+    <string name="about_how_numbers_title">Basahin ang mga numero</string>
+    <string name="about_how_numbers_body">Inililista ng bawat pahiwatig ang mga hanay ng punong kuwadrado sa hilera o kolum nito, nang sunod-sunod, na may puwang sa pagitan ng mga hanay.</string>
+    <string name="about_how_mark_title">Punan at ekisan</string>
+    <string name="about_how_mark_body">Punan ang kabilang sa larawan at ekisan ang hindi. Tapusin ang isang bahagi at mare-restore ang pirasong iyon ng likhang-sining.</string>
+    <string name="about_how_hearts_title">Mga puso, hindi mga timer</string>
+    <string name="about_how_hearts_body">Binibigyan ka ng bawat paghukay ng %1$d na puso. Ang maling marka ay nakakabawas ng isa at itinatama para sa iyo. Ubos na ang mga puso? Punuin ang mga ito sa pamamagitan ng maikling ad.</string>
+    <string name="about_how_daily_title">Araw-araw na Paghukay</string>
+    <string name="about_how_daily_body">Isang piling paghukay araw-araw, bawat isa ay may sariling twist. Panatilihin ang sunod-sunod na paglalaro para sa bonus na %1$d barya tuwing %2$d araw.</string>
+    <string name="about_how_coins_title">Mga Barya</string>
+    <string name="about_how_coins_body">Kumita ng %1$d barya sa bawat na-restore na lote at %2$d pa sa pagtapos ng isang ekspedisyon. Gastusin ang mga ito para buksan nang mas maaga ang isang ekspedisyon.</string>
+
+    <!-- About: field notes -->
+    <string name="about_section_notes">Mga tala sa hukay</string>
+    <string name="about_note_big_title">Magsimula sa malalaking numero</string>
+    <string name="about_note_big_body">Ang pahiwatig na halos pumupuno sa linya nito ay halos walang puwang para umusog, kaya tiyak na agad ang ilang kuwadrado sa unang tingin pa lang.</string>
+    <string name="about_note_cross_title">Mag-ekis habang nagpapatuloy</string>
+    <string name="about_note_cross_body">Ang pagmamarka sa mga kuwadradong alam mong walang laman ay nagpapadali sa bawat linyang dumadaan dito.</string>
+    <string name="about_note_finish_title">Isara ang linya kapag tapos na</string>
+    <string name="about_note_finish_body">Kapag naipakita na ng isang linya ang bawat hanay na hinihingi ng pahiwatig nito, ekisan na ang natitirang bahagi nito.</string>
+    <string name="about_note_hint_title">Nabarang? Humingi ng gabay</string>
+    <string name="about_note_hint_body">Ipinapaliwanag ng gabay ang isang hakbang ng lohika, kaya matututunan mo ang teknik at hindi lang ang sagot.</string>
+
+    <!-- About: the Daily Dig twists -->
+    <string name="about_section_daily">Mga twist sa Araw-araw na Paghukay</string>
+    <string name="about_daily_intro">Bawat araw ay nagdadala ng isang piling paghukay na may sarili nitong twist.</string>
+    <string name="about_daily_restoration">May lumang survey na nakaguhit nang lapis. Ang ilan ay tama at ang ilan ay mali, kaya suriin ang bawat marka laban sa mga numero.</string>
+    <string name="about_daily_sealed">Matigas na sedimento ang nakatakip sa bahagi ng lugar. Lutasin ang naka-frame na linya at aangat ang susunod na takip.</string>
+    <string name="about_daily_lost">Napudpod na ang ilang pahiwatig at nagpapakita ng tandang pananong. Ang mga linyang tumatawid sa mga ito ang magpapasya sa bawat kuwadrado.</string>
+    <string name="about_daily_mirror">Isang simetrikong relikya: markahan ang isang kuwadrado at mamamarkahan din ang kakambal nito sa kabila ng tupi.</string>
+    <string name="about_daily_corrupted">May isang maling pahiwatig. Alamin kung alin iyon, gamit lamang ang mga pahiwatig na totoo.</string>
+
+    <!-- About: the worlds -->
+    <string name="about_section_worlds">Mga mundong huhukayin</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d ekspedisyon \u00B7 %2$d sa %3$d lote ang na-restore</item>
+        <item quantity="other">%1$d na ekspedisyon \u00B7 %2$d sa %3$d lote ang na-restore</item>
+    </plurals>
+    <string name="about_section_good">Magandang malaman</string>
+    <string name="about_good_free_title">Libreng laruin</string>
+    <string name="about_good_free_body">Sinusuportahan ang Relic ng mga ad: isang banner, at maikling video paminsan-minsan sa pagitan ng mga antas.</string>
+    <string name="about_good_adfree_title">Walang ad, sa paraang gusto mo</string>
+    <string name="about_good_adfree_body">Bilhin ito nang minsanan at iyo na ito, o manood ng mga ad para mag-ipon ng %1$d minuto ng katahimikan bawat isa. Ang paglalarong walang ad ay nagpupuno rin ng mga puso sa loob ng %2$ds at mga gabay sa %3$ds, at nagbibigay ng %4$d libreng barya araw-araw. Hindi ito kailanman nagla-lock o nagbebenta ng mga puzzle.</string>
+    <string name="about_good_comfort_title">Maglaro sa paraang gusto mo</string>
+    <string name="about_good_comfort_body">Maliwanag, madilim, o sumunod sa telepono mo. Pinananatili ng solid-fill mode na patag ang mga nasagot na kuwadrado habang nagtatrabaho ka. Opsyonal lang lahat ang tunog, touch feedback, at mga paalala.</string>
+    <string name="about_good_saved_title">Naka-save sa device na ito</string>
+    <string name="about_good_saved_body">Iwanan ang paghukay nang kalahating tapos at balikan ito. Nananatili ang iyong progreso, mga barya, at mga setting.</string>
+    <string name="about_good_pace_title">Walang orasang hinahabol</string>
+    <string name="about_good_pace_body">Maglaan ng oras hangga\'t gusto mo. Walang timer sa alinmang puzzle.</string>
+
+    <!-- About: the footer -->
+    <string name="about_credit">Nilikha ng Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">Bagong update</string>
+    <string name="update_ribbon_ready">Handa nang i-install</string>
+    <string name="update_available_title">May mga bagong tuklas na naghihintay</string>
+    <string name="update_available_body">Magpatuloy sa paghukay habang dina-download ang update.</string>
+    <string name="update_downloading_title">Inihahanda ang kahon\u2026</string>
+    <string name="update_downloading_body">%1$d%% na-download. Magpatuloy sa paghukay pansamantala.</string>
+    <string name="update_downloading_body_unknown">Nagda-download. Magpatuloy sa paghukay pansamantala.</string>
+    <string name="update_ready_title">Dumating na ang iyong update</string>
+    <string name="update_ready_body">I-restart ang Relic para buksan ito. Naka-save ang iyong progreso.</string>
+    <string name="update_action_update">I-update</string>
+    <string name="update_action_downloading">Nagda-download\u2026</string>
+    <string name="update_action_later">Mamaya na</string>
+    <string name="update_action_restart">I-restart</string>
+    <string name="update_action_play_later">Maglaro mamaya</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d sa %2$d lote ang na-restore</string>
+    <string name="cd_dig_bonus">Ang pagtapos sa paghukay na ito ay nagbibigay ng bonus na %1$d barya</string>
+    <string name="cd_dig_bonus_earned">Tapos na ang paghukay. Nakakuha ng bonus na %1$d barya.</string>
+    <string name="cd_back">Bumalik</string>
+    <string name="cd_settings">Mga Setting</string>
+    <string name="cd_cell">Hilera %1$d, kolum %2$d. Pahiwatig ng hilera %3$s, pahiwatig ng kolum %4$s</string>
+    <string name="cd_cell_filled">Napunan</string>
+    <string name="cd_cell_crossed">May ekis</string>
+    <string name="cd_cell_unknown">Hindi pa napagpasyahan</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">Hindi mabuksan ang mga rekord ng paghukay ngayong araw.</string>
+    <string name="daily_retry">Subukan ulit</string>
+    <string name="daily_kind_restoration">Araw ng Pagpapanumbalik</string>
+    <string name="daily_kind_sealed">Nakasarang Pagtuklas</string>
+    <string name="daily_kind_lost">Mga Nawalang Rekord</string>
+    <string name="daily_kind_mirror">Relikyang Salamin</string>
+    <string name="daily_kind_corrupted">Sirang Tableta</string>
+    <string name="daily_composition">Komposisyon: %1$s</string>
+    <string name="daily_earlier_dig">Ipagpatuloy ang %1$s</string>
+    <string name="daily_today_ready">Handa na ang paghukay ngayong araw</string>
+    <string name="daily_status_sealed">Lutasin ang nakamarkang %1$s para lumuwag ang susunod na takip.</string>
+    <string name="daily_status_sealed_open">Naiangat na ang lahat ng takip.</string>
+    <string name="daily_status_twin">Ang pahiwatig para sa %1$s ay nagsasabing \u201C%2$s\u201D o \u201C%3$s\u201D. Isa lang ang totoo. Hayaan ang board na magpasya, pagkatapos ay pindutin ito para pumili.</string>
+    <string name="daily_status_seal">Ang selyo ay nagsasabing %1$d kuwadrado. Pagsamahin ang mga hilera at kolum: ang panig na hindi tugma ang may hawak ng maling pahiwatig.</string>
+    <string name="daily_status_smudged">%1$d naburang pahiwatig ang natitira, at isa ang mali. Pindutin ang sa tingin mo ay nagsisinungaling.</string>
+    <string name="daily_status_corrupted_found">Nahanap at naibalik na ang maling pahiwatig.</string>
+    <string name="daily_flag_title">I-flag ang pahiwatig na ito?</string>
+    <string name="daily_flag_confirm">Ang pahiwatig ba para sa %1$s ang mali? Ang maling pag-flag ay nagbabawas ng isang puso.</string>
+    <string name="daily_flag_keep">Hindi pa ngayon</string>
+    <string name="daily_flag_action">I-flag ito</string>
+    <string name="daily_flag_found">Mali nga ang pahiwatig na iyon ng %1$s. Bumalik na ang totoong pahiwatig.</string>
+    <string name="daily_flag_wrong">Totoo ang pahiwatig para sa %1$s. Nabawasan ng isang puso, at malinaw na ang tinta nito ngayon.</string>
+    <string name="daily_reading_title">Aling pagbasa ang totoo?</string>
+    <string name="daily_reading_body">Dalawang beses isinulat ang pahiwatig para sa %1$s. Ang maling pagpili ay nagbabawas ng isang puso, pero babalik ang totoong pahiwatig alinman ang mangyari.</string>
+    <string name="daily_reading_keep">Hindi pa ngayon</string>
+    <string name="daily_reading_found">Totoo ang pagbasang iyan ng %1$s. Peke ang isa.</string>
+    <string name="daily_reading_wrong">Peke ang pagbasang iyan ng %1$s. Nabawasan ng isang puso, at bumalik na ang totoong pahiwatig.</string>
+    <string name="daily_clue_twin_spoken">%1$s o %2$s, isa lang ang totoo</string>
+    <string name="daily_action_flag_row">I-flag bilang mali ang pahiwatig para sa hilera %1$d</string>
+    <string name="daily_action_flag_column">I-flag bilang mali ang pahiwatig para sa kolum %1$d</string>
+    <string name="daily_clue_mirrored">kapareho ng salamin na kolum nito</string>
+    <string name="daily_line_row">hilera %1$d</string>
+    <string name="daily_line_column">kolum %1$d</string>
+    <string name="daily_covered_notice">Matigas na sedimento. Lutasin ang nakamarkang linya sa bukas na hukay para lumuwag ito.</string>
+    <string name="daily_intro_title">May twist ang paghukay ngayong araw</string>
+    <string name="daily_intro_start">Simulan ang paghukay</string>
+    <string name="daily_intro_restoration">Ang mga kuwadradong may lapis ay isang lumang survey. Ang ilan ay mali, kaya suriin ang bawat isa laban sa mga numero.</string>
+    <string name="daily_intro_sealed">Nagtatago ng bahagi ng board ang sedimento. Lutasin ang naka-frame na linya para maiangat ang susunod na patong.</string>
+    <string name="daily_intro_lost">Nagpapakita ng \u201C?\u201D ang mga napudpod na pahiwatig. Walang pahiwatig ang linyang iyon, kaya umasa sa mga linyang tumatawid dito.</string>
+    <string name="daily_intro_mirror">Markahan ang isang kuwadrado at mamamarkahan din ang kakambal nito sa kabila ng tupi. Hindi na inilagay ang mga pahiwatig sa kanan.</string>
+    <string name="daily_intro_corrupted_twin">Dalawang beses isinulat ang isang pahiwatig at isa lang sa mga pagbasa ang totoo. Pindutin ito para pumili.</string>
+    <string name="daily_intro_corrupted_seal">May isang maling pahiwatig. Ipinapakita ng selyo ang totoong kabuuan, kaya pagsamahin ang mga hilera at kolum.</string>
+    <string name="daily_intro_corrupted_smudged">May isang naburang pahiwatig na mali. Ito ang sumasalungat sa mga kolum nito.</string>
+    <string name="daily_help_title">Paano laruin</string>
+    <string name="daily_help_got_it">Nakuha ko</string>
+    <string name="daily_help_read_title">Basahin ang mga numero</string>
+    <string name="daily_help_read_1">Bawat numero ay isang hanay ng punong kuwadrado sa hilera o kolum nito.</string>
+    <string name="daily_help_read_2">Ang ibig sabihin ng \u201C1 1\u201D ay isang punong kuwadrado, isang puwang, tapos isa pa.</string>
+    <string name="daily_help_read_3">Ang \u201C5\u201D sa isang hilera ng lima ay pumupuno sa bawat kuwadrado.</string>
+    <string name="daily_help_mark_title">Markahan ang mga kuwadrado</string>
+    <string name="daily_help_fill_body">Pindutin o i-drag sa mga kuwadradong bahagi ng larawan.</string>
+    <string name="daily_help_cross_body">Markahan ang mga kuwadradong alam mong walang laman.</string>
+    <string name="daily_help_clear">Pindutin ulit ang may markang kuwadrado para burahin ito.</string>
+    <string name="daily_help_care_title">Mga puso at gabay</string>
+    <string name="daily_help_hearts_title">3 puso</string>
+    <string name="daily_help_hearts_body">Ang maling marka ay nagbabawas ng isang puso, at inaayos ng laro ang kuwadrado para sa iyo. Ubos na ang mga puso? Manood ng ad para mapuno.</string>
+    <string name="daily_help_hints_title">2 gabay</string>
+    <string name="daily_help_hints_body">Ipinapaliwanag ng Gabay ang isang hakbang ng lohika. Ubos na ang gabay? Manood ng ad para sa isa pa.</string>
+    <string name="daily_help_twist_title">Ang twist ngayong araw</string>
+    <string name="daily_help_restoration">Ang mga kuwadradong may lapis (putol-putol na balangkas) ay isang lumang survey. Ang ilan ay tama, ang ilan ay mali. Suriin ang bawat isa laban sa mga numero, pagkatapos ay panatilihin, palitan, o burahin ito.</string>
+    <string name="daily_help_sealed">Matigas na sedimento ang nakatakip sa bahagi ng lugar. May gintong putol-putol na frame na nagmamarka sa linyang susunod na lulutasin. Tapusin ito at aangat ang susunod na takip.</string>
+    <string name="daily_help_lost">Napudpod na ang ilang pahiwatig at nagpapakita ng \u201C?\u201D. Walang pahiwatig ang linyang iyon, na hindi kapareho ng zero. Ang mga pahiwatig na tumatawid dito ay nagpapasya pa rin sa bawat kuwadrado.</string>
+    <string name="daily_help_mirror">Simetriko ang relikyang ito: sinasalamin ng kanang kalahati nito ang kaliwa. Markahan ang isang kuwadrado at mamamarkahan din ang kakambal nito sa kabila ng putol-putol na tupi. Hindi na inilagay ang mga pahiwatig sa kanang kolum dahil kapareho ito ng kaliwa.</string>
+    <string name="daily_help_corrupted_twin">Dalawang beses isinulat ang isang pahiwatig, at isa lang na pagbasa ang totoo. Lutasin ang natitirang bahagi ng board: iisang pagbasa lang ang tutugma sa iba pang mga pahiwatig. Libre ang mga marka sa linyang iyon hanggang sa pumili ka. Pindutin ito para pumili ng pagbasa.</string>
+    <string name="daily_help_corrupted_seal">May isang maling pahiwatig, at isang selyo sa sulok ang nagsasabi ng totoong bilang ng mga kuwadrado. Pagsamahin ang mga hilera, pagkatapos ay ang mga kolum. Ang panig na hindi tugma sa selyo ang may hawak ng maling pahiwatig. Pindutin ang isang pahiwatig para i-flag ito.</string>
+    <string name="daily_help_corrupted_smudged">Kumalat ang tinta sa ilang pahiwatig, at isa sa mga ito ang mali. Totoo ang bawat iba pang pahiwatig. Libre ang mga marka sa mga naburang linya hanggang sa magpasya ka. Pindutin ang naburang pahiwatig na sa tingin mo ay nagsisinungaling.</string>
+    <string name="daily_help_mirror_caption">Ang putol-putol na linya ang tupi. Ang mga kaliwang kolum lang ang may mga pahiwatig; ang mga palaso ay kumakatawan sa katugmang mga pahiwatig sa kanan.</string>
+    <string name="daily_help_corrupted_twin_caption">Ang naka-frame na hilera ay mababasa bilang 4 o 3. Isa lang sa mga ito ang magpapahintulot na maging tama ang mga kolum nito.</string>
+    <string name="daily_help_corrupted_seal_caption">Ang selyo ay nagsasabing 14 na kuwadrado. Umaabot sa 14 ang kabuuan ng mga hilera pero 13 lang sa mga kolum, kaya may maling pahiwatig sa kolum.</string>
+    <string name="daily_help_corrupted_smudged_caption">Nabura ang naka-frame na hilera. Subukan ang bawat naburang pahiwatig: ang mali ay ang tanging sumasalungat sa mga kolum nito.</string>
+    <string name="daily_help_cd_mirror">Isang apat por limang board na hinati ng isang putol-putol na tupi. Nagpapakita ng mga pahiwatig ang mga kaliwang kolum; nagpapakita naman ng mga palaso ng salamin ang mga kanang kolum.</string>
+    <string name="daily_help_cd_corrupted">Ang parehong lima por limang board na naka-frame sa ginto ang ikaapat na hilera dahil pinagdududahan ang pahiwatig nito.</string>
+    <string name="daily_help_restoration_caption">Dito ang hilera ay may pahiwatig na 5, kaya dapat punan ang bawat kuwadrado rito. Mali ang ekis na may lapis: pindutin ito para ayusin.</string>
+    <string name="daily_help_sealed_caption">Natatakpan ang mga kulay-kapeng hilera. Tapusin ang naka-frame na hilera at magbubukas ang takip sa ibaba nito.</string>
+    <string name="daily_help_lost_caption">Nawawala ang dalawang pahiwatig ng kolum. Sapat na ang mga pahiwatig ng hilera at ang iba pang mga kolum para malaman ang natitira.</string>
+    <string name="daily_help_cd_basics">Isang lima por limang board na may mga numero ng hilera at kolum, na ganap na napunan.</string>
+    <string name="daily_help_cd_restoration">Ang parehong board na may mga markang lapis. May ekis na lapis na nakalagay sa hilerang may pahiwatig na lima, na mali.</string>
+    <string name="daily_help_cd_sealed">Ang parehong board na natatakpan ng sedimento ang dalawang hilera sa ibaba at naka-frame sa ginto ang ikatlong hilera.</string>
+    <string name="daily_help_cd_lost">Ang parehong board na napalitan ng tandang pananong ang dalawang pahiwatig ng kolum.</string>
+    <string name="daily_lives_out_body">May markang sumira sa isang pahiwatig na nakikita mo, at naubos na ang huli mong puso. Punuin ang mga puso at panatilihin ang nasimulan mo, o simulan muli ang paghukay na ito.</string>
+    <string name="daily_hints_left">%1$d ang natitira</string>
+    <string name="daily_hints_get_more">Kumuha pa</string>
+    <string name="hints_out_title">Ubos na ang mga gabay</string>
+    <string name="hints_out_body">Ipinapaliwanag ng gabay ang isang hakbang ng lohika. Kumita ng isa pa, o magpatuloy sa paghukay nang mag-isa.</string>
+    <string name="hints_out_watch">Manood ng ad para sa gabay</string>
+    <string name="hints_out_free">Kumuha ng gabay</string>
+    <string name="hints_out_note">Isang maikling ad, tapos isa pang gabay.</string>
+    <string name="hints_out_dismiss">Magpatuloy sa paghukay</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">Maglaro nang walang ad</string>
+    <string name="adfree_title_time_up">Tapos na ang oras na walang ad</string>
+    <string name="adfree_body_time_up">Nami-miss ang katahimikan? Gawin itong permanente sa isang maliit na pagbili, o manood ng mga ad para sa kaunti pa.</string>
+    <string name="adfree_ad_ready">Handa ang ad \u00B7 manood pa, mag-ipon pa</string>
+    <string name="adfree_ad_ready_banked">%1$d min ang naipon \u00B7 manood pa para madagdagan</string>
+    <string name="adfree_ad_ready_progress">Handa ang ad %1$d sa %2$d \u00B7 tapusin para sa +%3$d bonus na min</string>
+    <string name="adfree_pack_next">Panoorin ang ad %1$d sa %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d min</string>
+    <string name="adfree_pack_description">Manood ng %1$s para sa %2$d minutong walang ad</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d ad</item>
+        <item quantity="other">%1$d na ad</item>
+    </plurals>
+    <string name="adfree_done">Tapos na</string>
+    <string name="adfree_pass_full">Naabot mo na ang 3-oras na limitasyon. I-enjoy ang katahimikan!</string>
+    <string name="refill_skip_wait">Laktawan ang paghihintay \u00B7 %1$d barya</string>
+    <string name="refill_coins_short">Kailangan ng %1$d barya (mayroon kang %2$d)</string>
+    <string name="adfree_forever_title">Walang ad, panghabambuhay</string>
+    <string name="adfree_forever_tag">Isang pagbili</string>
+    <string name="adfree_pass_title">Walang ad, pansamantala</string>
+    <string name="adfree_pass_tag">Libre sa mga ad</string>
+    <string name="adfree_pass_body">Manood ng mga ad, mag-ipon ng tahimik na oras. Walang banner o video sa pagitan ng mga antas hanggang sa maubos ito.</string>
+    <string name="adfree_or">O</string>
+    <string name="adfree_perk_no_ads">Walang banner at walang video sa pagitan ng mga antas.</string>
+    <string name="adfree_perk_quick_refills">Mabilis na pagpuno: mga puso sa %1$ds at mga gabay sa %2$ds sa halip na ad. Gumagana rin nang offline.</string>
+    <string name="adfree_perk_stipend">%1$d libreng barya araw-araw.</string>
+    <string name="adfree_buy">Walang ad \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">Walang ad</string>
+    <string name="adfree_buying">Binubuksan ang tindahan\u2026</string>
+    <string name="adfree_keep_ads">Panatilihin ang mga ad</string>
+    <string name="adfree_unavailable">Hindi available ang tindahan ngayon. Pakisubukan ulit mamaya.</string>
+    <string name="adfree_link">Pagod na sa mga ad? Maglaro nang walang ad</string>
+    <string name="refill_wait_running">Inihahanda ang iyong pagpuno\u2026 %1$ds</string>
+    <string name="refill_wait_done">Handa na</string>
+    <string name="coins_stipend_title">Araw-araw na barya ng Patron</string>
+    <string name="coins_stipend_body">Salamat sa pagpili ng walang ad. Kunin ang %1$d barya araw-araw.</string>
+    <string name="coins_stipend_claim">Kunin ang %1$d barya</string>
+    <string name="coins_stipend_claimed">Nakuha na. Mayroon ulit bukas.</string>
+    <string name="daily_restart">Ulitin ang paghukay</string>
+    <string name="daily_restart_title">Ulitin ang paghukay na ito?</string>
+    <string name="daily_restart_confirm">Mabubura ang bawat markang ginawa mo sa paghukay na ito at maibabalik ang iyong mga puso.</string>
+    <string name="daily_restart_keep">Magpatuloy sa paghukay</string>
+    <string name="daily_save_failed">Hindi pa nai-save ang pinakahuli mong galaw.</string>
+    <string name="daily_save_retry">Subukang i-save ulit</string>
+    <string name="daily_unreadable">Hindi mabasa ang naka-save na progreso ng paghukay na ito. Ligtas ang iba mong progreso.</string>
+    <string name="daily_unreadable_reset">Simulan muli ang paghukay na ito</string>
+    <string name="daily_recording">Itinatala ang pagtuklas\u2026</string>
+    <string name="daily_recorded">Naidagdag sa iyong kalendaryo</string>
+    <string name="daily_hints_used">Mga gabay na nagamit: %1$d</string>
+    <string name="daily_calendar">Kalendaryo ng paghukay</string>
+    <string name="daily_calendar_button">Kalendaryo</string>
+    <string name="daily_calendar_empty">Tapusin ang isang paghukay at iilaw ang araw nito rito.</string>
+    <string name="daily_calendar_pick">Pindutin ang gintong araw para makita ang paghukay na iyon.</string>
+    <string name="daily_calendar_previous">Nakaraang buwan</string>
+    <string name="daily_calendar_next">Susunod na buwan</string>
+    <string name="daily_calendar_day_done">%1$s, natapos ang paghukay</string>
+    <string name="daily_calendar_day_started">%1$s, nasimulan ang paghukay pero hindi natapos</string>
+    <string name="daily_calendar_legend_done">Tapos na</string>
+    <string name="daily_calendar_legend_started">Nasimulan</string>
+    <string name="daily_calendar_legend_today">Ngayon</string>
+    <string name="daily_streak_current">Kasalukuyang sunod-sunod</string>
+    <string name="daily_streak_best">Pinakamahabang sunod-sunod</string>
+    <string name="daily_streak_total">Mga natapos na paghukay</string>
+    <string name="daily_dig_done">Tapos na</string>
+    <string name="daily_celebration_kicker">Pagtuklas</string>
+    <string name="daily_hint_nothing">Walang available na hakbang para sa iisang linya mula sa kasalukuyan mong mga marka. Kung nabarang ka, baka may kamakailang markang mali.</string>
+    <string name="daily_clue_missing">nawawala</string>
+    <string name="daily_cell_pencilled">%1$s, ginuhitan ng lapis ng lumang survey</string>
+    <string name="daily_cell_covered">Natatakpan ng sedimento</string>
+    <string name="daily_action_fill">Punan</string>
+    <string name="daily_action_cross">Ekisan</string>
+    <string name="daily_action_clear">Burahin</string>
+
+    <!-- SaveRecovery -->
+    <string name="save_recovery_title">Hindi namin mabasa ang iyong paghukay</string>
+    <string name="save_recovery_restored_body">Nasira ang iyong save file, kaya ibinalik namin ang pinakabagong kopyang naitabi namin. Baka kailangan mong ulitin ang huling ilang minuto ng paghukay. Paumanhin para doon.</string>
+    <string name="save_recovery_reset_body">Nasira ang iyong save file at hindi namin ito naayos, kaya magsisimulang muli ang paghukay na ito. Mananatiling iyo at maibabalik ang anumang binili mo. Paumanhin para doon.</string>
+    <string name="save_recovery_acknowledge">Magpatuloy</string>
+
+    <!-- CelebrationBonusAd -->
+    <string name="celebration_bonus_ad">Manood ng ad para sa +%1$d barya</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d bonus na barya. Salamat!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">Mga pagpipilian sa privacy</string>
+    <string name="settings_privacy_choices_body">Baguhin ang sinang-ayunan mo tungkol sa mga ad at data</string>
+</resources>

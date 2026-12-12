@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">ہماری دیگر تخلیقات</string>
+    <string name="studio_apps_open_description">Google Play پر %1$s کھولتا ہے۔</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: ٹیپ کریں اور حل کریں</string>
+    <string name="studio_arrow_escape_pitch">تیر پر ٹیپ کریں اور وہ بورڈ سے اُڑ جائے گا۔ سیدھے گرڈز ہوں یا بہتے ہوئے خم، ایک ایک کر کے تسلی بخش حل۔</string>
+
+</resources>

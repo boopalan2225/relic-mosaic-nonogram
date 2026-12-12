@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="studio_apps_title">יצירות נוספות שלנו</string>
+    <string name="studio_apps_open_description">פותח את %1$s ב-Google Play.</string>
+
+    <string name="studio_arrow_escape_name">Arrow Escape: הקשה ופתרון</string>
+    <string name="studio_arrow_escape_pitch">מקישים על חץ והוא עף מהלוח. רשתות ישרות או עקומות זורמות, בריחה מספקת אחת בכל פעם.</string>
+
+</resources>

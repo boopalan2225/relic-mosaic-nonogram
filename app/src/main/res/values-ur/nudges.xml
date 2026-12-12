@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">کھدائی کی یاددہانیاں</string>
+    <string name="nudge_channel_description">کھدائی کی جگہ پر واپس آنے کے لیے کبھی کبھار کی دوستانہ یاددہانی۔ دن میں ایک سے زیادہ کبھی نہیں۔</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">آپ کا %2$d دن کا سلسلہ پسینہ بہا رہا ہے</string>
+    <string name="nudge_streak_1_body">آج کی Daily Dig ابھی تک سربمہر ہے اور سلسلہ بار بار گھڑی دیکھ رہا ہے۔ ایک مختصر کھدائی اسے پُرسکون کر دے گی۔</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">مسلسل %2$d دن۔ اسے ہاتھ سے نہ جانے دیں!</string>
+    <string name="nudge_streak_2_body">آج کی لوح میں صرف چند منٹ لگتے ہیں۔ آپ کا سلسلہ ہرگز عجائب گھر کی نمائش نہیں بننا چاہتا۔</string>
+    <string name="nudge_streak_3_title">تازہ خبر: ایک لوح برآمد ہوئی ہے</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">آج کی Daily Dig کھل چکی ہے۔ آدھی رات سے پہلے اسے حل کریں اور آپ کا %2$d دن کا سلسلہ کل بھی جاری رہے گا۔</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">اتنے قریب کہ مٹی کی خوشبو آ رہی ہے</string>
+    <string name="nudge_almost_1_body">%1$s تقریباً بحال ہو چکا ہے۔ آخری حصے آپ کو ایسے تک رہے ہیں جیسے دروازے پر کھڑا منتظر کتا۔</string>
+    <string name="nudge_almost_2_title">اختتامی لکیر پر خوش آمدید کا قالین بچھا ہے</string>
+    <string name="nudge_almost_2_body">%1$s کے بس چند حصے باقی ہیں، پھر آپ محفلوں میں فخر سے کہہ سکیں گے \"اسے میں نے بحال کیا\"۔ سب جھوم اٹھیں گے۔</string>
+    <string name="nudge_almost_3_title">اسے آدھا کھدا ہوا مت چھوڑیں!</string>
+    <string name="nudge_almost_3_body">%1$s تقریباً مکمل ہے۔ ماہرینِ آثارِ قدیمہ کو ادھوری کہانی اتنی ہی ناپسند ہے جتنی آپ کو۔</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">آپ کے برش نے گمشدگی کی رپورٹ درج کرائی ہے</string>
+    <string name="nudge_unfinished_1_body">%1$s بالکل وہیں ہے جہاں آپ نے چھوڑا تھا۔ چند خانے اور تصویر کا ایک نیا حصہ سامنے آ جائے گا۔</string>
+    <string name="nudge_unfinished_2_title">نیا موڑ: ایک اور حصہ منتظر ہے</string>
+    <string name="nudge_unfinished_2_body">چند منٹ کی کھدائی سے %1$s کا مزید حصہ سامنے آ سکتا ہے۔</string>
+    <string name="nudge_unfinished_3_title">ریت آپ کا نام سرگوشی میں لے رہی ہے</string>
+    <string name="nudge_unfinished_3_body">اچھا، دراصل یہ زیادہ تر \"مزید خانے\" کی سرگوشی کر رہی ہے۔ آپ کا بحال کردہ ہر حصہ %1$s کو مزید نکھارتا ہے۔</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">آپ کا پہلا نوادر بے تاب ہو رہا ہے</string>
+    <string name="nudge_fresh_1_body">یہ 2,000 سال سے دفن ہے، اس لیے تھوڑا اور انتظار کر سکتا ہے۔ لیکن چند خانے بھرنے سے اس کا دن بن جائے گا۔</string>
+    <string name="nudge_fresh_2_title">کبھی کوئی کھدائی کی ہے؟</string>
+    <string name="nudge_fresh_2_body">کسی تجربے کی ضرورت نہیں۔ برش اٹھائیں اور پوشیدہ فن کا اپنا پہلا نمونہ دریافت کریں۔</string>
+    <string name="nudge_fresh_3_title">سنیں… اس ساری دھول کے نیچے فن چھپا ہے</string>
+    <string name="nudge_fresh_3_body">چند خانے بھریں اور اسے ابھرتا ہوا دیکھیں۔ حیرت انگیز طور پر پُرسکون۔ ہلکی سی لت لگانے والا۔</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">آپ کی کھدائی کی جگہ پر دھول جم رہی ہے</string>
+    <string name="nudge_dusty_1_body">دھول وہ واحد چیز ہے جس سے ماہرینِ آثارِ قدیمہ واقعی لڑتے ہیں۔ چند منٹ کی صفائی سب ٹھیک کر دے گی۔</string>
+    <string name="nudge_dusty_2_title">ریت کبھی نہیں سوتی</string>
+    <string name="nudge_dusty_2_body">آپ کی مہم بالکل وہیں ہے جہاں آپ نے چھوڑی تھی، اور اس پر ڈرامے کی ایک باریک تہہ جم رہی ہے۔ مختصر کھدائی؟</string>
+    <string name="nudge_dusty_3_title">آپ کے اوزار آپ کو یاد کر رہے ہیں</string>
+    <string name="nudge_dusty_3_body">برش اکیلے پڑے ہیں اور خانے بے چین ہو رہے ہیں۔ آ کر سلام ہی کر لیں؟</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">خیمے کا پردہ ہمیشہ کھلا ہے</string>
+    <string name="nudge_farewell_1_body">اب ہم دستک دینا بند کر دیں گے۔ آپ کی کھدائی کی جگہ اور پیش رفت یہیں رہے گی جب بھی آپ تیار ہوں۔</string>
+    <string name="nudge_farewell_2_title">کھدائی کی جگہ سے آخری پیغام</string>
+    <string name="nudge_farewell_2_body">مزید کوئی اطلاع نہیں، وعدہ۔ آپ کی پیش رفت محفوظ ہے اور خانے انتظار کریں گے۔ وہ بہت، بہت صابر ہیں۔</string>
+    <string name="nudge_farewell_3_title">اگلی مہم تک کے لیے</string>
+    <string name="nudge_farewell_3_body">اب ہم خاموش رہیں گے۔ آپ کے نوادرات کہیں نہیں جا رہے۔ یہی تو ان کی خاصیت ہے۔</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">اطلاعات</string>
+    <string name="settings_reminders">کھدائی کی یاددہانیاں</string>
+    <string name="settings_reminders_body">کبھی کبھار ایک دوستانہ یاددہانی۔ دن میں ایک سے زیادہ کبھی نہیں۔</string>
+    <string name="settings_reminders_blocked_body">Relic کے لیے اطلاعات بند ہیں۔ سسٹم کی ترتیبات میں جا کر اسے ٹھیک کرنے کے لیے سوئچ آن کریں۔</string>
+
+</resources>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <string name="nudge_channel_name">খননের স্মারক</string>
+    <string name="nudge_channel_description">খননস্থলে ফিরে আসার জন্য মাঝে মাঝে বন্ধুত্বপূর্ণ ইশারা। দিনে কখনোই একবারের বেশি নয়।</string>
+
+    <!-- A streak worth keeping is about to lapse. -->
+    <string name="nudge_streak_1_title" tools:ignore="StringFormatCount">আপনার %2$d দিনের ধারা ঘামছে</string>
+    <string name="nudge_streak_1_body">আজকের দৈনিক খনন এখনো সিল করা আছে আর ধারাটি বারবার ঘড়ির দিকে তাকাচ্ছে। ঝটপট একটু খনন করলেই এটি শান্ত হবে।</string>
+    <string name="nudge_streak_2_title" tools:ignore="StringFormatCount">টানা %2$d দিন। ফসকে দেবেন না!</string>
+    <string name="nudge_streak_2_body">আজকের ফলকটি শেষ করতে কয়েক মিনিট লাগবে। আপনার ধারাটি জাদুঘরের প্রদর্শনী বস্তু হয়ে যেতে মোটেও চায় না।</string>
+    <string name="nudge_streak_3_title">তাজা খবর: একটি ফলক পাওয়া গেছে</string>
+    <string name="nudge_streak_3_body" tools:ignore="StringFormatCount">আজকের দৈনিক খনন খোলা আছে। মধ্যরাতের আগে এটি ভেদ করুন, তাহলে আপনার %2$d দিনের ধারাটি আরেক দিন টিকে থাকবে।</string>
+
+    <!-- The expedition is nearly finished. -->
+    <string name="nudge_almost_1_title">এত কাছে যে ধুলোর গন্ধ পাওয়া যাচ্ছে</string>
+    <string name="nudge_almost_1_body">%1$s প্রায় পুনরুদ্ধার হয়ে গেছে। শেষ কয়েকটি অংশ সদর দরজার পাশে বসে থাকা কুকুরের মতো আপনার দিকে তাকিয়ে আছে।</string>
+    <string name="nudge_almost_2_title">শেষ সীমায় পাপোশ পাতা আছে</string>
+    <string name="nudge_almost_2_body">%1$s-এর আর কয়েকটি অংশ বাকি, তারপর পার্টিতে গিয়ে বলতে পারবেন \"ওটা আমিই পুনরুদ্ধার করেছি\"। সবাই মুগ্ধ হবে।</string>
+    <string name="nudge_almost_3_title">অর্ধেক খুঁড়ে ফেলে রাখবেন না!</string>
+    <string name="nudge_almost_3_body">%1$s প্রায় সম্পূর্ণ। প্রত্নতাত্ত্বিকরা অসমাপ্ত গল্প আপনার চেয়ে কোনো অংশে কম অপছন্দ করেন না।</string>
+
+    <!-- The expedition is under way. -->
+    <string name="nudge_unfinished_1_title">আপনার ব্রাশ নিখোঁজ ডায়েরি করেছে</string>
+    <string name="nudge_unfinished_1_body">%1$s ঠিক সেখানেই আছে যেখানে আপনি রেখে গিয়েছিলেন। আর কয়েকটি ঘর পূরণ করলেই ছবির নতুন একটি অংশ ফুটে উঠবে।</string>
+    <string name="nudge_unfinished_2_title">গল্পে মোড়: আরও একটি অংশ বাকি</string>
+    <string name="nudge_unfinished_2_body">কয়েক মিনিট খনন করলেই %1$s-এর আরও খানিকটা উন্মোচিত হতে পারে। কথার মারপ্যাঁচটা ইচ্ছে করেই করা।</string>
+    <string name="nudge_unfinished_3_title">বালি ফিসফিস করে আপনার নাম ডাকছে</string>
+    <string name="nudge_unfinished_3_body">আচ্ছা, আসলে ওটা ফিসফিস করে বলছে \"আরও ঘর\"। আপনার পুনরুদ্ধার করা প্রতিটি অংশ %1$s-কে আরেকটু সামনে আনে।</string>
+
+    <!-- Nothing restored yet. -->
+    <string name="nudge_fresh_1_title">আপনার প্রথম নিদর্শন অধৈর্য হয়ে উঠছে</string>
+    <string name="nudge_fresh_1_body">এটি ২,০০০ বছর ধরে মাটির নিচে আছে, তাই আরেকটু অপেক্ষা করতে পারবে। তবে কয়েকটি ঘর পূরণ করলে ওর দিনটা ভালো যাবে।</string>
+    <string name="nudge_fresh_2_title">কখনো কিছু খনন করেছেন?</string>
+    <string name="nudge_fresh_2_body">কোনো অভিজ্ঞতার দরকার নেই। একটি ব্রাশ হাতে নিন আর লুকানো শিল্পকর্মের প্রথম টুকরোটি উন্মোচন করুন।</string>
+    <string name="nudge_fresh_3_title">এই যে\u2026 সব ধুলোর নিচে শিল্প লুকানো আছে</string>
+    <string name="nudge_fresh_3_body">কয়েকটি ঘর পূরণ করুন আর দেখুন কী ফুটে ওঠে। অদ্ভুত রকমের তৃপ্তিদায়ক। সামান্য নেশা ধরানোর মতো।</string>
+
+    <!-- A few days away. -->
+    <string name="nudge_dusty_1_title">আপনার খননস্থলে ধুলো জমছে</string>
+    <string name="nudge_dusty_1_body">প্রত্নতাত্ত্বিকদের আসল লড়াই কিন্তু এই ধুলোর সাথেই। কয়েক মিনিট ব্রাশ চালালেই সব পরিষ্কার হয়ে যাবে।</string>
+    <string name="nudge_dusty_2_title">বালি কখনো ঘুমায় না</string>
+    <string name="nudge_dusty_2_body">আপনার অভিযান ঠিক সেখানেই আছে যেখানে রেখে গিয়েছিলেন, আর গায়ে জমেছে নাটকীয় ধুলোর আস্তরণ। চট করে একটু খনন করবেন?</string>
+    <string name="nudge_dusty_3_title">আপনার যন্ত্রপাতি আপনার অভাব বোধ করছে</string>
+    <string name="nudge_dusty_3_body">ব্রাশগুলো একাকী হয়ে পড়েছে আর ঘরগুলো অস্থির হয়ে উঠছে। একটু খোঁজ নিয়ে আসবেন না?</string>
+
+    <!-- A week away: the last word. After this, silence. -->
+    <string name="nudge_farewell_1_title">তাঁবুর পর্দা সবসময় খোলা থাকবে</string>
+    <string name="nudge_farewell_1_body">আমরা আর কড়া নাড়ব না। আপনি যখনই প্রস্তুত থাকবেন, আপনার খননস্থল আর অগ্রগতি এখানেই অপেক্ষা করবে।</string>
+    <string name="nudge_farewell_2_title">খননস্থল থেকে শেষ বার্তা</string>
+    <string name="nudge_farewell_2_body">আর কোনো ডাক পাঠাব না, কথা দিচ্ছি। আপনার অগ্রগতি নিরাপদ আছে আর ঘরগুলো অপেক্ষা করবে। ওরা ভীষণ, ভীষণ ধৈর্যশীল।</string>
+    <string name="nudge_farewell_3_title">পরবর্তী অভিযানের আগে পর্যন্ত</string>
+    <string name="nudge_farewell_3_body">এখান থেকে আমরা চুপ থাকব। আপনার নিদর্শনগুলো কোথাও যাচ্ছে না। ওগুলোর চরিত্রই আসলে তেমন।</string>
+
+    <!-- Settings. -->
+    <string name="settings_notifications">বিজ্ঞপ্তি</string>
+    <string name="settings_reminders">খননের স্মারক</string>
+    <string name="settings_reminders_body">মাঝে মাঝে বন্ধুত্বপূর্ণ ইশারা। দিনে কখনোই একবারের বেশি নয়।</string>
+    <string name="settings_reminders_blocked_body">Relic-এর জন্য বিজ্ঞপ্তি বন্ধ করা আছে। সিস্টেম সেটিংসে গিয়ে তা ঠিক করতে সুইচটি চাপুন।</string>
+
+</resources>

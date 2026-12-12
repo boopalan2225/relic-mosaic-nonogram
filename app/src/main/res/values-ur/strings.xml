@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d مہم</item>
+        <item quantity="other">%1$d مہمات</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">عجائب گھر</string>
+    <string name="nav_daily_dig">روزانہ کی کھدائی</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">مہم منتخب کریں</string>
+    <string name="categories_subtitle">ہر مہم آپس میں جڑی پہیلیوں کے ذریعے ایک بڑا فن پارہ سامنے لاتی ہے۔</string>
+    <string name="expedition_locked">مقفل</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d سکہ</item>
+        <item quantity="other">%1$d سکے</item>
+    </plurals>
+    <string name="coins_earned">+%1$d سکے</string>
+    <string name="unlock_title">کیا یہ کھدائی وقت سے پہلے کھولیں؟</string>
+    <string name="unlock_free_path">%1$s مکمل کریں اور یہ مہم مفت کھل جائے گی۔</string>
+    <string name="unlock_free_path_unknown">اس سے پہلے والی مہم مکمل کریں اور یہ مفت کھل جائے گی۔</string>
+    <string name="unlock_price_label">قیمت</string>
+    <string name="unlock_purse_label">آپ کا بٹوا</string>
+    <string name="unlock_confirm">%1$d سکوں میں کھولیں</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">%1$d سکہ کم ہے۔ چند مزید حصے بحال کریں۔</item>
+        <item quantity="other">%1$d سکے کم ہیں۔ چند مزید حصے بحال کریں۔</item>
+    </plurals>
+    <string name="unlock_earn_more">مزید سکے کمائیں</string>
+    <string name="unlock_dismiss">ابھی نہیں</string>
+    <string name="expedition_price_tag">%1$d میں کھولیں</string>
+    <string name="cd_open_wallet">اپنا بٹوا کھولیں</string>
+    <string name="settings_wallet_body">بیلنس، کل کمائی، اور مزید کمانے کے طریقے۔</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d روزانہ کھدائی کا بونس</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d روزانہ کھدائی کا بونس — %2$d دن کا تسلسل!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">بٹوا</string>
+    <string name="coins_balance_label">ابھی خرچ کرنے کے لیے</string>
+    <string name="coins_lifetime_earned_label">کل کمائی</string>
+    <string name="coins_lifetime_spent_label">کل خرچ</string>
+    <string name="coins_activity_title">حالیہ سرگرمی</string>
+    <string name="coins_activity_empty">ابھی یہاں کچھ نہیں — کھاتہ شروع کرنے کے لیے کوئی حصہ کھودیں۔</string>
+    <string name="coins_source_PLOT_RESTORED">حصہ بحال ہوا</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">مہم مکمل ہوئی</string>
+    <string name="coins_source_WELCOME_BONUS">خوش آمدید بونس</string>
+    <string name="coins_source_DAILY_PUZZLE">آج کی خاص کھدائی</string>
+    <string name="coins_source_STREAK_MILESTONE">تسلسل کا سنگِ میل</string>
+    <string name="coins_source_REFERRAL">ریفرل استعمال ہوا</string>
+    <string name="coins_source_REWARDED_AD">اشتہار دیکھا</string>
+    <string name="coins_source_PATRON_STIPEND">سرپرست کے روزانہ سکے</string>
+    <string name="coins_source_HINT_REFILL">مدد خریدی</string>
+    <string name="coins_source_HEARTS_REFILL">دل بھرے</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">مہم کھولی</string>
+    <string name="coins_source_DEBUG_GRANT">ڈویلپر گرانٹ</string>
+
+    <string name="coins_earn_title">سکے کمانے کے طریقے</string>
+
+    <string name="coins_ad_title">انعام والا اشتہار دیکھیں</string>
+    <string name="coins_ad_body">ایک مکمل اشتہار دیکھنے پر %1$d سکے۔</string>
+    <string name="coins_ad_remaining">آج %2$d میں سے %1$d باقی ہیں</string>
+    <string name="coins_ad_exhausted">آج کے اشتہاری سکے مل چکے ہیں۔ مزید کل ملیں گے۔</string>
+    <string name="coins_ad_watch">ابھی دیکھیں</string>
+    <string name="ad_try_again">دوبارہ کوشش کریں</string>
+    <string name="ad_status_preparing">اشتہار تیار کیا جا رہا ہے\u2026</string>
+    <string name="ad_status_playing">اشتہار چل رہا ہے\u2026</string>
+    <string name="ad_status_offline">آپ آف لائن ہیں۔ اشتہار دیکھنے کے لیے انٹرنیٹ سے منسلک ہوں۔</string>
+    <string name="ad_status_no_fill">اس وقت کوئی اشتہار دستیاب نہیں۔ تھوڑی دیر بعد دوبارہ کوشش کریں۔</string>
+    <string name="ad_status_unreachable">اشتہاری سروس تک رسائی نہیں ہو پا رہی۔ اپنا کنکشن چیک کریں۔</string>
+
+    <string name="coins_daily_title">آج کی خاص کھدائی</string>
+    <string name="coins_daily_body_available">معمول کے انعام کے علاوہ بونس پانے کے لیے آج %1$s کا ایک قطعہ حل کریں۔</string>
+    <string name="coins_daily_body_claimed">آج کا انعام مل گیا۔ کل ایک نیا قطعہ پیش کیا جائے گا۔</string>
+    <string name="coins_daily_body_none">اس وقت پیش کرنے کے لیے کچھ نہیں — تمام قابلِ رسائی قطعات پہلے ہی بحال ہو چکے ہیں۔</string>
+    <string name="coins_daily_streak">%1$d دن کا تسلسل</string>
+    <string name="coins_daily_go_dig">کھدائی کے لیے چلیں</string>
+
+    <string name="coins_referral_title">دوست کو مدعو کریں</string>
+    <string name="coins_referral_your_code">آپ کا کوڈ</string>
+    <string name="coins_referral_share">کوڈ شیئر کریں</string>
+    <string name="coins_referral_redeem_label">کیا آپ کے پاس دوست کا کوڈ ہے؟</string>
+    <string name="coins_referral_redeem_hint">ان کا کوڈ درج کریں</string>
+    <string name="coins_referral_redeem_action">استعمال کریں</string>
+    <string name="coins_referral_redeemed">پہلے ہی استعمال ہو چکا — فی انسٹال ایک بار۔</string>
+    <string name="coins_referral_success">+%1$d سکے۔ خوش آمدید!</string>
+    <string name="coins_referral_self">یہ آپ کا اپنا کوڈ ہے۔</string>
+    <string name="coins_referral_already">آپ پہلے ہی ایک کوڈ استعمال کر چکے ہیں۔</string>
+    <string name="coins_referral_invalid">پہلے کوئی کوڈ درج کریں۔</string>
+    <string name="coins_referral_honesty_note">یہ کوڈ ایک ڈیوائس سے دوسری ڈیوائس پر شیئر ہوتا ہے، سرور سے چیک نہیں ہوتا — یہ ایپ کوئی اکاؤنٹ نہیں رکھتی۔</string>
+    <string name="coins_share_text">Relic میں میرے ساتھ قدیم فن کھود کر نکالیں! سکوں کے بونس کے لیے میرا کوڈ %1$s استعمال کریں۔</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">موجودہ مہم</string>
+    <string name="home_plots_progress">%1$d / %2$d قطعات</string>
+    <string name="home_start_expedition">مہم شروع کریں</string>
+    <string name="home_continue_expedition">مہم جاری رکھیں</string>
+    <string name="home_view_in_museum">عجائب گھر میں دیکھیں</string>
+    <string name="home_daily_dig_tagline">ہر روز ایک نئی پہیلی</string>
+    <string name="home_museum_tagline">تمام مہمات دیکھیں</string>
+    <string name="home_empty">ابھی تک کوئی مہم انسٹال نہیں ہے۔</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%2$d میں سے %1$d حصے بحال ہو چکے</string>
+    <string name="museum_title">عجائب گھر</string>
+    <string name="museum_empty">ابھی تک کوئی مہم انسٹال نہیں ہے۔</string>
+    <string name="museum_lore">کیا آپ جانتے ہیں؟</string>
+    <string name="museum_exhibit_position">%2$d میں سے %1$d</string>
+    <string name="museum_exhibit_close">گیلری بند کریں</string>
+    <string name="museum_coming_soon_title">مزید مہمات جلد آ رہی ہیں</string>
+    <string name="museum_coming_soon_body">اس وقت نئی کھدائیاں دریافت کی جا رہی ہیں۔ نظر رکھیں، بحال کرنے کے لیے ابھی بہت کچھ ہے۔</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">روزانہ کی کھدائی</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">میدانی نوٹس</string>
+    <string name="archive_empty">ابھی کوئی میدانی نوٹس نہیں ہیں۔ اپنا ریکارڈ شروع کرنے کے لیے کوئی مہم شروع کریں۔</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d قطعات</string>
+    <string name="map_plots_cleared">قطعات صاف ہو گئے</string>
+    <string name="map_start_digging">کھدائی شروع کریں</string>
+    <string name="map_continue_digging">کھدائی جاری رکھیں</string>
+    <string name="map_expedition_complete">مہم مکمل ہو گئی</string>
+    <string name="cd_more_expeditions">کھدائی کے لیے مزید مہمات</string>
+    <string name="cd_locked_expedition">%1$s، مقفل ہے۔ عجائب گھر کھلتا ہے۔</string>
+    <string name="cd_more_in_museum">عجائب گھر میں %1$d مزید مہمات</string>
+    <string name="museum_more_expeditions">عجائب گھر میں مزید</string>
+    <string name="puzzle_plot">%2$d میں سے قطعہ %1$d</string>
+    <string name="puzzle_progress">تصویر کا %1$d%% حصہ بحال ہو چکا</string>
+    <string name="puzzle_fill">بھریں</string>
+    <string name="puzzle_cross">کراس</string>
+    <string name="puzzle_hint">مدد</string>
+    <string name="puzzle_how_to_play">کھیلنے کا طریقہ</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">حصہ بحال ہو گیا</string>
+    <string name="puzzle_restored_body">موزیک کے %1$d ٹکڑے اپنی اصل جگہ پر واپس آ گئے۔</string>
+    <string name="puzzle_back_to_map">نقشے پر واپس</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d جان باقی</item>
+        <item quantity="other">%1$d جانیں باقی</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">دل ختم ہو گئے</string>
+    <string name="puzzle_lives_out_body">تین غلط ٹکڑوں سے تمام دل ختم ہو گئے۔ انہیں دوبارہ بھریں اور اپنا کیا ہوا کام محفوظ رکھیں، یا قطعہ صاف کر کے کھدائی دوبارہ شروع کریں۔</string>
+    <string name="puzzle_lives_out_watch">دل بھرنے کے لیے اشتہار دیکھیں</string>
+    <string name="puzzle_lives_out_free">دل بھریں</string>
+    <string name="puzzle_lives_out_note">ایک مختصر اشتہار، اور آپ کے دل واپس آ جائیں گے۔</string>
+    <string name="puzzle_lives_out_restart">قطعہ دوبارہ شروع کریں</string>
+    <string name="puzzle_hint_watch">ایک اور مدد حاصل کریں</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">قطار %1$d</string>
+    <string name="hint_line_column">کالم %1$d</string>
+    <string name="hint_overlap">%1$s کا سراغ %2$s ہے۔ یہ سلسلے چاہے کسی بھی طرف سرکیں، نمایاں خانوں کو ہمیشہ ڈھانپتے ہیں — اس لیے ان کا بھرا ہونا طے ہے۔</string>
+    <string name="hint_forced">%1$s میں، جس کا سراغ %2$s ہے، آپ کے پہلے سے لگائے گئے نشانات سلسلوں کے لیے صرف ایک ہی جگہ چھوڑتے ہیں۔ نمایاں خانے اسی سے طے ہوتے ہیں۔</string>
+    <string name="hint_line_complete">%1$s میں پہلے ہی اپنے سراغ %2$s کے مطابق تمام بھرے ہوئے خانے موجود ہیں، اس لیے نمایاں خانے لازماً خالی ہوں گے۔</string>
+    <string name="hint_contradiction">قطار %1$d، کالم %2$d پر لگایا گیا نشان درست جواب سے میل نہیں کھاتا۔ جب تک اسے بدلا نہ جائے، مزید کچھ اخذ نہیں کیا جا سکتا۔</string>
+    <string name="hint_nothing">اس وقت کسی ایک قطار یا کالم سے کوئی یقینی نتیجہ دستیاب نہیں ہے۔</string>
+    <string name="hint_dismiss">سمجھ گیا</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">مہم مکمل ہو گئی</string>
+    <string name="complete_body">%1$s دوبارہ مکمل ہو چکا ہے، اور اب عجائب گھر میں محفوظ ہے۔</string>
+    <string name="complete_to_museum">عجائب گھر میں دیکھیں</string>
+    <string name="complete_next">اگلی مہم</string>
+    <string name="complete_to_home">مہمات پر واپس</string>
+
+    <!-- Settings -->
+    <string name="settings_title">ترتیبات</string>
+    <string name="settings_account">اکاؤنٹ</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">منسلک</string>
+    <string name="settings_play_games_connected_body">Google Play Games سے سائن ان ہیں</string>
+    <string name="settings_play_games_sign_in">سائن ان کریں</string>
+    <string name="settings_play_games_signed_out_body">اپنی پیشرفت محفوظ کرنے کے لیے سائن ان کریں</string>
+    <string name="settings_play_games_checking">جانچ جاری ہے…</string>
+    <string name="settings_play_games_checking_body">آپ کا Google Play Games اکاؤنٹ چیک کیا جا رہا ہے</string>
+    <string name="settings_theme">ظاہری شکل</string>
+    <string name="settings_theme_system">سسٹم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تاریک</string>
+    <string name="settings_accessibility">رسائی</string>
+    <string name="settings_solid_fill">ٹھوس رنگ موڈ</string>
+    <string name="settings_solid_fill_body">کام کے دوران حل شدہ خانوں کو سادہ رنگ میں دکھائیں۔ حصہ مکمل ہونے پر فن پارہ پھر بھی پورا نظر آئے گا۔</string>
+    <string name="settings_footer">پہیلیوں کے شوقینوں کے لیے \u2665 کے ساتھ تیار کردہ</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">آواز اور لمس</string>
+    <string name="settings_sound_effects">صوتی اثرات</string>
+    <string name="settings_sound_effects_body">خانہ نشان زد کرنے پر ہلکی سی کلک کی آواز۔</string>
+    <string name="settings_haptics">لمسی ردعمل</string>
+    <string name="settings_haptics_body">خانہ نشان زد کرنے پر اسکرین پر ہلکی سی تھرتھراہٹ۔</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">اشتہارات کے بغیر</string>
+    <string name="settings_adfree_body">سکون سے کھیلیں۔ کوئی بینر نہیں، کوئی وقفہ نہیں۔</string>
+    <string name="settings_adfree_body_pass">پرسکون موڈ آن ہے \u00B7 %1$s باقی</string>
+    <string name="settings_adfree_body_owned">شکریہ۔ یہ سکون اب آپ کا ہے۔</string>
+    <string name="adfree_time_minutes">%1$dm</string>
+    <string name="adfree_time_hours">%1$dh %2$02dm</string>
+    <string name="adfree_timer_description">اشتہارات کے بغیر %1$s وقت باقی ہے۔ اشتہارات سے پاک اختیارات کھولتا ہے۔</string>
+    <string name="cd_open_adfree">اشتہارات سے پاک اختیارات کھولیں</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">پیشرفت</string>
+    <string name="settings_progress_current_label">فی الحال کھدائی جاری ہے</string>
+    <string name="settings_progress_none">کوئی مہم جاری نہیں ہے</string>
+    <string name="settings_progress_expeditions">مہمات</string>
+    <string name="settings_progress_plots">بحال شدہ قطعات</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">Relic کو درجہ دیں</string>
+    <string name="settings_rate_body">Google Play پر تبصرہ لکھیں</string>
+    <string name="settings_how_to_play">کھیلنے کا طریقہ</string>
+    <string name="settings_how_to_play_body">نونوگرام اور کھدائی کا طریقہ سیکھیں</string>
+
+    <!-- Tutorial -->
+    <string name="tutorial_step_of">%1$s · مرحلہ %2$d از %3$d</string>
+    <string name="tutorial_part_nonogram">نونوگرام کی بنیادیں</string>
+    <string name="tutorial_part_relic">Relic کھیلنا</string>
+    <string name="tutorial_next">اگلا</string>
+    <string name="tutorial_skip">چھوڑیں</string>
+    <string name="tutorial_start">کھدائی شروع کریں</string>
+
+    <string name="tutorial_goal_title">چھپی ہوئی تصویر دریافت کریں</string>
+    <string name="tutorial_goal_body">نونوگرام ایک تصویری پہیلی ہے۔ گرڈ کا ہر خانہ یا تو تصویر کا حصہ ہوتا ہے یا خالی، اور کناروں پر دیے گئے نمبر بتاتے ہیں کہ کون سا۔</string>
+    <string name="tutorial_goal_cd">پانچ بائی پانچ کا بورڈ جس کی اوپری دو قطاریں پہلے سے بھری ہوئی ہیں۔ ایک انگلی باقی خانوں کو ایک ایک کر کے بھرتی ہے یہاں تک کہ انگوٹھی کی شکل بن جاتی ہے۔</string>
+    <string name="tutorial_goal_caption_1">نونوگرام ایک گرڈ کے اندر تصویر چھپاتا ہے۔</string>
+    <string name="tutorial_goal_caption_2">ہر خانہ یا تو بھرا ہوتا ہے یا خالی چھوڑا جاتا ہے۔</string>
+    <string name="tutorial_goal_caption_3">کناروں کے نمبر آپ کو بتاتے ہیں کہ کون سا خانہ کیا ہے۔</string>
+    <string name="tutorial_goal_caption_4">ہر سراغ پورا کریں اور تصویر سامنے آ جائے گی!</string>
+
+    <string name="tutorial_lines_title">قطاریں اور کالم</string>
+    <string name="tutorial_lines_body">بائیں جانب کے نمبر اپنے سامنے والی قطار کا سراغ دیتے ہیں۔ اوپر کے نمبر اپنے نیچے والے کالم کا سراغ دیتے ہیں۔ ہر خانہ ایک قطار اور ایک کالم دونوں میں ہوتا ہے، اور گرڈ تبھی مکمل ہوتا ہے جب ہر قطار اور کالم کا سراغ ایک ساتھ پورا ہو۔</string>
+    <string name="tutorial_lines_cd">پانچ بائی پانچ کا بورڈ۔ دوسری قطار، جس کا سراغ 1 1 ہے، اور پہلا کالم، جس کا سراغ 3 ہے، نمایاں ہیں۔ ایک انگلی ان کے تقاطع کا خانہ بھرتی ہے، پھر کالم کے باقی خانے، اور پھر قطار کا آخری خانہ۔</string>
+    <string name="tutorial_lines_caption_1">بائیں نمبر قطار کا اور اوپر والے نمبر کالم کا سراغ دیتے ہیں۔</string>
+    <string name="tutorial_lines_caption_2">ہر خانہ ایک قطار اور ایک کالم میں ہوتا ہے۔ دونوں کا متفق ہونا ضروری ہے۔</string>
+    <string name="tutorial_lines_caption_3">کالم کا سراغ 3: ساتھ ساتھ تین بھرے ہوئے خانے۔</string>
+    <string name="tutorial_lines_caption_4">قطار اور کالم دونوں مکمل۔ ایک مکمل گرڈ ہر سراغ کو بیک وقت پورا کرتا ہے!</string>
+
+    <string name="tutorial_read_title">نمبر پڑھیں</string>
+    <string name="tutorial_read_body">ہر نمبر اپنی قطار یا کالم میں بھرے ہوئے خانوں کے ایک سلسلے کو ظاہر کرتا ہے۔ ایک سے زیادہ نمبروں کا مطلب ترتیب سے ایک سے زیادہ سلسلے ہیں، جن کے درمیان کم از کم ایک خالی خانہ ہوتا ہے۔</string>
+    <string name="tutorial_read_cd">پانچ بائی پانچ کا بورڈ۔ درمیانی قطار، جس کا سراغ 1 1 1 ہے، تین الگ الگ خانوں میں بھرتی ہے جن کے درمیان ایک ایک خالی خانہ ہے۔</string>
+    <string name="tutorial_read_caption_1">اس قطار کا سراغ 1 1 1 ہے: تین الگ الگ خانے۔</string>
+    <string name="tutorial_read_caption_2">سلسلے کبھی آپس میں نہیں ملتے: ان کے درمیان کم از کم ایک خالی خانہ ہوتا ہے۔</string>
+    <string name="tutorial_read_caption_3">تین خانے اور دو وقفے مل کر بالکل پانچ بنتے ہیں۔ یہ بالکل فٹ آتا ہے!</string>
+
+    <string name="tutorial_mark_title">بھریں اور کراس لگائیں</string>
+    <string name="tutorial_mark_body">جو خانے تصویر کا حصہ ہیں انہیں بھریں۔ جن خانوں کے خالی ہونے کا آپ کو یقین ہے ان پر کراس لگائیں، جیسے پہلے سلسلے سے پہلے یا آخری سلسلے کے بعد کے خانے۔</string>
+    <string name="tutorial_mark_tip">ایک لکیر نشان زد کرنے کے لیے گھسیٹیں۔ نشان صاف کرنے کے لیے خانے کو چھوئیں۔ زوم کرنے کے لیے چٹکی بھریں۔</string>
+    <string name="tutorial_mark_cd">ایک انگلی اوپری قطار میں تین خانے بھرتی ہے، پھر کراس پر سوئچ کر کے دونوں کناروں کے خانوں پر نشان لگاتی ہے۔</string>
+    <string name="tutorial_mark_caption_1">وہ خانے بھریں جو تصویر کا حصہ ہیں۔</string>
+    <string name="tutorial_mark_caption_2">کراس پر سوئچ کریں۔ پہلے سلسلے سے پہلے اور آخری کے بعد والے خانے خالی ہیں۔</string>
+    <string name="tutorial_mark_caption_3">قطار 3 کہتی ہے، اور تین خانے بھرے ہیں۔ حل ہو گیا!</string>
+
+    <string name="tutorial_logic_title">منطق کو کام کرنے دیں</string>
+    <string name="tutorial_logic_body">تکا لگانے کی ضرورت نہیں۔ سلسلے کو اس کی قطار میں سرکا کر دیکھیں کہ وہ کہاں سما سکتا ہے۔ جو خانہ ہر صورت میں ڈھکا رہے، وہ یقینی ہے۔</string>
+    <string name="tutorial_logic_cd">تین کا ایک سلسلہ پانچ خانوں کی اوپری قطار میں بائیں اور دائیں سرکتا ہے۔ درمیانی خانہ دونوں بار ڈھکا رہتا ہے، اس لیے وہ بھر جاتا ہے۔</string>
+    <string name="tutorial_logic_caption_1">یہ قطار 3 کہتی ہے۔ پانچ خانوں میں 3 کا سلسلہ کہاں بیٹھ سکتا ہے؟</string>
+    <string name="tutorial_logic_caption_2">بائیں ہو یا دائیں، درمیانی خانہ ہمیشہ ڈھکا رہتا ہے۔ اسے لازماً بھرنا ہے۔</string>
+
+    <string name="tutorial_hearts_title">اپنے دلوں کا خیال رکھیں</string>
+    <string name="tutorial_hearts_body">ایک غلط خانہ ایک دل خرچ کرتا ہے، اور کھیل اسے آپ کے لیے درست کر دیتا ہے۔ اگر دل ختم ہو جائیں تو آپ انہیں دوبارہ بھر کر اپنا کام جاری رکھ سکتے ہیں۔</string>
+    <string name="tutorial_hearts_cd">ایک انگلی ایسا خانہ بھرتی ہے جسے خالی ہونا چاہیے تھا۔ وہ سرخ چمکتا ہے، تین میں سے ایک دل بجھ جاتا ہے، اور خانہ کراس بن جاتا ہے۔</string>
+    <string name="tutorial_hearts_caption_1">اگر آپ ایسے خانے کو چھو لیں جو دراصل خالی ہو تو کیا ہوگا؟</string>
+    <string name="tutorial_hearts_caption_2">افوہ! ایک دل خرچ ہو گیا، اور کھیل نے آپ کے لیے خانہ درست کر دیا۔</string>
+    <string name="tutorial_hearts_caption_3">درست خانوں کی کوئی قیمت نہیں۔ پہلے سوچیں، پھر چھوئیں۔</string>
+
+    <string name="tutorial_hint_title">پھنس گئے؟ مدد مانگیں</string>
+    <string name="tutorial_hint_body">مدد ایک ایسے خانے کی نشاندہی کرتی ہے جس پر آپ یقین کر سکتے ہیں اور اس کی وجہ بتاتی ہے۔ ہر قطعے میں چند مددیں شامل ہوتی ہیں، اور آپ مزید کما بھی سکتے ہیں۔</string>
+    <string name="tutorial_hint_tip">ہر خانہ مکمل کریں اور فن پارے کا وہ حصہ بحال ہو جائے گا۔</string>
+    <string name="tutorial_hint_cd">مدد کا چراغ روشن ہوتا ہے اور ایک سنہرا دائرہ ایک خانے کو گھیرتا ہے، جو بھر جاتا ہے۔ دو مزید خانے بھرتے ہیں، بورڈ مکمل ہوتا ہے، اور اس پر سنہری چمک دوڑ جاتی ہے۔</string>
+    <string name="tutorial_hint_caption_1">پھنس گئے؟ مدد کو دبائیں۔</string>
+    <string name="tutorial_hint_caption_2">یہ ایک یقینی خانے کے گرد دائرہ بناتی ہے۔ اسے بھریں۔</string>
+    <string name="tutorial_hint_caption_3">ہر خانہ اپنی جگہ پر۔ حصہ بحال ہو گیا!</string>
+    <string name="settings_about">تعارف</string>
+    <string name="settings_about_relic">Relic کے بارے میں</string>
+    <string name="settings_about_relic_body">خیال، اصول اور انداز</string>
+    <string name="settings_about_body">Relic قدیم انداز میں جدید تصاویر پیش کرتا ہے۔ یہ تاریخی کام کی نقل کے بجائے اس سے متاثر ہو کر بنائی گئی ہیں۔</string>
+
+    <!-- About screen -->
+    <string name="about_title">تعارف</string>
+    <string name="about_tagline">ایک پہیلی کے نیچے چھپی خوبصورت قدیم دنیا۔</string>
+    <string name="about_version">ورژن %1$s · بلڈ %2$d</string>
+    <string name="about_privacy_policy">رازداری کی پالیسی</string>
+    <string name="about_privacy_policy_body">ہم کیا محفوظ رکھتے ہیں، اور کیا نہیں</string>
+    <string name="about_terms_of_service">سروس کی شرائط</string>
+    <string name="about_terms_of_service_body">Relic استعمال کرنے کے اصول</string>
+    <string name="about_section_museum">عجائب گھر سے</string>
+    <string name="about_museum_empty">ایک مہم مکمل کریں اور اس کے بارے میں ایک سچا واقعہ یہاں آویزاں ہو جائے گا۔</string>
+
+    <string name="about_hero_cd">ایک چھوٹی پہیلی جو خانہ بہ خانہ بھر کر ایک قدیم مرتبان ظاہر کرتی ہے۔</string>
+    <string name="about_hero_replay">دوبارہ کھودیں</string>
+    <string name="about_hero_blurb">Relic میں ہر تصویر مٹھی بھر نمبروں سے شروع ہوتی ہے۔ درست خانے بھریں اور قدیم دنیا ایک ایک حصے کر کے واپس آ جاتی ہے۔</string>
+
+    <string name="about_section_collection">مجموعہ</string>
+    <string name="about_stat_expeditions">مہمات</string>
+    <string name="about_stat_plots">قطعات</string>
+    <string name="about_stat_cultures">تہذیبیں</string>
+    <string name="about_dig_progress">%2$d میں سے %1$d قطعات بحال</string>
+    <string name="about_dig_recovered_none">آپ کا پہلا فن پارہ منکشف ہونے کا منتظر ہے۔</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d فن پارہ عجائب گھر میں واپس لایا گیا</item>
+        <item quantity="other">%1$d فن پارے عجائب گھر میں واپس لائے گئے</item>
+    </plurals>
+
+    <string name="about_section_how">کھدائی کیسے کام کرتی ہے</string>
+    <string name="about_how_numbers_title">نمبر پڑھیں</string>
+    <string name="about_how_numbers_body">ہر سراغ اپنی قطار یا کالم میں بھرے ہوئے خانوں کے سلسلوں کو ترتیب سے بتاتا ہے، جن کے درمیان وقفہ ہوتا ہے۔</string>
+    <string name="about_how_mark_title">بھریں اور کراس لگائیں</string>
+    <string name="about_how_mark_body">جو تصویر کا حصہ ہے اسے بھریں اور جو نہیں ہے اسے کراس کریں۔ ایک حصہ مکمل کریں اور فن پارے کا وہ ٹکڑا بحال ہو جاتا ہے۔</string>
+    <string name="about_how_hearts_title">دل، ٹائمر نہیں</string>
+    <string name="about_how_hearts_body">ہر کھدائی آپ کو %1$d دل دیتی ہے۔ ایک غلط نشان ایک دل خرچ کرتا ہے اور خود بخود درست کر دیا جاتا ہے۔ دل ختم ہو گئے؟ ایک مختصر اشتہار دیکھ کر انہیں دوبارہ بھریں۔</string>
+    <string name="about_how_daily_title">روزانہ کی کھدائی</string>
+    <string name="about_how_daily_body">ہر روز ایک خاص منتخب کھدائی، ہر ایک اپنے منفرد موڑ کے ساتھ۔ ہر %2$d دن کے تسلسل پر %1$d سکوں کا بونس پانے کے لیے سلسلہ جاری رکھیں۔</string>
+    <string name="about_how_coins_title">سکے</string>
+    <string name="about_how_coins_body">ہر بحال شدہ قطعے پر %1$d سکے اور مہم مکمل کرنے پر مزید %2$d سکے کمائیں۔ باری سے پہلے کوئی مہم کھولنے کے لیے انہیں خرچ کریں۔</string>
+
+    <string name="about_section_notes">میدانی نوٹس</string>
+    <string name="about_note_big_title">بڑے نمبروں سے شروع کریں</string>
+    <string name="about_note_big_body">جو سراغ اپنی قطار یا کالم کو تقریباً پورا بھر دیتا ہے اس کے سرکنے کی گنجائش بہت کم ہوتی ہے، اس لیے کچھ خانے پہلی نظر میں ہی طے ہو جاتے ہیں۔</string>
+    <string name="about_note_cross_title">ساتھ ساتھ کراس لگاتے جائیں</string>
+    <string name="about_note_cross_body">جن خانوں کے خالی ہونے کا یقین ہو انہیں نشان زد کرنے سے ان سے گزرنے والی ہر قطار اور کالم آسان ہو جاتا ہے۔</string>
+    <string name="about_note_finish_title">مکمل ہونے پر لائن بند کر دیں</string>
+    <string name="about_note_finish_body">جب کسی قطار یا کالم میں اس کے سراغ کے مطابق تمام سلسلے پورے ہو جائیں، تو اس کے باقی خانوں پر کراس لگا دیں۔</string>
+    <string name="about_note_hint_title">پھنس گئے؟ مدد مانگیں</string>
+    <string name="about_note_hint_body">مدد منطق کے ایک مرحلے کی وضاحت کرتی ہے، تاکہ آپ صرف جواب نہیں بلکہ طریقہ بھی سیکھیں۔</string>
+
+    <string name="about_section_daily">روزانہ کی کھدائی کے موڑ</string>
+    <string name="about_daily_intro">ہر دن اپنے ایک منفرد انداز کے ساتھ ہاتھ سے چنی ہوئی ایک کھدائی لاتا ہے۔</string>
+    <string name="about_daily_restoration">ایک پرانا سروے پنسل سے درج ہے۔ اس میں سے کچھ درست ہے اور کچھ غلط، اس لیے ہر نشان کو نمبروں کے ساتھ پرکھیں۔</string>
+    <string name="about_daily_sealed">جمی ہوئی مٹی جگہ کے ایک حصے کو ڈھانپے ہوئے ہے۔ فریم والی لائن حل کریں اور اگلی تہہ ہٹ جائے گی۔</string>
+    <string name="about_daily_lost">کچھ سراغ مٹ چکے ہیں اور سوالیہ نشان دکھاتے ہیں۔ ان سے گزرنے والی لائنیں پھر بھی ہر خانے کا فیصلہ کر دیتی ہیں۔</string>
+    <string name="about_daily_mirror">ایک متوازن آثار: ایک خانہ نشان زد کریں تو تہہ کے دوسری طرف اس کا جڑواں خانہ بھی نشان زد ہو جاتا ہے۔</string>
+    <string name="about_daily_corrupted">ایک سراغ جھوٹا ہے۔ صرف سچے سراغوں کی مدد سے پتا لگائیں کہ کون سا غلط ہے۔</string>
+
+    <string name="about_section_worlds">کھدائی کی دنیائیں</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d مہم \u00B7 %3$d میں سے %2$d قطعات بحال</item>
+        <item quantity="other">%1$d مہمات \u00B7 %3$d میں سے %2$d قطعات بحال</item>
+    </plurals>
+    <string name="about_section_good">جاننا اچھا ہے</string>
+    <string name="about_good_free_title">کھیلنے کے لیے مفت</string>
+    <string name="about_good_free_body">Relic اشتہارات کے سہارے چلتا ہے: ایک بینر، اور مراحل کے درمیان کبھی کبھار ایک مختصر ویڈیو۔</string>
+    <string name="about_good_adfree_title">اشتہارات سے پاک، آپ کی مرضی سے</string>
+    <string name="about_good_adfree_body">اسے ایک بار خرید کر ہمیشہ کے لیے رکھیں، یا ہر بار %1$d منٹ کا سکون جمع کرنے کے لیے اشتہارات دیکھیں۔ اشتہارات کے بغیر کھیلنے سے دل %2$d سیکنڈ میں اور مدد %3$d سیکنڈ میں بھر جاتی ہے، اور روزانہ %4$d مفت سکے ملتے ہیں۔ یہ کبھی پہیلیوں کو مقفل نہیں کرتا یا بیچتا نہیں۔</string>
+    <string name="about_good_comfort_title">اپنے انداز سے کھیلیں</string>
+    <string name="about_good_comfort_body">روشن، تاریک، یا فون کی ترتیب کے مطابق۔ ٹھوس رنگ موڈ کام کے دوران حل شدہ خانوں کو سادہ رکھتا ہے۔ آواز، لمسی ردعمل اور یاددہانیاں سب اختیاری ہیں۔</string>
+    <string name="about_good_saved_title">اسی ڈیوائس پر محفوظ</string>
+    <string name="about_good_saved_body">کھدائی ادھوری چھوڑ کر بعد میں واپس آئیں۔ آپ کی پیشرفت، سکے اور ترتیبات محفوظ رہتی ہیں۔</string>
+    <string name="about_good_pace_title">کوئی گھڑی نہیں دوڑتی</string>
+    <string name="about_good_pace_body">جتنا چاہیں وقت لیں۔ کسی بھی پہیلی پر کوئی ٹائمر نہیں ہے۔</string>
+
+    <string name="about_credit">Clever Corner کی تخلیق</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">نیا اپ ڈیٹ</string>
+    <string name="update_ribbon_ready">انسٹال کے لیے تیار</string>
+    <string name="update_available_title">نئی دریافتیں منتظر ہیں</string>
+    <string name="update_available_body">اپ ڈیٹ ڈاؤن لوڈ ہونے تک کھدائی جاری رکھیں۔</string>
+    <string name="update_downloading_title">صندوق پیک ہو رہا ہے\u2026</string>
+    <string name="update_downloading_body">%1$d%% ڈاؤن لوڈ ہو گیا۔ اس دوران کھدائی جاری رکھیں۔</string>
+    <string name="update_downloading_body_unknown">ڈاؤن لوڈ ہو رہا ہے۔ اس دوران کھدائی جاری رکھیں۔</string>
+    <string name="update_ready_title">آپ کا اپ ڈیٹ آ گیا ہے</string>
+    <string name="update_ready_body">اسے کھولنے کے لیے Relic دوبارہ شروع کریں۔ آپ کی پیشرفت محفوظ ہے۔</string>
+    <string name="update_action_update">اپ ڈیٹ کریں</string>
+    <string name="update_action_downloading">ڈاؤن لوڈ ہو رہا ہے\u2026</string>
+    <string name="update_action_later">بعد میں</string>
+    <string name="update_action_restart">دوبارہ شروع کریں</string>
+    <string name="update_action_play_later">بعد میں کھیلیں</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%2$d میں سے %1$d قطعات بحال</string>
+    <string name="cd_dig_bonus">یہ کھدائی مکمل کرنے پر %1$d سکوں کا بونس ملتا ہے</string>
+    <string name="cd_dig_bonus_earned">کھدائی مکمل۔ %1$d سکوں کا بونس حاصل ہوا۔</string>
+    <string name="cd_back">واپس</string>
+    <string name="cd_settings">ترتیبات</string>
+    <string name="cd_cell">قطار %1$d، کالم %2$d۔ قطار کا سراغ %3$s، کالم کا سراغ %4$s</string>
+    <string name="cd_cell_filled">بھرا ہوا</string>
+    <string name="cd_cell_crossed">کراس لگا ہوا</string>
+    <string name="cd_cell_unknown">غیر طے شدہ</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">آج کی کھدائی کا ریکارڈ کھولا نہیں جا سکا۔</string>
+    <string name="daily_retry">دوبارہ کوشش کریں</string>
+    <string name="daily_kind_restoration">یومِ بحالی</string>
+    <string name="daily_kind_sealed">سربمہر دریافت</string>
+    <string name="daily_kind_lost">گمشدہ ریکارڈ</string>
+    <string name="daily_kind_mirror">آئینہ آثار</string>
+    <string name="daily_kind_corrupted">تحریف شدہ تختی</string>
+    <string name="daily_composition">ترکیب: %1$s</string>
+    <string name="daily_earlier_dig">%1$s جاری رکھیں</string>
+    <string name="daily_today_ready">آج کی کھدائی تیار ہے</string>
+    <string name="daily_status_sealed">اگلی تہہ ڈھیلی کرنے کے لیے نشان زد %1$s حل کریں۔</string>
+    <string name="daily_status_sealed_open">تمام تہیں ہٹ چکی ہیں۔</string>
+    <string name="daily_status_twin">%1$s کا سراغ \u201C%2$s\u201D یا \u201C%3$s\u201D لکھا ہے۔ ان میں سے صرف ایک سچا ہے۔ بورڈ کو فیصلہ کرنے دیں، پھر انتخاب کے لیے اسے دبائیں۔</string>
+    <string name="daily_status_seal">مہر %1$d خانے بتاتی ہے۔ قطاروں اور کالموں کا مجموعہ نکالیں: جو طرف مہر سے اختلاف کرے، غلط سراغ اسی میں ہے۔</string>
+    <string name="daily_status_smudged">%1$d دھندلے سراغ باقی ہیں، اور ان میں سے ایک جھوٹا ہے۔ جو آپ کے خیال میں جھوٹ بول رہا ہے اسے دبائیں۔</string>
+    <string name="daily_status_corrupted_found">غلط سراغ مل گیا اور بحال کر دیا گیا۔</string>
+    <string name="daily_flag_title">کیا اس سراغ پر نشان لگائیں؟</string>
+    <string name="daily_flag_confirm">کیا %1$s کا سراغ غلط ہے؟ غلط نشان لگانے پر ایک دل خرچ ہوتا ہے۔</string>
+    <string name="daily_flag_keep">ابھی نہیں</string>
+    <string name="daily_flag_action">نشان لگائیں</string>
+    <string name="daily_flag_found">%1$s کا وہ سراغ جھوٹا تھا۔ اصل سراغ واپس آ گیا ہے۔</string>
+    <string name="daily_flag_wrong">%1$s کا سراغ بالکل اصلی ہے۔ ایک دل کم ہو گیا، اور اب اس کی سیاہی سچی ہے۔</string>
+    <string name="daily_reading_title">کون سی عبارت سچی ہے؟</string>
+    <string name="daily_reading_body">%1$s کا سراغ دو بار لکھا گیا ہے۔ غلط انتخاب پر ایک دل خرچ ہوگا، لیکن اصل سراغ دونوں صورتوں میں واپس آ جائے گا۔</string>
+    <string name="daily_reading_keep">ابھی نہیں</string>
+    <string name="daily_reading_found">%1$s کی یہ عبارت سچی ہے۔ دوسری جعلی تھی۔</string>
+    <string name="daily_reading_wrong">%1$s کی وہ عبارت جعلی تھی۔ ایک دل کم ہو گیا، اور اصل سراغ واپس آ گیا ہے۔</string>
+    <string name="daily_clue_twin_spoken">%1$s یا %2$s، صرف ایک سچا ہے</string>
+    <string name="daily_action_flag_row">قطار %1$d کے سراغ کو جھوٹا نشان زد کریں</string>
+    <string name="daily_action_flag_column">کالم %1$d کے سراغ کو جھوٹا نشان زد کریں</string>
+    <string name="daily_clue_mirrored">اپنے آئینہ کالم جیسا ہی</string>
+    <string name="daily_line_row">قطار %1$d</string>
+    <string name="daily_line_column">کالم %1$d</string>
+    <string name="daily_covered_notice">جمی ہوئی مٹی۔ اسے ڈھیلا کرنے کے لیے کھلی خندق میں نشان زد لائن حل کریں۔</string>
+    <string name="daily_intro_title">آج کی کھدائی میں ایک موڑ ہے</string>
+    <string name="daily_intro_start">کھدائی شروع کریں</string>
+    <string name="daily_intro_restoration">پنسل سے بنے خانے ایک پرانا سروے ہیں۔ ان میں سے کچھ غلط ہیں، اس لیے ہر ایک کو نمبروں سے جانچیں۔</string>
+    <string name="daily_intro_sealed">مٹی نے بورڈ کا کچھ حصہ چھپا رکھا ہے۔ اگلی تہہ اٹھانے کے لیے فریم والی لائن حل کریں۔</string>
+    <string name="daily_intro_lost">گھسے ہوئے سراغ \u201C?\u201D دکھاتے ہیں۔ اس لائن کا کوئی سراغ نہیں، اس لیے اسے کاٹنے والی لائنوں پر بھروسہ کریں۔</string>
+    <string name="daily_intro_mirror">ایک خانہ نشان زد کریں تو تہہ کے دوسری طرف اس کا جڑواں بھی نشان زد ہو جاتا ہے۔ دائیں طرف کے سراغ نہیں دیے گئے۔</string>
+    <string name="daily_intro_corrupted_twin">ایک سراغ دو بار لکھا ہے اور صرف ایک عبارت سچی ہے۔ انتخاب کے لیے اسے دبائیں۔</string>
+    <string name="daily_intro_corrupted_seal">ایک سراغ جھوٹا ہے۔ مہر اصل مجموعہ دکھاتی ہے، اس لیے قطاروں اور کالموں کو جمع کریں۔</string>
+    <string name="daily_intro_corrupted_smudged">ایک دھندلا سراغ جھوٹا ہے۔ یہ وہی ہے جو اپنے کالموں سے ٹکراتا ہے۔</string>
+    <string name="daily_help_title">کھیلنے کا طریقہ</string>
+    <string name="daily_help_got_it">سمجھ گیا</string>
+    <string name="daily_help_read_title">نمبر پڑھیں</string>
+    <string name="daily_help_read_1">ہر نمبر اپنی قطار یا کالم میں بھرے ہوئے خانوں کا ایک سلسلہ ہے۔</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D کا مطلب ہے ایک بھرا خانہ، ایک وقفہ، پھر ایک اور بھرا خانہ۔</string>
+    <string name="daily_help_read_3">پانچ خانوں کی قطار میں \u201C5\u201D ہر خانے کو بھر دیتا ہے۔</string>
+    <string name="daily_help_mark_title">خانوں پر نشان لگائیں</string>
+    <string name="daily_help_fill_body">جو خانے تصویر کا حصہ ہیں ان پر ٹیپ کریں یا انگلی گھسیٹیں۔</string>
+    <string name="daily_help_cross_body">جن خانوں کے خالی ہونے کا یقین ہو ان پر نشان لگائیں۔</string>
+    <string name="daily_help_clear">نشان مٹانے کے لیے نشان زد خانے کو دوبارہ چھوئیں۔</string>
+    <string name="daily_help_care_title">دل اور مدد</string>
+    <string name="daily_help_hearts_title">3 دل</string>
+    <string name="daily_help_hearts_body">ایک غلط نشان ایک دل خرچ کرتا ہے، اور کھیل آپ کے لیے خانہ درست کر دیتا ہے۔ دل ختم؟ بھرنے کے لیے اشتہار دیکھیں۔</string>
+    <string name="daily_help_hints_title">2 مددیں</string>
+    <string name="daily_help_hints_body">مدد منطق کے ایک مرحلے کی وضاحت کرتی ہے۔ مدد ختم؟ ایک اور کے لیے اشتہار دیکھیں۔</string>
+    <string name="daily_help_twist_title">آج کا موڑ</string>
+    <string name="daily_help_restoration">پنسل والے خانے (ٹوٹے خط والی لکیریں) ایک پرانا سروے ہیں۔ کچھ درست ہیں، کچھ غلط۔ ہر ایک کو نمبروں سے جانچیں، پھر رکھیں، بدلیں یا صاف کریں۔</string>
+    <string name="daily_help_sealed">جمی ہوئی مٹی جگہ کے ایک حصے کو ڈھانپتی ہے۔ ایک سنہرا فریم بتاتا ہے کہ آگے کون سی لائن حل کرنی ہے۔ اسے مکمل کریں اور اگلی تہہ ہٹ جائے گی۔</string>
+    <string name="daily_help_lost">کچھ سراغ مٹ چکے ہیں اور \u201C?\u201D دکھاتے ہیں۔ اس لائن کا کوئی سراغ نہیں، جس کا مطلب صفر نہیں ہے۔ اسے کاٹنے والے سراغ پھر بھی ہر خانے کا فیصلہ کر دیتے ہیں۔</string>
+    <string name="daily_help_mirror">یہ آثار متوازن ہے: اس کا دایاں نصف بائیں کا عکس ہے۔ ایک خانہ نشان زد کریں تو تہہ کے پار اس کا جڑواں بھی نشان زد ہو جاتا ہے۔ دائیں کالموں کے سراغ اس لیے نہیں دیے گئے کہ وہ بائیں جیسے ہی ہیں۔</string>
+    <string name="daily_help_corrupted_twin">ایک سراغ دو بار لکھا ہے، اور صرف ایک عبارت سچی ہے۔ باقی بورڈ حل کریں: صرف ایک عبارت ہی دوسرے سراغوں کے ساتھ بیٹھ سکتی ہے۔ انتخاب کرنے تک اس لائن پر نشانات مفت ہیں۔ عبارت چننے کے لیے اسے دبائیں۔</string>
+    <string name="daily_help_corrupted_seal">ایک سراغ جھوٹا ہے، اور کونے میں لگی مہر آپ کو خانوں کی اصل تعداد بتاتی ہے۔ قطاروں کو جمع کریں، پھر کالموں کو۔ جو طرف مہر سے مختلف ہو، جھوٹا سراغ اسی میں ہے۔ نشان لگانے کے لیے کسی سراغ کو دبائیں۔</string>
+    <string name="daily_help_corrupted_smudged">چند سراغوں پر سیاہی پھیل گئی ہے، اور ان میں سے ایک جھوٹا ہے۔ باقی ہر سراغ سچا ہے۔ فیصلہ کرنے تک دھندلی لائنوں پر نشانات مفت ہیں۔ جو دھندلا سراغ آپ کو جھوٹا لگے اسے دبائیں۔</string>
+    <string name="daily_help_mirror_caption">ٹوٹی ہوئی لکیر تہہ ہے۔ صرف بائیں کالموں کے سراغ ہیں؛ تیر دائیں جانب کے مماثل سراغوں کی علامت ہیں۔</string>
+    <string name="daily_help_corrupted_twin_caption">فریم والی قطار 4 یا 3 پڑھی جائے گی۔ ان میں سے صرف ایک ہی اپنے کالموں کو درست بیٹھنے دیتی ہے۔</string>
+    <string name="daily_help_corrupted_seal_caption">مہر 14 خانے بتاتی ہے۔ قطاروں کا مجموعہ 14 ہے لیکن کالموں کا صرف 13، اس لیے کسی کالم کا سراغ جھوٹا ہے۔</string>
+    <string name="daily_help_corrupted_smudged_caption">فریم والی قطار دھندلی ہے۔ ہر دھندلے سراغ کو آزمائیں: جھوٹا وہی ہے جو اپنے کالموں سے ٹکراتا ہے۔</string>
+    <string name="daily_help_cd_mirror">چار بائی پانچ کا بورڈ جسے ایک ٹوٹی ہوئی تہہ نے تقسیم کیا ہے۔ بائیں کالموں میں سراغ ہیں؛ دائیں کالموں میں اس کے بجائے آئینہ تیر ہیں۔</string>
+    <string name="daily_help_cd_corrupted">وہی پانچ بائی پانچ کا بورڈ جس کی چوتھی قطار سنہرے فریم میں ہے کیونکہ اس کا سراغ مشکوک ہے۔</string>
+    <string name="daily_help_restoration_caption">یہاں قطار کا سراغ 5 ہے، اس لیے اس کا ہر خانہ بھرا ہونا چاہیے۔ پنسل والا کراس غلط ہے: اسے ٹھیک کرنے کے لیے دبائیں۔</string>
+    <string name="daily_help_sealed_caption">بھوری قطاریں ڈھکی ہوئی ہیں۔ فریم والی قطار مکمل کریں اور اس کے نیچے کی تہہ کھل جائے گی۔</string>
+    <string name="daily_help_lost_caption">دو کالموں کے سراغ غائب ہیں۔ قطاروں کے سراغ اور باقی کالم باقی حصہ نکالنے کے لیے کافی ہیں۔</string>
+    <string name="daily_help_cd_basics">قطاروں اور کالموں کے نمبروں والا پانچ بائی پانچ کا بورڈ، جو مکمل بھرا ہوا ہے۔</string>
+    <string name="daily_help_cd_restoration">وہی بورڈ پنسل کے نشانات کے ساتھ۔ پانچ کے سراغ والی قطار میں ایک پنسل والا کراس ہے، جو غلط ہے۔</string>
+    <string name="daily_help_cd_sealed">وہی بورڈ جس کی نچلی دو قطاریں مٹی سے ڈھکی ہیں اور تیسری قطار سنہرے فریم میں ہے۔</string>
+    <string name="daily_help_cd_lost">وہی بورڈ جس میں دو کالموں کے سراغوں کی جگہ سوالیہ نشان ہیں۔</string>
+    <string name="daily_lives_out_body">ایک نشان نے نظر آنے والے سراغ کی خلاف ورزی کی، اور آپ کا آخری دل خرچ ہو گیا۔ دل دوبارہ بھریں اور اپنا کام جاری رکھیں، یا یہ کھدائی دوبارہ شروع کریں۔</string>
+    <string name="daily_hints_left">%1$d باقی</string>
+    <string name="daily_hints_get_more">مزید حاصل کریں</string>
+    <string name="hints_out_title">مدد ختم ہو گئی</string>
+    <string name="hints_out_body">مدد منطق کے ایک مرحلے کی وضاحت کرتی ہے۔ ایک اور حاصل کریں، یا خود کھدائی جاری رکھیں۔</string>
+    <string name="hints_out_watch">مدد کے لیے اشتہار دیکھیں</string>
+    <string name="hints_out_free">مدد حاصل کریں</string>
+    <string name="hints_out_note">ایک مختصر اشتہار، پھر ایک اور مدد۔</string>
+    <string name="hints_out_dismiss">کھدائی جاری رکھیں</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">اشتہارات سے پاک کھیلیں</string>
+    <string name="adfree_title_time_up">اشتہارات کے بغیر وقت ختم ہو گیا</string>
+    <string name="adfree_body_time_up">سکون کی کمی محسوس ہو رہی ہے؟ ایک چھوٹی سی خریداری سے اسے مستقل کریں، یا تھوڑے مزید وقت کے لیے اشتہارات دیکھیں۔</string>
+    <string name="adfree_ad_ready">اشتہار تیار \u00B7 مزید دیکھیں، مزید وقت جمع کریں</string>
+    <string name="adfree_ad_ready_banked">%1$d منٹ جمع \u00B7 اضافے کے لیے مزید دیکھیں</string>
+    <string name="adfree_ad_ready_progress">%2$d میں سے %1$d اشتہار تیار \u00B7 +%3$d بونس منٹ کے لیے مکمل کریں</string>
+    <string name="adfree_pack_next">%2$d میں سے %1$d اشتہار دیکھیں</string>
+    <string name="adfree_pack_minutes">+%1$d منٹ</string>
+    <string name="adfree_pack_description">اشتہارات کے بغیر %2$d منٹ کے لیے %1$s دیکھیں</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d اشتہار</item>
+        <item quantity="other">%1$d اشتہارات</item>
+    </plurals>
+    <string name="adfree_done">مکمل</string>
+    <string name="adfree_pass_full">آپ 3 گھنٹے کی حد تک پہنچ چکے ہیں۔ سکون کا لطف اٹھائیں!</string>
+    <string name="refill_skip_wait">انتظار چھوڑیں \u00B7 %1$d سکے</string>
+    <string name="refill_coins_short">%1$d سکے درکار ہیں (آپ کے پاس %2$d ہیں)</string>
+    <string name="adfree_forever_title">اشتہارات سے پاک، ہمیشہ کے لیے</string>
+    <string name="adfree_forever_tag">ایک بار کی خریداری</string>
+    <string name="adfree_pass_title">اشتہارات سے پاک، کچھ دیر کے لیے</string>
+    <string name="adfree_pass_tag">اشتہارات کے ساتھ مفت</string>
+    <string name="adfree_pass_body">اشتہارات دیکھیں، پرسکون وقت جمع کریں۔ وقت ختم ہونے تک کوئی بینر یا لیول ویڈیو نہیں۔</string>
+    <string name="adfree_or">یا</string>
+    <string name="adfree_perk_no_ads">مراحل کے درمیان کوئی بینر اور کوئی ویڈیو نہیں۔</string>
+    <string name="adfree_perk_quick_refills">فوری بھرائی: اشتہار کے بجائے دل %1$d سیکنڈ میں اور مدد %2$d سیکنڈ میں۔ آف لائن بھی کام کرتا ہے۔</string>
+    <string name="adfree_perk_stipend">ہر روز %1$d مفت سکے۔</string>
+    <string name="adfree_buy">اشتہارات سے پاک ہوں \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">اشتہارات سے پاک ہوں</string>
+    <string name="adfree_buying">اسٹور کھل رہا ہے\u2026</string>
+    <string name="adfree_keep_ads">اشتہارات جاری رکھیں</string>
+    <string name="adfree_unavailable">اسٹور اس وقت دستیاب نہیں ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔</string>
+    <string name="adfree_link">اشتہارات سے تنگ آ گئے؟ اشتہارات سے پاک کھیلیں</string>
+    <string name="refill_wait_running">آپ کی بھرائی تیار ہو رہی ہے\u2026 %1$ds</string>
+    <string name="refill_wait_done">تیار</string>
+    <string name="coins_stipend_title">سرپرست کے روزانہ سکے</string>
+    <string name="coins_stipend_body">اشتہارات سے پاک کھیلنے کا شکریہ۔ ہر روز %1$d سکے حاصل کریں۔</string>
+    <string name="coins_stipend_claim">%1$d سکے حاصل کریں</string>
+    <string name="coins_stipend_claimed">حاصل کر لیے۔ مزید کل ملیں گے۔</string>
+    <string name="daily_restart">کھدائی دوبارہ شروع کریں</string>
+    <string name="daily_restart_title">کیا یہ کھدائی دوبارہ شروع کریں؟</string>
+    <string name="daily_restart_confirm">اس کھدائی پر آپ کے لگائے گئے تمام نشانات مٹ جائیں گے اور آپ کے دل بحال ہو جائیں گے۔</string>
+    <string name="daily_restart_keep">کھدائی جاری رکھیں</string>
+    <string name="daily_save_failed">آپ کی تازہ ترین چال ابھی محفوظ نہیں ہو سکی۔</string>
+    <string name="daily_save_retry">دوبارہ محفوظ کریں</string>
+    <string name="daily_unreadable">اس کھدائی کی محفوظ پیشرفت پڑھی نہیں جا سکی۔ آپ کی باقی پیشرفت محفوظ ہے۔</string>
+    <string name="daily_unreadable_reset">یہ کھدائی دوبارہ شروع کریں</string>
+    <string name="daily_recording">دریافت محفوظ کی جا رہی ہے\u2026</string>
+    <string name="daily_recorded">آپ کے کیلنڈر میں شامل ہو گئی</string>
+    <string name="daily_hints_used">استعمال شدہ مدد: %1$d</string>
+    <string name="daily_calendar">کھدائی کا کیلنڈر</string>
+    <string name="daily_calendar_button">کیلنڈر</string>
+    <string name="daily_calendar_empty">کوئی کھدائی مکمل کریں اور اس کا دن یہاں روشن ہو جائے گا۔</string>
+    <string name="daily_calendar_pick">اس دن کی کھدائی دیکھنے کے لیے کسی سنہرے دن پر ٹیپ کریں۔</string>
+    <string name="daily_calendar_previous">پچھلا مہینہ</string>
+    <string name="daily_calendar_next">اگلا مہینہ</string>
+    <string name="daily_calendar_day_done">%1$s، کھدائی مکمل</string>
+    <string name="daily_calendar_day_started">%1$s، کھدائی شروع ہوئی لیکن مکمل نہیں ہوئی</string>
+    <string name="daily_calendar_legend_done">مکمل</string>
+    <string name="daily_calendar_legend_started">شروع</string>
+    <string name="daily_calendar_legend_today">آج</string>
+    <string name="daily_streak_current">موجودہ تسلسل</string>
+    <string name="daily_streak_best">بہترین تسلسل</string>
+    <string name="daily_streak_total">مکمل کھدائیاں</string>
+    <string name="daily_dig_done">مکمل</string>
+    <string name="daily_celebration_kicker">دریافت</string>
+    <string name="daily_hint_nothing">آپ کے موجودہ نشانات سے کسی ایک لائن کا مرحلہ دستیاب نہیں۔ اگر آپ پھنس گئے ہیں، تو ممکن ہے کوئی حالیہ نشان غلط ہو۔</string>
+    <string name="daily_clue_missing">غائب</string>
+    <string name="daily_cell_pencilled">%1$s، پرانے سروے سے پنسل شدہ</string>
+    <string name="daily_cell_covered">مٹی سے ڈھکا ہوا</string>
+    <string name="daily_action_fill">بھریں</string>
+    <string name="daily_action_cross">کراس لگائیں</string>
+    <string name="daily_action_clear">صاف کریں</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">ہم آپ کی کھدائی پڑھ نہیں سکے</string>
+    <string name="save_recovery_restored_body">آپ کی محفوظ فائل خراب ہو گئی تھی، اس لیے ہم نے اپنی محفوظ کردہ تازہ ترین نقل بحال کر دی ہے۔ ممکن ہے آپ کو کھدائی کے آخری چند منٹ دوبارہ کرنے پڑیں۔ اس کے لیے معذرت۔</string>
+    <string name="save_recovery_reset_body">آپ کی محفوظ فائل خراب ہو گئی تھی اور ہم اسے ٹھیک نہیں کر سکے، اس لیے یہ کھدائی نئے سرے سے شروع ہوگی۔ آپ کی کوئی بھی خریداری اب بھی آپ کی ہے اور بحال کر دی جائے گی۔ اس کے لیے معذرت۔</string>
+    <string name="save_recovery_acknowledge">جاری رکھیں</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">+%1$d سکوں کے لیے اشتہار دیکھیں</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d بونس سکے۔ شکریہ!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">رازداری کے اختیارات</string>
+    <string name="settings_privacy_choices_body">اشتہارات اور ڈیٹا کے بارے میں اپنی رضامندی تبدیل کریں</string>
+</resources>

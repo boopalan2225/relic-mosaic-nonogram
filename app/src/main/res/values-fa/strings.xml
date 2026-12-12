@@ -1,0 +1,570 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Categories -->
+    <plurals name="category_expedition_count">
+        <item quantity="one">%1$d کاوش</item>
+        <item quantity="other">%1$d کاوش</item>
+    </plurals>
+
+    <!-- Destination names -->
+    <string name="nav_museum">موزه</string>
+    <string name="nav_daily_dig">حفاری روزانه</string>
+
+    <!-- Expeditions tab (category list) -->
+    <string name="categories_title">یک کاوش انتخاب کنید</string>
+    <string name="categories_subtitle">هر کاوش یک اثر هنری بزرگ را در معماهای به‌هم‌پیوسته آشکار می‌کند.</string>
+    <string name="expedition_locked">قفل‌شده</string>
+
+    <!-- Coins -->
+    <plurals name="coins_amount">
+        <item quantity="one">%1$d سکه</item>
+        <item quantity="other">%1$d سکه</item>
+    </plurals>
+    <string name="coins_earned">+%1$d سکه</string>
+    <string name="unlock_title">این حفاری زودتر باز شود؟</string>
+    <string name="unlock_free_path">%1$s را به پایان برسانید تا این یکی رایگان باز شود.</string>
+    <string name="unlock_free_path_unknown">کاوش قبلی را به پایان برسانید تا این یکی رایگان باز شود.</string>
+    <string name="unlock_price_label">قیمت</string>
+    <string name="unlock_purse_label">کیسه سکه شما</string>
+    <string name="unlock_confirm">باز کردن با %1$d سکه</string>
+    <plurals name="unlock_short_by">
+        <item quantity="one">%1$d سکه کم دارید. چند بخش دیگر را مرمت کنید.</item>
+        <item quantity="other">%1$d سکه کم دارید. چند بخش دیگر را مرمت کنید.</item>
+    </plurals>
+    <string name="unlock_earn_more">سکه بیشتر بگیرید</string>
+    <string name="unlock_dismiss">فعلاً نه</string>
+    <string name="expedition_price_tag">باز کردن با %1$d</string>
+    <string name="cd_open_wallet">باز کردن کیف پول</string>
+    <string name="settings_wallet_body">موجودی، مجموع درآمد و راه‌های کسب سکه بیشتر.</string>
+
+    <!-- Daily featured dig -->
+    <string name="daily_bonus_earned">+%1$d پاداش حفاری روزانه</string>
+    <string name="daily_bonus_earned_with_streak">+%1$d پاداش حفاری روزانه — %2$d روز پیاپی!</string>
+
+    <!-- Wallet screen -->
+    <string name="coins_title">کیف پول</string>
+    <string name="coins_balance_label">قابل خرج</string>
+    <string name="coins_lifetime_earned_label">کل درآمد</string>
+    <string name="coins_lifetime_spent_label">کل هزینه</string>
+    <string name="coins_activity_title">فعالیت‌های اخیر</string>
+    <string name="coins_activity_empty">هنوز چیزی اینجا نیست — برای شروع دفتر کل، یک بخش را حفاری کنید.</string>
+    <string name="coins_source_PLOT_RESTORED">بخش مرمت شد</string>
+    <string name="coins_source_EXPEDITION_COMPLETE">کاوش به پایان رسید</string>
+    <string name="coins_source_WELCOME_BONUS">پاداش خوش‌آمدگویی</string>
+    <string name="coins_source_DAILY_PUZZLE">حفاری ویژه روز</string>
+    <string name="coins_source_STREAK_MILESTONE">دستاورد تداوم روزانه</string>
+    <string name="coins_source_REFERRAL">دعوت‌نامه ثبت شد</string>
+    <string name="coins_source_REWARDED_AD">تماشای تبلیغ</string>
+    <string name="coins_source_PATRON_STIPEND">سکه روزانه حامی</string>
+    <string name="coins_source_HINT_REFILL">خرید راهنما</string>
+    <string name="coins_source_HEARTS_REFILL">پر کردن قلب‌ها</string>
+    <string name="coins_source_EXPEDITION_PURCHASE">کاوش باز شد</string>
+    <string name="coins_source_DEBUG_GRANT">اعطای توسعه‌دهنده</string>
+
+    <string name="coins_earn_title">راه‌های کسب سکه</string>
+
+    <string name="coins_ad_title">تماشای تبلیغ جایزه‌دار</string>
+    <string name="coins_ad_body">%1$d سکه برای هر تماشای کامل.</string>
+    <string name="coins_ad_remaining">%1$d از %2$d مورد امروز باقی مانده</string>
+    <string name="coins_ad_exhausted">سکه‌های تبلیغاتی امروز دریافت شد. فردا بیشتر بگیرید.</string>
+    <string name="coins_ad_watch">اکنون تماشا کنید</string>
+    <string name="ad_try_again">تلاش دوباره</string>
+    <string name="ad_status_preparing">در حال آماده‌سازی تبلیغ\u2026</string>
+    <string name="ad_status_playing">در حال پخش تبلیغ\u2026</string>
+    <string name="ad_status_offline">آفلاین هستید. برای تماشای تبلیغ به اینترنت وصل شوید.</string>
+    <string name="ad_status_no_fill">در حال حاضر تبلیغی در دسترس نیست. چند لحظه دیگر دوباره امتحان کنید.</string>
+    <string name="ad_status_unreachable">دسترسی به سرویس تبلیغات ممکن نیست. اتصال خود را بررسی کنید.</string>
+
+    <string name="coins_daily_title">حفاری ویژه امروز</string>
+    <string name="coins_daily_body_available">امروز یک قطعه در %1$s حل کنید و علاوه بر پاداش همیشگی، جایزه بگیرید.</string>
+    <string name="coins_daily_body_claimed">پاداش امروز دریافت شد. فردا قطعه جدیدی ویژه می‌شود.</string>
+    <string name="coins_daily_body_none">در حال حاضر موردی برای پیشنهاد نیست — همه قطعات در دسترس مرمت شده‌اند.</string>
+    <string name="coins_daily_streak">تداوم %1$d روزه</string>
+    <string name="coins_daily_go_dig">برو به حفاری</string>
+
+    <string name="coins_referral_title">دعوت از یک دوست</string>
+    <string name="coins_referral_your_code">کد شما</string>
+    <string name="coins_referral_share">اشتراک‌گذاری کد</string>
+    <string name="coins_referral_redeem_label">کد دوستتان را دارید؟</string>
+    <string name="coins_referral_redeem_hint">کد او را وارد کنید</string>
+    <string name="coins_referral_redeem_action">ثبت کد</string>
+    <string name="coins_referral_redeemed">قبلاً ثبت شده — برای هر نصب یک بار.</string>
+    <string name="coins_referral_success">+%1$d سکه. خوش آمدید!</string>
+    <string name="coins_referral_self">این کد خودتان است.</string>
+    <string name="coins_referral_already">شما قبلاً یک کد ثبت کرده‌اید.</string>
+    <string name="coins_referral_invalid">ابتدا یک کد وارد کنید.</string>
+    <string name="coins_referral_honesty_note">مستقیم بین دو دستگاه به اشتراک گذاشته می‌شود و با سرور بررسی نمی‌شود — این برنامه هیچ حساب کاربری نگه نمی‌دارد.</string>
+    <string name="coins_share_text">بیا با هم در Relic آثار باستانی را از زیر خاک بیرون بیاوریم! از کد من %1$s برای دریافت پاداش سکه استفاده کن.</string>
+
+    <!-- Home -->
+    <string name="home_current_expedition">کاوش فعلی</string>
+    <string name="home_plots_progress">%1$d / %2$d قطعه</string>
+    <string name="home_start_expedition">شروع کاوش</string>
+    <string name="home_continue_expedition">ادامه کاوش</string>
+    <string name="home_view_in_museum">مشاهده در موزه</string>
+    <string name="home_daily_dig_tagline">هر روز یک معمای تازه</string>
+    <string name="home_museum_tagline">کاوش در همه مأموریت‌ها</string>
+    <string name="home_empty">هنوز هیچ کاوشی نصب نشده است.</string>
+
+    <!-- Collection and museum -->
+    <string name="collection_overall">%1$d از %2$d بخش مرمت شده</string>
+    <string name="museum_title">موزه</string>
+    <string name="museum_empty">هنوز هیچ کاوشی نصب نشده است.</string>
+    <string name="museum_lore">آیا می‌دانستید؟</string>
+    <string name="museum_exhibit_position">%1$d از %2$d</string>
+    <string name="museum_exhibit_close">بستن گالری</string>
+    <string name="museum_coming_soon_title">کاوش‌های بیشتر به‌زودی</string>
+    <string name="museum_coming_soon_body">هم‌اکنون محوطه‌های حفاری جدیدی در حال کشف هستند. گوش‌به‌زنگ باشید، آثار بیشتری برای مرمت در راه است.</string>
+
+    <!-- Daily Dig -->
+    <string name="daily_dig_title">حفاری روزانه</string>
+
+    <!-- Archive / Field Notes -->
+    <string name="archive_title">یادداشت‌های میدانی</string>
+    <string name="archive_empty">هنوز یادداشت میدانی ندارید. برای آغاز ثبت یافته‌ها، یک کاوش را شروع کنید.</string>
+
+    <!-- Map and puzzle -->
+    <string name="map_count">%1$d / %2$d</string>
+    <string name="map_count_plots">%1$d / %2$d قطعه</string>
+    <string name="map_plots_cleared">قطعات پاک‌سازی‌شده</string>
+    <string name="map_start_digging">شروع حفاری</string>
+    <string name="map_continue_digging">ادامه حفاری</string>
+    <string name="map_expedition_complete">کاوش تکمیل شد</string>
+    <string name="cd_more_expeditions">کاوش‌های بیشتر برای حفاری</string>
+    <string name="cd_locked_expedition">%1$s، قفل‌شده. موزه را باز می‌کند.</string>
+    <string name="cd_more_in_museum">%1$d کاوش دیگر در موزه</string>
+    <string name="museum_more_expeditions">بیشتر در موزه</string>
+    <string name="puzzle_plot">قطعه %1$d از %2$d</string>
+    <string name="puzzle_progress">%1$d%% از تصویر مرمت شد</string>
+    <string name="puzzle_fill">پر کردن</string>
+    <string name="puzzle_cross">ضربدر</string>
+    <string name="puzzle_hint">راهنما</string>
+    <string name="puzzle_how_to_play">نحوه بازی</string>
+    <string name="puzzle_tiles">%1$d / %2$d</string>
+    <string name="puzzle_restored">بخش مرمت شد</string>
+    <string name="puzzle_restored_body">%1$d تکه موزاییک دوباره سر جای خود نشستند.</string>
+    <string name="puzzle_back_to_map">بازگشت به نقشه</string>
+
+    <!-- Lives -->
+    <plurals name="puzzle_lives_remaining">
+        <item quantity="one">%1$d جان باقی مانده</item>
+        <item quantity="other">%1$d جان باقی مانده</item>
+    </plurals>
+    <string name="puzzle_lives_out_title">قلب‌ها تمام شد</string>
+    <string name="puzzle_lives_out_body">سه انتخاب اشتباه، همه قلب‌ها را مصرف کرد. آن‌ها را دوباره پر کنید و کارتان را ادامه دهید، یا قطعه را پاک کرده و حفاری را از نو آغاز کنید.</string>
+    <string name="puzzle_lives_out_watch">تماشای تبلیغ برای پر کردن</string>
+    <string name="puzzle_lives_out_free">پر کردن قلب‌ها</string>
+    <string name="puzzle_lives_out_note">یک تبلیغ کوتاه، و قلب‌هایتان برمی‌گردند.</string>
+    <string name="puzzle_lives_out_restart">شروع مجدد قطعه</string>
+    <string name="puzzle_hint_watch">دریافت یک راهنمای دیگر</string>
+
+    <!-- Hints -->
+    <string name="hint_line_row">ردیف %1$d</string>
+    <string name="hint_line_column">ستون %1$d</string>
+    <string name="hint_overlap">%1$s راهنمای %2$s دارد. این دسته‌ها هر طور جابه‌جا شوند، همیشه خانه‌های برجسته‌شده را می‌پوشانند — پس این خانه‌ها حتماً باید پر شوند.</string>
+    <string name="hint_forced">در %1$s با راهنمای %2$s، علامت‌هایی که تا الان گذاشته‌اید تنها یک جا برای قرار گرفتن دسته‌ها باقی می‌گذارند. خانه‌های برجسته‌شده از همین نتیجه به‌دست می‌آیند.</string>
+    <string name="hint_line_complete">%1$s همین حالا هم تمام خانه‌های پر مورد نیاز راهنمای %2$s را دارد، پس خانه‌های برجسته‌شده حتماً خالی هستند.</string>
+    <string name="hint_contradiction">علامتی در ردیف %1$d، ستون %2$d با پاسخ همخوانی ندارد. تا تغییر نکند، استنتاج بیشتری ممکن نیست.</string>
+    <string name="hint_nothing">در حال حاضر هیچ استنتاج تک‌خطی در دسترس نیست.</string>
+    <string name="hint_dismiss">متوجه شدم</string>
+
+    <!-- Expedition complete -->
+    <string name="complete_title">کاوش تکمیل شد</string>
+    <string name="complete_body">%1$s دوباره کامل شد و اکنون در موزه آرام گرفته است.</string>
+    <string name="complete_to_museum">مشاهده در موزه</string>
+    <string name="complete_next">کاوش بعدی</string>
+    <string name="complete_to_home">بازگشت به کاوش‌ها</string>
+
+    <!-- Settings -->
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_account">حساب کاربری</string>
+    <string name="settings_play_games">Google Play Games</string>
+    <string name="settings_play_games_connected">متصل</string>
+    <string name="settings_play_games_connected_body">واردشده با Google Play Games</string>
+    <string name="settings_play_games_sign_in">ورود</string>
+    <string name="settings_play_games_signed_out_body">برای ذخیره پیشرفت خود وارد شوید</string>
+    <string name="settings_play_games_checking">در حال بررسی…</string>
+    <string name="settings_play_games_checking_body">در حال بررسی حساب Google Play Games شما</string>
+    <string name="settings_theme">ظاهر</string>
+    <string name="settings_theme_system">سیستم</string>
+    <string name="settings_theme_light">روشن</string>
+    <string name="settings_theme_dark">تاریک</string>
+    <string name="settings_accessibility">دسترس‌پذیری</string>
+    <string name="settings_solid_fill">حالت رنگ یکدست</string>
+    <string name="settings_solid_fill_body">هنگام کار، خانه‌های حل‌شده را با رنگ یکدست نشان بده. با پایان بخش، اثر هنری همچنان به‌طور کامل نمایان می‌شود.</string>
+    <string name="settings_footer">ساخته‌شده با \u2665 برای دوست‌داران معما</string>
+
+    <!-- Sound and touch feedback -->
+    <string name="settings_sound_touch">صدا و لمس</string>
+    <string name="settings_sound_effects">جلوه‌های صوتی</string>
+    <string name="settings_sound_effects_body">یک صدای تق ملایم هنگام علامت زدن خانه.</string>
+    <string name="settings_haptics">بازخورد لمسی</string>
+    <string name="settings_haptics_body">لرزش خفیف روی صفحه هنگام علامت زدن خانه.</string>
+
+    <!-- Ad-free card -->
+    <string name="settings_adfree">بدون تبلیغ</string>
+    <string name="settings_adfree_body">با آرامش بازی کنید. بدون بنر، بدون وقفه.</string>
+    <string name="settings_adfree_body_pass">حالت آرامش روشن است \u00B7 %1$s باقی مانده</string>
+    <string name="settings_adfree_body_owned">سپاسگزاریم. این آرامش مال شماست.</string>
+    <string name="adfree_time_minutes">%1$dد</string>
+    <string name="adfree_time_hours">%1$dس %2$02dm</string>
+    <string name="adfree_timer_description">%1$s زمان بدون تبلیغ باقی مانده. گزینه‌های بدون تبلیغ را باز می‌کند.</string>
+    <string name="cd_open_adfree">باز کردن گزینه‌های بدون تبلیغ</string>
+
+    <!-- Progress -->
+    <string name="settings_progress">پیشرفت</string>
+    <string name="settings_progress_current_label">در حال حفاری</string>
+    <string name="settings_progress_none">هیچ کاوشی در جریان نیست</string>
+    <string name="settings_progress_expeditions">کاوش‌ها</string>
+    <string name="settings_progress_plots">قطعات مرمت‌شده</string>
+
+    <!-- Help and store presence -->
+    <string name="settings_rate">امتیاز به Relic</string>
+    <string name="settings_rate_body">ثبت نظر در Google Play</string>
+    <string name="settings_how_to_play">نحوه بازی</string>
+    <string name="settings_how_to_play_body">آشنایی با نانوگرام و روش حفاری</string>
+
+    <!-- Animated walkthrough -->
+    <string name="tutorial_step_of">%1$s · گام %2$d از %3$d</string>
+    <string name="tutorial_part_nonogram">اصول نانوگرام</string>
+    <string name="tutorial_part_relic">بازی کردن Relic</string>
+    <string name="tutorial_next">بعدی</string>
+    <string name="tutorial_skip">رد کردن</string>
+    <string name="tutorial_start">شروع حفاری</string>
+
+    <string name="tutorial_goal_title">تصویر پنهان را کشف کنید</string>
+    <string name="tutorial_goal_body">نانوگرام یک معمای تصویری است. هر خانه در جدول یا بخشی از تصویر است یا خالی، و عددهای اطراف جدول به شما می‌گویند کدام‌یک.</string>
+    <string name="tutorial_goal_cd">یک صفحه پنج در پنج که دو ردیف بالایی آن از قبل پر شده‌اند. انگشتی خانه‌های باقی‌مانده را یکی‌یکی پر می‌کند تا شکل یک حلقه پدیدار شود.</string>
+    <string name="tutorial_goal_caption_1">نانوگرام تصویری را درون یک جدول پنهان می‌کند.</string>
+    <string name="tutorial_goal_caption_2">هر خانه یا پر می‌شود یا خالی می‌ماند.</string>
+    <string name="tutorial_goal_caption_3">عددهای اطراف جدول به شما می‌گویند کدام‌یک.</string>
+    <string name="tutorial_goal_caption_4">هر راهنما را برآورده کنید تا تصویر نمایان شود!</string>
+
+    <string name="tutorial_lines_title">ردیف‌ها و ستون‌ها</string>
+    <string name="tutorial_lines_body">عددهای سمت چپ، راهنمای ردیف کنارشان هستند. عددهای بالا، راهنمای ستون زیرشان هستند. هر خانه هم در یک ردیف است و هم در یک ستون، و جدول تنها زمانی تمام می‌شود که همه راهنماهای ردیف و ستون هم‌زمان درست باشند.</string>
+    <string name="tutorial_lines_cd">یک صفحه پنج در پنج. ردیف دوم با راهنمای 1 1 و ستون اول با راهنمای 3 برجسته شده‌اند. انگشتی خانه محل تقاطع آن‌ها، سپس بقیه ستون و در پایان آخرین خانه ردیف را پر می‌کند.</string>
+    <string name="tutorial_lines_caption_1">عددهای چپ راهنمای ردیف‌اند. عددهای بالا راهنمای ستون.</string>
+    <string name="tutorial_lines_caption_2">هر خانه در یک ردیف و یک ستون است. هر دو باید همخوان باشند.</string>
+    <string name="tutorial_lines_caption_3">راهنمای ستون 3: سه خانه پر، کنار هم.</string>
+    <string name="tutorial_lines_caption_4">ردیف و ستون هر دو تمام شدند. جدول تکمیل‌شده همه راهنماها را هم‌زمان برآورده می‌کند!</string>
+
+    <string name="tutorial_read_title">خواندن عددها</string>
+    <string name="tutorial_read_body">هر عدد نشان‌دهنده یک دسته خانه پر پشت‌سرهم در آن ردیف یا ستون است. بیش از یک عدد یعنی چند دسته به‌ترتیب، با دست‌کم یک خانه خالی بین دسته‌های همسایه.</string>
+    <string name="tutorial_read_cd">یک صفحه پنج در پنج. ردیف وسط با راهنمای 1 1 1 به‌صورت سه خانه تکی با یک فاصله بین هر کدام پر می‌شود.</string>
+    <string name="tutorial_read_caption_1">این ردیف راهنمای 1 1 1 دارد: سه خانه تکی.</string>
+    <string name="tutorial_read_caption_2">دسته‌ها هرگز به هم نمی‌چسبند: دست‌کم یک خانه خالی بینشان قرار می‌گیرد.</string>
+    <string name="tutorial_read_caption_3">سه خانه و دو فاصله دقیقاً می‌شود پنج. کاملاً جا می‌گیرد!</string>
+
+    <string name="tutorial_mark_title">پر کردن و ضربدر</string>
+    <string name="tutorial_mark_body">خانه‌هایی را که بخشی از تصویرند پر کنید. خانه‌هایی را که مطمئنید خالی‌اند، مثل خانه‌های پیش از اولین دسته یا پس از آخرین دسته، ضربدر بزنید.</string>
+    <string name="tutorial_mark_tip">برای علامت زدن یک ردیف، انگشت را بکشید. برای پاک کردن، دوباره لمس کنید. با دو انگشت بزرگ‌نمایی کنید.</string>
+    <string name="tutorial_mark_cd">انگشتی سه خانه در ردیف بالا پر می‌کند، سپس حالت را به ضربدر تغییر می‌دهد و دو خانه انتهایی را علامت می‌زند.</string>
+    <string name="tutorial_mark_caption_1">خانه‌های متعلق به تصویر را پر کنید.</string>
+    <string name="tutorial_mark_caption_2">به ضربدر بروید. خانه‌های پیش از اولین دسته و پس از آخرین دسته خالی‌اند.</string>
+    <string name="tutorial_mark_caption_3">ردیف می‌گوید 3، و سه خانه پر شده است. حل شد!</string>
+
+    <string name="tutorial_logic_title">کار را به منطق بسپارید</string>
+    <string name="tutorial_logic_body">نیازی به حدس زدن نیست. یک دسته را در طول ردیف بلغزانید و ببینید کجا جا می‌گیرد. هر خانه‌ای که همیشه پوشیده شود قطعی است.</string>
+    <string name="tutorial_logic_cd">یک دسته سه‌تایی در ردیف بالای پنج‌تایی به چپ و راست می‌لغزد. خانه وسط در هر دو حالت پوشیده می‌شود، بنابراین پر می‌شود.</string>
+    <string name="tutorial_logic_caption_1">این ردیف می‌گوید 3. یک دسته 3تایی کجا می‌تواند در پنج خانه بنشیند؟</string>
+    <string name="tutorial_logic_caption_2">چپ یا راست، خانه وسط همیشه پوشیده است. پس حتماً باید پر شود.</string>
+
+    <string name="tutorial_hearts_title">مراقب قلب‌هایتان باشید</string>
+    <string name="tutorial_hearts_body">یک خانه اشتباه یک قلب کم می‌کند و بازی آن را برایتان اصلاح می‌کند. اگر تمام شدند، می‌توانید دوباره پرشان کنید و کارتان را ادامه دهید.</string>
+    <string name="tutorial_hearts_cd">انگشتی خانه‌ای را پر می‌کند که باید خالی باشد. خانه قرمز چشمک می‌زند، یکی از سه قلب تیره می‌شود و خانه به ضربدر تبدیل می‌شود.</string>
+    <string name="tutorial_hearts_caption_1">اگر خانه‌ای را بزنید که در واقع خالی است چه می‌شود؟</string>
+    <string name="tutorial_hearts_caption_2">اوه! یک قلب خرج شد و بازی خانه را برایتان اصلاح کرد.</string>
+    <string name="tutorial_hearts_caption_3">خانه‌های درست هیچ هزینه‌ای ندارند. اول فکر کنید، بعد بزنید.</string>
+
+    <string name="tutorial_hint_title">گیر کردید؟ راهنما بخواهید</string>
+    <string name="tutorial_hint_body">راهنما خانه‌ای را نشان می‌دهد که می‌توانید از آن مطمئن باشید و دلیلش را توضیح می‌دهد. هر قطعه چند راهنما دارد و می‌توانید بیشتر هم بگیرید.</string>
+    <string name="tutorial_hint_tip">همه خانه‌ها را کامل کنید تا آن بخش از اثر هنری مرمت شود.</string>
+    <string name="tutorial_hint_cd">چراغ راهنما روشن می‌شود و حلقه‌ای طلایی دور یک خانه می‌چرخد و آن خانه پر می‌شود. دو خانه دیگر هم پر می‌شوند، صفحه کامل می‌شود و درخششی طلایی از روی آن می‌گذرد.</string>
+    <string name="tutorial_hint_caption_1">گیر کردید؟ روی راهنما بزنید.</string>
+    <string name="tutorial_hint_caption_2">دور خانه‌ای که می‌توانید از آن مطمئن باشید حلقه می‌کشد. پرش کنید.</string>
+    <string name="tutorial_hint_caption_3">همه خانه‌ها سر جایشان هستند. بخش مرمت شد!</string>
+    <string name="settings_about">درباره</string>
+    <string name="settings_about_relic">درباره Relic</string>
+    <string name="settings_about_relic_body">ایده، قوانین و ظاهر بازی</string>
+    <string name="settings_about_body">Relic تصویرگری‌های مدرن را به سبکی باستانی ارائه می‌دهد. این آثار با الهام از هنر تاریخی ساخته شده‌اند و بازتولید عینی آن‌ها نیستند.</string>
+
+    <!-- About screen -->
+    <string name="about_title">درباره</string>
+    <string name="about_tagline">دنیایی باستانی و زیبا، پنهان در زیر یک معما.</string>
+    <string name="about_version">نسخه %1$s · ساخت %2$d</string>
+    <string name="about_privacy_policy">سیاست حفظ حریم خصوصی</string>
+    <string name="about_privacy_policy_body">چه چیزهایی را نگه می‌داریم و چه چیزهایی را نه</string>
+    <string name="about_terms_of_service">شرایط استفاده از خدمات</string>
+    <string name="about_terms_of_service_body">قوانین استفاده از Relic</string>
+    <string name="about_section_museum">از موزه</string>
+    <string name="about_museum_empty">یک کاوش را به پایان برسانید تا یک حقیقت واقعی درباره آن اینجا سنجاق شود.</string>
+
+    <string name="about_hero_cd">یک معمای کوچک که خانه به خانه پر می‌شود تا یک آمفورا را آشکار کند.</string>
+    <string name="about_hero_replay">دوباره حفاری کن</string>
+    <string name="about_hero_blurb">هر تصویر در Relic با چند عدد آغاز می‌شود. خانه‌های درست را پر کنید تا دنیای باستان، بخش‌به‌بخش، دوباره جان بگیرد.</string>
+
+    <string name="about_section_collection">مجموعه</string>
+    <string name="about_stat_expeditions">کاوش‌ها</string>
+    <string name="about_stat_plots">قطعات</string>
+    <string name="about_stat_cultures">فرهنگ‌ها</string>
+    <string name="about_dig_progress">%1$d از %2$d قطعه مرمت شده</string>
+    <string name="about_dig_recovered_none">نخستین اثر هنری شما چشم‌به‌راه کشف شدن است.</string>
+    <plurals name="about_dig_recovered">
+        <item quantity="one">%1$d اثر هنری به موزه بازگردانده شد</item>
+        <item quantity="other">%1$d اثر هنری به موزه بازگردانده شد</item>
+    </plurals>
+
+    <string name="about_section_how">حفاری چگونه کار می‌کند</string>
+    <string name="about_how_numbers_title">خواندن عددها</string>
+    <string name="about_how_numbers_body">هر راهنما دسته‌های خانه‌های پر را در ردیف یا ستون خود، به‌ترتیب و با یک فاصله بین دسته‌ها فهرست می‌کند.</string>
+    <string name="about_how_mark_title">پر کردن و ضربدر</string>
+    <string name="about_how_mark_body">آنچه به تصویر تعلق دارد پر کنید و آنچه تعلق ندارد ضربدر بزنید. یک بخش را تمام کنید تا آن تکه از اثر هنری مرمت شود.</string>
+    <string name="about_how_hearts_title">قلب‌ها، نه زمان‌سنج</string>
+    <string name="about_how_hearts_body">هر حفاری به شما %1$d قلب می‌دهد. یک علامت اشتباه یکی را کم می‌کند و برایتان درست می‌شود. قلب‌هایتان تمام شد؟ با یک تبلیغ کوتاه پرشان کنید.</string>
+    <string name="about_how_daily_title">حفاری روزانه</string>
+    <string name="about_how_daily_body">هر روز یک حفاری دست‌چین‌شده، هرکدام با چالش ویژه خودش. تداوم روزانه را حفظ کنید تا هر %2$d روز، %1$d سکه پاداش بگیرید.</string>
+    <string name="about_how_coins_title">سکه‌ها</string>
+    <string name="about_how_coins_body">برای هر قطعه مرمت‌شده %1$d سکه و برای تکمیل یک کاوش %2$d سکه بیشتر بگیرید. آن‌ها را خرج کنید تا کاوشی را پیش از نوبتش باز کنید.</string>
+
+    <string name="about_section_notes">یادداشت‌های میدانی</string>
+    <string name="about_note_big_title">با عددهای بزرگ شروع کنید</string>
+    <string name="about_note_big_body">راهنمایی که تقریباً کل خط خود را پر می‌کند جای کمی برای لغزیدن دارد، پس بعضی خانه‌ها از همان نگاه اول قطعی هستند.</string>
+    <string name="about_note_cross_title">هم‌زمان ضربدر بزنید</string>
+    <string name="about_note_cross_body">علامت زدن خانه‌هایی که می‌دانید خالی‌اند، حل هر خطی را که از آن‌ها می‌گذرد آسان‌تر می‌کند.</string>
+    <string name="about_note_finish_title">خط تمام‌شده را ببندید</string>
+    <string name="about_note_finish_body">وقتی خطی تمام دسته‌های مورد نیاز راهنمایش را نشان داد، بقیه آن را ضربدر بزنید.</string>
+    <string name="about_note_hint_title">گیر کردید؟ راهنما بخواهید</string>
+    <string name="about_note_hint_body">راهنما یک گام از منطق را توضیح می‌دهد تا خود ترفند را یاد بگیرید، نه فقط پاسخ را.</string>
+
+    <string name="about_section_daily">چالش‌های حفاری روزانه</string>
+    <string name="about_daily_intro">هر روز یک حفاری دست‌چین‌شده با چالش ویژه خودش به همراه دارد.</string>
+    <string name="about_daily_restoration">یک نقشه‌برداری قدیمی با مداد علامت‌گذاری شده. بخشی از آن درست و بخشی اشتباه است، پس هر علامت را با عددها بسنجید.</string>
+    <string name="about_daily_sealed">رسوب متراکم بخشی از محوطه را پوشانده است. خط کادرکشیده‌شده را حل کنید تا پوشش بعدی کنار برود.</string>
+    <string name="about_daily_lost">برخی راهنماها فرسوده شده‌اند و علامت سؤال نشان می‌دهند. خط‌هایی که از آن‌ها می‌گذرند هنوز هر خانه را مشخص می‌کنند.</string>
+    <string name="about_daily_mirror">یک اثر متقارن: یک خانه را علامت بزنید تا قرینه‌اش در آن‌سوی خط تا هم علامت بخورد.</string>
+    <string name="about_daily_corrupted">یکی از راهنماها نادرست است. تنها با تکیه بر راهنماهای راستگو، پیدایش کنید.</string>
+
+    <string name="about_section_worlds">دنیاهایی برای حفاری</string>
+    <plurals name="about_world_stats">
+        <item quantity="one">%1$d کاوش \u00B7 %2$d از %3$d قطعه مرمت شده</item>
+        <item quantity="other">%1$d کاوش \u00B7 %2$d از %3$d قطعه مرمت شده</item>
+    </plurals>
+    <string name="about_section_good">بد نیست بدانید</string>
+    <string name="about_good_free_title">بازی رایگان</string>
+    <string name="about_good_free_body">هزینه Relic از تبلیغات تأمین می‌شود: یک بنر، و گاهی یک ویدیوی کوتاه بین مراحل.</string>
+    <string name="about_good_adfree_title">بدون تبلیغ، به روش خودتان</string>
+    <string name="about_good_adfree_body">یک بار بخرید و برای همیشه داشته باشید، یا با تماشای تبلیغ هر بار %1$d دقیقه آرامش ذخیره کنید. بازی بدون تبلیغ همچنین قلب‌ها را در %2$d ثانیه و راهنماها را در %3$d ثانیه پر می‌کند و روزی %4$d سکه رایگان می‌دهد. هرگز معمایی را قفل نمی‌کند یا نمی‌فروشد.</string>
+    <string name="about_good_comfort_title">به سبک خودتان بازی کنید</string>
+    <string name="about_good_comfort_body">روشن، تاریک یا هماهنگ با گوشی. حالت رنگ یکدست هنگام کار، خانه‌های حل‌شده را ساده نگه می‌دارد. صدا، بازخورد لمسی و یادآورها همگی اختیاری‌اند.</string>
+    <string name="about_good_saved_title">ذخیره روی این دستگاه</string>
+    <string name="about_good_saved_body">یک حفاری را نیمه‌کاره بگذارید و بعداً برگردید. پیشرفت، سکه‌ها و تنظیمات شما حفظ می‌شوند.</string>
+    <string name="about_good_pace_title">بدون ساعت و عجله</string>
+    <string name="about_good_pace_body">هر چقدر دوست دارید وقت بگذارید. هیچ معمایی زمان‌سنج ندارد.</string>
+
+    <string name="about_credit">ساخته‌شده توسط Clever Corner</string>
+
+    <!-- In-app update banners -->
+    <string name="update_ribbon_available">به‌روزرسانی جدید</string>
+    <string name="update_ribbon_ready">آماده نصب</string>
+    <string name="update_available_title">یافته‌های تازه در انتظارند</string>
+    <string name="update_available_body">تا زمانی که به‌روزرسانی دانلود می‌شود، به حفاری ادامه دهید.</string>
+    <string name="update_downloading_title">در حال بسته‌بندی صندوق\u2026</string>
+    <string name="update_downloading_body">%1$d%% دانلود شده. در این میان به حفاری ادامه دهید.</string>
+    <string name="update_downloading_body_unknown">در حال دانلود. در این میان به حفاری ادامه دهید.</string>
+    <string name="update_ready_title">به‌روزرسانی شما رسید</string>
+    <string name="update_ready_body">برای باز کردن بسته، Relic را دوباره راه‌اندازی کنید. پیشرفت شما ذخیره شده است.</string>
+    <string name="update_action_update">به‌روزرسانی</string>
+    <string name="update_action_downloading">در حال دانلود\u2026</string>
+    <string name="update_action_later">بعداً</string>
+    <string name="update_action_restart">راه‌اندازی مجدد</string>
+    <string name="update_action_play_later">بعداً بازی می‌کنم</string>
+
+    <!-- Accessibility -->
+    <string name="cd_progress">%1$d از %2$d قطعه مرمت شده</string>
+    <string name="cd_dig_bonus">پایان این حفاری %1$d سکه پاداش دارد</string>
+    <string name="cd_dig_bonus_earned">حفاری تمام شد. %1$d سکه پاداش دریافت شد.</string>
+    <string name="cd_back">بازگشت</string>
+    <string name="cd_settings">تنظیمات</string>
+    <string name="cd_cell">ردیف %1$d، ستون %2$d. راهنمای ردیف %3$s، راهنمای ستون %4$s</string>
+    <string name="cd_cell_filled">پرشده</string>
+    <string name="cd_cell_crossed">ضربدرخورده</string>
+    <string name="cd_cell_unknown">نامشخص</string>
+
+    <!-- Daily Dig (v2) -->
+    <string name="daily_dig_unavailable">اسناد حفاری امروز باز نشدند.</string>
+    <string name="daily_retry">تلاش دوباره</string>
+    <string name="daily_kind_restoration">روز مرمت</string>
+    <string name="daily_kind_sealed">کشف مهروموم‌شده</string>
+    <string name="daily_kind_lost">اسناد گم‌شده</string>
+    <string name="daily_kind_mirror">اثر آینه‌ای</string>
+    <string name="daily_kind_corrupted">لوح مخدوش</string>
+    <string name="daily_composition">ترکیب: %1$s</string>
+    <string name="daily_earlier_dig">ادامه %1$s</string>
+    <string name="daily_today_ready">حفاری امروز آماده است</string>
+    <string name="daily_status_sealed">%1$s علامت‌دار را حل کنید تا پوشش بعدی سست شود.</string>
+    <string name="daily_status_sealed_open">همه پوشش‌ها برداشته شدند.</string>
+    <string name="daily_status_twin">راهنمای %1$s یا \u201C%2$s\u201D است یا \u201C%3$s\u201D. تنها یکی درست است. بگذارید صفحه تصمیم بگیرد، سپس برای انتخاب روی آن بزنید.</string>
+    <string name="daily_status_seal">مُهر می‌گوید %1$d خانه. ردیف‌ها و ستون‌ها را جمع بزنید: سمتی که همخوانی ندارد، راهنمای نادرست را در خود دارد.</string>
+    <string name="daily_status_smudged">%1$d راهنمای لکه‌دار باقی مانده و یکی نادرست است. روی همانی بزنید که گمان می‌کنید دروغ می‌گوید.</string>
+    <string name="daily_status_corrupted_found">راهنمای نادرست پیدا و مرمت شد.</string>
+    <string name="daily_flag_title">این راهنما نشانه‌گذاری شود؟</string>
+    <string name="daily_flag_confirm">آیا راهنمای %1$s همان نادرست است؟ نشانه‌گذاری اشتباه یک قلب کم می‌کند.</string>
+    <string name="daily_flag_keep">فعلاً نه</string>
+    <string name="daily_flag_action">نشانه‌گذاری</string>
+    <string name="daily_flag_found">آن راهنمای %1$s نادرست بود. راهنمای واقعی برگشت.</string>
+    <string name="daily_flag_wrong">راهنمای %1$s اصیل است. یک قلب کم شد و جوهر آن اکنون صادق است.</string>
+    <string name="daily_reading_title">کدام خوانش درست است؟</string>
+    <string name="daily_reading_body">راهنمای %1$s دو بار نوشته شده است. انتخاب اشتباه یک قلب کم می‌کند، اما در هر حال راهنمای واقعی برمی‌گردد.</string>
+    <string name="daily_reading_keep">فعلاً نه</string>
+    <string name="daily_reading_found">آن خوانش از %1$s درست است. دیگری جعلی بود.</string>
+    <string name="daily_reading_wrong">آن خوانش از %1$s جعلی بود. یک قلب کم شد و راهنمای واقعی برگشت.</string>
+    <string name="daily_clue_twin_spoken">%1$s یا %2$s، تنها یکی درست است</string>
+    <string name="daily_action_flag_row">نشانه‌گذاری راهنمای ردیف %1$d به‌عنوان نادرست</string>
+    <string name="daily_action_flag_column">نشانه‌گذاری راهنمای ستون %1$d به‌عنوان نادرست</string>
+    <string name="daily_clue_mirrored">یکسان با ستون قرینه‌اش</string>
+    <string name="daily_line_row">ردیف %1$d</string>
+    <string name="daily_line_column">ستون %1$d</string>
+    <string name="daily_covered_notice">رسوب متراکم. خط علامت‌دار را در گودال باز حل کنید تا سست شود.</string>
+    <string name="daily_intro_title">حفاری امروز یک چالش ویژه دارد</string>
+    <string name="daily_intro_start">شروع حفاری</string>
+    <string name="daily_intro_restoration">خانه‌های مدادی یک نقشه‌برداری قدیمی هستند. بعضی اشتباه‌اند، پس هر کدام را با عددها بسنجید.</string>
+    <string name="daily_intro_sealed">رسوب بخشی از صفحه را پنهان کرده است. خط کادرکشیده را حل کنید تا لایه بعدی برداشته شود.</string>
+    <string name="daily_intro_lost">راهنماهای فرسوده \u201C?\u201D نشان می‌دهند. آن خط راهنما ندارد، پس به خط‌هایی تکیه کنید که از آن می‌گذرند.</string>
+    <string name="daily_intro_mirror">یک خانه را علامت بزنید تا قرینه‌اش در آن‌سوی خط تا هم علامت بخورد. راهنماهای سمت راست حذف شده‌اند.</string>
+    <string name="daily_intro_corrupted_twin">یک راهنما دو بار نوشته شده و تنها یک خوانش درست است. برای انتخاب روی آن بزنید.</string>
+    <string name="daily_intro_corrupted_seal">یک راهنما نادرست است. مُهر مجموع واقعی را نشان می‌دهد، پس ردیف‌ها و ستون‌ها را جمع بزنید.</string>
+    <string name="daily_intro_corrupted_smudged">یک راهنمای لکه‌دار نادرست است. همان است که با ستون‌هایش تناقض دارد.</string>
+    <string name="daily_help_title">نحوه بازی</string>
+    <string name="daily_help_got_it">متوجه شدم</string>
+    <string name="daily_help_read_title">خواندن عددها</string>
+    <string name="daily_help_read_1">هر عدد نشان‌دهنده یک دسته خانه پر در ردیف یا ستون خود است.</string>
+    <string name="daily_help_read_2">\u201C1 1\u201D یعنی یک خانه پر، یک فاصله، و بعد یکی دیگر.</string>
+    <string name="daily_help_read_3">یک \u201C5\u201D در یک ردیف پنج‌تایی همه خانه‌ها را پر می‌کند.</string>
+    <string name="daily_help_mark_title">علامت زدن خانه‌ها</string>
+    <string name="daily_help_fill_body">روی خانه‌هایی که بخشی از تصویرند بزنید یا انگشت بکشید.</string>
+    <string name="daily_help_cross_body">خانه‌هایی را که مطمئنید خالی‌اند علامت بزنید.</string>
+    <string name="daily_help_clear">برای پاک کردن، دوباره روی خانه علامت‌دار بزنید.</string>
+    <string name="daily_help_care_title">قلب‌ها و راهنماها</string>
+    <string name="daily_help_hearts_title">۳ قلب</string>
+    <string name="daily_help_hearts_body">یک علامت اشتباه یک قلب کم می‌کند و بازی خانه را برایتان درست می‌کند. قلب‌ها تمام شد؟ برای پر کردن، یک تبلیغ ببینید.</string>
+    <string name="daily_help_hints_title">۲ راهنما</string>
+    <string name="daily_help_hints_body">راهنما یک گام از منطق را توضیح می‌دهد. راهنما تمام شد؟ برای یکی دیگر، تبلیغ ببینید.</string>
+    <string name="daily_help_twist_title">چالش امروز</string>
+    <string name="daily_help_restoration">خانه‌های مدادی (خط‌چین) یک نقشه‌برداری قدیمی هستند. بعضی درست و بعضی اشتباه‌اند. هر کدام را با عددها بسنجید، سپس نگه دارید، تغییر دهید یا پاک کنید.</string>
+    <string name="daily_help_sealed">رسوب متراکم بخشی از محوطه را پوشانده است. یک کادر خط‌چین طلایی خط بعدی برای حل را نشان می‌دهد. تمامش کنید تا پوشش بعدی برداشته شود.</string>
+    <string name="daily_help_lost">بعضی راهنماها فرسوده شده‌اند و \u201C?\u201D نشان می‌دهند. آن خط راهنما ندارد، که با صفر فرق دارد. راهنماهایی که از آن می‌گذرند هنوز هر خانه را مشخص می‌کنند.</string>
+    <string name="daily_help_mirror">این اثر متقارن است: نیمه راست آن قرینه چپ است. یک خانه را علامت بزنید تا همتای آن در آن‌سوی خط تای خط‌چین هم علامت بخورد. راهنماهای ستون سمت راست حذف شده‌اند چون با سمت چپ یکسان‌اند.</string>
+    <string name="daily_help_corrupted_twin">یک راهنما دو بار نوشته شده و تنها یک خوانش درست است. بقیه صفحه را حل کنید: تنها یک خوانش با سایر راهنماها جور درمی‌آید. علامت زدن روی آن خط تا زمان انتخاب رایگان است. برای برگزیدن یک خوانش روی آن بزنید.</string>
+    <string name="daily_help_corrupted_seal">یک راهنما نادرست است و مُهری در گوشه تعداد واقعی خانه‌ها را می‌گوید. ردیف‌ها و سپس ستون‌ها را جمع بزنید. سمتی که با مُهر نمی‌خواند، راهنمای نادرست را دارد. برای نشانه‌گذاری روی یک راهنما بزنید.</string>
+    <string name="daily_help_corrupted_smudged">جوهر روی چند راهنما پخش شده و یکی از آن‌ها نادرست است. بقیه راهنماها راستگو هستند. علامت زدن روی خط‌های لکه‌دار تا زمان تصمیم‌گیری رایگان است. روی راهنمای لکه‌داری بزنید که گمان می‌کنید دروغ می‌گوید.</string>
+    <string name="daily_help_mirror_caption">خط‌چین همان خط تا است. فقط ستون‌های چپ راهنما دارند؛ پیکان‌ها نشانه راهنماهای همسان در سمت راست‌اند.</string>
+    <string name="daily_help_corrupted_twin_caption">ردیف کادرکشیده یا 4 خوانده می‌شود یا 3. تنها یکی از آن‌ها اجازه می‌دهد ستون‌هایش درست دربیایند.</string>
+    <string name="daily_help_corrupted_seal_caption">مُهر می‌گوید 14 خانه. جمع ردیف‌ها 14 می‌شود اما جمع ستون‌ها فقط 13، پس یک راهنمای ستون نادرست است.</string>
+    <string name="daily_help_corrupted_smudged_caption">ردیف کادرکشیده لکه‌دار است. هر راهنمای لکه‌دار را امتحان کنید: تنها مورد نادرست با ستون‌هایش تناقض دارد.</string>
+    <string name="daily_help_cd_mirror">یک صفحه چهار در پنج که با خط‌چین تا تقسیم شده است. ستون‌های چپ راهنما دارند؛ ستون‌های راست به‌جای آن پیکان قرینه نشان می‌دهند.</string>
+    <string name="daily_help_cd_corrupted">همان صفحه پنج در پنج که ردیف چهارمش به نشانه تردید در راهنما، کادر طلایی دارد.</string>
+    <string name="daily_help_restoration_caption">اینجا ردیف راهنمای 5 دارد، پس همه خانه‌هایش باید پر شوند. ضربدر مدادی اشتباه است: برای اصلاح روی آن بزنید.</string>
+    <string name="daily_help_sealed_caption">ردیف‌های قهوه‌ای پوشیده شده‌اند. ردیف کادرکشیده را تمام کنید تا پوشش زیر آن باز شود.</string>
+    <string name="daily_help_lost_caption">دو راهنمای ستون گم شده‌اند. راهنماهای ردیف و ستون‌های دیگر برای پیدا کردن بقیه کافی‌اند.</string>
+    <string name="daily_help_cd_basics">یک صفحه پنج در پنج با عددهای ردیف و ستون، کاملاً پرشده.</string>
+    <string name="daily_help_cd_restoration">همان صفحه با علامت‌های مدادی. یک ضربدر مدادی در ردیفی با راهنمای پنج نشسته که اشتباه است.</string>
+    <string name="daily_help_cd_sealed">همان صفحه که دو ردیف پایینش با رسوب پوشیده شده و ردیف سوم کادر طلایی دارد.</string>
+    <string name="daily_help_cd_lost">همان صفحه که دو راهنمای ستونش با علامت سؤال جایگزین شده‌اند.</string>
+    <string name="daily_lives_out_body">یک علامت، راهنمایی را که می‌بینید شکست و آخرین قلبتان مصرف شد. قلب‌ها را پر کنید و کارتان را نگه دارید، یا این حفاری را از نو شروع کنید.</string>
+    <string name="daily_hints_left">%1$d باقی مانده</string>
+    <string name="daily_hints_get_more">دریافت بیشتر</string>
+    <string name="hints_out_title">راهنماها تمام شد</string>
+    <string name="hints_out_body">راهنما یک گام از منطق را توضیح می‌دهد. یکی دیگر بگیرید، یا خودتان به حفاری ادامه دهید.</string>
+    <string name="hints_out_watch">تماشای تبلیغ برای یک راهنما</string>
+    <string name="hints_out_free">دریافت یک راهنما</string>
+    <string name="hints_out_note">یک تبلیغ کوتاه، و یک راهنمای دیگر.</string>
+    <string name="hints_out_dismiss">ادامه حفاری</string>
+
+    <!-- Ad-free purchase -->
+    <string name="adfree_title">حالت بدون تبلیغ</string>
+    <string name="adfree_title_time_up">زمان بدون تبلیغ تمام شد</string>
+    <string name="adfree_body_time_up">دلتان برای آرامش تنگ شده؟ با یک خرید کوچک همیشگی‌اش کنید، یا برای کمی بیشتر تبلیغ ببینید.</string>
+    <string name="adfree_ad_ready">تبلیغ آماده است \u00B7 بیشتر ببینید، بیشتر ذخیره کنید</string>
+    <string name="adfree_ad_ready_banked">%1$d دقیقه ذخیره شده \u00B7 برای افزودن بیشتر ببینید</string>
+    <string name="adfree_ad_ready_progress">تبلیغ %1$d از %2$d آماده است \u00B7 برای +%3$d دقیقه جایزه تمامش کنید</string>
+    <string name="adfree_pack_next">تماشای تبلیغ %1$d از %2$d</string>
+    <string name="adfree_pack_minutes">+%1$d دقیقه</string>
+    <string name="adfree_pack_description">تماشای %1$s برای %2$d دقیقه بدون تبلیغ</string>
+    <plurals name="adfree_pack_ads">
+        <item quantity="one">%1$d تبلیغ</item>
+        <item quantity="other">%1$d تبلیغ</item>
+    </plurals>
+    <string name="adfree_done">انجام شد</string>
+    <string name="adfree_pass_full">به سقف ۳ ساعت رسیدید. از آرامش لذت ببرید!</string>
+    <string name="refill_skip_wait">رد کردن انتظار \u00B7 %1$d سکه</string>
+    <string name="refill_coins_short">نیاز به %1$d سکه (شما %2$d دارید)</string>
+    <string name="adfree_forever_title">بدون تبلیغ، برای همیشه</string>
+    <string name="adfree_forever_tag">یک بار خرید</string>
+    <string name="adfree_pass_title">بدون تبلیغ، برای مدتی</string>
+    <string name="adfree_pass_tag">رایگان با تبلیغ</string>
+    <string name="adfree_pass_body">تبلیغ ببینید، زمان آرامش ذخیره کنید. تا پایان زمان، هیچ بنر یا ویدیوی بین مرحله‌ای نیست.</string>
+    <string name="adfree_or">یا</string>
+    <string name="adfree_perk_no_ads">بدون بنر و بدون ویدیو بین مراحل.</string>
+    <string name="adfree_perk_quick_refills">شارژ سریع: قلب‌ها در %1$d ثانیه و راهنماها در %2$d ثانیه به‌جای تبلیغ. آفلاین هم کار می‌کند.</string>
+    <string name="adfree_perk_stipend">هر روز %1$d سکه رایگان.</string>
+    <string name="adfree_buy">حذف تبلیغات \u00B7 %1$s</string>
+    <string name="adfree_buy_unpriced">حذف تبلیغات</string>
+    <string name="adfree_buying">در حال باز کردن فروشگاه\u2026</string>
+    <string name="adfree_keep_ads">تبلیغات بماند</string>
+    <string name="adfree_unavailable">فروشگاه در حال حاضر در دسترس نیست. لطفاً بعداً دوباره امتحان کنید.</string>
+    <string name="adfree_link">از تبلیغات خسته شدید؟ حذف تبلیغات</string>
+    <string name="refill_wait_running">در حال آماده‌سازی شارژ\u2026 %1$dث</string>
+    <string name="refill_wait_done">آماده</string>
+    <string name="coins_stipend_title">سکه روزانه حامی</string>
+    <string name="coins_stipend_body">سپاسگزاریم که بدون تبلیغ شدید. هر روز %1$d سکه دریافت کنید.</string>
+    <string name="coins_stipend_claim">دریافت %1$d سکه</string>
+    <string name="coins_stipend_claimed">دریافت شد. فردا بیشتر بگیرید.</string>
+    <string name="daily_restart">شروع مجدد حفاری</string>
+    <string name="daily_restart_title">این حفاری از نو شروع شود؟</string>
+    <string name="daily_restart_confirm">همه علامت‌هایی که در این حفاری گذاشته‌اید پاک می‌شوند و قلب‌هایتان برمی‌گردند.</string>
+    <string name="daily_restart_keep">ادامه حفاری</string>
+    <string name="daily_save_failed">آخرین حرکت شما هنوز ذخیره نشد.</string>
+    <string name="daily_save_retry">تلاش مجدد ذخیره</string>
+    <string name="daily_unreadable">پیشرفت ذخیره‌شده این حفاری خوانده نشد. سایر پیشرفت‌های شما امن است.</string>
+    <string name="daily_unreadable_reset">شروع دوباره این حفاری</string>
+    <string name="daily_recording">در حال ثبت کشف\u2026</string>
+    <string name="daily_recorded">به تقویم شما افزوده شد</string>
+    <string name="daily_hints_used">راهنماهای استفاده‌شده: %1$d</string>
+    <string name="daily_calendar">تقویم حفاری</string>
+    <string name="daily_calendar_button">تقویم</string>
+    <string name="daily_calendar_empty">یک حفاری را تمام کنید تا روزش اینجا روشن شود.</string>
+    <string name="daily_calendar_pick">روی یک روز طلایی بزنید تا آن حفاری را ببینید.</string>
+    <string name="daily_calendar_previous">ماه قبل</string>
+    <string name="daily_calendar_next">ماه بعد</string>
+    <string name="daily_calendar_day_done">%1$s، حفاری تکمیل شد</string>
+    <string name="daily_calendar_day_started">%1$s، حفاری شروع شده ولی تمام نشده</string>
+    <string name="daily_calendar_legend_done">انجام‌شده</string>
+    <string name="daily_calendar_legend_started">شروع‌شده</string>
+    <string name="daily_calendar_legend_today">امروز</string>
+    <string name="daily_streak_current">تداوم فعلی</string>
+    <string name="daily_streak_best">بهترین تداوم</string>
+    <string name="daily_streak_total">حفاری‌های انجام‌شده</string>
+    <string name="daily_dig_done">انجام شد</string>
+    <string name="daily_celebration_kicker">کشف</string>
+    <string name="daily_hint_nothing">از روی علامت‌های فعلی شما هیچ گام تک‌خطی در دسترس نیست. اگر گیر کرده‌اید، شاید یک علامت اخیر اشتباه باشد.</string>
+    <string name="daily_clue_missing">ناپدید</string>
+    <string name="daily_cell_pencilled">%1$s، مدادکشی‌شده از نقشه‌برداری قدیمی</string>
+    <string name="daily_cell_covered">پوشیده با رسوب</string>
+    <string name="daily_action_fill">پر کردن</string>
+    <string name="daily_action_cross">ضربدر زدن</string>
+    <string name="daily_action_clear">پاک کردن</string>
+
+    <!-- Save recovery -->
+    <string name="save_recovery_title">نتوانستیم حفاری شما را بخوانیم</string>
+    <string name="save_recovery_restored_body">فایل ذخیره شما آسیب دیده بود، بنابراین تازه‌ترین نسخه‌ای را که نگه داشته بودیم بازیابی کردیم. شاید لازم باشد چند دقیقه آخر حفاری را دوباره انجام دهید. پوزش می‌خواهیم.</string>
+    <string name="save_recovery_reset_body">فایل ذخیره شما آسیب دیده بود و نتوانستیم ترمیمش کنیم، بنابراین این حفاری از نو شروع می‌شود. هر خریدی که کرده‌اید همچنان مال شماست و بازیابی خواهد شد. پوزش می‌خواهیم.</string>
+    <string name="save_recovery_acknowledge">ادامه بده</string>
+
+    <!-- Celebration bonus ad -->
+    <string name="celebration_bonus_ad">تماشای تبلیغ برای +%1$d سکه</string>
+    <string name="celebration_bonus_ad_thanks">+%1$d سکه جایزه. سپاسگزاریم!</string>
+
+    <!-- Privacy choices -->
+    <string name="settings_privacy_choices">انتخاب‌های حریم خصوصی</string>
+    <string name="settings_privacy_choices_body">تغییر آنچه درباره تبلیغات و داده‌ها پذیرفته‌اید</string>
+</resources>
