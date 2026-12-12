@@ -2,6 +2,7 @@ package com.clevercorner.relic.data.purchase
 
 import com.clevercorner.relic.data.save.AdFreeRepository
 import com.clevercorner.relic.log.AppLog
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -41,31 +42,37 @@ class EntitlementSync(
      */
     fun sync() {
         scope.launch {
-            val ownedByStore = gateway.queryOwnedAdFree()
-            if (ownedByStore == null) {
-                AppLog.i(TAG) { "Store did not answer; leaving the entitlement alone" }
-                return@launch
-            }
-
-            val ownedLocally = adFree.owned.first()
-            when {
-                ownedByStore && !ownedLocally -> {
-                    AppLog.i(TAG) { "Store says owned; granting" }
-                    adFree.grant()
+            try {
+                val ownedByStore = gateway.queryOwnedAdFree()
+                if (ownedByStore == null) {
+                    AppLog.i(TAG) { "Store did not answer; leaving the entitlement alone" }
+                    return@launch
                 }
-                !ownedByStore && ownedLocally -> {
-                    AppLog.i(TAG) { "Store says not owned; revoking" }
-                    adFree.revoke()
-                }
-                // Agreement. Deliberately no write: this runs on every
-                // foreground, and a no-op write would still rewrite the
-                // whole save document.
-                else -> Unit
-            }
 
-            // While connected anyway, fetch the price so the paywall opens
-            // with a real figure instead of blank.
-            gateway.warmPrice()
+                val ownedLocally = adFree.owned.first()
+                when {
+                    ownedByStore && !ownedLocally -> {
+                        AppLog.i(TAG) { "Store says owned; granting" }
+                        adFree.grant()
+                    }
+                    !ownedByStore && ownedLocally -> {
+                        AppLog.i(TAG) { "Store says not owned; revoking" }
+                        adFree.revoke()
+                    }
+                    // Agreement. Deliberately no write: this runs on every
+                    // foreground, and a no-op write would still rewrite the
+                    // whole save document.
+                    else -> Unit
+                }
+
+                // While connected anyway, fetch the price so the paywall opens
+                // with a real figure instead of blank.
+                gateway.warmPrice()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Throwable) {
+                AppLog.w(TAG, error) { "Entitlement sync failed" }
+            }
         }
     }
 

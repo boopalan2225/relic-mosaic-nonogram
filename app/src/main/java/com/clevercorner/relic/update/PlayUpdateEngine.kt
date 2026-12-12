@@ -45,7 +45,7 @@ class PlayUpdateEngine(context: Context) : UpdateEngine {
     private val installListener = InstallStateUpdatedListener(::onInstallState)
 
     init {
-        manager.registerListener(installListener)
+        runCatching { manager.registerListener(installListener) }
     }
 
     /**
@@ -54,9 +54,11 @@ class PlayUpdateEngine(context: Context) : UpdateEngine {
      * that finished downloading while the app was closed becomes [UpdateState.Ready].
      */
     fun refresh() {
-        manager.appUpdateInfo
-            .addOnSuccessListener(::apply)
-            .addOnFailureListener { /* Not from Play, or offline: nothing to offer. */ }
+        runCatching {
+            manager.appUpdateInfo
+                .addOnSuccessListener(::apply)
+                .addOnFailureListener { /* Not from Play, or offline: nothing to offer. */ }
+        }
     }
 
     override fun start(host: UpdateHost) {
@@ -68,7 +70,10 @@ class PlayUpdateEngine(context: Context) : UpdateEngine {
     }
 
     override fun install() {
-        manager.completeUpdate()
+        runCatching {
+            manager.completeUpdate()
+                .addOnFailureListener { /* Play lost connection or install aborted; next refresh recovers. */ }
+        }
     }
 
     private fun apply(info: AppUpdateInfo) {

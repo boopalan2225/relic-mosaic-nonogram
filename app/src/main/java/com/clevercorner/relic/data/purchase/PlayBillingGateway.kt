@@ -15,8 +15,10 @@ import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.clevercorner.relic.log.AppLog
 import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.suspendCoroutine
 
@@ -70,6 +72,7 @@ class PlayBillingGateway(
     private val appContext = context.applicationContext
 
     /** Set while a purchase flow is open, so the global listener can answer it. */
+    @Volatile
     private var inFlight: CompletableDeferred<PurchaseResult>? = null
 
     /** One connection attempt at a time, and one product-details fetch at a time. */
@@ -130,8 +133,20 @@ class PlayBillingGateway(
             .build()
 
         val (result, purchases) = suspendCoroutine { continuation ->
-            client.queryPurchasesAsync(params) { billingResult, list ->
-                continuation.resume(billingResult to list)
+            var resumed = false
+            runCatching {
+                client.queryPurchasesAsync(params) { billingResult, list ->
+                    if (!resumed) {
+                        resumed = true
+                        continuation.resume(billingResult to list)
+                    }
+                }
+            }.onFailure { error ->
+                AppLog.w(TAG, error) { "Could not query purchases" }
+                if (!resumed) {
+                    resumed = true
+                    continuation.resume(serviceUnavailable() to emptyList())
+                }
             }
         }
         if (result.responseCode != BillingClient.BillingResponseCode.OK) {
@@ -145,6 +160,7 @@ class PlayBillingGateway(
     }
 
     override suspend fun buyAdFree(activity: Activity): PurchaseResult {
+        if (activity.isFinishing || activity.isDestroyed) return PurchaseResult.UNAVAILABLE
         if (!ensureConnected()) return PurchaseResult.UNAVAILABLE
         val details = productDetails() ?: return PurchaseResult.UNAVAILABLE
 
@@ -161,9 +177,14 @@ class PlayBillingGateway(
         val pending = CompletableDeferred<PurchaseResult>()
         inFlight = pending
         try {
-            val launch = client.launchBillingFlow(activity, flowParams)
-            if (launch.responseCode != BillingClient.BillingResponseCode.OK) {
-                AppLog.w(TAG) { "Could not open the store sheet: ${launch.describe()}" }
+            // Play Billing requires launchBillingFlow to run on the main thread.
+            val launch = withContext(Dispatchers.Main) {
+                runCatching { client.launchBillingFlow(activity, flowParams) }
+                    .onFailure { AppLog.w(TAG, it) { "launchBillingFlow failed" } }
+                    .getOrNull()
+            }
+            if (launch == null || launch.responseCode != BillingClient.BillingResponseCode.OK) {
+                if (launch != null) AppLog.w(TAG) { "Could not open the store sheet: ${launch.describe()}" }
                 return PurchaseResult.UNAVAILABLE
             }
             // Resolved by `purchasesUpdated`. No timeout: the player may take
@@ -191,27 +212,35 @@ class PlayBillingGateway(
 
         val result: BillingResult = suspendCoroutine { continuation ->
             var resumed = false
-            client.startConnection(object : BillingClientStateListener {
-                override fun onBillingSetupFinished(billingResult: BillingResult) {
-                    // The listener can fire again on a later reconnect; the
-                    // continuation may only be resumed once.
-                    if (!resumed) {
-                        resumed = true
-                        continuation.resume(billingResult)
+            runCatching {
+                client.startConnection(object : BillingClientStateListener {
+                    override fun onBillingSetupFinished(billingResult: BillingResult) {
+                        // The listener can fire again on a later reconnect; the
+                        // continuation may only be resumed once.
+                        if (!resumed) {
+                            resumed = true
+                            continuation.resume(billingResult)
+                        }
                     }
-                }
 
-                override fun onBillingServiceDisconnected() {
-                    if (!resumed) {
-                        resumed = true
-                        continuation.resume(
-                            BillingResult.newBuilder()
-                                .setResponseCode(BillingClient.BillingResponseCode.SERVICE_DISCONNECTED)
-                                .build()
-                        )
+                    override fun onBillingServiceDisconnected() {
+                        if (!resumed) {
+                            resumed = true
+                            continuation.resume(
+                                BillingResult.newBuilder()
+                                    .setResponseCode(BillingClient.BillingResponseCode.SERVICE_DISCONNECTED)
+                                    .build()
+                            )
+                        }
                     }
+                })
+            }.onFailure { error ->
+                AppLog.w(TAG, error) { "Billing startConnection failed" }
+                if (!resumed) {
+                    resumed = true
+                    continuation.resume(serviceUnavailable())
                 }
-            })
+            }
         }
 
         val connected = result.responseCode == BillingClient.BillingResponseCode.OK
@@ -235,8 +264,20 @@ class PlayBillingGateway(
             .build()
 
         val (result, details) = suspendCoroutine { continuation ->
-            client.queryProductDetailsAsync(params) { billingResult, queryResult ->
-                continuation.resume(billingResult to queryResult.productDetailsList)
+            var resumed = false
+            runCatching {
+                client.queryProductDetailsAsync(params) { billingResult, queryResult ->
+                    if (!resumed) {
+                        resumed = true
+                        continuation.resume(billingResult to queryResult.productDetailsList)
+                    }
+                }
+            }.onFailure { error ->
+                AppLog.w(TAG, error) { "Could not query product details" }
+                if (!resumed) {
+                    resumed = true
+                    continuation.resume(serviceUnavailable() to emptyList())
+                }
             }
         }
         if (result.responseCode != BillingClient.BillingResponseCode.OK) {
@@ -266,7 +307,21 @@ class PlayBillingGateway(
             .setPurchaseToken(purchase.purchaseToken)
             .build()
         val result: BillingResult = suspendCoroutine { continuation ->
-            client.acknowledgePurchase(params) { continuation.resume(it) }
+            var resumed = false
+            runCatching {
+                client.acknowledgePurchase(params) { billingResult ->
+                    if (!resumed) {
+                        resumed = true
+                        continuation.resume(billingResult)
+                    }
+                }
+            }.onFailure { error ->
+                AppLog.w(TAG, error) { "Could not acknowledge a purchase" }
+                if (!resumed) {
+                    resumed = true
+                    continuation.resume(serviceUnavailable())
+                }
+            }
         }
         if (result.responseCode != BillingClient.BillingResponseCode.OK) {
             // Worth seeing: left unacknowledged, this purchase refunds itself.
@@ -295,5 +350,9 @@ class PlayBillingGateway(
         const val TAG = "PlayBilling"
 
         fun BillingResult.describe(): String = "code=$responseCode ${debugMessage.orEmpty()}"
+
+        fun serviceUnavailable(): BillingResult = BillingResult.newBuilder()
+            .setResponseCode(BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE)
+            .build()
     }
 }

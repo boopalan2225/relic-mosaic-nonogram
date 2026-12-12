@@ -32,15 +32,23 @@ fun interface ReviewLauncher {
 class PlayReviewLauncher : ReviewLauncher {
 
     override fun launch(activity: Activity, onFinished: (requestSucceeded: Boolean) -> Unit) {
-        val manager = ReviewManagerFactory.create(activity)
-        manager.requestReviewFlow().addOnCompleteListener { request ->
-            if (request.isSuccessful) {
-                manager.launchReviewFlow(activity, request.result)
-                    .addOnCompleteListener { onFinished(true) }
-            } else {
-                onFinished(false)
-            }
+        if (activity.isFinishing || activity.isDestroyed) {
+            onFinished(false)
+            return
         }
+        runCatching {
+            val manager = ReviewManagerFactory.create(activity)
+            manager.requestReviewFlow().addOnCompleteListener { request ->
+                if (!request.isSuccessful || activity.isFinishing || activity.isDestroyed) {
+                    onFinished(false)
+                    return@addOnCompleteListener
+                }
+                runCatching {
+                    manager.launchReviewFlow(activity, request.result)
+                        .addOnCompleteListener { onFinished(true) }
+                }.onFailure { onFinished(false) }
+            }
+        }.onFailure { onFinished(false) }
     }
 }
 

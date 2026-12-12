@@ -29,17 +29,14 @@ enum class PlayGamesStatus {
  * There is deliberately no cloud save and no leaderboards -- nothing in the
  * app consumes them yet, and the day something does, it can grow from here.
  *
- * Best-effort throughout. No Google account, no Play Services, or an app ID
- * that is still a placeholder must cost the player nothing: failures are
- * logged and settle on [PlayGamesStatus.SIGNED_OUT], never fatal.
- *
- * TODO(RELEASE-KEYS): sign-in cannot succeed until `game_services_app_id`
- * (res/values/donottranslate.xml) is Relic's real Play Games app ID and the
- * release SHA-1 is registered in the Play Console.
+ * Best-effort throughout. No Google account, no Play Services, or no network
+ * must cost the player nothing: failures are logged and settle on
+ * [PlayGamesStatus.SIGNED_OUT], never fatal.
  */
 class PlayGamesSignIn {
 
     private var sdkInitialized = false
+    private var signInInFlight = false
 
     private val _status = MutableStateFlow(PlayGamesStatus.CHECKING)
     val status: StateFlow<PlayGamesStatus> = _status.asStateFlow()
@@ -57,10 +54,16 @@ class PlayGamesSignIn {
 
     /** Asks Play Games whether the player is signed in, and publishes the answer to [status]. */
     fun checkSignedIn(activity: Activity) {
-        if (!sdkInitialized) return
+        if (!sdkInitialized || signInInFlight || activity.isFinishing || activity.isDestroyed) return
         runCatching {
             PlayGames.getGamesSignInClient(activity).isAuthenticated
-                .addOnCompleteListener { task -> publish(task.isSuccessful && task.result?.isAuthenticated == true) }
+                .addOnCompleteListener { task ->
+                    if (signInInFlight) return@addOnCompleteListener
+                    if (!task.isSuccessful) {
+                        AppLog.w(TAG, task.exception) { "Play Games auth check failed" }
+                    }
+                    publish(task.isSuccessful && task.result?.isAuthenticated == true)
+                }
         }.onFailure { fail("Play Games sign-in check failed", it) }
     }
 
@@ -70,12 +73,22 @@ class PlayGamesSignIn {
      * dismissed prompt leaves the row on "Sign in" rather than stuck.
      */
     fun signIn(activity: Activity) {
-        if (!sdkInitialized) return
+        if (!sdkInitialized || signInInFlight || activity.isFinishing || activity.isDestroyed) return
+        signInInFlight = true
         _status.value = PlayGamesStatus.CHECKING
         runCatching {
             PlayGames.getGamesSignInClient(activity).signIn()
-                .addOnCompleteListener { task -> publish(task.isSuccessful && task.result?.isAuthenticated == true) }
-        }.onFailure { fail("Play Games sign-in failed", it) }
+                .addOnCompleteListener { task ->
+                    signInInFlight = false
+                    if (!task.isSuccessful) {
+                        AppLog.w(TAG, task.exception) { "Play Games sign-in task failed" }
+                    }
+                    publish(task.isSuccessful && task.result?.isAuthenticated == true)
+                }
+        }.onFailure {
+            signInInFlight = false
+            fail("Play Games sign-in failed", it)
+        }
     }
 
     private fun publish(signedIn: Boolean) {
